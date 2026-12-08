@@ -121,7 +121,7 @@ function showMonster(index){
  const speed=s.Speed||'—',init=s.Initiative||'—';
  const cr=(s.Challenge||'—').trim().match(/^(\d+\s*\/\s*\d+|\d+(?:\.\d+)?)/)?.[0]||'—';
  const abilityHtml=['STR','DEX','CON','INT','WIS','CHA'].map(k=>`<div class="ability"><b>${k}</b><span>${esc(a[k]||'—')}</span></div>`).join('');
- const statFields=['Saving Throws','Skills','Damage Resistances','Damage Vulnerabilities','Immunities','Gear','Senses','Languages','Proficiency Bonus'];
+ const statFields=['Saving Throws','Skills','Damage Resistances','Damage Vulnerabilities','Immunities','Gear','Senses','Languages'];
  const other=statFields.map(k=>detail(k,s[k])).join('');
  const sectionPriority=title=>{
    const t=title.toLowerCase();

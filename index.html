@@ -126,7 +126,7 @@ function showMonster(index){
 }
 let tabs=[],activeTabId=null,nextTabId=1;
 function shortName(name){
- const words=name.trim().split(/\\s+/);
+ const words=name.trim().split(/\s+/);
  return words.length>2?words.slice(0,2).join(' '):name;
 }
 function renderTabs(){

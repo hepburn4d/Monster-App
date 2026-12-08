@@ -19,7 +19,7 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .workspace-bar{max-width:1180px;margin:0 auto;padding:12px 22px 8px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;position:sticky;top:0;z-index:20;background:rgba(16,19,24,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #344152;box-shadow:0 5px 16px #0006}
  .back-home{width:auto;min-width:76px;min-height:42px;padding:8px 12px;flex:none;background:#28384a;border-color:#53677f}
 .home-screen,.placeholder-screen{max-width:900px;margin:0 auto;padding:clamp(28px,7vh,76px) 18px 60px}
-.home-heading{text-align:center;margin-bottom:32px}.home-heading h1{margin:8px 0;color:#f1d9a8;font:700 clamp(28px,5vw,42px)/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.045em}.home-heading p,.placeholder-content p{color:var(--muted)}
+.home-heading{text-align:center;margin-bottom:32px}.home-heading h1{margin:8px 0;color:#f1d9a8;font:700 clamp(24px,5vw,42px)/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.025em;white-space:nowrap}.home-heading p,.placeholder-content p{color:var(--muted)}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .home-card{--card-accent:#8292a6;--card-glow:rgba(130,146,166,.13);position:relative;isolation:isolate;overflow:hidden;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;padding:22px;text-align:left;background:linear-gradient(115deg,var(--card-glow),transparent 72%),linear-gradient(145deg,#263345,#19212c);border:1px solid color-mix(in srgb,var(--card-accent) 38%,#263345);border-left:3px solid var(--card-accent);border-radius:14px;transition:transform .18s ease,border-color .18s ease,filter .18s ease,box-shadow .18s ease}
 .home-card:before{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-78px;top:-95px;border-radius:50%;background:var(--card-glow);filter:blur(8px);pointer-events:none}
@@ -214,7 +214,8 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 
 /* NPC library */
 .npc-screen{max-width:1180px;margin:0 auto;padding:18px 22px 60px}
-.npc-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px}.npc-heading h2{font: bold 29px Georgia,serif;color:#f1d9a8;margin:0}.npc-heading p{margin:3px 0 0;color:var(--muted)}
+.npc-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px}.npc-heading h2{font: bold 29px Georgia,serif;color:#f1d9a8;margin:0}
+.npc-section-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.npc-section-tabs button.active{border-color:var(--gold);color:#ffe6a8;background:#3b3020}
 .npc-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.npc-mode-row button.active{border-color:var(--gold);color:#ffe6a8;background:#3b3020}
 .npc-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 .npc-panel h3{font: bold 19px Georgia,serif;color:var(--gold);margin:0 0 12px}
@@ -307,7 +308,9 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 </section>
 
 <section id="npcScreen" class="npc-screen" hidden>
- <div class="npc-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>NPC Creator & Library</h2><p>Bring the people of your world to life, then keep track of them</p></div></div>
+ <div class="npc-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>NPC Generator</h2></div></div>
+ <div class="npc-section-tabs"><button type="button" class="active" data-npc-section="generator">NPC Generator</button><button type="button" data-npc-section="saved">Saved NPCs <span id="npcTabSavedCount">(0)</span></button></div>
+ <div id="npcGeneratorTabPanel">
  <div class="npc-mode-row"><button type="button" class="active" data-npc-mode="random">🎲 Random NPC</button><button type="button" data-npc-mode="custom">✎ Custom NPC</button></div>
  <div class="npc-panel" id="npcCustomPanel" hidden>
   <h3>Choose your NPC's foundations</h3>
@@ -323,7 +326,8 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
  </div>
  <div class="npc-actions" id="npcRandomActions"><button class="npc-primary" type="button" id="generateRandomNpc">🎲 Generate random NPC</button></div>
  <div id="npcGenerated" aria-live="polite"></div>
- <div class="npc-panel"><h3>Saved NPCs <span id="npcSavedCount" class="npc-muted"></span></h3><div id="npcSavedList" class="npc-saved-list"><p class="npc-muted">NPCs you save will appear here on this device.</p></div></div>
+ </div>
+ <div id="npcSavedTabPanel" hidden><div class="npc-panel"><h3>Saved NPCs <span id="npcSavedCount" class="npc-muted"></span></h3><div id="npcSavedList" class="npc-saved-list"><p class="npc-muted">NPCs you save will appear here on this device.</p></div></div></div>
 </section>
 
 <section id="itemsScreen" class="items-screen" hidden>
@@ -926,15 +930,17 @@ function renderNpc(){
  document.getElementById('regenerateNpc').addEventListener('click',()=>{npcState.current=makeNpc(npcState.mode==='custom');renderNpc();});
 }
 function renderNpcSaved(){
- const el=document.getElementById('npcSavedList');document.getElementById('npcSavedCount').textContent='('+npcState.saved.length+')';
+ const el=document.getElementById('npcSavedList');document.getElementById('npcSavedCount').textContent='('+npcState.saved.length+')';document.getElementById('npcTabSavedCount').textContent='('+npcState.saved.length+')';
  if(!npcState.saved.length){el.innerHTML='<p class="npc-muted">No saved NPCs yet. Generate a character and save them to start your campaign cast.</p>';return;}
  el.innerHTML=npcState.saved.map(n=>'<div class="npc-saved-item"><button type="button" class="npc-open" data-open-npc="'+esc(n.id)+'"><strong>'+esc(n.name)+'</strong><br><span class="npc-muted">'+esc(n.race)+' · '+esc(n.occupation)+' · '+esc(n.alignment)+'</span></button><button type="button" data-delete-npc="'+esc(n.id)+'" aria-label="Delete '+esc(n.name)+'">×</button></div>').join('');
 }
-function openNpcScreen(){renderNpcSaved();document.getElementById('npcGenerated').innerHTML='';showAppScreen('npcScreen');}
+function setNpcSection(section){const saved=section==='saved';document.getElementById('npcGeneratorTabPanel').hidden=saved;document.getElementById('npcSavedTabPanel').hidden=!saved;document.querySelectorAll('[data-npc-section]').forEach(b=>b.classList.toggle('active',b.dataset.npcSection===section));if(saved)renderNpcSaved();}
+function openNpcScreen(){renderNpcSaved();document.getElementById('npcGenerated').innerHTML='';showAppScreen('npcScreen');setNpcSection('generator');}
+document.querySelectorAll('[data-npc-section]').forEach(b=>b.addEventListener('click',()=>setNpcSection(b.dataset.npcSection)));
 document.querySelectorAll('[data-npc-mode]').forEach(b=>b.addEventListener('click',()=>{npcState.mode=b.dataset.npcMode;document.querySelectorAll('[data-npc-mode]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('npcCustomPanel').hidden=npcState.mode!=='custom';document.getElementById('npcRandomActions').hidden=npcState.mode==='custom';}));
 document.getElementById('generateRandomNpc').addEventListener('click',()=>{npcState.current=makeNpc(false);renderNpc();});
 document.getElementById('generateCustomNpc').addEventListener('click',()=>{npcState.current=makeNpc(true);renderNpc();});
-document.getElementById('npcSavedList').addEventListener('click',event=>{const open=event.target.closest('[data-open-npc]');if(open){const n=npcState.saved.find(x=>x.id===open.dataset.openNpc);if(n){npcState.current={...n};renderNpc();document.getElementById('npcGenerated').scrollIntoView({behavior:'smooth',block:'start'});}return;}const del=event.target.closest('[data-delete-npc]');if(del){const n=npcState.saved.find(x=>x.id===del.dataset.deleteNpc);if(n&&confirm('Delete '+n.name+' from your saved NPCs?')){npcState.saved=npcState.saved.filter(x=>x.id!==n.id);saveNpcs();renderNpcSaved();}}});
+document.getElementById('npcSavedList').addEventListener('click',event=>{const open=event.target.closest('[data-open-npc]');if(open){const n=npcState.saved.find(x=>x.id===open.dataset.openNpc);if(n){npcState.current={...n};setNpcSection('generator');renderNpc();document.getElementById('npcGenerated').scrollIntoView({behavior:'smooth',block:'start'});}return;}const del=event.target.closest('[data-delete-npc]');if(del){const n=npcState.saved.find(x=>x.id===del.dataset.deleteNpc);if(n&&confirm('Delete '+n.name+' from your saved NPCs?')){npcState.saved=npcState.saved.filter(x=>x.id!==n.id);saveNpcs();renderNpcSaved();}}});
 renderNpcSaved();
 
 

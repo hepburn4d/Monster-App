@@ -365,7 +365,7 @@ document.getElementById('shopTypeSelect').addEventListener('change',e=>{selected
 document.getElementById('shopStockSearch').addEventListener('input',renderShopCatalogue);
 document.getElementById('rollShopFinds').addEventListener('click',()=>{const shop=getSelectedShop(),count=1+Math.floor(Math.random()*6),bias=Number(document.getElementById('shopRarityBias').value);showShopFinds(shop,shopFindCards(shop,bias,count),'shopFindResults');});
 document.getElementById('generateShop').addEventListener('click',()=>{
- const requested=document.getElementById('generatedShopType').value,shop=requested==='random'?pickShop(SHOP_TYPES):SHOP_TYPES.find(x=>x.id===requested),formatChoice=document.getElementById('generatedShopFormat').value,format=formatChoice==='random'?pickShop(Object.entries(shopFormats)).reduce((a,b)=>a, null):null;
+ const requested=document.getElementById('generatedShopType').value,shop=requested==='random'?pickShop(SHOP_TYPES):SHOP_TYPES.find(x=>x.id===requested),formatChoice=document.getElementById('generatedShopFormat').value;
  const chosenFormat=formatChoice==='random'?pickShop(Object.keys(shopFormats)):formatChoice,fmt=shopFormats[chosenFormat],bias=Number(document.getElementById('generatedShopRarity').value),count=1+Math.floor(Math.random()*6),finds=shopFindCards(shop,bias,count);
  const title=pickShop(shopFirst)+' '+pickShop(shopLast),owner=pickShop(ownerFirst)+' '+pickShop(ownerLast),hook=pickShop(shopHooks),lore=pickShop(shopLore);
  const stockCount=Math.min(shop.stock.length,8+Math.floor(Math.random()*6)),featured=shop.stock.slice().sort(()=>Math.random()-.5).slice(0,stockCount);

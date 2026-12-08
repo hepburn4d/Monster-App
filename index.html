@@ -23,20 +23,26 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .home-card:hover{border-color:var(--gold);background:linear-gradient(145deg,#35465a,#202b39)}.home-card-icon{font-size:26px;color:var(--gold)}.home-card strong{font: bold 21px Georgia,serif;color:#f1d9a8}.home-card small{font-size:13px;color:var(--muted);font-weight:400}
 .placeholder-content{text-align:center;padding:70px 12px}.placeholder-content h2{font: bold 34px Georgia,serif;color:#f1d9a8}
 @media(max-width:520px){.home-grid{grid-template-columns:1fr}.home-card{min-height:112px}.home-screen{padding-top:32px}}
-.monster-tabs{flex:1 1 auto;min-width:0;max-height:144px;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#68788c transparent}\n.monster-tabs.has-overflow{mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)}\n.monster-tabs::-webkit-scrollbar{width:5px}\n.monster-tabs::-webkit-scrollbar-thumb{background:#68788c;border-radius:8px}
-.workspace-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;order:1}.tab-pager{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.tab-page-button{width:34px;min-width:34px;min-height:38px;padding:3px;font-size:24px;line-height:1;flex:none;background:#28384a;border-color:#53677f}.tab-page-button:disabled{opacity:.28;cursor:default;background:#1b222c}.tab-page-button:not(:disabled){border-color:var(--gold);color:#f1d9a8}.monster-tabs{order:2;flex:1 1 100%;width:100%;min-width:0;max-height:144px;overflow:hidden;align-content:flex-start}.monster-tabs .monster-tab[hidden],.monster-tabs .add-tab[hidden]{display:none!important}@media(max-width:760px){.workspace-bar{align-items:center}.workspace-controls{gap:8px}.tab-pager{gap:4px}.tab-page-button{width:32px;min-width:32px;min-height:38px}.monster-tabs{max-height:138px}}
-.monster-tab{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:220px;background:#2b2025;border:1px solid #68404a;border-radius:9px;overflow:hidden}
+.workspace-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.tab-navigation{display:flex;align-items:center;gap:6px}
+.tab-page-button{width:36px;min-width:36px;min-height:40px;padding:3px;font-size:24px;line-height:1;flex:none;background:#28384a;border-color:#53677f}
+.tab-page-button:disabled{opacity:.28;cursor:default}
+.tab-page-button:not(:disabled){border-color:var(--gold);color:#f1d9a8}
+.monster-tabs{order:2;display:flex;flex:1 1 100%;width:100%;min-width:0;gap:6px;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:2px 1px 5px}
+.monster-tabs::-webkit-scrollbar{display:none}
+.monster-tabs:empty{display:none}
+.monster-tab{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 0 calc((100% - 12px)/3);min-width:104px;max-width:190px;background:#2b2025;border:1px solid #68404a;border-radius:9px;overflow:hidden;scroll-snap-align:start}
 .monster-tab:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--tab-hp-percent,0%);background:linear-gradient(90deg,color-mix(in srgb,var(--tab-group-color,#99505a) 78%,transparent),color-mix(in srgb,var(--tab-group-color,#99505a) 42%,transparent));transition:width .22s ease}
-.monster-tab.active{border:2px solid var(--gold);box-shadow:0 0 0 1px #d6ad6270,0 0 12px #d6ad6245;background-color:#3b3020}.monster-tab.active .tab-select{font-weight:800;color:#ffe6a8}
-.tab-select{position:relative;z-index:1;flex:1 1 auto;width:auto;min-width:0;background:transparent;border:0;min-height:42px;padding:8px 9px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.monster-tab.active{border:2px solid var(--gold);box-shadow:0 0 0 1px #d6ad6270,0 0 12px #d6ad6245;background-color:#3b3020}
+.monster-tab.active .tab-select{font-weight:800;color:#ffe6a8}
+.tab-select{position:relative;z-index:1;flex:1 1 auto;width:auto;min-width:0;background:transparent;border:0;min-height:48px;padding:7px 5px;text-align:left;white-space:normal;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.2}
 .tab-select:hover{background:#ffffff0a}
-.tab-close{position:relative;z-index:1;flex:none;width:29px;min-width:29px;min-height:38px;padding:4px;background:transparent;border:0;color:var(--muted);font-size:20px}
+.tab-close{position:relative;z-index:1;flex:none;width:27px;min-width:27px;min-height:42px;padding:3px;background:transparent;border:0;color:var(--muted);font-size:19px}
 .tab-close:hover{color:#fff;background:#a84c4c55}
-.add-tab{width:42px;min-width:42px;min-height:42px;padding:4px;border-radius:9px;font-size:22px;flex:none}
+.add-tab{width:40px;min-width:40px;min-height:40px;padding:4px;border-radius:9px;font-size:22px;flex:none}
 #selectionPanel{margin-top:0}
 #selectionPanel[hidden]{display:none}
-#monsterTabs:empty{display:none}
-@media(max-width:760px){.workspace-bar{padding:9px 12px 7px;gap:8px}.monster-tabs{gap:5px}.monster-tab{max-width:100%}.tab-select{font-size:12px;padding:7px 8px}}
+@media(max-width:760px){.workspace-bar{padding:9px 12px 7px;gap:7px}.workspace-controls{gap:8px}.tab-navigation{gap:5px}.tab-page-button{width:34px;min-width:34px;min-height:40px}.monster-tabs{gap:5px}.monster-tab{flex-basis:calc((100% - 10px)/3);min-width:0;max-width:none}.tab-select{font-size:11px;padding:6px 4px}.tab-close{width:24px;min-width:24px}}
 
 .metric-label{display:flex!important;align-items:center;gap:6px}
 .metric-icon{width:16px;height:16px;flex:none;vertical-align:middle;color:var(--gold)}
@@ -106,7 +112,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <section id="placeholderScreen" class="placeholder-screen" hidden><button class="back-home" type="button" data-back-home>← Menu</button><div class="placeholder-content"><div class="eyebrow">DM Companion</div><h2 id="placeholderTitle">Coming soon</h2><p>This section is a placeholder for now. More tools will be added here.</p></div></section>
 <section id="monsterScreen" hidden>
 <div class="workspace-bar">
- <div class="workspace-controls"><button id="menuToggle" class="back-home" type="button" aria-label="Return to main menu">← Menu</button><div class="tab-pager"><button type="button" class="tab-page-button" id="tabsPrev" aria-label="Previous tab group" title="Previous tab group" disabled>‹</button><span id="tabPageLabel" aria-live="polite">1 / 1</span><button type="button" class="tab-page-button" id="tabsNext" aria-label="Next tab group" title="Next tab group" disabled>›</button></div></div>
+ <div class="workspace-controls"><button id="menuToggle" class="back-home" type="button" aria-label="Return to main menu">← Menu</button><div class="tab-navigation"><button type="button" class="tab-page-button" id="tabsPrev" aria-label="Previous monster" title="Previous monster">‹</button><button type="button" class="tab-page-button" id="tabsNext" aria-label="Next monster" title="Next monster">›</button><button type="button" class="add-tab" id="addMonsterTab" aria-label="Add monster" title="Add another monster">＋</button></div></div>
  <nav id="monsterTabs" class="monster-tabs" aria-label="Open monsters"></nav>
 </div>
 <section id="selectionPanel" class="picker" aria-label="Monster selection">
@@ -230,22 +236,29 @@ function shortName(name){
  const words=name.trim().split(/\s+/);
  return words.length>2?words.slice(0,2).join(' '):name;
 }
-let tabPage=0;
 function renderTabs(){
- const nav=document.getElementById('monsterTabs'),prev=document.getElementById('tabsPrev'),next=document.getElementById('tabsNext'),pageLabel=document.getElementById('tabPageLabel');
+ const nav=document.getElementById('monsterTabs');
  const totals={},groupColors={},palette=['#b86c45','#5d9b9b','#8c78b8','#b28a42','#668eae','#a56d91','#78965b','#b16f63'];
  tabs.forEach(tab=>{if(tab.monsterIndex!=null)totals[tab.monsterIndex]=(totals[tab.monsterIndex]||0)+1;});
  let groupNumber=0;Object.keys(totals).forEach(index=>{groupColors[index]=palette[groupNumber++%palette.length];});
  const seen={};
+ const previousScroll=nav.scrollLeft;
  nav.innerHTML=tabs.map(tab=>{
   const monster=tab.monsterIndex==null?null:monsters[Number(tab.monsterIndex)];
-  const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\s*(\d+)/)?.[1]||0):0;
+  const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\\s*(\\d+)/)?.[1]||0):0;
   const hpCurrent=hpMax?(typeof tab.hpCurrent==='number'?tab.hpCurrent:hpMax):0;
   const hpPercent=hpMax?Math.max(0,Math.min(100,hpCurrent/hpMax*100)):0;let label='Choose monster',groupColor='#99505a';
   if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=groupColors[index];if(hpMax>0&&hpCurrent===0)label='☠ '+label;}
   return '<div class="monster-tab '+(tab.id===activeTabId?'active':'')+'" data-tab-id="'+tab.id+'" style="--tab-hp-percent:'+hpPercent+'%;--tab-group-color:'+groupColor+'"><button class="tab-select" type="button" data-tab-id="'+tab.id+'" aria-current="'+(tab.id===activeTabId?'page':'false')+'">'+esc(label)+'</button><button class="tab-close" type="button" data-close-id="'+tab.id+'" aria-label="Remove '+esc(label)+' tab" title="Remove monster">×</button></div>';
- }).join('')+'<button class="add-tab" type="button" id="addMonsterTab" aria-label="Add monster tab" title="Add another monster">＋</button>';
- requestAnimationFrame(()=>{const items=[...nav.children],rows=[];items.forEach(item=>{item.hidden=false;const top=item.offsetTop;let row=rows.findIndex(value=>Math.abs(value-top)<3);if(row<0){rows.push(top);row=rows.length-1;}item.dataset.tabRow=String(row);});const pageCount=Math.max(1,Math.ceil(rows.length/3));tabPage=Math.min(tabPage,pageCount-1);items.forEach(item=>{const row=Number(item.dataset.tabRow);item.hidden=row<tabPage*3||row>=tabPage*3+3;});prev.disabled=tabPage===0;next.disabled=tabPage>=pageCount-1;pageLabel.textContent=(tabPage+1)+' / '+pageCount;const showPager=pageCount>1;prev.hidden=!showPager;next.hidden=!showPager;pageLabel.hidden=!showPager;});
+ }).join('');
+ nav.scrollLeft=previousScroll;
+ requestAnimationFrame(()=>{
+  const active=nav.querySelector('.monster-tab.active');
+  if(!active)return;
+  const left=active.offsetLeft-nav.offsetLeft,right=left+active.offsetWidth;
+  if(left<nav.scrollLeft)nav.scrollTo({left:Math.max(0,left-4),behavior:'smooth'});
+  else if(right>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:right-nav.clientWidth+4,behavior:'smooth'});
+ });
 }
 function setSelectionVisible(visible){
  const panel=document.getElementById('selectionPanel');
@@ -316,14 +329,18 @@ document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListen
 document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));
 function showAppScreen(id){document.getElementById('homeScreen').hidden=true;document.getElementById('monsterScreen').hidden=true;document.getElementById('placeholderScreen').hidden=true;document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function showHome(){showAppScreen('homeScreen');}
-document.getElementById('tabsPrev').addEventListener('click',()=>{tabPage=Math.max(0,tabPage-1);renderTabs();});
-document.getElementById('tabsNext').addEventListener('click',()=>{tabPage++;renderTabs();});
+document.getElementById('tabsPrev').addEventListener('click',()=>{
+ const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>0)activateTab(tabs[index-1].id);
+});
+document.getElementById('tabsNext').addEventListener('click',()=>{
+ const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>=0&&index<tabs.length-1)activateTab(tabs[index+1].id);
+});
+document.getElementById('addMonsterTab').addEventListener('click',addMonsterTab);
 document.getElementById('monsterTabs').addEventListener('click',event=>{
  const close=event.target.closest('[data-close-id]');
  if(close){removeMonsterTab(Number(close.dataset.closeId));return;}
  const tabButton=event.target.closest('[data-tab-id]');
- if(tabButton){activateTab(Number(tabButton.dataset.tabId));return;}
- if(event.target.closest('#addMonsterTab'))addMonsterTab();
+ if(tabButton)activateTab(Number(tabButton.dataset.tabId));
 });
 result.addEventListener('click',event=>{
  const button=event.target.closest('[data-hp-step]');if(!button)return;

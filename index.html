@@ -160,6 +160,7 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.panel h3{margin:0 0 12px;color:var(--gold);font: bold 19px Georgia,serif}
 .abilities{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ability{text-align:center;background:var(--panel2);padding:10px 3px;border-radius:8px}.ability b{display:block;font-size:12px;color:var(--muted)}.ability span{display:block;font-size:17px;font-weight:700}.ability small{color:var(--gold)}
 .details{display:grid;grid-template-columns:1fr 1fr;gap:9px}.detail{padding:9px 10px;background:var(--panel2);border-radius:7px}.detail b{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.detail span{overflow-wrap:anywhere}
+.monster-condition-box{margin-top:12px;padding:11px;background:var(--panel2);border:1px solid #3b4a5c;border-radius:9px}.monster-condition-box h4{margin:0 0 9px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.monster-condition-list{display:flex;flex-wrap:wrap;gap:6px}.monster-condition-chip{width:auto;min-height:32px;padding:6px 10px;border:1px solid #526176;border-radius:18px;background:#202d3b;color:#d7e0ea;font-size:12px;line-height:1.2}.monster-condition-chip[aria-pressed="true"]{border-color:#d6ad62;background:#55452c;color:#ffe6a8;box-shadow:inset 0 0 0 1px #d6ad6240}.monster-condition-chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}summary{cursor:pointer;padding:13px 15px;font-weight:700;color:#e9d3a7;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;color:var(--gold)}details[open] summary:after{content:"−"}details .inside{padding:0 16px 15px;color:#d5dde7}.combat-collapse{margin-top:18px;background:#202936;border-color:#46566b}.combat-collapse>summary{padding:10px 12px;color:var(--gold);font: bold 17px Georgia,serif}.combat-collapse>.details{padding:0 12px 12px}
 .feature{padding:10px 0;border-top:1px solid #303b49}.feature:first-child{border-top:0}.feature p{margin:4px 0 0}.feature strong{color:#f0d6a2}.feature em{color:#c6d7e9}
 .intro{color:#d2dae4}.intro p{margin:0 0 9px}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#303e50;color:#e1e9f2;font-size:12px;margin:3px 4px 0 0}
@@ -695,6 +696,7 @@ document.getElementById('monsterSpellClose').addEventListener('click',closeMonst
 document.getElementById('monsterSpellOverlay').addEventListener('click',event=>{if(event.target.id==='monsterSpellOverlay')closeMonsterSpell();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMonsterSpell();});
 result.addEventListener('click',event=>{const link=event.target.closest('[data-monster-spell]');if(link)openMonsterSpell(link.dataset.monsterSpell);});
+result.addEventListener('click',event=>{const chip=event.target.closest('[data-monster-condition]');if(!chip)return;const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;if(!Array.isArray(tab.conditions))tab.conditions=[];const name=chip.dataset.monsterCondition;const index=tab.conditions.indexOf(name);if(index>=0)tab.conditions.splice(index,1);else tab.conditions.push(name);const enabled=tab.conditions.includes(name);chip.setAttribute('aria-pressed',enabled?'true':'false');});
 function showMonster(index){
  if(index===''){result.hidden=true;empty.hidden=false;return}
  const m=monsters[Number(index)];if(!m)return;
@@ -704,6 +706,7 @@ function showMonster(index){
  const hpMatch=(s['Hit Points']||'').match(/^\s*(\d+)/),hpMax=hpMatch?Number(hpMatch[1]):0;
  const activeTab=tabs.find(t=>t.id===activeTabId);
  if(activeTab&&activeTab.monsterIndex===String(index)){
+   if(!Array.isArray(activeTab.conditions))activeTab.conditions=[];
    if(activeTab.hpMax!==hpMax){activeTab.hpMax=hpMax;activeTab.hpCurrent=hpMax;}
    if(typeof activeTab.hpCurrent!=='number')activeTab.hpCurrent=hpMax;
  }
@@ -729,6 +732,7 @@ function showMonster(index){
  <div class="content">
  <section class="panel"><h3>Ability Scores</h3><div class="abilities">${abilityHtml}</div><details class="combat-collapse" open><summary>Combat details</summary><div class="details">${detail('Initiative',init)}${detail('Hit Dice',s['Hit Points']?.match(/\((.*?)\)/)?.[1]||'')}${other}</div></details></section>
  <section class="panel"><h3>At a glance</h3><div class="details">${detail('Habitat',intro.habitat)}${detail('Treasure',intro.treasure)}</div>
+ <div class="monster-condition-box"><h4>Conditions</h4><div class="monster-condition-list">${(quickReferenceData.find(group=>group.title==='Conditions')?.items||[]).map(([name])=>`<button type="button" class="monster-condition-chip" data-monster-condition="${esc(name)}" aria-pressed="${activeTab?.conditions?.includes(name)?'true':'false'}">${esc(name)}</button>`).join('')}</div></div>
  ${sectionHtml||'<p class="muted">No additional features were found in this entry.</p>'}
  ${intro.description?`<details><summary>Description</summary><div class="inside intro"><p>${inline(intro.description)}</p></div></details>`:''}</section></div>`;
 }

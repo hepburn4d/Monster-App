@@ -1239,6 +1239,15 @@ function campaignChoicesHtml(selected='all',id='campaignVisibility'){
  const campaigns=Array.isArray(library.campaigns)?library.campaigns:[];
  return '<div class="campaign-visibility-field"><label for="'+esc(id)+'">Campaign visibility</label><select id="'+esc(id)+'" data-campaign-visibility><option value="all"'+(selected==='all'?' selected':'')+'>All campaigns</option>'+campaigns.map(c=>'<option value="'+esc(c.id)+'"'+(selected===c.id?' selected':'')+'>'+esc(c.name||'Untitled Campaign')+'</option>').join('')+'</select></div>';
 }
+function populateCampaignVisibilitySelects(){
+ let library={campaigns:[]};try{const x=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');if(x&&Array.isArray(x.campaigns))library=x;else if(x&&x.id)library={campaigns:[x]};}catch{}
+ const campaigns=Array.isArray(library.campaigns)?library.campaigns:[];
+ document.querySelectorAll('[data-campaign-visibility]').forEach(select=>{
+  if(select.options.length>1)return;const selected=select.value||'all';
+  select.innerHTML='<option value="all">All campaigns</option>'+campaigns.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name||'Untitled Campaign')+'</option>').join('');
+  select.value=selected;
+ });
+}
 function activeCampaignIdForLibrary(){try{const x=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');return x?.activeCampaignId||x?.id||null;}catch{return null;}}
 function isVisibleInActiveCampaign(item){const scope=item?.campaignId||'all',active=activeCampaignIdForLibrary();return scope==='all'||!scope||scope===active;}
 function npcTrait(label,value){return '<div class="npc-trait"><b>'+label+'</b><span>'+esc(value)+'</span></div>';}
@@ -1486,7 +1495,7 @@ if(!campaignLibrary.campaigns.length){const initial=makeCampaign();campaignLibra
 if(!campaignLibrary.campaigns.some(c=>c.id===campaignLibrary.activeCampaignId))campaignLibrary.activeCampaignId=campaignLibrary.campaigns[0].id;
 campaignState=campaignLibrary.campaigns.find(c=>c.id===campaignLibrary.activeCampaignId)||campaignLibrary.campaigns[0];
 function saveCampaign(){try{const index=campaignLibrary.campaigns.findIndex(c=>c.id===campaignState.id);if(index>=0)campaignLibrary.campaigns[index]=campaignState;campaignLibrary.activeCampaignId=campaignState.id;localStorage.setItem(campaignStoreKey,JSON.stringify(campaignLibrary));}catch{alert('Unable to save the campaign journal. Check available browser storage.');}}
-function renderCampaignTabs(){const host=document.getElementById('campaignTabs');if(!host)return;host.innerHTML=campaignLibrary.campaigns.map(c=>'<button type="button" class="campaign-tab '+(c.id===campaignState.id?'active':'')+'" data-campaign-switch="'+esc(c.id)+'" aria-pressed="'+(c.id===campaignState.id?'true':'false')+'">'+esc(c.name||'Untitled Campaign')+'</button>').join('')+'<button type="button" class="campaign-tab-add" id="createCampaign">＋ New campaign</button>';}
+function renderCampaignTabs(){const host=document.getElementById('campaignTabs');if(!host)return;host.innerHTML=campaignLibrary.campaigns.map(c=>'<button type="button" class="campaign-tab '+(c.id===campaignState.id?'active':'')+'" data-campaign-switch="'+esc(c.id)+'" aria-pressed="'+(c.id===campaignState.id?'true':'false')+'">'+esc(c.name||'Untitled Campaign')+'</button>').join('')+'<button type="button" class="campaign-tab-add" id="createCampaign">＋ New campaign</button>';populateCampaignVisibilitySelects();}
 function switchCampaign(id){const next=campaignLibrary.campaigns.find(c=>c.id===id);if(!next)return;saveCampaign();campaignState=next;saveCampaign();document.getElementById('campaignComposer').hidden=true;document.getElementById('campaignComposer').innerHTML='';renderCampaign();}
 function createCampaign(){const name=prompt('What would you like to call this campaign?','New Campaign');if(name===null)return;const clean=name.trim().slice(0,80);if(!clean){alert('Please enter a campaign name.');return;}saveCampaign();const next=makeCampaign(clean);campaignLibrary.campaigns.push(next);campaignState=next;saveCampaign();renderCampaign();document.getElementById('campaignName').focus();}
 function deleteCampaign(){if(campaignLibrary.campaigns.length===1){alert('You need to keep at least one campaign. You can rename it or create another campaign first.');return;}if(!confirm('Delete “'+(campaignState.name||'Untitled Campaign')+'” and all of its sessions, quests, notes and entries? This cannot be undone.'))return;campaignLibrary.campaigns=campaignLibrary.campaigns.filter(c=>c.id!==campaignState.id);campaignState=campaignLibrary.campaigns[0];campaignLibrary.activeCampaignId=campaignState.id;saveCampaign();renderCampaign();}

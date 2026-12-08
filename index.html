@@ -14,6 +14,24 @@ label{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;l
 input,select,button{width:100%;background:#0f141b;color:var(--text);border:1px solid #46566b;border-radius:8px;padding:11px 12px;font:inherit;min-height:44px}
 input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}button{cursor:pointer;background:#28384a;border-color:#53677f;font-weight:650}button:hover{background:#354a61}
 #resultCount{align-self:end;color:var(--muted);font-size:13px;white-space:nowrap;padding:12px 2px}
+.workspace-bar{max-width:1180px;margin:0 auto;padding:18px 22px 8px;display:flex;align-items:center;gap:13px}
+.menu-toggle{width:44px;min-width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.menu-toggle span{display:block;width:21px;height:2px;background:var(--text);border-radius:2px}
+.workspace-title{font: bold 22px Georgia,serif;color:#f1d9a8}
+.workspace-hint{margin-left:auto;color:var(--muted);font-size:12px}
+.monster-tabs{max-width:1180px;margin:0 auto;padding:8px 22px 0;display:flex;align-items:stretch;gap:6px;overflow-x:auto}
+.monster-tab{display:flex;align-items:center;min-width:0;max-width:220px;background:#171e27;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0}
+.monster-tab.active{background:var(--panel);border-color:#64758b}
+.tab-select{background:transparent;border:0;min-height:42px;padding:8px 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.tab-select:hover{background:#ffffff0a}
+.tab-close{width:32px;min-width:32px;min-height:38px;padding:4px;background:transparent;border:0;color:var(--muted);font-size:20px}
+.tab-close:hover{color:#fff;background:#a84c4c55}
+.add-tab{width:42px;min-width:42px;min-height:42px;padding:4px;border-radius:9px 9px 0 0;font-size:22px}
+#selectionPanel{margin-top:0;border-top-left-radius:0}
+#selectionPanel[hidden]{display:none}
+#monsterTabs:empty{display:none}
+@media(max-width:760px){.workspace-bar{padding:14px 12px 6px}.monster-tabs{padding:8px 12px 0}.workspace-hint{display:none}}
+
 .metric-label{display:flex!important;align-items:center;gap:6px}
 .metric-icon{width:16px;height:16px;flex:none;vertical-align:middle;color:var(--gold)}
 #empty{color:var(--muted);text-align:center;padding:50px 20px}
@@ -35,7 +53,13 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <body>
 <header><h1>Monster Manual</h1><p>Fast, table-ready monster reference · 2025 edition</p></header>
 <main>
-<section class="toolbar" aria-label="Monster selection">
+<div class="workspace-bar">
+ <button id="menuToggle" class="menu-toggle" type="button" aria-label="Show monster selection" aria-expanded="false"><span></span><span></span><span></span></button>
+ <div class="workspace-title">Monster Manual</div>
+ <div class="workspace-hint">Encounter workspace</div>
+</div>
+<nav id="monsterTabs" class="monster-tabs" aria-label="Open monsters"></nav>
+<section id="selectionPanel" class="toolbar" aria-label="Monster selection">
  <div><label for="monsterSelect">Choose a monster</label><select id="monsterSelect"><option value="">Select a monster…</option></select></div>
  <div><label for="search">Search monsters</label><input id="search" type="search" placeholder="Name, type, CR, habitat…"></div>
  <div id="resultCount" aria-live="polite"></div>
@@ -100,8 +124,71 @@ function showMonster(index){
  ${sectionHtml||'<p class="muted">No additional features were found in this entry.</p>'}
  ${intro.description?`<details><summary>Description</summary><div class="inside intro"><p>${inline(intro.description)}</p></div></details>`:''}</section></div>`;
 }
-select.addEventListener('change',()=>showMonster(select.value));
-search.addEventListener('input',()=>{fillOptions();if(select.value)showMonster(select.value);});
+let tabs=[],activeTabId=null,nextTabId=1;
+function shortName(name){
+ const words=name.trim().split(/\\s+/);
+ return words.length>2?words.slice(0,2).join(' '):name;
+}
+function renderTabs(){
+ const nav=document.getElementById('monsterTabs');
+ nav.innerHTML=tabs.map(tab=>{
+   const monster=tab.monsterIndex==null?null:monsters[Number(tab.monsterIndex)];
+   const label=monster?shortName(monster.name):'Choose monster';
+   return `<div class="monster-tab ${tab.id===activeTabId?'active':''}" data-tab-id="${tab.id}">
+     <button class="tab-select" type="button" data-tab-id="${tab.id}" aria-current="${tab.id===activeTabId?'page':'false'}">${esc(label)}</button>
+     <button class="tab-close" type="button" data-close-id="${tab.id}" aria-label="Remove ${esc(label)} tab" title="Remove monster">×</button>
+   </div>`;
+ }).join('')+`<button class="add-tab" type="button" id="addMonsterTab" aria-label="Add monster tab" title="Add another monster">＋</button>`;
+}
+function setSelectionVisible(visible){
+ const panel=document.getElementById('selectionPanel'),toggle=document.getElementById('menuToggle');
+ panel.hidden=!visible;
+ toggle.setAttribute('aria-expanded',String(visible));
+ toggle.setAttribute('aria-label',visible?'Hide monster selection':'Show monster selection');
+}
+function activateTab(id){
+ const tab=tabs.find(t=>t.id===id);if(!tab)return;
+ activeTabId=id;renderTabs();
+ if(tab.monsterIndex==null){
+   result.hidden=true;empty.hidden=false;empty.textContent='Choose a monster above to add it to this tab.';
+   setSelectionVisible(true);select.value='';
+ }else{
+   showMonster(tab.monsterIndex);
+   setSelectionVisible(false);
+ }
+}
+function addMonsterTab(){
+ const tab={id:nextTabId++,monsterIndex:null};tabs.push(tab);activateTab(tab.id);
+ search.value='';fillOptions();
+}
+function removeMonsterTab(id){
+ tabs=tabs.filter(t=>t.id!==id);
+ if(!tabs.length){
+   activeTabId=null;result.hidden=true;empty.hidden=false;
+   empty.textContent='Choose a monster from the list or search for one to view its stat block.';
+   setSelectionVisible(true);renderTabs();return;
+ }
+ if(activeTabId===id)activateTab(tabs[tabs.length-1].id);else renderTabs();
+}
+select.addEventListener('change',()=>{
+ if(!select.value)return;
+ if(activeTabId==null)addMonsterTab();
+ const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;
+ tab.monsterIndex=select.value;showMonster(tab.monsterIndex);renderTabs();setSelectionVisible(false);
+});
+search.addEventListener('input',()=>fillOptions());
+document.getElementById('menuToggle').addEventListener('click',()=>{
+ const panel=document.getElementById('selectionPanel');
+ setSelectionVisible(panel.hidden);
+});
+document.getElementById('monsterTabs').addEventListener('click',event=>{
+ const close=event.target.closest('[data-close-id]');
+ if(close){removeMonsterTab(Number(close.dataset.closeId));return;}
+ const tabButton=event.target.closest('[data-tab-id]');
+ if(tabButton){activateTab(Number(tabButton.dataset.tabId));return;}
+ if(event.target.closest('#addMonsterTab'))addMonsterTab();
+});
 fillOptions();
+setSelectionVisible(true);
 </script>
 </body></html>

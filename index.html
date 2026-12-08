@@ -34,6 +34,14 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .items-card{--card-accent:#a98bd2;--card-glow:rgba(116,77,160,.2)}
 .npcs-card{--card-accent:#79ad87;--card-glow:rgba(70,127,83,.2)}
 .shops-card{--card-accent:#c58c64;--card-glow:rgba(153,91,49,.2)}
+.data-tools{margin:24px 0 0;padding:18px;background:linear-gradient(145deg,#202c39,#171e28);border:1px solid #46566b;border-radius:13px}
+.data-tools-copy h2{margin:0 0 5px;color:#f1d9a8;font:700 19px Georgia,serif}
+.data-tools-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.data-tools-actions{display:flex;gap:9px;margin-top:14px}
+.data-tools-actions button{flex:1;min-width:0}
+.data-tools-actions .data-export-button{background:#514329;border-color:#a88750;color:#fff1d2}
+.data-tools-status{margin:10px 0 0;color:#aeb9c7;font-size:11px;line-height:1.4}
+@media(max-width:420px){.data-tools{padding:14px}.data-tools-actions{flex-direction:column}}
 @media(max-width:520px){.home-card{min-height:126px;padding:19px}.home-card strong{font-size:24px}.home-card small{font-size:13px}}
 .loot-screen{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
 .loot-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px}.loot-heading h2{margin:0;color:#f1d9a8;font: bold 27px Georgia,serif}.loot-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
@@ -274,6 +282,11 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <button class="home-card spells-card" type="button" data-screen="spells"><strong>Spells</strong><small>Search and explore spell details, levels, schools and casting information.</small></button>
   <button class="home-card npcs-card" type="button" data-screen="npcs"><strong>NPCs</strong><small>Create random or custom characters, then save their details and campaign notes.</small></button>
  </div>
+ <section class="data-tools" aria-labelledby="dataToolsTitle">
+  <div class="data-tools-copy"><h2 id="dataToolsTitle">Campaign data backup</h2><p>Export your saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>
+  <div class="data-tools-actions"><button type="button" class="data-export-button" id="exportAppData">↓ Export data</button><button type="button" id="importAppData">↑ Import data</button><input type="file" id="importAppDataFile" accept=".json,application/json" hidden></div>
+  <p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>
+ </section>
 </section>
 
 
@@ -1146,6 +1159,73 @@ document.getElementById('itemList').addEventListener('click',event=>{
  const fav=event.target.closest('[data-item-favourite]');
  if(fav){event.preventDefault();event.stopPropagation();const name=fav.dataset.itemFavourite;itemState.favourites=itemState.favourites.includes(name)?itemState.favourites.filter(x=>x!==name):[...itemState.favourites,name];saveItemState();renderMagicItems();}
 });
+
+/* Portable backup and restore for user-created app data */
+const APP_BACKUP_VERSION=1;
+const APP_BACKUP_NAME='dungeon-masters-toolkit-backup';
+const APP_STORAGE_KEYS={
+ shops:'dm-companion-saved-shops-v1',
+ npcs:'dm-companion-npc-library-v1',
+ spells:'dm-companion-spell-library-v1',
+ items:'dm-companion-magic-item-library-v1',
+ recent:'monster-manual-recent-v1'
+};
+function readBackupData(){
+ const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}};
+ return {
+  shops:read(APP_STORAGE_KEYS.shops,[]),
+  npcs:read(APP_STORAGE_KEYS.npcs,{saved:[]}),
+  spells:read(APP_STORAGE_KEYS.spells,{favourites:[],groups:[]}),
+  items:read(APP_STORAGE_KEYS.items,{favourites:[]}),
+  recent:read(APP_STORAGE_KEYS.recent,[])
+ };
+}
+function exportAppData(){
+ const backup={app:APP_BACKUP_NAME,version:APP_BACKUP_VERSION,exportedAt:new Date().toISOString(),data:readBackupData()};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='dungeon-masters-toolkit-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ document.getElementById('dataToolsStatus').textContent='Backup created. Keep the JSON file somewhere safe so you can restore it later.';
+}
+function validateAppBackup(backup){
+ if(!backup||backup.app!==APP_BACKUP_NAME||backup.version!==APP_BACKUP_VERSION||!backup.data||typeof backup.data!=='object')throw new Error('This file is not a recognised Dungeon Master’s Toolkit backup, or its version is not supported.');
+ const d=backup.data;
+ if(!Array.isArray(d.shops)||!d.npcs||!Array.isArray(d.npcs.saved)||!d.spells||!Array.isArray(d.spells.favourites)||!Array.isArray(d.spells.groups)||!d.items||!Array.isArray(d.items.favourites)||!Array.isArray(d.recent))throw new Error('The backup is missing required data or contains an invalid structure.');
+ if(d.shops.length>5000||d.npcs.saved.length>5000||d.spells.favourites.length>5000||d.spells.groups.length>5000||d.items.favourites.length>5000||d.recent.length>100)throw new Error('The backup contains an unexpectedly large amount of data.');
+ if(!d.shops.every(x=>x&&typeof x==='object')||!d.npcs.saved.every(x=>x&&typeof x==='object'&&typeof x.id==='string')||!d.spells.groups.every(x=>x&&typeof x==='object'))throw new Error('Some saved records in this backup are invalid.');
+ if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
+ return d;
+}
+function restoreAppData(file){
+ if(!file)return;
+ if(file.size>15*1024*1024){alert('This backup is larger than 15 MB and cannot be imported.');return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const backup=JSON.parse(String(reader.result)),data=validateAppBackup(backup);
+   if(!confirm('Import this backup and replace the saved NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
+   const values={
+    [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),
+    [APP_STORAGE_KEYS.npcs]:JSON.stringify({saved:data.npcs.saved}),
+    [APP_STORAGE_KEYS.spells]:JSON.stringify({favourites:data.spells.favourites,groups:data.spells.groups}),
+    [APP_STORAGE_KEYS.items]:JSON.stringify({favourites:data.items.favourites}),
+    [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent)
+   };
+   const previous={};Object.values(APP_STORAGE_KEYS).forEach(key=>previous[key]=localStorage.getItem(key));
+   try{Object.entries(values).forEach(([key,value])=>localStorage.setItem(key,value));}
+   catch(error){Object.entries(previous).forEach(([key,value])=>{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);});throw error;}
+   document.getElementById('dataToolsStatus').textContent='Backup imported. Reloading the toolkit with your restored data…';
+   location.reload();
+  }catch(error){alert('Unable to import this backup: '+(error.message||'The file could not be read.'));}
+  finally{document.getElementById('importAppDataFile').value='';}
+ };
+ reader.onerror=()=>{alert('Unable to read that file. Please try again.');document.getElementById('importAppDataFile').value='';};
+ reader.readAsText(file);
+}
+document.getElementById('exportAppData').addEventListener('click',exportAppData);
+document.getElementById('importAppData').addEventListener('click',()=>document.getElementById('importAppDataFile').click());
+document.getElementById('importAppDataFile').addEventListener('change',event=>restoreAppData(event.target.files&&event.target.files[0]));
 
 populateFilters();
 renderMonsterResults();

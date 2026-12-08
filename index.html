@@ -206,7 +206,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <div class="item-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Magical Items</h2><p>Arcana Unleashed · 50 items including evolving items</p></div></div>
   <div class="item-search-row"><input id="itemSearch" type="search" placeholder="Search items or magical effects…" aria-label="Search magical items"><button type="button" class="item-filter-toggle" id="itemFiltersToggle" aria-expanded="false" aria-controls="itemControls">Show filters ▾</button></div>
   <div class="item-controls" id="itemControls" hidden><div class="item-filter-row"><select id="itemRarityFilter" aria-label="Filter by rarity"><option value="">All rarities</option></select><select id="itemTypeFilter" aria-label="Filter by item type"><option value="">All types</option></select><select id="itemAttunementFilter" aria-label="Filter by attunement"><option value="">Any attunement</option><option value="yes">Requires attunement</option><option value="no">No attunement</option></select></div>
-   <div class="item-collections"><button type="button" class="item-collection-chip active" data-item-collection="all">All items</button><button type="button" class="item-collection-chip" data-item-collection="favourites">★ Favourites (<span id="itemFavouriteCount">0</span>)</button></div>
+   <div class="item-collections"><button type="button" class="item-collection-chip" id="randomMagicItem">Random item</button><select id="itemRandomBias" aria-label="Random item rarity weighting" style="max-width:190px;min-width:0"><option value="0">Standard odds</option><option value="1">Slightly rarer</option><option value="2">Rare item bias</option><option value="3">Very rare bias</option><option value="4">Legendary bias</option></select><button type="button" class="item-collection-chip" data-item-collection="favourites">★ Favourites (<span id="itemFavouriteCount">0</span>)</button></div>
   </div>
  </div>
  <div class="item-count"><span id="itemResultCount">50 items</span><span>Tap an item to view its details</span></div>
@@ -268,7 +268,7 @@ const select=document.getElementById('monsterSelect'),search=document.getElement
 const result=document.getElementById('monster'),empty=document.getElementById('empty');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const monsterSpellLookup=new Map((window.SPELLS||[]).map(sp=>[sp.name.toLowerCase(),sp]));
-function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,(match,name)=>{const sp=monsterSpellLookup.get(name.toLowerCase());return sp?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(sp.name)+'">'+esc(name)+'</button>':'<em>'+name+'</em>';}).replace(/\n/g,'<br>')}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,(match,name)=>{const sp=monsterSpellLookup.get(name.toLowerCase());return sp?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(sp.name)+'">'+esc(name)+'</button>':'<em>('+name+')</em>';}).replace(/(<\/button>),\s*(?=<button type="button" class="monster-spell-link")/g,'$1 ').replace(/\n/g,'<br>')}
 function crValue(m){return (m.stats.Challenge||'').trim().split(/\s+/)[0]||'Unknown'}
 function optionLabel(m){return m.name+(m.stats.Challenge?' · CR '+crValue(m):'')}
 const crFilter=document.getElementById('crFilter'),typeFilter=document.getElementById('typeFilter'),randomCr=document.getElementById('randomCr');
@@ -633,6 +633,19 @@ document.getElementById('itemFiltersToggle').addEventListener('click',()=>{
 document.querySelector('.item-collections').addEventListener('click',event=>{
  const button=event.target.closest('[data-item-collection]');if(!button)return;
  itemState.collection=button.dataset.itemCollection;renderMagicItems();
+});
+document.getElementById('randomMagicItem').addEventListener('click',()=>{
+ const q=document.getElementById('itemSearch').value.trim().toLowerCase(),rarity=document.getElementById('itemRarityFilter').value,type=document.getElementById('itemTypeFilter').value,att=document.getElementById('itemAttunementFilter').value;
+ const pool=MAGIC_ITEMS.filter(item=>(!rarity||item.rarity===rarity)&&(!type||item.type===type)&&(!att||(att==='yes'?!!item.attunement:!item.attunement))&&(itemState.collection!=='favourites'||itemState.favourites.includes(item.name))&&(!q||[item.name,item.rarity,item.type,item.description,item.attunement?'requires attunement':'no attunement'].join(' ').toLowerCase().includes(q)));
+ if(!pool.length){document.getElementById('itemList').innerHTML='<div class="item-empty"><strong>No items match your current filters</strong><p>Clear a filter or search to widen the random selection.</p></div>';return;}
+ const bias=Number(document.getElementById('itemRandomBias').value)||0;
+ const base={Common:50,Uncommon:30,Rare:15,'Very Rare':4,Legendary:1,Artifact:.2,Varies:8};
+ const tier={Common:0,Uncommon:1,Rare:2,'Very Rare':3,Legendary:4,Artifact:5,Varies:2};
+ const weights=pool.map(item=>(base[item.rarity]??8)*Math.pow(1+bias*0.85,tier[item.rarity]??2));
+ let roll=Math.random()*weights.reduce((a,b)=>a+b,0),chosen=pool[0];for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0){chosen=pool[i];break;}}
+ itemState.collection='all';itemState.expanded=chosen.name;
+ document.getElementById('itemSearch').value='';document.getElementById('itemRarityFilter').value='';document.getElementById('itemTypeFilter').value='';document.getElementById('itemAttunementFilter').value='';
+ renderMagicItems();const card=[...document.querySelectorAll('.magic-item')].find(el=>el.querySelector('[data-item-expand]')?.dataset.itemExpand===chosen.name);card?.scrollIntoView({behavior:'smooth',block:'center'});
 });
 document.getElementById('itemList').addEventListener('click',event=>{
  const fav=event.target.closest('[data-item-favourite]');

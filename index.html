@@ -234,7 +234,7 @@ const select=document.getElementById('monsterSelect'),search=document.getElement
 const result=document.getElementById('monster'),empty=document.getElementById('empty');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const monsterSpellLookup=new Map((window.SPELLS||[]).map(sp=>[sp.name.toLowerCase(),sp]));
-function inline(s){return esc(s).replace(/\\*\\*(.+?)\\*\\*/g,'<strong>$1</strong>').replace(/\\*(.+?)\\*/g,(match,name)=>{const sp=monsterSpellLookup.get(name.toLowerCase());return sp?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(sp.name)+'">'+esc(name)+'</button>':'<em>'+name+'</em>';}).replace(/\\n/g,'<br>')}
+function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,(match,name)=>{const sp=monsterSpellLookup.get(name.toLowerCase());return sp?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(sp.name)+'">'+esc(name)+'</button>':'<em>'+name+'</em>';}).replace(/\n/g,'<br>')}
 function crValue(m){return (m.stats.Challenge||'').trim().split(/\s+/)[0]||'Unknown'}
 function optionLabel(m){return m.name+(m.stats.Challenge?' · CR '+crValue(m):'')}
 const crFilter=document.getElementById('crFilter'),typeFilter=document.getElementById('typeFilter'),randomCr=document.getElementById('randomCr');

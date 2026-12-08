@@ -14,13 +14,13 @@ label{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;l
 input,select,button{width:100%;background:#0f141b;color:var(--text);border:1px solid #46566b;border-radius:8px;padding:11px 12px;font:inherit;min-height:44px}
 input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}button{cursor:pointer;background:#28384a;border-color:#53677f;font-weight:650}button:hover{background:#354a61}
 #resultCount{align-self:end;color:var(--muted);font-size:13px;white-space:nowrap;padding:12px 2px}
-.workspace-bar{max-width:1180px;margin:0 auto;padding:18px 22px 8px;display:flex;align-items:flex-start;gap:10px}
+.workspace-bar{max-width:1180px;margin:0 auto;padding:12px 22px 8px;display:flex;align-items:flex-start;gap:10px;position:sticky;top:0;z-index:20;background:rgba(16,19,24,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #344152;box-shadow:0 5px 16px #0006}
 .menu-toggle{width:44px;min-width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px;flex:none}
 .menu-toggle span{display:block;width:21px;height:2px;background:var(--text);border-radius:2px}
 .monster-tabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px;overflow:visible}
 .monster-tab{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:220px;background:#2b2025;border:1px solid #68404a;border-radius:9px;overflow:hidden}
 .monster-tab:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--tab-hp-percent,0%);background:linear-gradient(90deg,rgba(153,42,52,.72),rgba(190,65,72,.4));transition:width .22s ease}
-.monster-tab.active{border-color:#a87980;box-shadow:0 0 0 1px #a8798040}
+.monster-tab.active{border:2px solid var(--gold);box-shadow:0 0 0 1px #d6ad6270,0 0 12px #d6ad6245;background-color:#3b3020}.monster-tab.active .tab-select{font-weight:800;color:#ffe6a8}
 .tab-select{position:relative;z-index:1;flex:1 1 auto;width:auto;min-width:0;background:transparent;border:0;min-height:42px;padding:8px 9px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 .tab-select:hover{background:#ffffff0a}
 .tab-close{position:relative;z-index:1;flex:none;width:29px;min-width:29px;min-height:38px;padding:4px;background:transparent;border:0;color:var(--muted);font-size:20px}
@@ -29,7 +29,7 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 #selectionPanel{margin-top:0}
 #selectionPanel[hidden]{display:none}
 #monsterTabs:empty{display:none}
-@media(max-width:760px){.workspace-bar{padding:14px 12px 6px;gap:8px}.monster-tabs{gap:5px}.monster-tab{max-width:100%}.tab-select{font-size:12px;padding:7px 8px}}
+@media(max-width:760px){.workspace-bar{padding:9px 12px 7px;gap:8px}.monster-tabs{gap:5px}.monster-tab{max-width:100%}.tab-select{font-size:12px;padding:7px 8px}}
 
 .metric-label{display:flex!important;align-items:center;gap:6px}
 .metric-icon{width:16px;height:16px;flex:none;vertical-align:middle;color:var(--gold)}
@@ -240,6 +240,8 @@ function setSelectionVisible(visible){
  toggle.setAttribute('aria-label',visible?'Hide monster selection':'Show monster selection');
 }
 function activateTab(id){
+ const previousTab=tabs.find(t=>t.id===activeTabId);
+ if(previousTab&&activeTabId!==id)previousTab.scrollY=window.scrollY;
  const tab=tabs.find(t=>t.id===id);if(!tab)return;
  activeTabId=id;renderTabs();
  if(tab.monsterIndex==null){
@@ -250,6 +252,7 @@ function activateTab(id){
    showMonster(tab.monsterIndex);
    setSelectionVisible(false);
  }
+ requestAnimationFrame(()=>window.scrollTo({top:tab.scrollY||0,behavior:'instant'}));
 }
 function addMonsterTab(){
  const tab={id:nextTabId++,monsterIndex:null};tabs.push(tab);activateTab(tab.id);
@@ -272,7 +275,7 @@ select.addEventListener('change',()=>{
    tabs.push(tab);activeTabId=tab.id;
  }
  const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;
- tab.monsterIndex=selectedIndex;
+ tab.monsterIndex=selectedIndex;tab.scrollY=0;
  // Keep matching creatures together while preserving the order of existing groups.
  const groupOrder=[];
  tabs.forEach(t=>{if(t.monsterIndex!=null&&!groupOrder.includes(t.monsterIndex))groupOrder.push(t.monsterIndex);});

@@ -150,7 +150,7 @@ function renderTabs(){
  nav.innerHTML=tabs.map(tab=>{
    const monster=tab.monsterIndex==null?null:monsters[Number(tab.monsterIndex)];
    const label=monster?shortName(monster.name):'Choose monster';
-   const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\\s*(\\d+)/)?.[1]||0):0;
+   const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\s*(\d+)/)?.[1]||0):0;
    const hpCurrent=hpMax?(typeof tab.hpCurrent==='number'?tab.hpCurrent:hpMax):0;
    const hpPercent=hpMax?Math.max(0,Math.min(100,hpCurrent/hpMax*100)):0;
    return `<div class="monster-tab ${tab.id===activeTabId?'active':''}" data-tab-id="${tab.id}" style="--tab-hp-percent:${hpPercent}%">

@@ -21,6 +21,10 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .home-card{min-height:142px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px;text-align:left;background:linear-gradient(145deg,#263345,#19212c);border:1px solid #46566b;border-radius:14px}
 .home-card:hover{border-color:var(--gold);background:linear-gradient(145deg,#35465a,#202b39)}.home-card-icon{font-size:26px;color:var(--gold)}.home-card strong{font: bold 21px Georgia,serif;color:#f1d9a8}.home-card small{font-size:13px;color:var(--muted);font-weight:400}
+.loot-screen{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
+.loot-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px}.loot-heading h2{margin:0;color:#f1d9a8;font: bold 27px Georgia,serif}.loot-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.loot-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.loot-panel h3{margin:0 0 8px;color:#f1d9a8;font: bold 20px Georgia,serif}.loot-muted{color:var(--muted);font-size:13px;line-height:1.5}.loot-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.loot-controls label{display:block;margin-bottom:6px;color:var(--muted);font-size:12px}.loot-controls select{width:100%;min-width:0}.loot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.loot-actions button{flex:1;min-width:150px}.loot-primary{background:#6d542b;border-color:#c5a35d;color:#fff2d2;font-weight:700}.loot-results{margin-top:14px}.loot-result-card{background:#1a2430;border:1px solid #43546a;border-radius:10px;padding:13px;margin:10px 0}.loot-result-card h4{margin:0 0 7px;color:#f1d9a8;font: bold 17px Georgia,serif}.loot-result-card ul{margin:7px 0 0;padding-left:20px}.loot-result-card li{margin:5px 0;line-height:1.4}.loot-total{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.loot-coin{padding:6px 9px;border-radius:7px;background:#2b3541;border:1px solid #526174;font-size:13px;font-weight:700}.loot-empty{padding:14px;border:1px dashed #586779;border-radius:9px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.loot-controls{grid-template-columns:1fr 1fr}.loot-heading{align-items:flex-start}.loot-heading h2{font-size:23px}}
 .placeholder-content{text-align:center;padding:70px 12px}.placeholder-content h2{font: bold 34px Georgia,serif;color:#f1d9a8}
 @media(max-width:520px){.home-grid{grid-template-columns:1fr}.home-card{min-height:112px}.home-screen{padding-top:32px}}
 .workspace-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
@@ -224,9 +228,33 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <button class="home-card" type="button" data-screen="items"><span class="home-card-icon">⚔</span><strong>Magical Items</strong><small>Magic item reference</small></button>
   <button class="home-card" type="button" data-screen="npcs"><span class="home-card-icon">♟</span><strong>NPCs</strong><small>Characters and personalities</small></button>
   <button class="home-card" type="button" data-screen="shops"><span class="home-card-icon">⌂</span><strong>Shops</strong><small>Shop catalogues, unusual finds and a random shop creator</small></button>
+  <button class="home-card" type="button" data-screen="loot"><span class="home-card-icon">💰</span><strong>Loot Generator</strong><small>Generate treasure from your encounters or by challenge rating</small></button>
  </div>
 </section>
 
+
+
+<section id="lootScreen" class="loot-screen" hidden>
+ <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Loot Generator</h2><p>Treasure for the creatures your party defeats, or a quick hoard by challenge rating</p></div></div>
+ <div class="loot-panel">
+  <h3>Loot from your monsters</h3>
+  <p class="loot-muted">Uses the monsters currently open in the Monsters section, including repeated tabs. Creature treasure categories are used as guidance; the individual finds are generated to fit the creature and its challenge rating.</p>
+  <div id="lootEncounterSummary" class="loot-muted">No monsters have been added yet.</div>
+  <div class="loot-actions"><button type="button" class="loot-primary" id="generateMonsterLoot">Generate encounter loot</button></div>
+  <div id="monsterLootResults" class="loot-results" aria-live="polite"></div>
+ </div>
+ <div class="loot-panel">
+  <h3>Random treasure by CR</h3>
+  <p class="loot-muted">Create a standalone reward using a challenge rating. Higher CRs produce more valuable coin, gems and a better chance of magical rewards.</p>
+  <div class="loot-controls">
+   <div><label for="lootCr">Challenge rating</label><select id="lootCr"><option value="0">CR 0</option><option value="1/8">CR 1/8</option><option value="1/4">CR 1/4</option><option value="1/2">CR 1/2</option><option value="1">CR 1</option><option value="2">CR 2</option><option value="3">CR 3</option><option value="4">CR 4</option><option value="5">CR 5</option><option value="6">CR 6</option><option value="7">CR 7</option><option value="8">CR 8</option><option value="9">CR 9</option><option value="10">CR 10</option><option value="11">CR 11</option><option value="12">CR 12</option><option value="13">CR 13</option><option value="14">CR 14</option><option value="15">CR 15</option><option value="16">CR 16</option><option value="17">CR 17</option><option value="18">CR 18</option><option value="19">CR 19</option><option value="20">CR 20</option><option value="21">CR 21</option><option value="22">CR 22</option><option value="23">CR 23</option><option value="24">CR 24</option><option value="25">CR 25</option><option value="26">CR 26</option><option value="27">CR 27</option><option value="28">CR 28</option><option value="29">CR 29</option><option value="30">CR 30</option></select></div>
+   <div><label for="lootAmount">Treasure amount</label><select id="lootAmount"><option value="low">Modest</option><option value="standard" selected>Standard</option><option value="generous">Generous</option></select></div>
+   <div><label for="lootStyle">Treasure focus</label><select id="lootStyle"><option value="mixed">Mixed treasure</option><option value="coins">Mostly coins</option><option value="gems">Gems and valuables</option><option value="magic">Magical discovery</option></select></div>
+  </div>
+  <div class="loot-actions"><button type="button" class="loot-primary" id="generateCrLoot">🎲 Generate treasure</button></div>
+  <div id="crLootResults" class="loot-results" aria-live="polite"></div>
+ </div>
+</section>
 
 <section id="npcScreen" class="npc-screen" hidden>
  <div class="npc-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>NPC Creator & Library</h2><p>Bring the people of your world to life, then keep track of them</p></div></div>
@@ -651,6 +679,68 @@ document.getElementById('randomMonster').addEventListener('click',()=>{const can
 document.getElementById('randomByCr').addEventListener('click',()=>{if(!randomCr.value){randomCr.focus();return;}const candidates=monsters.map((m,i)=>({m,i})).filter(x=>crValue(x.m)===randomCr.value);if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];chooseMonster(chosen.i);}});
 
 
+
+/* Loot generator */
+const lootCrSelect=document.getElementById('lootCr');
+function lootRoll(sides){return 1+Math.floor(Math.random()*sides);}
+function lootPick(list){return list[Math.floor(Math.random()*list.length)];}
+function lootCrNumber(value){const v=String(value).replace(/\s/g,'');return v.includes('/')?(()=>{const [a,b]=v.split('/').map(Number);return a/b;})():Number(v)||0;}
+function lootTier(cr){return cr<1?0:cr<5?1:cr<11?2:cr<17?3:4;}
+function lootCoinPurse(cr,amount,style){
+ const tier=lootTier(cr),mult=amount==='low'?.55:amount==='generous'?1.8:1;
+ const base=[{cp:[2,20],sp:[1,8],gp:[0,2]},{cp:[0,10],sp:[2,20],gp:[1,12]},{sp:[0,20],gp:[8,80],pp:[0,3]},{gp:[20,180],pp:[1,12]},{gp:[100,600],pp:[5,40]}][tier];
+ const result={};Object.entries(base).forEach(([unit,range])=>{if(style==='gems')return;const n=Math.floor((range[0]+Math.random()*(range[1]-range[0]+1))*mult);if(n)result[unit]=n;});
+ return result;
+}
+function lootCoinHtml(coins){const labels={cp:'cp',sp:'sp',gp:'gp',pp:'pp'};return Object.entries(coins).map(([k,v])=>'<span class="loot-coin">'+v.toLocaleString()+' '+labels[k]+'</span>').join('')||'<span class="loot-coin">No loose coins</span>';}
+const lootValuables=['A silver signet ring bearing a faded crest','A carved ivory game piece','A small gold idol wrapped in cloth','A pouch of polished semi-precious stones','An antique silver brooch','A miniature portrait in a copper frame','A string of freshwater pearls','A ceremonial dagger with a jewelled hilt','A finely worked silver snuffbox','A sealed trade bar stamped with a guild mark','A gemstone worth '+(10+lootRoll(10)*10)+' gp','A gold chain set with tiny garnets'];
+const lootMundane=['A weathered map with one location marked in red','A key of unusual make, wrapped in oilcloth','A sealed letter addressed to someone important','A set of bone gaming dice','A potion bottle containing a harmless coloured vapour','A well-made tool bearing a maker’s mark','A trophy taken from a previous victim','A pouch containing strange teeth and feathers','A small journal written in an unfamiliar hand','A folded bounty notice with the creature’s likeness'];
+const lootMonsterFinds={
+ Any:['A mixed pouch of coins and trade tokens','A valuable trinket taken from a previous victim','A small cache of coins, gems and personal effects'],
+ Arcana:['A spell scroll or arcane focus fragment','A crystal prism that glows faintly near magic','A pouch of powdered gemstones used in spellcraft'],
+ Armaments:['A serviceable weapon or piece of armour','A bundle of ammunition or specialist tools','A trophy weapon bearing the marks of its previous owner'],
+ Implements:['A finely made tool, instrument or ritual implement','A set of artisan’s tools in a worn case','A curious device with a practical but unusual purpose'],
+ Individual:['A coin purse, jewellery or personal keepsake','A signet, badge or token identifying an individual','A small collection of personal effects'],
+ Relics:['An ancient relic fragment with a faint magical aura','A ceremonial object from a forgotten culture','A carved idol or engraved tablet of uncertain origin'],
+ None:['No obvious treasure; perhaps only useful remains or clues']
+};
+function lootMagicItem(cr){
+ const items=window.MAGIC_ITEMS||[],tier=lootTier(cr),allowed=tier===0?['Common']:tier===1?['Common','Uncommon']:tier===2?['Common','Uncommon','Rare']:tier===3?['Uncommon','Rare','Very Rare']:['Rare','Very Rare','Legendary'];
+ const choices=items.filter(x=>allowed.includes(x.rarity));return choices.length?lootPick(choices):null;
+}
+function lootMagicChance(cr,style){const base=[.015,.06,.16,.28,.42][lootTier(cr)];return Math.min(.85,base+(style==='magic'?.35:0));}
+function renderLootCard(title,subtitle,coins,finds,magic){
+ return '<div class="loot-result-card"><h4>'+esc(title)+'</h4>'+(subtitle?'<p class="loot-muted">'+esc(subtitle)+'</p>':'')+'<div class="loot-total">'+lootCoinHtml(coins)+'</div><ul>'+finds.map(x=>'<li>'+esc(x)+'</li>').join('')+(magic?'<li><strong>Magic item:</strong> '+esc(magic.name)+' ('+esc(magic.rarity)+') — '+esc(magic.description)+'</li>':'')+'</ul></div>';
+}
+function openLootScreen(){refreshLootSummary();showAppScreen('lootScreen');}
+function refreshLootSummary(){
+ const counts={};tabs.forEach(tab=>{if(tab.monsterIndex!=null){const m=monsters[Number(tab.monsterIndex)];if(m)counts[m.name]=(counts[m.name]||0)+1;}});
+ const entries=Object.entries(counts),el=document.getElementById('lootEncounterSummary');
+ el.innerHTML=entries.length?'<strong>'+tabs.filter(t=>t.monsterIndex!=null).length+' creature tab(s):</strong> '+entries.map(([n,c])=>esc(n)+(c>1?' ×'+c:'')).join(', '):'No monsters have been added yet. Add creatures in the Monsters section first.';
+}
+document.getElementById('generateMonsterLoot').addEventListener('click',()=>{
+ const results=document.getElementById('monsterLootResults'),active=tabs.filter(t=>t.monsterIndex!=null).map(t=>monsters[Number(t.monsterIndex)]).filter(Boolean);
+ if(!active.length){results.innerHTML='<div class="loot-empty">Add one or more monsters in the Monsters section, then come back here to generate their loot.</div>';return;}
+ const groups={};active.forEach(m=>{groups[m.name]=(groups[m.name]||0)+1;});
+ results.innerHTML=Object.entries(groups).map(([name,count])=>{
+  const m=active.find(x=>x.name===name),cr=lootCrNumber(crValue(m)),treasure=(m.intro?.treasure||'Any').split(',').map(x=>x.trim()).filter(Boolean),category=treasure[0]||'Any';
+  const coins=lootCoinPurse(cr,'standard','mixed'),finds=[],pool=lootMonsterFinds[category]||lootMonsterFinds.Any;
+  finds.push(...Array.from({length:Math.max(1,Math.min(3,1+Math.floor(cr/7)))},()=>lootPick(pool)));
+  if(Math.random()<.45)finds.push(lootPick(lootMundane));
+  const magic=Math.random()<lootMagicChance(cr,'mixed')?lootMagicItem(cr):null;
+  return renderLootCard(name+(count>1?' ×'+count:''),'CR '+crValue(m)+' · Treasure category: '+(m.intro?.treasure||'Any')+' · Generated per creature',Object.fromEntries(Object.entries(coins).map(([k,v])=>[k,v*count])),finds.concat(count>1?['Loot represents '+count+' creatures of this type.']:[]),magic);
+ }).join('');
+});
+document.getElementById('generateCrLoot').addEventListener('click',()=>{
+ const cr=lootCrNumber(lootCrSelect.value),amount=document.getElementById('lootAmount').value,style=document.getElementById('lootStyle').value,coins=lootCoinPurse(cr,amount,style),finds=[];
+ const valueCount=style==='coins'?0:style==='gems'?2:1+Math.floor(Math.random()*2);
+ for(let i=0;i<valueCount;i++)finds.push(lootPick(lootValuables));
+ if(style!=='coins'&&Math.random()<(amount==='generous'?.85:.55))finds.push(lootPick(lootMundane));
+ const magic=style==='magic'||Math.random()<lootMagicChance(cr,style)?lootMagicItem(cr):null;
+ if(style==='magic'&&!magic)finds.push('A strange magical residue or unidentified arcane trinket');
+ document.getElementById('crLootResults').innerHTML=renderLootCard('CR '+lootCrSelect.value+' treasure',amount.charAt(0).toUpperCase()+amount.slice(1)+' · '+style+' focus',coins,finds,magic);
+});
+
 /* NPC creator and persistent campaign library */
 const npcStoreKey='dm-companion-npc-library-v1';
 let npcState={mode:'random',current:null,saved:[]};
@@ -718,10 +808,11 @@ document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListen
  else if(screen==='items'){openItemScreen();}
  else if(screen==='shops'){openShopScreen();}
  else if(screen==='npcs'){openNpcScreen();}
+ else if(screen==='loot'){openLootScreen();}
  else{document.getElementById('placeholderTitle').textContent=button.querySelector('strong').textContent;showAppScreen('placeholderScreen');}
 }));
 document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));
-function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
+function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function showHome(){showAppScreen('homeScreen');}
 document.getElementById('tabsPrev').addEventListener('click',()=>{
  const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>0)activateTab(tabs[index-1].id);

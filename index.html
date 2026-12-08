@@ -193,6 +193,25 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .shop-screen{padding-bottom:42px}.shop-toolbar{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.shop-heading{display:flex;align-items:center;gap:14px}.shop-heading h2{font:700 clamp(23px,3vw,32px) Georgia,serif;color:#f1d9a8;margin:0}.shop-heading p{margin:3px 0 0;color:var(--muted);font-size:13px}.shop-mode-row,.shop-actions,.shop-control-row{display:flex;gap:8px;flex-wrap:wrap}.shop-mode-row button{width:auto;flex:1;min-width:130px}.shop-mode-row button.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);color:#f4d99e;background:#3a3020}.shop-control-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-control-row .wide{grid-column:1/-1}.shop-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.shop-panel h3{margin:0 0 8px;color:#f1d9a8;font:700 21px Georgia,serif}.shop-muted{color:var(--muted);font-size:13px}.shop-stock-list{display:grid;gap:8px;margin-top:12px}.shop-stock-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 12px;background:#111821;border:1px solid #303e4e;border-radius:9px}.shop-stock-item strong{font-size:14px}.shop-stock-item .shop-price{color:#e7c47d;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.shop-stock-item small{grid-column:1/-1;color:var(--muted);font-size:12px}.shop-stock-item .shop-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}.shop-tag{font-size:10px;color:#d8c49b;border:1px solid #66563c;border-radius:20px;padding:1px 7px}.shop-result{border:1px solid #8b7046;background:linear-gradient(135deg,#29251e,#171e27);border-radius:13px;padding:16px;margin-top:12px}.shop-result h3{margin:0;color:#f1d9a8;font:700 24px Georgia,serif}.shop-result .shop-subtitle{color:#d8bc86;margin:3px 0 10px}.shop-lore{border-left:3px solid var(--gold);padding:8px 0 8px 12px;color:#d5dce5;margin:12px 0}.shop-generated-finds{display:grid;gap:8px;margin-top:10px}.shop-generated-find{background:#111821;border:1px solid #3b4857;border-radius:8px;padding:10px}.shop-generated-find strong{display:block}.shop-generated-find small{color:var(--muted)}.shop-roll-button{background:#58452a;border-color:#a88750;color:#fff1d2}.shop-empty{padding:18px;text-align:center;color:var(--muted);background:#111821;border-radius:9px}
 @media(max-width:560px){.shop-heading{align-items:flex-start}.shop-heading .back-home{width:auto;padding:8px 10px}.shop-control-row{grid-template-columns:1fr}.shop-control-row .wide{grid-column:auto}.shop-panel{padding:12px}.shop-stock-item{gap:3px 8px;padding:10px}.shop-stock-item strong{font-size:13px}}
 
+
+/* NPC library */
+.npc-screen{max-width:1180px;margin:0 auto;padding:18px 22px 60px}
+.npc-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px}.npc-heading h2{font: bold 29px Georgia,serif;color:#f1d9a8;margin:0}.npc-heading p{margin:3px 0 0;color:var(--muted)}
+.npc-mode-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.npc-mode-row button.active{border-color:var(--gold);color:#ffe6a8;background:#3b3020}
+.npc-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.npc-panel h3{font: bold 19px Georgia,serif;color:var(--gold);margin:0 0 12px}
+.npc-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.npc-field label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.npc-field input,.npc-field select,.npc-field textarea{width:100%;background:#0f141b;color:var(--text);border:1px solid #46566b;border-radius:8px;padding:10px;font:inherit;min-height:42px}
+.npc-field textarea{min-height:82px;resize:vertical}
+.npc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.npc-actions button{width:auto;min-width:130px}.npc-primary{background:#58452a;border-color:#a88750;color:#fff1d2}
+.npc-card{background:linear-gradient(145deg,#263345,#19212c);border:1px solid #46566b;border-radius:12px;padding:16px;margin-bottom:12px}
+.npc-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.npc-card h3{font: bold 25px Georgia,serif;color:#f1d9a8;margin:0 0 4px}.npc-meta{color:var(--muted);font-size:13px}.npc-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.npc-tag{background:#101720;border:1px solid #435267;border-radius:20px;padding:4px 9px;color:#e3c78e;font-size:12px}
+.npc-story{color:#e2e8ef;line-height:1.6;margin:10px 0}.npc-traits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.npc-trait{background:#111821;border:1px solid #344253;border-radius:8px;padding:9px}.npc-trait b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}.npc-trait span{font-size:13px}
+.npc-save-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.npc-saved-list{display:grid;gap:8px}.npc-saved-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#111821;border:1px solid #344253;border-radius:8px}.npc-saved-item button{width:auto;min-height:36px;padding:6px 10px}.npc-saved-item .npc-open{flex:1;text-align:left;background:transparent;border:0;padding-left:2px}.npc-muted{color:var(--muted);font-size:13px}
+@media(max-width:700px){.npc-screen{padding:12px}.npc-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.npc-traits{grid-template-columns:1fr}.npc-heading{align-items:flex-start}.npc-heading h2{font-size:25px}}
+@media(max-width:420px){.npc-form-grid{grid-template-columns:1fr}.npc-save-row{grid-template-columns:1fr}.npc-actions button{flex:1}}
+
 </style>
 </head>
 <body>
@@ -206,6 +225,27 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <button class="home-card" type="button" data-screen="npcs"><span class="home-card-icon">♟</span><strong>NPCs</strong><small>Characters and personalities</small></button>
   <button class="home-card" type="button" data-screen="shops"><span class="home-card-icon">⌂</span><strong>Shops</strong><small>Shop catalogues, unusual finds and a random shop creator</small></button>
  </div>
+</section>
+
+
+<section id="npcScreen" class="npc-screen" hidden>
+ <div class="npc-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>NPC Creator & Library</h2><p>Bring the people of your world to life, then keep track of them</p></div></div>
+ <div class="npc-mode-row"><button type="button" class="active" data-npc-mode="random">🎲 Random NPC</button><button type="button" data-npc-mode="custom">✎ Custom NPC</button></div>
+ <div class="npc-panel" id="npcCustomPanel" hidden>
+  <h3>Choose your NPC's foundations</h3>
+  <div class="npc-form-grid">
+   <div class="npc-field"><label for="npcRace">Race</label><select id="npcRace"><option value="">Any race</option><option>Human</option><option>Elf</option><option>High Elf</option><option>Wood Elf</option><option>Drow</option><option>Dwarf</option><option>Hill Dwarf</option><option>Mountain Dwarf</option><option>Halfling</option><option>Lightfoot Halfling</option><option>Stout Halfling</option><option>Dragonborn</option><option>Gnome</option><option>Forest Gnome</option><option>Rock Gnome</option><option>Half-Elf</option><option>Half-Orc</option><option Tiefling> <escape></escape></option><option>Tiefling</option><option>Orc</option><option>Goblin</option><option>Hobgoblin</option><option>Kenku</option><option>Tabaxi</option><option>Goliath</option><option>Aasimar</option><option>Firbolg</option><option>Triton</option><option>Genasi</option><option>Warforged</option><option>Changeling</option><option>Custom / unusual</option></select></div>
+   <div class="npc-field"><label for="npcAlignment">Alignment</label><select id="npcAlignment"><option value="">Any alignment</option><option>Lawful Good</option><option>Neutral Good</option><option>Chaotic Good</option><option>Lawful Neutral</option><option>True Neutral</option><option>Chaotic Neutral</option><option>Lawful Evil</option><option>Neutral Evil</option><option>Chaotic Evil</option></select></div>
+   <div class="npc-field"><label for="npcRole">Occupation / role</label><select id="npcRole"><option value="">Any occupation</option><option>Merchant</option><option>Guard</option><option>Noble</option><option>Innkeeper</option><option>Priest</option><option>Scholar</option><option>Adventurer</option><option>Criminal</option><option>Artisan</option><option>Farmer</option><option>Performer</option><option> sailor</option><option>Healer</option><option>Messenger</option><option>Politician</option><option>Commoner</option></select></div>
+   <div class="npc-field"><label for="npcDisposition">Disposition</label><select id="npcDisposition"><option value="">Surprise me</option><option>Friendly</option><option>Helpful</option><option>Indifferent</option><option>Suspicious</option><option>Hostile</option><option>Fearful</option><option>Deceptive</option></select></div>
+   <div class="npc-field"><label for="npcAge">Age</label><select id="npcAge"><option value="">Any age</option><option>Young adult</option><option>Adult</option><option>Middle-aged</option><option>Older</option><option>Venerable</option></select></div>
+   <div class="npc-field"><label for="npcGender">Gender presentation</label><select id="npcGender"><option value="">Any</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Androgynous</option></select></div>
+  </div>
+  <div class="npc-actions"><button class="npc-primary" type="button" id="generateCustomNpc">Generate with these traits</button></div>
+ </div>
+ <div class="npc-actions" id="npcRandomActions"><button class="npc-primary" type="button" id="generateRandomNpc">🎲 Generate random NPC</button></div>
+ <div id="npcGenerated" aria-live="polite"></div>
+ <div class="npc-panel"><h3>Saved NPCs <span id="npcSavedCount" class="npc-muted"></span></h3><div id="npcSavedList" class="npc-saved-list"><p class="npc-muted">NPCs you save will appear here on this device.</p></div></div>
 </section>
 
 <section id="itemsScreen" class="items-screen" hidden>
@@ -610,6 +650,66 @@ document.getElementById('recentResults').addEventListener('click',event=>{const 
 document.getElementById('randomMonster').addEventListener('click',()=>{const candidates=monsters.map((m,i)=>({m,i})).filter(x=>{const cr=crNumber(x.m);const crOk=!crFilter.value||(crFilter.value==='0-1'?cr<=1:crFilter.value==='2-4'?cr>=2&&cr<=4:crFilter.value==='5-10'?cr>=5&&cr<=10:crFilter.value==='11-16'?cr>=11&&cr<=16:crFilter.value==='17-20'?cr>=17&&cr<=20:cr>=21);return crOk&&(!typeFilter.value||creatureType(x.m)===typeFilter.value);});const list=candidates.length?candidates:monsters.map((m,i)=>({m,i}));const chosen=list[Math.floor(Math.random()*list.length)];chooseMonster(chosen.i);});
 document.getElementById('randomByCr').addEventListener('click',()=>{if(!randomCr.value){randomCr.focus();return;}const candidates=monsters.map((m,i)=>({m,i})).filter(x=>crValue(x.m)===randomCr.value);if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];chooseMonster(chosen.i);}});
 
+
+/* NPC creator and persistent campaign library */
+const npcStoreKey='dm-companion-npc-library-v1';
+let npcState={mode:'random',current:null,saved:[]};
+try{const stored=JSON.parse(localStorage.getItem(npcStoreKey)||'{}');npcState.saved=Array.isArray(stored.saved)?stored.saved:[];}catch{}
+const npcNames={
+ Human:['Alden','Mira','Corin','Elara','Bram','Tamsin','Garrick','Lysa','Edric','Nessa','Rowan','Sylvi','Tobias','Anwen','Dorian','Maren'],
+ Elf:['Aelar','Lethariel','Thalanil','Faelyn','Sylvar','Nimue','Elaris','Vaelis','Ithilwen','Caelynn'],
+ Dwarf:['Balin','Dagna','Thorin','Helja','Brom','Kelda','Orsik','Sigrun','Durin','Bruni'],
+ Halfling:['Perrin','Merry','Rosie','Poppy','Tobin','Lidda','Milo','Nim','Willa','Bungo'],
+ Dragonborn:['Arjhan','Balasar','Kava','Mishann','Rhogar','Sora','Torinn','Verthisathurgiesh'],
+ Gnome:['Alston','Bimpnottin','Dimble','Jebeddo','Namfoodle','Zanna','Wrenn','Tana'],
+ Tiefling:['Akmenos','Damakos','Kallista','Melech','Nemeia','Orianna','Rieta','Zariel'],
+ Orc:['Grom','Brakka','Urzog','Sharga','Morga','Thokk','Rukha','Grish'],
+ default:['Veyra','Kael','Morcant','Isolde','Fenwick','Sable','Orin','Nyra','Cassian','Briar','Eamon','Zella']
+};
+const npcSurnames=['Ashford','Blackbriar','Duskwhisper','Ironwood','Thornvale','Mourn','Copperkettle','Ravenshade','Brightwater','Stormborn','Underhill','Greymantle','Holloway','Emberfall','Fairwind'];
+const npcJobs=['wandering herbalist','retired soldier','local innkeeper','street performer','junior city clerk','black-market fence','temple caretaker','cartographer','shipwright','apprentice mage','fortune teller','beekeeper','grave tender',' travelling cook','disgraced noble','messenger','village reeve','monster hunter','scribe','fence and information broker'];
+const npcPlaces=['a remote mining village','the crowded docks','a border fort','a travelling caravan','a temple library','a noble household','the city watch','a secretive guild','a farming community','a monastery','a notorious battlefield','a theatre troupe','an isolated island'];
+const npcPersonalities=['speaks softly but notices everything','laughs at entirely inappropriate moments','is unfailingly polite, even when angry','cannot resist correcting people','treats every conversation like a negotiation','is warm-hearted but deeply superstitious','uses humour to hide their fear','is impatient with authority','collects tiny objects from every place visited','is intensely curious about strangers','rarely makes eye contact','has a talent for remembering faces'];
+const npcIdeals=['People deserve a second chance.','Order is the only thing holding the world together.','Knowledge should never be hoarded.','Freedom matters more than safety.','Family is worth any sacrifice.','The powerful must answer for their actions.','Tradition keeps people alive.','A little chaos makes life worth living.','Everyone has a price, even if they deny it.','The truth matters, whatever it costs.'];
+const npcBonds=['owes their life to a mysterious benefactor','is searching for a sibling who vanished years ago','protects a keepsake from a lost loved one','is secretly loyal to a local faction','has promised to repay an old debt','is determined to restore their family name','sends most of their earnings to someone in need','guards a secret about the town'];
+const npcFlaws=['cannot resist a risky wager','lies when frightened','holds grudges for far too long','is easily flattered','will abandon a plan at the first sign of danger','is secretly jealous of successful people','drinks too much when troubled','trusts the wrong people'];
+const npcSecrets=['has been quietly feeding information to a rival faction','is using an assumed name','witnessed a crime but has stayed silent','has a hidden family connection to someone important','is being blackmailed','found something they do not understand','is protecting someone wanted by the authorities','has been stealing small amounts from their employer'];
+const npcGoals=['earn enough to leave town','find a missing person','gain influence with the local council','clear their family name','protect their community from a looming threat','recover a stolen heirloom','expose corruption','become respected for their own merits'];
+const npcLooks=['a scar crossing one eyebrow','ink-stained fingers and immaculate clothes','a weathered face and a bright smile','a missing front tooth and expensive boots','a collection of mismatched rings','a neatly braided beard','a faded uniform worn with pride','a cloak patched with different fabrics','a silver streak through their hair','a nervous habit of tapping one foot'];
+const npcVoices=['a gravelly whisper','a rapid-fire northern lilt','a slow, careful manner of speaking','a bright theatrical voice','a clipped military cadence','a warm and reassuring tone','a dry, sarcastic drawl','a breathless voice that trails off'];
+const npcPick=a=>a[Math.floor(Math.random()*a.length)];
+function makeNpc(custom=false){
+ const race=document.getElementById('npcRace')?.value||'',alignment=document.getElementById('npcAlignment')?.value||'',role=document.getElementById('npcRole')?.value||'',disposition=document.getElementById('npcDisposition')?.value||'',age=document.getElementById('npcAge')?.value||'',gender=document.getElementById('npcGender')?.value||'';
+ const chosenRace=custom&&race?race:npcPick(['Human','Elf','Dwarf','Halfling','Dragonborn','Gnome','Half-Elf','Half-Orc','Tiefling','Orc','Goblin','Tabaxi','Goliath','Aasimar','Firbolg','Triton','Genasi','Kenku']);
+ const namePool=npcNames[chosenRace]||npcNames[chosenRace.split(' ')[0]]||npcNames.default;
+ const first=npcPick(namePool),name=first+' '+npcPick(npcSurnames);
+ const genderText=custom&&gender?gender:npcPick(['Woman','Man','Non-binary']);
+ const job=custom&&role?role:npcPick(npcJobs);
+ return {id:'npc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,race:chosenRace,alignment:custom&&alignment?alignment:npcPick(['Lawful Good','Neutral Good','Chaotic Good','Lawful Neutral','True Neutral','Chaotic Neutral','Lawful Evil','Neutral Evil','Chaotic Evil']),occupation:job,disposition:custom&&disposition?disposition:npcPick(['Friendly','Helpful','Indifferent','Suspicious','Hostile','Fearful','Deceptive']),age:custom&&age?age:npcPick(['Young adult','Adult','Middle-aged','Older','Venerable']),gender:genderText,background:'Once '+npcPick(npcPlaces)+', this '+chosenRace.toLowerCase()+' '+job+' became known after '+npcPick(['a fire destroyed their home','a failed expedition changed everything','they refused an order from a powerful figure','a chance encounter altered their fortunes','they uncovered a secret best left buried','a personal tragedy forced them to start again'])+'. '+npcPick(['They now keep their past carefully hidden.','They are trying to build a new life.','They still carry the consequences of that choice.','They hope nobody asks too many questions.']),personality:npcPick(npcPersonalities),ideal:npcPick(npcIdeals),bond:npcPick(npcBonds),flaw:npcPick(npcFlaws),secret:npcPick(npcSecrets),goal:npcPick(npcGoals),appearance:npcPick(npcLooks),voice:npcPick(npcVoices),notes:''};
+}
+function saveNpcs(){try{localStorage.setItem(npcStoreKey,JSON.stringify({saved:npcState.saved}));}catch{alert('Unable to save NPCs in this browser. Check available storage.');}}
+function npcTrait(label,value){return '<div class="npc-trait"><b>'+label+'</b><span>'+esc(value)+'</span></div>';}
+function renderNpc(){
+ const el=document.getElementById('npcGenerated'),n=npcState.current;if(!n){el.innerHTML='';return;}
+ el.innerHTML='<article class="npc-card"><div class="npc-card-head"><div><div class="eyebrow">Generated character</div><h3>'+esc(n.name)+'</h3><div class="npc-meta">'+esc(n.race)+' · '+esc(n.occupation)+' · '+esc(n.alignment)+'</div></div><span class="npc-tag">'+esc(n.disposition)+'</span></div><div class="npc-tags"><span class="npc-tag">'+esc(n.age)+'</span><span class="npc-tag">'+esc(n.gender)+'</span></div><p class="npc-story">'+esc(n.background)+'</p><div class="npc-traits">'+npcTrait('Personality',n.personality)+npcTrait('Ideal',n.ideal)+npcTrait('Bond',n.bond)+npcTrait('Flaw',n.flaw)+npcTrait('Secret',n.secret)+npcTrait('Current goal',n.goal)+npcTrait('Appearance',n.appearance)+npcTrait('Voice',n.voice)+'</div><div class="npc-save-row"><div class="npc-field"><label for="npcEditName">NPC name</label><input id="npcEditName" value="'+esc(n.name)+'"></div><div class="npc-field"><label for="npcNotes">Campaign notes</label><textarea id="npcNotes" placeholder="Where did the party meet them? What happened? Who do they know?">'+esc(n.notes||'')+'</textarea></div></div><div class="npc-actions"><button type="button" class="npc-primary" id="saveNpc">＋ Save NPC</button><button type="button" id="regenerateNpc">↻ Generate another</button></div></article>';
+ document.getElementById('npcEditName').addEventListener('input',e=>n.name=e.target.value);
+ document.getElementById('npcNotes').addEventListener('input',e=>n.notes=e.target.value);
+ document.getElementById('saveNpc').addEventListener('click',()=>{n.name=(document.getElementById('npcEditName').value||'Unnamed NPC').trim();n.notes=document.getElementById('npcNotes').value;const i=npcState.saved.findIndex(x=>x.id===n.id);if(i>=0)npcState.saved[i]={...n};else npcState.saved.unshift({...n});saveNpcs();renderNpcSaved();document.getElementById('saveNpc').textContent='✓ Saved';});
+ document.getElementById('regenerateNpc').addEventListener('click',()=>{npcState.current=makeNpc(npcState.mode==='custom');renderNpc();});
+}
+function renderNpcSaved(){
+ const el=document.getElementById('npcSavedList');document.getElementById('npcSavedCount').textContent='('+npcState.saved.length+')';
+ if(!npcState.saved.length){el.innerHTML='<p class="npc-muted">No saved NPCs yet. Generate a character and save them to start your campaign cast.</p>';return;}
+ el.innerHTML=npcState.saved.map(n=>'<div class="npc-saved-item"><button type="button" class="npc-open" data-open-npc="'+esc(n.id)+'"><strong>'+esc(n.name)+'</strong><br><span class="npc-muted">'+esc(n.race)+' · '+esc(n.occupation)+' · '+esc(n.alignment)+'</span></button><button type="button" data-delete-npc="'+esc(n.id)+'" aria-label="Delete '+esc(n.name)+'">×</button></div>').join('');
+}
+function openNpcScreen(){renderNpcSaved();document.getElementById('npcGenerated').innerHTML='';showAppScreen('npcScreen');}
+document.querySelectorAll('[data-npc-mode]').forEach(b=>b.addEventListener('click',()=>{npcState.mode=b.dataset.npcMode;document.querySelectorAll('[data-npc-mode]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('npcCustomPanel').hidden=npcState.mode!=='custom';document.getElementById('npcRandomActions').hidden=npcState.mode==='custom';}));
+document.getElementById('generateRandomNpc').addEventListener('click',()=>{npcState.current=makeNpc(false);renderNpc();});
+document.getElementById('generateCustomNpc').addEventListener('click',()=>{npcState.current=makeNpc(true);renderNpc();});
+document.getElementById('npcSavedList').addEventListener('click',event=>{const open=event.target.closest('[data-open-npc]');if(open){const n=npcState.saved.find(x=>x.id===open.dataset.openNpc);if(n){npcState.current={...n};renderNpc();document.getElementById('npcGenerated').scrollIntoView({behavior:'smooth',block:'start'});}return;}const del=event.target.closest('[data-delete-npc]');if(del){const n=npcState.saved.find(x=>x.id===del.dataset.deleteNpc);if(n&&confirm('Delete '+n.name+' from your saved NPCs?')){npcState.saved=npcState.saved.filter(x=>x.id!==n.id);saveNpcs();renderNpcSaved();}}});
+renderNpcSaved();
+
+
 document.getElementById('menuToggle').addEventListener('click',showHome);
 document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>{
  const screen=button.dataset.screen;
@@ -617,10 +717,11 @@ document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListen
  else if(screen==='spells'){openSpellScreen();}
  else if(screen==='items'){openItemScreen();}
  else if(screen==='shops'){openShopScreen();}
+ else if(screen==='npcs'){openNpcScreen();}
  else{document.getElementById('placeholderTitle').textContent=button.querySelector('strong').textContent;showAppScreen('placeholderScreen');}
 }));
 document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));
-function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
+function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function showHome(){showAppScreen('homeScreen');}
 document.getElementById('tabsPrev').addEventListener('click',()=>{
  const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>0)activateTab(tabs[index-1].id);

@@ -788,7 +788,7 @@ function encounterDifficulty(totalXp,budgets){
 function renderPartyMembers(){
  const list=document.getElementById('partyList');if(!list)return;
  list.innerHTML=partyMembers.map((m,i)=>'<div class="party-row"><input type="text" maxlength="32" aria-label="Character '+(i+1)+' name" data-party-name="'+i+'" value="'+esc(m.name)+'" placeholder="Character '+(i+1)+'"><select aria-label="'+esc(m.name)+' level" data-party-level="'+i+'">'+Array.from({length:20},(_,n)=>'<option value="'+(n+1)+'"'+(m.level===n+1?' selected':'')+'>Level '+(n+1)+'</option>').join('')+'</select><button type="button" class="party-remove" data-party-remove="'+i+'" aria-label="Remove character '+(i+1)+'" '+(partyMembers.length<=1?'disabled':'')+'>×</button></div>').join('');
- renderEncounterResult();
+ updateEncounterCr();
 }
 function renderEncounterResult(){
  const target=document.getElementById('encounterResult');if(!target)return;
@@ -826,7 +826,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
 document.getElementById('addPartyMember').addEventListener('click',()=>{if(partyMembers.length>=12)return;partyMembers.push({name:'Character '+(partyMembers.length+1),level:5});savePartyConfig();renderPartyMembers();});
 document.getElementById('resetParty').addEventListener('click',()=>{if(!confirm('Reset the party to four level 5 characters?'))return;partyMembers=Array.from({length:4},(_,i)=>({name:'Character '+(i+1),level:5}));savePartyConfig();renderPartyMembers();});
 document.getElementById('partyList').addEventListener('input',e=>{const i=Number(e.target.dataset.partyName);if(!Number.isInteger(i)||!partyMembers[i])return;partyMembers[i].name=e.target.value;savePartyConfig();});
-document.getElementById('partyList').addEventListener('change',e=>{const i=Number(e.target.dataset.partyLevel);if(!Number.isInteger(i)||!partyMembers[i])return;partyMembers[i].level=Number(e.target.value);savePartyConfig();renderEncounterResult();});
+document.getElementById('partyList').addEventListener('change',e=>{const i=Number(e.target.dataset.partyLevel);if(!Number.isInteger(i)||!partyMembers[i])return;partyMembers[i].level=Number(e.target.value);savePartyConfig();updateEncounterCr();});
 document.getElementById('partyList').addEventListener('click',e=>{const b=e.target.closest('[data-party-remove]');if(!b)return;partyMembers.splice(Number(b.dataset.partyRemove),1);savePartyConfig();renderPartyMembers();});
 
 function renderTabs(){

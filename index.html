@@ -59,6 +59,29 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .intro{color:#d2dae4}.intro p{margin:0 0 9px}.muted{color:var(--muted)}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#303e50;color:#e1e9f2;font-size:12px;margin:3px 4px 0 0}
 @media(max-width:760px){.toolbar{grid-template-columns:1fr;position:static}#resultCount{padding:0}.content{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:430px){main{padding:0 12px 40px}header{padding:22px 14px 14px}.abilities{grid-template-columns:repeat(3,1fr)}.details{grid-template-columns:1fr}}
+
+.picker{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;position:sticky;top:8px;z-index:5;box-shadow:0 8px 28px #0005;max-height:calc(100vh - 24px);overflow:auto}
+.picker-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.picker-search #resultCount{padding:0 2px 11px;white-space:nowrap}
+.picker-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.picker-actions>button{align-self:end;background:#55452b;border-color:#947746}
+.random-cr-row{display:flex;gap:7px}.random-cr-row select{flex:1;min-width:0}.random-cr-row button{width:auto;min-width:74px}
+.picker-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.recent-section{margin-top:15px}.recent-section h3,.browse-heading h3{margin:0;color:var(--gold);font: bold 17px Georgia,serif}
+.browse-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:17px 0 8px}
+.browse-heading span{color:var(--muted);font-size:11px}
+.monster-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.monster-row{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-width:0;min-height:46px;padding:7px 10px;background:var(--panel2);border:1px solid #344253;border-radius:8px}
+.monster-row:hover{border-color:var(--gold);background:#303d4d}
+.monster-row-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.monster-row-meta{flex:none;color:var(--muted);font-size:11px;white-space:nowrap}
+.browse-group{margin-top:8px;border:1px solid var(--line);border-radius:9px;background:#151b23}
+.browse-group summary{padding:10px 12px;font-size:13px}
+.browse-group .monster-results{padding:0 8px 8px}
+.no-results{color:var(--muted);padding:16px;text-align:center;font-size:13px;grid-column:1/-1}
+@media(max-width:760px){.picker{position:static;max-height:none}.picker-search{grid-template-columns:1fr;gap:4px}.picker-search #resultCount{padding:0}.picker-actions{grid-template-columns:1fr 1fr}.monster-results{grid-template-columns:1fr}.browse-heading{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:430px){.picker{padding:12px}.picker-actions{grid-template-columns:1fr}.picker-actions>button{width:100%}.picker-filters{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -67,10 +90,14 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
  <button id="menuToggle" class="menu-toggle" type="button" aria-label="Show monster selection" aria-expanded="false"><span></span><span></span><span></span></button>
  <nav id="monsterTabs" class="monster-tabs" aria-label="Open monsters"></nav>
 </div>
-<section id="selectionPanel" class="toolbar" aria-label="Monster selection">
- <div><label for="monsterSelect">Choose a monster</label><select id="monsterSelect"><option value="">Select a monster…</option></select></div>
- <div><label for="search">Search monsters</label><input id="search" type="search" placeholder="Name, type, CR, habitat…"></div>
- <div id="resultCount" aria-live="polite"></div>
+<section id="selectionPanel" class="picker" aria-label="Monster selection">
+ <div class="picker-search"><div><label for="search">Find a monster</label><input id="search" type="search" placeholder="Search name, creature type, CR, habitat…" autocomplete="off"></div><div id="resultCount" aria-live="polite"></div></div>
+ <div class="picker-actions"><button type="button" id="randomMonster">🎲 Random monster</button><div><label for="randomCr">Random monster by CR</label><div class="random-cr-row"><select id="randomCr"><option value="">Choose a CR…</option></select><button type="button" id="randomByCr">Roll</button></div></div></div>
+ <div class="picker-filters"><div><label for="crFilter">Challenge rating</label><select id="crFilter"><option value="">Any CR</option><option value="0-1">CR 0–1</option><option value="2-4">CR 2–4</option><option value="5-10">CR 5–10</option><option value="11-16">CR 11–16</option><option value="17-20">CR 17–20</option><option value="21+">CR 21+</option></select></div><div><label for="typeFilter">Creature type</label><select id="typeFilter"><option value="">All creature types</option></select></div></div>
+ <div id="recentSection" class="recent-section" hidden><h3>Recently used</h3><div id="recentResults" class="monster-results"></div></div>
+ <div class="browse-heading"><h3>Browse monsters</h3><span>Choose a creature to add it to your tabs</span></div>
+ <div id="monsterResults" class="monster-results" aria-live="polite"></div>
+ <select id="monsterSelect" hidden aria-hidden="true"><option value="">Select a monster…</option></select>
 </section>
 <div id="empty">Choose a monster from the list or search for one to view its stat block.</div>
 <article id="monster" hidden></article>
@@ -84,12 +111,48 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>')}
 function crValue(m){return (m.stats.Challenge||'').trim().split(/\s+/)[0]||'Unknown'}
 function optionLabel(m){return m.name+(m.stats.Challenge?' · CR '+crValue(m):'')}
-function fillOptions(){
- const q=search.value.trim().toLowerCase(), old=select.value;
- const matches=monsters.filter(m=>(!q||(m.name+' '+m.sizeType+' '+Object.values(m.stats).join(' ')+' '+m.intro.habitat).toLowerCase().includes(q)));
- select.innerHTML='<option value="">Select a monster…</option>'+matches.map(m=>`<option value="${monsters.indexOf(m)}">${esc(optionLabel(m))}</option>`).join('');
- if(matches.some(m=>String(monsters.indexOf(m))===old))select.value=old;
- count.textContent=`${matches.length} of ${monsters.length} monsters`;
+const crFilter=document.getElementById('crFilter'),typeFilter=document.getElementById('typeFilter'),randomCr=document.getElementById('randomCr');
+const recentKey='monster-manual-recent-v1';
+function crNumber(m){const v=crValue(m).replace(/\\s/g,'');if(v.includes('/')){const [a,b]=v.split('/').map(Number);return a/b;}const n=Number(v);return Number.isFinite(n)?n:999;}
+function creatureType(m){return (m.sizeType||'').match(/\\b(Aberration|Beast|Celestial|Construct|Dragon|Elemental|Fey|Fiend|Giant|Humanoid|Monstrosity|Ooze|Plant|Undead)\\b/i)?.[0]||'Other';}
+function recentIndexes(){try{return JSON.parse(localStorage.getItem(recentKey)||'[]').filter(i=>Number.isInteger(i)&&monsters[i]);}catch{return [];}}
+function rememberMonster(index){let recent=recentIndexes().filter(i=>i!==Number(index));recent.unshift(Number(index));localStorage.setItem(recentKey,JSON.stringify(recent.slice(0,8)));}
+function monsterButton(m){const i=monsters.indexOf(m);return `<button type="button" class="monster-row" data-monster-index="${i}"><span class="monster-row-name">${esc(m.name)}</span><span class="monster-row-meta">${esc(creatureType(m))} · CR ${esc(crValue(m))}</span></button>`;}
+function populateFilters(){
+ const types=[...new Set(monsters.map(creatureType))].sort();
+ typeFilter.innerHTML='<option value="">All creature types</option>'+types.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+ const crs=[...new Map(monsters.map(m=>[crValue(m),crValue(m)])).values()].sort((a,b)=>crNumber({stats:{Challenge:a}})-crNumber({stats:{Challenge:b}}));
+ randomCr.innerHTML='<option value="">Choose a CR…</option>'+crs.map(cr=>`<option value="${esc(cr)}">CR ${esc(cr)}</option>`).join('');
+}
+function chooseMonster(index){
+ select.value=String(index);
+ select.dispatchEvent(new Event('change'));
+ rememberMonster(index);
+}
+function renderMonsterResults(){
+ const q=search.value.trim().toLowerCase(),crBand=crFilter.value,type=typeFilter.value;
+ const filtered=monsters.filter(m=>{
+  const cr=crNumber(m),matchesSearch=!q||(m.name+' '+m.sizeType+' '+Object.values(m.stats).join(' ')+' '+m.intro.habitat).toLowerCase().includes(q);
+  let matchesCr=true;
+  if(crBand==='0-1')matchesCr=cr<=1;
+  else if(crBand==='2-4')matchesCr=cr>=2&&cr<=4;
+  else if(crBand==='5-10')matchesCr=cr>=5&&cr<=10;
+  else if(crBand==='11-16')matchesCr=cr>=11&&cr<=16;
+  else if(crBand==='17-20')matchesCr=cr>=17&&cr<=20;
+  else if(crBand==='21+')matchesCr=cr>=21;
+  return matchesSearch&&matchesCr&&(!type||creatureType(m)===type);
+ });
+ count.textContent=`${filtered.length} of ${monsters.length} monsters`;
+ const recent=recentIndexes().map(i=>monsters[i]).filter(m=>filtered.includes(m));
+ const recentSection=document.getElementById('recentSection');
+ recentSection.hidden=recent.length===0||!!q||!!crBand||!!type;
+ document.getElementById('recentResults').innerHTML=recent.map(monsterButton).join('');
+ const results=document.getElementById('monsterResults');
+ if(!filtered.length){results.innerHTML='<div class="no-results">No monsters match those filters. Try widening your search.</div>';return;}
+ if(q||crBand||type){results.innerHTML=filtered.map(monsterButton).join('');return;}
+ const groups={};
+ filtered.forEach(m=>{const t=creatureType(m);(groups[t]??=[]).push(m);});
+ results.innerHTML=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0])).map(([type,items])=>`<details class="browse-group"><summary>${esc(type)} <span class="muted">(${items.length})</span></summary><div class="monster-results">${items.map(monsterButton).join('')}</div></details>`).join('');
 }
 function metric(label,value,icon=''){return `<div class="metric"><span class="metric-label">${icon?`<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`:''}${esc(label)}</span><strong>${esc(value||'—')}</strong></div>`}
 function detail(label,value){if(!value)return '';return `<div class="detail"><b>${esc(label)}</b><span>${esc(value)}</span></div>`}
@@ -189,7 +252,7 @@ function activateTab(id){
 }
 function addMonsterTab(){
  const tab={id:nextTabId++,monsterIndex:null};tabs.push(tab);activateTab(tab.id);
- search.value='';fillOptions();
+ search.value='';renderMonsterResults();
 }
 function removeMonsterTab(id){
  tabs=tabs.filter(t=>t.id!==id);
@@ -220,7 +283,14 @@ select.addEventListener('change',()=>{
  });
  showMonster(tab.monsterIndex);renderTabs();setSelectionVisible(false);
 });
-search.addEventListener('input',()=>fillOptions());
+search.addEventListener('input',renderMonsterResults);
+crFilter.addEventListener('change',renderMonsterResults);
+typeFilter.addEventListener('change',renderMonsterResults);
+document.getElementById('monsterResults').addEventListener('click',event=>{const b=event.target.closest('[data-monster-index]');if(b)chooseMonster(Number(b.dataset.monsterIndex));});
+document.getElementById('recentResults').addEventListener('click',event=>{const b=event.target.closest('[data-monster-index]');if(b)chooseMonster(Number(b.dataset.monsterIndex));});
+document.getElementById('randomMonster').addEventListener('click',()=>{const pool=monsters.filter(m=>(!crFilter.value||document.getElementById('monsterResults').querySelector('[data-monster-index]'))&&(!typeFilter.value||creatureType(m)===typeFilter.value));const candidates=pool.filter(m=>{const cr=crNumber(m);return !crFilter.value||(crFilter.value==='0-1'?cr<=1:crFilter.value==='2-4'?cr>=2&&cr<=4:crFilter.value==='5-10'?cr>=5&&cr<=10:crFilter.value==='11-16'?cr>=11&&cr<=16:crFilter.value==='17-20'?cr>=17&&cr<=20:cr>=21);});const list=candidates.length?candidates:monsters;chooseMonster(monsters.indexOf(list[Math.floor(Math.random()*list.length)]));});
+document.getElementById('randomByCr').addEventListener('click',()=>{if(!randomCr.value){randomCr.focus();return;}const candidates=monsters.map((m,i)=>({m,i})).filter(x=>crValue(x.m)===randomCr.value);if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];chooseMonster(chosen.i);}});
+
 document.getElementById('menuToggle').addEventListener('click',()=>{
  const panel=document.getElementById('selectionPanel');
  setSelectionVisible(panel.hidden);
@@ -243,7 +313,8 @@ result.addEventListener('click',event=>{
  showMonster(tab.monsterIndex);
  renderTabs();
 });
-fillOptions();
+populateFilters();
+renderMonsterResults();
 setSelectionVisible(true);
 </script>
 </body></html>

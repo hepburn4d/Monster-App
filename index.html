@@ -19,8 +19,19 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .home-screen,.placeholder-screen{max-width:900px;margin:0 auto;padding:clamp(28px,7vh,76px) 18px 60px}
 .home-heading{text-align:center;margin-bottom:32px}.home-heading h1{margin:8px 0;color:#f1d9a8;font:700 clamp(28px,5vw,42px)/1.2 "Open Sans",Arial,sans-serif;letter-spacing:.045em}.home-heading p,.placeholder-content p{color:var(--muted)}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.home-card{min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;padding:22px;text-align:left;background:linear-gradient(145deg,#263345,#19212c);border:1px solid #46566b;border-radius:14px}
-.home-card:hover{border-color:var(--gold);background:linear-gradient(145deg,#35465a,#202b39)}.home-card strong{font:700 clamp(23px,2.5vw,27px)/1.15 "Open Sans",Arial,sans-serif;color:#f1d9a8}.home-card small{font:400 14px/1.5 "Open Sans",Arial,sans-serif;color:var(--muted)}
+.home-card{--card-accent:#8292a6;--card-glow:rgba(130,146,166,.13);position:relative;isolation:isolate;overflow:hidden;min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px;padding:22px;text-align:left;background:linear-gradient(115deg,var(--card-glow),transparent 72%),linear-gradient(145deg,#263345,#19212c);border:1px solid color-mix(in srgb,var(--card-accent) 38%,#263345);border-left:3px solid var(--card-accent);border-radius:14px;transition:transform .18s ease,border-color .18s ease,filter .18s ease,box-shadow .18s ease}
+.home-card:before{content:"";position:absolute;z-index:-1;width:170px;height:170px;right:-78px;top:-95px;border-radius:50%;background:var(--card-glow);filter:blur(8px);pointer-events:none}
+.home-card:hover{border-color:var(--card-accent);filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 7px 22px rgba(0,0,0,.2)}
+.home-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:3px}
+.home-card strong{font:700 clamp(23px,2.5vw,27px)/1.15 "Open Sans",Arial,sans-serif;color:#f1d9a8}
+.home-card small{font:400 14px/1.5 "Open Sans",Arial,sans-serif;color:var(--muted)}
+.quickref-card{--card-accent:#58b6ad;--card-glow:rgba(42,151,143,.18)}
+.monster-card{--card-accent:#c66b70;--card-glow:rgba(151,55,67,.2)}
+.loot-card{--card-accent:#d2aa62;--card-glow:rgba(172,126,48,.2)}
+.spells-card{--card-accent:#7198d3;--card-glow:rgba(66,105,166,.2)}
+.items-card{--card-accent:#a98bd2;--card-glow:rgba(116,77,160,.2)}
+.npcs-card{--card-accent:#79ad87;--card-glow:rgba(70,127,83,.2)}
+.shops-card{--card-accent:#c58c64;--card-glow:rgba(153,91,49,.2)}
 @media(max-width:520px){.home-card{min-height:126px;padding:19px}.home-card strong{font-size:24px}.home-card small{font-size:13px}}
 .loot-screen{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
 .loot-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px}.loot-heading h2{margin:0;color:#f1d9a8;font: bold 27px Georgia,serif}.loot-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
@@ -241,13 +252,13 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <section id="homeScreen" class="home-screen">
  <div class="home-heading"><h1>DUNGEON MASTER’S TOOLKIT</h1></div>
  <div class="home-grid">
+  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong>Quick Reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
   <button class="home-card monster-card" type="button" data-screen="monsters"><strong>Monsters</strong><small>Browse the monster collection, build encounters, track initiative and manage hit points.</small></button>
-  <button class="home-card" type="button" data-screen="spells"><strong>Spells</strong><small>Search and explore spell details, levels, schools and casting information.</small></button>
-  <button class="home-card" type="button" data-screen="items"><strong>Magical Items</strong><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
-  <button class="home-card" type="button" data-screen="npcs"><strong>NPCs</strong><small>Create random or custom characters, then save their details and campaign notes.</small></button>
-  <button class="home-card" type="button" data-screen="shops"><strong>Shops</strong><small>Build memorable merchants, browse stock and generate ready-to-use shop inventories.</small></button>
-  <button class="home-card" type="button" data-screen="quickref"><strong>Quick Reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
-  <button class="home-card" type="button" data-screen="loot"><strong>Loot Generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
+  <button class="home-card loot-card" type="button" data-screen="loot"><strong>Loot Generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
+  <button class="home-card spells-card" type="button" data-screen="spells"><strong>Spells</strong><small>Search and explore spell details, levels, schools and casting information.</small></button>
+  <button class="home-card items-card" type="button" data-screen="items"><strong>Magical Items</strong><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
+  <button class="home-card npcs-card" type="button" data-screen="npcs"><strong>NPCs</strong><small>Create random or custom characters, then save their details and campaign notes.</small></button>
+  <button class="home-card shops-card" type="button" data-screen="shops"><strong>Shops</strong><small>Build memorable merchants, browse stock and generate ready-to-use shop inventories.</small></button>
  </div>
 </section>
 

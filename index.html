@@ -65,7 +65,7 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .monster-spell-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .monster-spell-dialog h2{font: bold 25px/1.2 Georgia,serif;color:#f1d9a8;margin:0 0 5px}
 .monster-spell-meta{color:var(--muted);font-size:13px;margin-bottom:14px}
-.monster-spell-close{flex:none;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:21px;line-height:1;padding:5px 10px}
+.monster-spell-close{flex:none!important;width:36px!important;min-width:36px!important;height:36px;min-height:36px!important;padding:0!important;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:20px;line-height:1}
 .monster-spell-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
 .monster-spell-fact{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px}
 .monster-spell-fact b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
@@ -129,8 +129,12 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .spell-heading{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .spell-heading h2{font-family:Georgia,serif;color:#f1d9a8;font-size:clamp(23px,3vw,31px);margin:0}
 .spell-heading p{color:var(--muted);font-size:12px;margin:2px 0 0}
-.spell-search-row{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(125px,1fr));gap:8px}
-.spell-search-row input,.spell-search-row select{min-width:0;min-height:42px;padding:9px 11px}
+.spell-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.spell-search-row input{min-width:0;min-height:42px;padding:9px 11px}
+.spell-filter-toggle{width:auto;min-width:132px;min-height:42px;padding:8px 12px;white-space:nowrap;background:#28384a;border-color:#53677f;font-size:12px}
+.spell-controls[hidden]{display:none}
+.spell-filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.spell-filter-row select{min-width:0;min-height:42px;padding:9px 11px}
 .spell-collections{display:flex;align-items:center;gap:7px;overflow-x:auto;padding:11px 0 4px;scrollbar-width:thin}
 .collection-chip-wrap{display:flex;align-items:center;flex:none;border:1px solid #46566b;border-radius:999px;background:#1b2633;overflow:hidden}
 .collection-chip{width:auto;min-height:34px;padding:6px 12px;border:0;border-radius:0;background:transparent;white-space:nowrap;font-size:12px}
@@ -167,8 +171,8 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .spell-group-actions button{width:auto;min-height:40px;padding:7px 12px;font-size:12px}
 .spell-empty{grid-column:1/-1;padding:30px 16px;text-align:center;color:var(--muted);border:1px dashed #46566b;border-radius:12px}
 .spell-empty strong{display:block;color:#e4d1ad;margin-bottom:4px}
-@media(max-width:760px){.spell-screen{padding:0 12px 40px}.spell-toolbar{padding-top:9px}.spell-search-row{grid-template-columns:1fr 1fr}.spell-search-row input{grid-column:1/-1}.spell-list{grid-template-columns:1fr}.spell-card.expanded{grid-column:auto}.spell-facts{grid-template-columns:1fr 1fr}.spell-name{font-size:16px}.spell-quick{gap:4px 10px}}
-@media(max-width:390px){.spell-search-row{grid-template-columns:1fr}.spell-search-row input{grid-column:auto}.spell-heading{gap:9px}.spell-heading .back-home{width:auto;padding:8px 10px}.spell-fact span{font-size:11px}}
+@media(max-width:760px){.spell-screen{padding:0 12px 40px}.spell-toolbar{padding-top:9px}.spell-search-row{grid-template-columns:minmax(0,1fr) auto}.spell-filter-toggle{min-width:0;padding:8px 9px}.spell-filter-row{grid-template-columns:1fr 1fr}.spell-list{grid-template-columns:1fr}.spell-card.expanded{grid-column:auto}.spell-facts{grid-template-columns:1fr 1fr}.spell-name{font-size:16px}.spell-quick{gap:4px 10px}}
+@media(max-width:390px){.spell-search-row{grid-template-columns:minmax(0,1fr) auto}.spell-heading{gap:9px}.spell-heading .back-home{width:auto;padding:8px 10px}.spell-fact span{font-size:11px}}
 
 </style>
 </head>
@@ -190,11 +194,16 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <div class="spell-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Spellbook</h2><p>2024 Player’s Handbook · 391 spells</p></div></div>
   <div class="spell-search-row">
    <input id="spellSearch" type="search" placeholder="Search spells, effects or classes…" aria-label="Search spells">
-   <select id="spellLevelFilter" aria-label="Filter by spell level"><option value="">All levels</option></select>
-   <select id="spellClassFilter" aria-label="Filter by class"><option value="">All classes</option></select>
-   <select id="spellSchoolFilter" aria-label="Filter by school"><option value="">All schools</option></select>
+   <button type="button" class="spell-filter-toggle" id="spellFiltersToggle" aria-expanded="false" aria-controls="spellControls">Show filters ▾</button>
   </div>
-  <div id="spellCollections" class="spell-collections" aria-label="Spell collections"></div>
+  <div class="spell-controls" id="spellControls" hidden>
+   <div class="spell-filter-row">
+    <select id="spellLevelFilter" aria-label="Filter by spell level"><option value="">All levels</option></select>
+    <select id="spellClassFilter" aria-label="Filter by class"><option value="">All classes</option></select>
+    <select id="spellSchoolFilter" aria-label="Filter by school"><option value="">All schools</option></select>
+   </div>
+   <div id="spellCollections" class="spell-collections" aria-label="Spell collections"></div>
+  </div>
  </div>
  <div class="spell-count"><span id="spellResultCount">391 spells</span><span>Tap a spell to view its details</span></div>
  <div id="spellList" class="spell-list" aria-live="polite"></div>
@@ -298,7 +307,7 @@ function closeMonsterSpell(){const overlay=document.getElementById('monsterSpell
 function openMonsterSpell(name){
  const sp=monsterSpellLookup.get(String(name||'').toLowerCase());if(!sp)return;
  document.getElementById('monsterSpellTitle').textContent=sp.name;
- document.getElementById('monsterSpellMeta').textContent=(sp.level===0?'Cantrip':'Level '+sp.level)+' · '+sp.school+' · '+(sp.classes||[]).join(', ');
+ document.getElementById('monsterSpellMeta').textContent=(sp.level===0?'Cantrip':'Level '+sp.level)+' · '+sp.school;
  const facts=[['Casting time',sp.castingTime],['Range',sp.range],['Components',sp.components],['Duration',sp.duration]];
  document.getElementById('monsterSpellFacts').innerHTML=facts.map(([k,v])=>'<div class="monster-spell-fact"><b>'+esc(k)+'</b><span>'+esc(v||'—')+'</span></div>').join('');
  document.getElementById('monsterSpellDescription').innerHTML=spellDescription(sp.description);
@@ -531,6 +540,13 @@ function createSpellGroup(){
 }
 function openSpellScreen(){populateSpellFilters();refreshSpellLibrary();showAppScreen('spellScreen');}
 document.getElementById('spellSearch').addEventListener('input',renderSpellList);
+document.getElementById('spellFiltersToggle').addEventListener('click',()=>{
+ const controls=document.getElementById('spellControls');
+ const expanded=controls.hidden;
+ controls.hidden=!expanded;
+ document.getElementById('spellFiltersToggle').setAttribute('aria-expanded',String(expanded));
+ document.getElementById('spellFiltersToggle').textContent=expanded?'Hide filters ▴':'Show filters ▾';
+});
 ['spellLevelFilter','spellClassFilter','spellSchoolFilter'].forEach(id=>document.getElementById(id).addEventListener('change',renderSpellList));
 document.getElementById('spellCollections').addEventListener('click',event=>{
  const del=event.target.closest('[data-delete-group]');

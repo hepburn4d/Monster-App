@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monster Manual — Quick Reference</title>
+<title>Dungeon Master’s Companion</title>
 <style>
 :root{color-scheme:dark;--bg:#101318;--panel:#191f28;--panel2:#202936;--line:#344152;--text:#edf2f7;--muted:#aab6c5;--gold:#d6ad62;--red:#a84c4c;--green:#74b69a}
 *{box-sizing:border-box}
@@ -344,10 +344,10 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <body>
 <main>
 <section id="homeScreen" class="home-screen">
- <div class="home-heading"><h1>DUNGEON MASTER’S TOOLKIT</h1></div>
+ <div class="home-heading"><h1>Dungeon Master’s Companion</h1></div>
  <div class="home-grid">
+  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong>Campaign</strong><small>Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
   <button class="home-card quickref-card" type="button" data-screen="quickref"><strong>Quick Reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
-  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong>Campaign</strong><small>Keep session notes, encounters, NPCs, shops and the campaign clock together.</small></button>
   <button class="home-card monster-card" type="button" data-screen="monsters"><strong>Encounters</strong><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
   <button class="home-card loot-card" type="button" data-screen="loot"><strong>Loot Generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
   <button class="home-card shops-card" type="button" data-screen="shops"><strong>Locations</strong><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
@@ -490,7 +490,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
  <div id="shopPoiPanel" hidden><div class="shop-panel"><h3>Add a point of interest</h3><p class="shop-muted">Record a landmark, ruin, shrine, hideout or any place the party may revisit.</p><div class="shop-control-row"><div class="wide"><label for="poiName">Location name</label><input id="poiName" maxlength="100" placeholder="e.g. The Whispering Obelisk"></div><div class="wide"><label for="poiDescription">Short description</label><textarea id="poiDescription" rows="3" maxlength="600" placeholder="What makes this place worth remembering?"></textarea></div><div><label for="poiArea">Area / settlement (optional)</label><input id="poiArea" maxlength="100" placeholder="e.g. Old Town, Waterdeep"></div><div><label for="poiType">Location type</label><select id="poiType"><option>Point of interest</option><option>Landmark</option><option>Dungeon / ruin</option><option>Temple / shrine</option><option>Hideout</option><option>Other</option></select></div></div><button type="button" class="shop-roll-button" id="savePoi">＋ Save location</button></div></div><div id="shopTavernPanel" hidden><div class="shop-panel"><h3>Taverns &amp; inns</h3><p class="shop-muted">Create a custom establishment or generate one with a name, atmosphere, proprietor, food, drink and a memorable feature.</p><div class="shop-control-row"><div class="wide"><label for="tavernName">Name</label><input id="tavernName" maxlength="100" placeholder="e.g. The Gilded Griffin"></div><div><label for="tavernKind">Establishment</label><select id="tavernKind"><option>Tavern &amp; inn</option><option>Tavern</option><option>Inn</option><option>Alehouse</option><option>Roadside inn</option></select></div><div><label for="tavernArea">Area / settlement (optional)</label><input id="tavernArea" maxlength="100" placeholder="e.g. The harbour district"></div><div class="wide"><label for="tavernDescription">Description</label><textarea id="tavernDescription" rows="3" maxlength="800" placeholder="Atmosphere, proprietor, rooms, food, drink, rumours or notable features…"></textarea></div></div><div class="shop-actions"><button type="button" class="shop-roll-button" id="generateTavern">🎲 Generate random tavern / inn</button><button type="button" id="saveTavern">＋ Save establishment</button></div><div id="tavernPreview" aria-live="polite"></div></div></div><div id="shopSavedPanel" hidden><div class="shop-panel"><h3>Saved locations</h3><p class="shop-muted">All saved places, labelled by type for easy campaign selection.</p><div id="shopSavedList" class="shop-saved-list"></div></div></div>
 </section>
 
-<section id="placeholderScreen" class="placeholder-screen" hidden><button class="back-home" type="button" data-back-home>← Menu</button><div class="placeholder-content"><div class="eyebrow">DM Companion</div><h2 id="placeholderTitle">Coming soon</h2><p>This section is a placeholder for now. More tools will be added here.</p></div></section>
+<section id="placeholderScreen" class="placeholder-screen" hidden><button class="back-home" type="button" data-back-home>← Menu</button><div class="placeholder-content"><div class="eyebrow">Dungeon Master’s Companion</div><h2 id="placeholderTitle">Coming soon</h2><p>This section is a placeholder for now. More tools will be added here.</p></div></section>
 <section id="monsterScreen" hidden>
 <div class="workspace-bar">
  <div class="workspace-controls"><button id="menuToggle" class="back-home" type="button" aria-label="Return to main menu">← Menu</button><button id="encounterCr" class="encounter-cr" type="button" aria-haspopup="dialog" aria-controls="encounterModal" title="Open the 2024 DMG encounter difficulty calculator.">CR —</button><div class="tab-navigation"><button type="button" class="tab-page-button" id="tabsPrev" aria-label="Previous monster" title="Previous monster">‹</button><button type="button" class="tab-page-button" id="tabsNext" aria-label="Next monster" title="Next monster">›</button><button type="button" class="add-tab" id="addMonsterTab" aria-label="Add monster" title="Add another monster">＋</button></div></div>

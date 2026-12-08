@@ -282,7 +282,6 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
  <div class="quickref-heading"><button class="back-home" type="button" data-back-home>← Menu</button></div>
  <div class="quickref-toolbar"><input id="quickRefSearch" type="search" placeholder="Search actions, conditions, movement…" aria-label="Search quick reference"><span id="quickRefCount" class="quickref-count"></span></div>
  <div id="quickRefGroups" class="quickref-groups"></div>
- <p class="quickref-source">Rules reference adapted into concise summaries from <a href="https://donjon.bin.sh/5e5/quickref/" target="_blank" rel="noopener noreferrer">donjon’s D&D 5.5 Quick Reference</a>. Check the relevant rulebook for full wording and edge cases.</p>
 </section>
 
 <section id="lootScreen" class="loot-screen" hidden>
@@ -875,7 +874,7 @@ function renderQuickReference(){
   const items=group.items.filter(([title,description])=>!query||(group.title+' '+title+' '+description).toLowerCase().includes(query));
   if(!items.length)return '';
   count+=items.length;
-  return '<details class="quickref-group" open><summary>'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
+  return '<details class="quickref-group"><summary>'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
  }).join('');
  document.getElementById('quickRefGroups').innerHTML=html||'<div class="quickref-empty">No quick-reference entries match that search.</div>';
  document.getElementById('quickRefCount').textContent=count+' '+(count===1?'entry':'entries');

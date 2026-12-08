@@ -771,12 +771,19 @@ document.getElementById('generateMonsterLoot').addEventListener('click',()=>{
  if(!active.length){results.innerHTML='<div class="loot-empty">Add one or more monsters in the Monsters section, then come back here to generate their loot.</div>';return;}
  const groups={};active.forEach(m=>{groups[m.name]=(groups[m.name]||0)+1;});
  results.innerHTML=Object.entries(groups).map(([name,count])=>{
-  const m=active.find(x=>x.name===name),cr=lootCrNumber(crValue(m)),treasure=(m.intro?.treasure||'Any').split(',').map(x=>x.trim()).filter(Boolean),category=treasure[0]||'Any';
+  const m=active.find(x=>x.name===name),cr=lootCrNumber(crValue(m));
+  const declaredTreasure=(m.intro?.treasure||'').trim();
+  // An explicit source category always takes precedence. If the source has no
+  // treasure entry, ordinary Beasts are treated as natural creatures, not loot carriers.
+  const category=declaredTreasure?declaredTreasure.split(',').map(x=>x.trim()).filter(Boolean)[0]:(creatureType(m)==='Beast'?'None':'Any');
+  if(category.toLowerCase()==='none'){
+   return renderLootCard(name+(count>1?' ×'+count:''),'CR '+crValue(m)+' · No carried treasure',{},['This creature carries no coins, valuables or magical items.'],null);
+  }
   const coins=lootCoinPurse(cr,'standard','mixed'),finds=[],pool=lootMonsterFinds[category]||lootMonsterFinds.Any;
   finds.push(...Array.from({length:Math.max(1,Math.min(3,1+Math.floor(cr/7)))},()=>lootPick(pool)));
   if(Math.random()<.45)finds.push(lootPick(lootMundane));
   const magic=Math.random()<lootMagicChance(cr,'mixed')?lootMagicItem(cr):null;
-  return renderLootCard(name+(count>1?' ×'+count:''),'CR '+crValue(m)+' · Treasure category: '+(m.intro?.treasure||'Any')+' · Generated per creature',Object.fromEntries(Object.entries(coins).map(([k,v])=>[k,v*count])),finds.concat(count>1?['Loot represents '+count+' creatures of this type.']:[]),magic);
+  return renderLootCard(name+(count>1?' ×'+count:''),'CR '+crValue(m)+' · Treasure category: '+category+' · Generated per creature',Object.fromEntries(Object.entries(coins).map(([k,v])=>[k,v*count])),finds.concat(count>1?['Loot represents '+count+' creatures of this type.']:[]),magic);
  }).join('');
 });
 document.getElementById('generateCrLoot').addEventListener('click',()=>{

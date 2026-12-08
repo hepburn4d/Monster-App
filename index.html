@@ -6,7 +6,9 @@
 <title>Monster Manual — Quick Reference</title>
 <style>
 :root{color-scheme:dark;--bg:#101318;--panel:#191f28;--panel2:#202936;--line:#344152;--text:#edf2f7;--muted:#aab6c5;--gold:#d6ad62;--red:#a84c4c;--green:#74b69a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202a38 0,#101318 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI, sans-serif}
+*{box-sizing:border-box}
+/* Prevent iOS Safari double-tap zoom on interactive controls while retaining pinch-to-zoom. */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{touch-action:manipulation}body{margin:0;background:radial-gradient(ellipse at top,#202a38 0,#101318 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI, sans-serif}
 header{padding:28px 22px 18px;max-width:1180px;margin:auto}h1{font-family:Georgia,serif;font-size:clamp(27px,4vw,42px);margin:0;color:#f1d9a8;letter-spacing:.02em}header p{margin:6px 0 0;color:var(--muted)}
 main{max-width:1180px;margin:auto;padding:0 22px 60px}
 .toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) auto;gap:12px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;position:sticky;top:8px;z-index:5;box-shadow:0 8px 28px #0005}

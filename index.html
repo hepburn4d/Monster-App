@@ -45,7 +45,7 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 @media(max-width:520px){.home-card{min-height:126px;padding:19px}.home-card strong{font-size:24px}.home-card small{font-size:13px}}
 .loot-screen{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
 .loot-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px}.loot-heading h2{margin:0;color:#f1d9a8;font: bold 27px Georgia,serif}.loot-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
-.loot-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.loot-panel h3{margin:0 0 8px;color:#f1d9a8;font: bold 20px Georgia,serif}.loot-muted{color:var(--muted);font-size:13px;line-height:1.5}.loot-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.loot-controls label{display:block;margin-bottom:6px;color:var(--muted);font-size:12px}.loot-controls select{width:100%;min-width:0}.loot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.loot-actions button{flex:1;min-width:150px}.loot-primary{background:#6d542b;border-color:#c5a35d;color:#fff2d2;font-weight:700}.loot-results{margin-top:14px}.loot-result-card{background:#1a2430;border:1px solid #43546a;border-radius:10px;padding:13px;margin:10px 0}.loot-result-card h4{margin:0 0 7px;color:#f1d9a8;font: bold 17px Georgia,serif}.loot-result-card ul{margin:7px 0 0;padding-left:20px}.loot-result-card li{margin:5px 0;line-height:1.4}.loot-total{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.loot-coin{padding:6px 9px;border-radius:7px;background:#2b3541;border:1px solid #526174;font-size:13px;font-weight:700}.loot-empty{padding:14px;border:1px dashed #586779;border-radius:9px;color:var(--muted);font-size:13px}
+.loot-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.loot-panel h3{margin:0 0 8px;color:#f1d9a8;font: bold 20px Georgia,serif}.loot-muted{color:var(--muted);font-size:13px;line-height:1.5}.loot-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.loot-controls label{display:block;margin-bottom:6px;color:var(--muted);font-size:12px}.loot-controls select{width:100%;min-width:0}.loot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.loot-actions button{flex:1;min-width:150px}.loot-primary{background:#6d542b;border-color:#c5a35d;color:#fff2d2;font-weight:700}.loot-results{margin-top:14px}.loot-card-actions{display:flex;justify-content:flex-end;margin-top:10px}.loot-add-campaign{width:auto;min-height:34px;padding:6px 11px;font-size:12px;border:1px solid #8c7448;background:#2b2a25;color:#f1d9a8;border-radius:7px}.loot-add-campaign:hover{background:#3a3428}.loot-result-card{background:#1a2430;border:1px solid #43546a;border-radius:10px;padding:13px;margin:10px 0}.loot-result-card h4{margin:0 0 7px;color:#f1d9a8;font: bold 17px Georgia,serif}.loot-result-card ul{margin:7px 0 0;padding-left:20px}.loot-result-card li{margin:5px 0;line-height:1.4}.loot-total{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.loot-coin{padding:6px 9px;border-radius:7px;background:#2b3541;border:1px solid #526174;font-size:13px;font-weight:700}.loot-empty{padding:14px;border:1px dashed #586779;border-radius:9px;color:var(--muted);font-size:13px}
 @media(max-width:600px){.loot-controls{grid-template-columns:1fr 1fr}.loot-heading{align-items:flex-start}.loot-heading h2{font-size:23px}}
 .placeholder-content{text-align:center;padding:70px 12px}.placeholder-content h2{font: bold 34px Georgia,serif;color:#f1d9a8}
 @media(max-width:520px){.home-grid{grid-template-columns:1fr}.home-card{min-height:112px}.home-screen{padding-top:32px}}
@@ -288,7 +288,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .campaign-session-tools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.campaign-session-tools button{width:auto;min-height:34px;padding:6px 10px;font-size:12px}
 .campaign-event-list{display:grid;gap:7px;margin-top:10px}
 .campaign-event{background:#111821;border:1px solid #344253;border-left:3px solid #8b7042;border-radius:8px;padding:9px 10px}
-.campaign-event[data-kind="encounter"]{border-left-color:#c66b70}.campaign-event[data-kind="shop"]{border-left-color:#c58c64}.campaign-event[data-kind="npc"]{border-left-color:#79ad87}.campaign-event[data-kind="note"]{border-left-color:#7198d3}.campaign-event[data-kind="time"]{border-left-color:#a98bd2}
+.campaign-event[data-kind="encounter"]{border-left-color:#c66b70}.campaign-event[data-kind="shop"]{border-left-color:#c58c64}.campaign-event[data-kind="npc"]{border-left-color:#79ad87}.campaign-event[data-kind="note"]{border-left-color:#7198d3}.campaign-event[data-kind="time"]{border-left-color:#a98bd2}.campaign-event[data-kind="loot"]{border-left-color:#d6ad62}.campaign-event[data-kind="magicItem"]{border-left-color:#a78bd4}
 .campaign-event summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:9px}.campaign-event summary::-webkit-details-marker{display:none}
 .campaign-event-icon{flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#263345;font-size:13px}
 .campaign-event-summary{flex:1;min-width:0}.campaign-event-summary strong{display:block;color:#f1d9a8;font-size:13px}.campaign-event-summary small{display:block;color:var(--muted);font-size:11px;margin-top:2px;line-height:1.4}
@@ -845,7 +845,7 @@ function lootMagicChance(cr,style){const base=[.015,.06,.16,.28,.42][lootTier(cr
 const lootGenerated={monster:[],cr:[]};
 function lootDetailsText(coins,finds,magic){
  const coinText=Object.entries(coins||{}).map(([unit,value])=>value+' '+unit).join(', ')||'No loose coins';
- return ['Coins: '+coinText,...(finds||[]).map(x=>'• '+x),...(magic?['Magical item: '+magic.name+' ('+magic.rarity+') — '+magic.description]:[])].join('\\n');
+ return ['Coins: '+coinText,...(finds||[]).map(x=>'• '+x),...(magic?['Magical item: '+magic.name+' ('+magic.rarity+') — '+magic.description]:[])].join('\n');
 }
 function renderLootCard(title,subtitle,coins,finds,magic,addType=null,addIndex=null){
  return '<div class="loot-result-card"><h4>'+esc(title)+'</h4>'+(subtitle?'<p class="loot-muted">'+esc(subtitle)+'</p>':'')+'<div class="loot-total">'+lootCoinHtml(coins)+'</div><ul>'+finds.map(x=>'<li>'+esc(x)+'</li>').join('')+(magic?'<li><strong>Magic item:</strong> '+esc(magic.name)+' ('+esc(magic.rarity)+') — '+esc(magic.description)+'</li>':'')+'</ul>'+(addType?'<div class="loot-card-actions"><button type="button" class="loot-add-campaign" data-loot-add="'+addType+'" data-loot-index="'+addIndex+'">＋ Add to campaign</button></div>':'')+'</div>';
@@ -857,7 +857,7 @@ function refreshLootSummary(){
  el.innerHTML=entries.length?'<strong>'+tabs.filter(t=>t.monsterIndex!=null).length+' creature tab(s):</strong> '+entries.map(([n,c])=>esc(n)+(c>1?' ×'+c:'')).join(', '):'No monsters have been added yet. Add creatures in the Monsters section first.';
 }
 document.getElementById('generateMonsterLoot').addEventListener('click',()=>{
- const results=document.getElementById('monsterLootResults'),active=tabs.filter(t=>t.monsterIndex!=null).map(t=>monsters[Number(t.monsterIndex)]).filter(Boolean);
+ lootGenerated.monster=[];const results=document.getElementById('monsterLootResults'),active=tabs.filter(t=>t.monsterIndex!=null).map(t=>monsters[Number(t.monsterIndex)]).filter(Boolean);
  if(!active.length){results.innerHTML='<div class="loot-empty">Add one or more monsters in the Monsters section, then come back here to generate their loot.</div>';return;}
  const groups={};active.forEach(m=>{groups[m.name]=(groups[m.name]||0)+1;});
  results.innerHTML=Object.entries(groups).map(([name,count])=>{
@@ -887,7 +887,7 @@ document.getElementById('generateCrLoot').addEventListener('click',()=>{
  if(style!=='coins'&&Math.random()<(amount==='generous'?.85:.55))finds.push(lootPick(lootMundane));
  const magic=style==='magic'||Math.random()<lootMagicChance(cr,style)?lootMagicItem(cr):null;
  if(style==='magic'&&!magic)finds.push('A strange magical residue or unidentified arcane trinket');
- const title='CR '+lootCrSelect.value+' treasure',index=lootGenerated.cr.push({title,details:lootDetailsText(coins,finds,magic)})-1;
+ lootGenerated.cr=[];const title='CR '+lootCrSelect.value+' treasure',index=lootGenerated.cr.push({title,details:lootDetailsText(coins,finds,magic)})-1;
  document.getElementById('crLootResults').innerHTML=renderLootCard(title,amount.charAt(0).toUpperCase()+amount.slice(1)+' · '+style+' focus',coins,finds,magic,'cr',index);
 });
 

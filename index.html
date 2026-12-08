@@ -97,8 +97,8 @@ function showMonster(index){
  <div class="content">
  <section class="panel"><h3>Ability Scores</h3><div class="abilities">${abilityHtml}</div><h3 style="margin-top:18px">Combat details</h3><div class="details">${detail('Initiative',init)}${detail('Hit Dice',s['Hit Points']?.match(/\((.*?)\)/)?.[1]||'')}${other}</div></section>
  <section class="panel"><h3>At a glance</h3><div class="details">${detail('Creature',m.sizeType)}${detail('Habitat',intro.habitat)}${detail('Treasure',intro.treasure)}</div>
- ${intro.description?`<details><summary>Description</summary><div class="inside intro"><p>${inline(intro.description)}</p></div></details>`:''}
- ${sectionHtml||'<p class="muted">No additional features were found in this entry.</p>'}</section></div>`;
+ ${sectionHtml||'<p class="muted">No additional features were found in this entry.</p>'}
+ ${intro.description?`<details><summary>Description</summary><div class="inside intro"><p>${inline(intro.description)}</p></div></details>`:''}</section></div>`;
 }
 select.addEventListener('change',()=>showMonster(select.value));
 search.addEventListener('input',()=>{fillOptions();if(select.value)showMonster(select.value);});

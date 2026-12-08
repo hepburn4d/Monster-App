@@ -341,6 +341,20 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 
 .quickref-source{margin:16px 2px 0;color:var(--muted);font-size:11px}.quickref-source a{color:#e5c47f}
 @media(max-width:700px){.quickref-groups{grid-template-columns:1fr}.quickref-toolbar{top:6px}}
+
+.saved-encounters{margin-top:18px;padding:14px;background:linear-gradient(145deg,#202c39,#171e28);border:1px solid #46566b;border-radius:12px}
+.saved-encounter-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.saved-encounter-actions button{min-width:0}
+.saved-encounter-library{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.saved-encounter-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;color:#f1d9a8}
+.saved-encounter-row{display:flex;align-items:center;gap:8px;padding:9px;margin:7px 0;background:#151d27;border:1px solid #354356;border-radius:8px}
+.saved-encounter-info{flex:1;min-width:0}
+.saved-encounter-info strong{display:block;overflow-wrap:anywhere;color:#f1d9a8}
+.saved-encounter-info small{display:block;color:var(--muted);font-size:11px}
+.saved-encounter-row button{width:auto;min-width:64px;min-height:36px;padding:6px 9px;font-size:12px}
+.saved-encounter-row .saved-encounter-delete{min-width:36px;color:#ffb4b4;background:#42252b;border-color:#78434b}
+.saved-encounter-empty{padding:10px;color:var(--muted);font-size:13px;border:1px dashed #586779;border-radius:8px}
+@media(max-width:420px){.saved-encounter-actions{grid-template-columns:1fr}.saved-encounter-row{gap:5px}.saved-encounter-row button{padding:5px 7px}}
 </style>
 </head>
 <body>
@@ -516,6 +530,16 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
  <div id="recentSection" class="recent-section" hidden><h3>Recently used</h3><div id="recentResults" class="monster-results"></div></div>
  <div class="browse-heading"><h3>Browse monsters</h3><span>Choose a creature to add it to your tabs</span></div>
  <div id="monsterResults" class="monster-results" aria-live="polite"></div>
+ <section class="saved-encounters" aria-label="Saved encounters">
+  <div class="saved-encounter-actions">
+   <button type="button" id="saveEncounter" class="encounter-primary">＋ Save encounter</button>
+   <button type="button" id="toggleSavedEncounters">Load encounter</button>
+  </div>
+  <div id="savedEncounterLibrary" class="saved-encounter-library" hidden>
+   <div class="saved-encounter-heading"><strong>Encounter library</strong><span id="savedEncounterCount" class="muted"></span></div>
+   <div id="savedEncounterList"></div>
+  </div>
+ </section>
  <select id="monsterSelect" hidden aria-hidden="true"><option value="">Select a monster…</option></select>
 </section>
 <div id="empty">Choose a monster from the list or search for one to view its stat block.</div>
@@ -915,6 +939,58 @@ function removeMonsterTab(id){
  }
  if(activeTabId===id)activateTab(tabs[tabs.length-1].id);else renderTabs();
 }
+
+const SAVED_ENCOUNTERS_KEY='dm-companion-saved-encounters-v1';
+function readSavedEncounters(){
+ try{const value=JSON.parse(localStorage.getItem(SAVED_ENCOUNTERS_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters)):[];}
+ catch{return [];}
+}
+function writeSavedEncounters(items){try{localStorage.setItem(SAVED_ENCOUNTERS_KEY,JSON.stringify(items));}catch(error){alert('Unable to save encounters on this device. Check available browser storage.');}}
+function renderSavedEncounters(){
+ const items=readSavedEncounters(),list=document.getElementById('savedEncounterList'),count=document.getElementById('savedEncounterCount');
+ count.textContent=items.length+' saved';
+ list.innerHTML=items.length?items.map(item=>{
+  const names=item.monsters.map(m=>monsters[Number(m.monsterIndex)]?.name).filter(Boolean);
+  const counts={};names.forEach(n=>counts[n]=(counts[n]||0)+1);
+  const summary=Object.entries(counts).map(([name,n])=>n>1?n+' × '+name:name).join(' · ');
+  return '<div class="saved-encounter-row"><div class="saved-encounter-info"><strong>'+esc(item.name)+'</strong><small>'+item.monsters.length+' creatures · '+esc(summary)+'</small></div><button type="button" data-load-encounter="'+esc(item.id)+'" class="encounter-primary">Load</button><button type="button" class="saved-encounter-delete" data-delete-encounter="'+esc(item.id)+'" aria-label="Delete '+esc(item.name)+'" title="Delete encounter">×</button></div>';
+ }).join(''):'<div class="saved-encounter-empty">No saved encounters yet. Select some monsters and save your first encounter.</div>';
+}
+function saveCurrentEncounter(){
+ const selected=tabs.filter(t=>t.monsterIndex!=null&&monsters[Number(t.monsterIndex)]).map(t=>({monsterIndex:Number(t.monsterIndex),hpCurrent:typeof t.hpCurrent==='number'?t.hpCurrent:null,conditions:Array.isArray(t.conditions)?[...t.conditions]:[]}));
+ if(!selected.length){alert('Choose at least one monster before saving an encounter.');return;}
+ const name=prompt('Name this encounter:','New encounter');if(name===null)return;
+ const cleanName=name.trim();if(!cleanName){alert('Please enter an encounter name.');return;}
+ const items=readSavedEncounters(),existing=items.find(x=>x.name.toLowerCase()===cleanName.toLowerCase());
+ if(existing&&!confirm('An encounter with that name already exists. Replace it?'))return;
+ const record={id:existing?.id||('enc-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),name:cleanName,monsters:selected,updatedAt:new Date().toISOString()};
+ if(existing)items[items.findIndex(x=>x.id===existing.id)]=record;else items.unshift(record);
+ writeSavedEncounters(items);renderSavedEncounters();
+ document.getElementById('savedEncounterLibrary').hidden=false;
+}
+function loadSavedEncounter(id){
+ const encounter=readSavedEncounters().find(x=>x.id===id);if(!encounter)return;
+ const valid=encounter.monsters.filter(m=>Number.isInteger(Number(m.monsterIndex))&&monsters[Number(m.monsterIndex)]);
+ if(!valid.length){alert('This saved encounter no longer contains any valid monsters.');return;}
+ tabs=valid.map(m=>({id:nextTabId++,monsterIndex:String(m.monsterIndex),...(typeof m.hpCurrent==='number'?{hpCurrent:m.hpCurrent}:{}),conditions:Array.isArray(m.conditions)?[...m.conditions]:[]}));
+ activeTabId=tabs[0].id;tabs.forEach(t=>t.scrollY=0);
+ renderTabs();showMonster(Number(tabs[0].monsterIndex));setSelectionVisible(false);updateEncounterCr();
+ document.getElementById('savedEncounterLibrary').hidden=true;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('saveEncounter').addEventListener('click',saveCurrentEncounter);
+document.getElementById('toggleSavedEncounters').addEventListener('click',()=>{
+ const panel=document.getElementById('savedEncounterLibrary');panel.hidden=!panel.hidden;if(!panel.hidden)renderSavedEncounters();
+});
+document.getElementById('savedEncounterList').addEventListener('click',event=>{
+ const load=event.target.closest('[data-load-encounter]');if(load){loadSavedEncounter(load.dataset.loadEncounter);return;}
+ const del=event.target.closest('[data-delete-encounter]');if(del){
+  const item=readSavedEncounters().find(x=>x.id===del.dataset.deleteEncounter);if(!item||!confirm('Delete the saved encounter “'+item.name+'”?'))return;
+  writeSavedEncounters(readSavedEncounters().filter(x=>x.id!==item.id));renderSavedEncounters();
+ }
+});
+renderSavedEncounters();
+
 select.addEventListener('change',()=>{
  if(!select.value)return;
  const selectedIndex=select.value;
@@ -1528,7 +1604,8 @@ const APP_STORAGE_KEYS={
  npcs:'dm-companion-npc-library-v1',
  spells:'dm-companion-spell-library-v1',
  items:'dm-companion-magic-item-library-v1',
- recent:'monster-manual-recent-v1'
+ recent:'monster-manual-recent-v1',
+ encounters:SAVED_ENCOUNTERS_KEY
 };
 function readBackupData(){
  const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}};
@@ -1538,7 +1615,8 @@ function readBackupData(){
   npcs:read(APP_STORAGE_KEYS.npcs,{saved:[]}),
   spells:read(APP_STORAGE_KEYS.spells,{favourites:[],groups:[]}),
   items:read(APP_STORAGE_KEYS.items,{favourites:[]}),
-  recent:read(APP_STORAGE_KEYS.recent,[])
+  recent:read(APP_STORAGE_KEYS.recent,[]),
+  encounters:read(APP_STORAGE_KEYS.encounters,[])
  };
 }
 function exportAppData(){
@@ -1556,6 +1634,7 @@ function validateAppBackup(backup){
  if(d.campaign!==undefined&&(!d.campaign||typeof d.campaign!=='object'||(Array.isArray(d.campaign.campaigns)?(!d.campaign.campaigns.every(c=>c&&typeof c==='object'&&Array.isArray(c.sessions)&&Number.isFinite(c.clockMinute))||d.campaign.campaigns.length>200):(!Array.isArray(d.campaign.sessions)||!Number.isFinite(d.campaign.clockMinute)||d.campaign.sessions.length>2000))))throw new Error('The campaign journal in this backup is invalid.');
  if(d.shops.length>5000||d.npcs.saved.length>5000||d.spells.favourites.length>5000||d.spells.groups.length>5000||d.items.favourites.length>5000||d.recent.length>100)throw new Error('The backup contains an unexpectedly large amount of data.');
  if(!d.shops.every(x=>x&&typeof x==='object')||!d.npcs.saved.every(x=>x&&typeof x==='object'&&typeof x.id==='string')||!d.spells.groups.every(x=>x&&typeof x==='object'))throw new Error('Some saved records in this backup are invalid.');
+ if(d.encounters!==undefined&&(!Array.isArray(d.encounters)||d.encounters.length>2000||!d.encounters.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters))))throw new Error('The saved encounters in this backup are invalid.');
  if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
  return d;
 }
@@ -1573,7 +1652,8 @@ function restoreAppData(file){
     [APP_STORAGE_KEYS.npcs]:JSON.stringify({saved:data.npcs.saved}),
     [APP_STORAGE_KEYS.spells]:JSON.stringify({favourites:data.spells.favourites,groups:data.spells.groups}),
     [APP_STORAGE_KEYS.items]:JSON.stringify({favourites:data.items.favourites}),
-    [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent)
+    [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
+    [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[])
    };
    const previous={};Object.values(APP_STORAGE_KEYS).forEach(key=>previous[key]=localStorage.getItem(key));
    try{Object.entries(values).forEach(([key,value])=>localStorage.setItem(key,value));}

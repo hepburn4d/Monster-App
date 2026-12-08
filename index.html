@@ -284,7 +284,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .campaign-session-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.campaign-session-head h3{font-size:19px;margin:0 0 3px}.campaign-session-meta{color:var(--muted);font-size:12px}
 .campaign-session-head input{max-width:220px;background:#111821;color:var(--text);border:1px solid #46566b;border-radius:7px;padding:7px;font:inherit}
 .campaign-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
-.campaign-prompt{background:#111821;border:1px solid #344253;border-radius:8px;padding:9px}.campaign-prompt label{display:block;color:#d8bd86;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.campaign-prompt textarea{width:100%;min-height:42px;resize:vertical;background:transparent;border:0;color:#e2e8ef;padding:0;font:13px/1.45 inherit;outline:0}
+.campaign-prompt{background:#111821;border:1px solid #344253;border-radius:8px;padding:9px}.campaign-prompt label{display:block;color:#d8bd86;font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.campaign-prompt textarea{width:100%;min-height:42px;resize:vertical;background:transparent;border:0;color:#e2e8ef;padding:0;font:13px/1.45 system-ui,sans-serif;outline:0}
 .campaign-session-tools{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.campaign-session-tools button{width:auto;min-height:34px;padding:6px 10px;font-size:12px}
 .campaign-event-list{display:grid;gap:7px;margin-top:10px}
 .campaign-event{background:#111821;border:1px solid #344253;border-left:3px solid #8b7042;border-radius:8px;padding:9px 10px}
@@ -1257,7 +1257,7 @@ function addCampaignEvent(kind,sessionId,data={}){
  const session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return;
  const minutes=Math.max(0,Math.round(Number(data.hours||0)*60)),atMinute=campaignState.clockMinute;
  session.events=session.events||[];
- session.events.push({id:campaignId(),kind,title:data.title||campaignKindLabel(kind),summary:data.summary||'',details:data.details||'',atMinute,advanceMinutes:minutes});
+ session.events.push({id:campaignId(),kind,title:data.title||campaignKindLabel(kind),summary:data.summary||'',details:data.details||'',linkedId:data.linkedId||null,linkedType:data.linkedType||null,atMinute,advanceMinutes:minutes});
  campaignState.clockMinute+=minutes;saveCampaign();renderCampaign();
 }
 function createCampaignSession(){
@@ -1284,12 +1284,12 @@ document.getElementById('campaignComposer').addEventListener('click',event=>{
  if(event.target.closest('[data-campaign-cancel-composer]')){const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';return;}
  const timeSave=event.target.closest('#campaignSaveTime');if(timeSave){const hours=Number(document.getElementById('campaignTimeHours').value)||0,note=document.getElementById('campaignTimeNote').value.trim();if(hours<=0){alert('Enter a number of hours greater than zero.');return;}campaignAdvanceTime(hours,note);const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';return;}
  const save=event.target.closest('[data-campaign-save-event]');if(!save)return;
- const kind=save.dataset.campaignSaveEvent,sessionId=save.dataset.sessionId;let title=campaignKindLabel(kind),summary='',details='',hours=Number(document.getElementById('campaignComposerHours')?.value)||0;
+ const kind=save.dataset.campaignSaveEvent,sessionId=save.dataset.sessionId;let title=campaignKindLabel(kind),summary='',details='',hours=Number(document.getElementById('campaignComposerHours')?.value)||0,linkedId=null,linkedType=null;
  if(kind==='encounter'){const list=document.getElementById('campaignEncounterMonsters').value.trim();summary=document.getElementById('campaignComposerSummary').value.trim();details=list;title=list.split('\n').filter(Boolean).join(', ')||'Monster encounter';}
- else if(kind==='shop'){const id=document.getElementById('campaignLinkedShop').value,shop=savedShops.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=shop?.title||manual||'Unnamed shop';summary=document.getElementById('campaignComposerSummary').value.trim();details=shop?(shop.summary||'')+(shop.notes?'\nCampaign notes: '+shop.notes:''):'';}
- else if(kind==='npc'){const id=document.getElementById('campaignLinkedNpc').value,npc=npcState.saved.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=npc?.name||manual||'Unnamed NPC';summary=document.getElementById('campaignComposerSummary').value.trim();details=npc?[(npc.race||''),(npc.occupation||''),(npc.background||''),(npc.secret?'Secret: '+npc.secret:'')].filter(Boolean).join('\n'):'';}
+ else if(kind==='shop'){const id=document.getElementById('campaignLinkedShop').value,shop=savedShops.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=shop?.title||manual||'Unnamed shop';linkedId=shop?.id||null;linkedType=shop?'shop':null;summary=document.getElementById('campaignComposerSummary').value.trim();details=shop?(shop.summary||'')+(shop.notes?'\nCampaign notes: '+shop.notes:''):'';}
+ else if(kind==='npc'){const id=document.getElementById('campaignLinkedNpc').value,npc=npcState.saved.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=npc?.name||manual||'Unnamed NPC';linkedId=npc?.id||null;linkedType=npc?'npc':null;summary=document.getElementById('campaignComposerSummary').value.trim();details=npc?[(npc.race||''),(npc.occupation||''),(npc.background||''),(npc.secret?'Secret: '+npc.secret:'')].filter(Boolean).join('\n'):'';}
  else{summary=document.getElementById('campaignComposerSummary').value.trim();title='Campaign note';}
- addCampaignEvent(kind,sessionId,{title,summary,details,hours});const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';
+ addCampaignEvent(kind,sessionId,{title,summary,details,hours,linkedId,linkedType});const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';
 });
 document.getElementById('campaignSessions').addEventListener('input',event=>{
  const sessionId=event.target.dataset.sessionId,session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return;

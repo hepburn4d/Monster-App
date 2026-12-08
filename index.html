@@ -217,6 +217,21 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 @media(max-width:700px){.npc-screen{padding:12px}.npc-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.npc-traits{grid-template-columns:1fr}.npc-heading{align-items:flex-start}.npc-heading h2{font-size:25px}}
 @media(max-width:420px){.npc-form-grid{grid-template-columns:1fr}.npc-save-row{grid-template-columns:1fr}.npc-actions button{flex:1}}
 
+/* Quick reference */
+.quickref-screen{max-width:1080px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
+.quickref-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px}.quickref-heading h2{margin:0;color:#f1d9a8;font:bold 27px Georgia,serif}.quickref-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.quickref-toolbar{position:sticky;top:8px;z-index:4;display:flex;align-items:center;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0005}
+.quickref-toolbar input{min-width:0;flex:1}.quickref-count{flex:none;color:var(--muted);font-size:12px;white-space:nowrap}
+.quickref-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.quickref-group{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.quickref-group h3{margin:0 0 10px;color:var(--gold);font:bold 20px Georgia,serif}
+.quickref-entry{margin:7px 0 0;background:#202936;border:1px solid #344253;border-radius:8px;overflow:hidden}
+.quickref-entry summary{padding:11px 12px;color:#f1d9a8;font-size:14px}
+.quickref-entry summary:after{font-size:14px}
+.quickref-entry p{margin:0;padding:0 12px 12px;color:#d5dde7;font-size:13px;line-height:1.55}
+.quickref-empty{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:10px}
+.quickref-source{margin:16px 2px 0;color:var(--muted);font-size:11px}.quickref-source a{color:#e5c47f}
+@media(max-width:700px){.quickref-groups{grid-template-columns:1fr}.quickref-toolbar{top:6px}.quickref-heading{align-items:flex-start}.quickref-heading h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -229,11 +244,19 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <button class="home-card" type="button" data-screen="items"><strong>Magical Items</strong><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
   <button class="home-card" type="button" data-screen="npcs"><strong>NPCs</strong><small>Create random or custom characters, then save their details and campaign notes.</small></button>
   <button class="home-card" type="button" data-screen="shops"><strong>Shops</strong><small>Build memorable merchants, browse stock and generate ready-to-use shop inventories.</small></button>
+  <button class="home-card" type="button" data-screen="quickref"><strong>Quick Reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
   <button class="home-card" type="button" data-screen="loot"><strong>Loot Generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
  </div>
 </section>
 
 
+
+<section id="quickReferenceScreen" class="quickref-screen" hidden>
+ <div class="quickref-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Quick Reference</h2><p>Fast reminders for common rules at the table</p></div></div>
+ <div class="quickref-toolbar"><input id="quickRefSearch" type="search" placeholder="Search actions, conditions, movement…" aria-label="Search quick reference"><span id="quickRefCount" class="quickref-count"></span></div>
+ <div id="quickRefGroups" class="quickref-groups"></div>
+ <p class="quickref-source">Rules reference adapted into concise summaries from <a href="https://donjon.bin.sh/5e5/quickref/" target="_blank" rel="noopener noreferrer">donjon’s D&D 5.5 Quick Reference</a>. Check the relevant rulebook for full wording and edge cases.</p>
+</section>
 
 <section id="lootScreen" class="loot-screen" hidden>
  <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Loot Generator</h2><p>Treasure for the creatures your party defeats, or a quick hoard by challenge rating</p></div></div>
@@ -742,6 +765,87 @@ document.getElementById('generateCrLoot').addEventListener('click',()=>{
  document.getElementById('crLootResults').innerHTML=renderLootCard('CR '+lootCrSelect.value+' treasure',amount.charAt(0).toUpperCase()+amount.slice(1)+' · '+style+' focus',coins,finds,magic);
 });
 
+
+// Quick Reference: concise rule summaries grouped for fast table lookup.
+const quickReferenceData=[
+ {title:'Movement',items:[
+  ['Move','On your turn, move up to your Speed. You can split movement before and after actions, Bonus Actions or Reactions.'],
+  ['Climbing','Each foot climbed costs 1 extra foot of movement, unless you use a Climb Speed.'],
+  ['Crawling','Each foot crawled costs 1 extra foot of movement.'],
+  ['Drop Prone','You can give yourself the Prone condition without spending an action or movement, provided your Speed is above 0.'],
+  ['Stand Up','Spend movement equal to half your Speed, rounded down, to end the Prone condition.'],
+  ['High Jump','With a 10-foot running start, jump vertically a number of feet equal to 3 + your Strength modifier (minimum 0). A standing jump covers half that distance.'],
+  ['Long Jump','With a 10-foot running start, jump horizontally up to your Strength score in feet. A standing jump covers half that distance. Landing in Difficult Terrain may leave you Prone.'],
+  ['Swimming','Each foot swum costs 1 extra foot of movement, unless you use a Swim Speed. Rough water may call for an Athletics check at the DM’s discretion.'],
+  ['Teleportation','You appear instantly at the destination without crossing the intervening space. Teleportation does not provoke Opportunity Attacks.'],
+  ['Difficult Terrain','Each foot moved through Difficult Terrain costs 1 extra foot, regardless of how many terrain effects overlap.']
+ ]},
+ {title:'Actions',items:[
+  ['Attack','Make one attack with a weapon or Unarmed Strike. Features such as Extra Attack can grant additional attacks as part of this action.'],
+  ['Dash','Gain extra movement for the turn equal to your Speed after modifiers. You can use a special speed, such as Fly or Swim, instead.'],
+  ['Disengage','Your movement does not provoke Opportunity Attacks for the rest of the turn.'],
+  ['Dodge','Until your next turn, attacks against you have Disadvantage if you can see the attacker, and you have Advantage on Dexterity saving throws. The benefits end if you are Incapacitated or your Speed is 0.'],
+  ['Escape','Make a Strength (Athletics) or Dexterity (Acrobatics) check against the grapple’s Escape DC. On a success, end the Grappled condition on yourself.'],
+  ['Help','Assist a nearby ally with an ability check, granting Advantage on their next relevant check, or distract a creature to give an ally Advantage on their next attack against it.'],
+  ['Hide','Attempt to conceal yourself. The 2024 quick-reference rule calls for a DC 15 Dexterity (Stealth) check and suitable cover or heavy obscurement, out of enemies’ line of sight.'],
+  ['Influence','Try to change a creature’s attitude or persuade it to act. The DM decides whether a check is needed and sets the relevant ability check and DC.'],
+  ['Magic','Cast a spell with a casting time of an action, or activate a feature or magic item that requires the Magic action.'],
+  ['Ready','Choose a perceivable trigger and an action or movement to take in response. You use your Reaction when the trigger occurs. Readying a spell requires Concentration.'],
+  ['Search','Make a Wisdom check to notice or discern something that is not obvious.'],
+  ['Study','Make an Intelligence check to recall or understand information from memory, a book, clue or other source.'],
+  ['Utilize','Take the Utilize action when using a nonmagical object requires an action.']
+ ]},
+ {title:'Bonus Actions',items:[
+  ['Bonus Action','You can take a Bonus Action only when a feature, spell or other rule allows it. You can take only one on your turn.'],
+  ['Off-hand Attack','After attacking with a Light weapon as part of the Attack action, you can make one attack with a different Light weapon as a Bonus Action. Usually, you do not add your ability modifier to its damage.'],
+  ['Magic','Some spells, features and magic items can be activated with a Bonus Action when their rules say so.'],
+  ['Potion of Healing','You can drink a Potion of Healing or administer it to a creature within 5 feet as a Bonus Action. A standard Potion of Healing restores 2d4 + 2 Hit Points.']
+ ]},
+ {title:'Reactions',items:[
+  ['Reaction','A Reaction is an instant response to a defined trigger. You regain the ability to take one at the start of your next turn.'],
+  ['Opportunity Attack','When a creature you can see leaves your reach using movement, an action, a Bonus Action or a Reaction, you can use your Reaction to make one melee attack just before it leaves. Teleportation does not provoke one.'],
+  ['Magic','Some spells, features and magic items can be activated as a Reaction when their rules specify a trigger.']
+ ]},
+ {title:'Conditions',items:[
+  ['Blinded','You cannot see and automatically fail checks that require sight. Attack rolls against you have Advantage; your attack rolls have Disadvantage.'],
+  ['Charmed','You cannot attack or harm the charmer with damaging effects. The charmer has Advantage on social ability checks to interact with you.'],
+  ['Deafened','You cannot hear and automatically fail checks that require hearing.'],
+  ['Exhaustion','Exhaustion levels accumulate. Each level reduces D20 Test rolls by 2 and Speed by 5 feet. At level 6, you die. A Long Rest removes one level.'],
+  ['Frightened','You have Disadvantage on ability checks and attack rolls while the source of fear is in line of sight, and cannot willingly move closer to it.'],
+  ['Grappled','Your Speed is 0. You have Disadvantage on attacks against targets other than the grappler. The grappler may drag you, with extra movement cost in most cases.'],
+  ['Incapacitated','You cannot take actions, Bonus Actions or Reactions; your Concentration ends and you cannot speak.'],
+  ['Invisible','You are hidden from sight. Attacks against you have Disadvantage and your attacks have Advantage, unless the attacker can see you.'],
+  ['Paralyzed','You are Incapacitated, have Speed 0, automatically fail Strength and Dexterity saves, and attacks against you have Advantage. Hits from within 5 feet are Critical Hits.'],
+  ['Petrified','You are transformed into an inanimate substance, Incapacitated and unable to move. You have Resistance to all damage and immunity to the Poisoned condition.'],
+  ['Poisoned','You have Disadvantage on attack rolls and ability checks.'],
+  ['Prone','Your movement options are crawling or spending half your Speed to stand. Your attacks have Disadvantage; attacks from within 5 feet have Advantage against you, while more distant attacks have Disadvantage.'],
+  ['Restrained','Your Speed is 0. Attacks against you have Advantage, your attacks have Disadvantage, and you have Disadvantage on Dexterity saves.'],
+  ['Stunned','You are Incapacitated, automatically fail Strength and Dexterity saves, and attacks against you have Advantage.'],
+  ['Unconscious','You are Incapacitated and Prone, drop what you are holding, have Speed 0 and are unaware. Attacks against you have Advantage; hits from within 5 feet are Critical Hits.']
+ ]},
+ {title:'Hazards',items:[
+  ['Burning','A burning creature or object takes 1d4 Fire damage at the start of each of its turns. You can use an action to extinguish flames on yourself by dropping Prone and rolling.'],
+  ['Dehydration','A creature needs water each day according to its size. Drinking less than half the required amount causes one Exhaustion level at day’s end.'],
+  ['Falling','A fall deals 1d6 Bludgeoning damage per 10 feet fallen, up to 20d6. You land Prone unless you avoid all damage.'],
+  ['Malnutrition','A creature needs food each day according to its size. Eating less than half the required amount calls for a Constitution save or one Exhaustion level; going without food for five days causes Exhaustion automatically.'],
+  ['Suffocation','A creature can hold its breath for 1 + its Constitution modifier minutes (minimum 30 seconds). Once it runs out of breath or is choking, it gains one Exhaustion level at the end of each turn until it can breathe again.']
+ ]}
+];
+function renderQuickReference(){
+ const query=document.getElementById('quickRefSearch').value.trim().toLowerCase();
+ let count=0;
+ const html=quickReferenceData.map(group=>{
+  const items=group.items.filter(([title,description])=>!query||(group.title+' '+title+' '+description).toLowerCase().includes(query));
+  if(!items.length)return '';
+  count+=items.length;
+  return '<section class="quickref-group"><h3>'+esc(group.title)+'</h3>'+items.map(([title,description])=>'<details class="quickref-entry"><summary>'+esc(title)+'</summary><p>'+esc(description)+'</p></details>').join('')+'</section>';
+ }).join('');
+ document.getElementById('quickRefGroups').innerHTML=html||'<div class="quickref-empty">No quick-reference entries match that search.</div>';
+ document.getElementById('quickRefCount').textContent=count+' '+(count===1?'entry':'entries');
+}
+function openQuickReference(){document.getElementById('quickRefSearch').value='';renderQuickReference();showAppScreen('quickReferenceScreen');}
+document.getElementById('quickRefSearch').addEventListener('input',renderQuickReference);
+
 /* NPC creator and persistent campaign library */
 const npcStoreKey='dm-companion-npc-library-v1';
 let npcState={mode:'random',current:null,saved:[]};
@@ -810,10 +914,11 @@ document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListen
  else if(screen==='shops'){openShopScreen();}
  else if(screen==='npcs'){openNpcScreen();}
  else if(screen==='loot'){openLootScreen();}
+ else if(screen==='quickref'){openQuickReference();}
  else{document.getElementById('placeholderTitle').textContent=button.querySelector('strong').textContent;showAppScreen('placeholderScreen');}
 }));
 document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));
-function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
+function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function showHome(){showAppScreen('homeScreen');}
 document.getElementById('tabsPrev').addEventListener('click',()=>{
  const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>0)activateTab(tabs[index-1].id);

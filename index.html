@@ -17,7 +17,7 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .workspace-bar{max-width:1180px;margin:0 auto;padding:12px 22px 8px;display:flex;align-items:flex-start;gap:10px;position:sticky;top:0;z-index:20;background:rgba(16,19,24,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #344152;box-shadow:0 5px 16px #0006}
 .menu-toggle{width:44px;min-width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px;flex:none}
 .menu-toggle span{display:block;width:21px;height:2px;background:var(--text);border-radius:2px}
-.monster-tabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px;overflow:visible}
+.monster-tabs{flex:1 1 auto;min-width:0;max-height:144px;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#68788c transparent}\n.monster-tabs.has-overflow{mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)}\n.monster-tabs::-webkit-scrollbar{width:5px}\n.monster-tabs::-webkit-scrollbar-thumb{background:#68788c;border-radius:8px}
 .monster-tab{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:220px;background:#2b2025;border:1px solid #68404a;border-radius:9px;overflow:hidden}
 .monster-tab:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--tab-hp-percent,0%);background:linear-gradient(90deg,rgba(153,42,52,.72),rgba(190,65,72,.4));transition:width .22s ease}
 .monster-tab.active{border:2px solid var(--gold);box-shadow:0 0 0 1px #d6ad6270,0 0 12px #d6ad6245;background-color:#3b3020}.monster-tab.active .tab-select{font-weight:800;color:#ffe6a8}
@@ -232,6 +232,7 @@ function renderTabs(){
      <button class="tab-close" type="button" data-close-id="${tab.id}" aria-label="Remove ${esc(label)} tab" title="Remove monster">×</button>
    </div>`;
  }).join('')+`<button class="add-tab" type="button" id="addMonsterTab" aria-label="Add monster tab" title="Add another monster">＋</button>`;
+ requestAnimationFrame(()=>nav.classList.toggle('has-overflow',nav.scrollHeight>nav.clientHeight+2));
 }
 function setSelectionVisible(visible){
  const panel=document.getElementById('selectionPanel'),toggle=document.getElementById('menuToggle');

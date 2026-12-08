@@ -620,7 +620,7 @@ function renderMagicItems(){
  document.getElementById('itemList').innerHTML=list.map(item=>{
   const fav=itemState.favourites.includes(item.name),expanded=itemState.expanded===item.name;
   const rarityClass='rarity-'+item.rarity.toLowerCase().replace(/\s+/g,'-');
-  return '<details class="magic-item" '+(expanded?'open':'')+'><summary class="magic-item-main"><span class="magic-item-name">'+esc(item.name)+'</span><span class="magic-item-meta"><span class="magic-item-tag '+rarityClass+'">'+esc(item.rarity)+'</span><span class="magic-item-tag">'+esc(item.type)+'</span><span class="magic-item-tag">'+(item.attunement?'Requires attunement':'No attunement')+'</span></span></summary><button type="button" class="magic-item-favourite '+(fav?'active':'')+'" data-item-favourite="'+esc(item.name)+'" aria-label="'+(fav?'Remove from':'Add to')+' favourites" aria-pressed="'+fav+'">'+(fav?'★':'☆')+'</button><div class="magic-item-description"><p>'+esc(item.description||'No description is available for this item.')+'</p></div></details>';
+  return '<details class="magic-item" data-item-name="'+esc(item.name)+'" '+(expanded?'open':'')+'><summary class="magic-item-main"><span class="magic-item-name">'+esc(item.name)+'</span><span class="magic-item-meta"><span class="magic-item-tag '+rarityClass+'">'+esc(item.rarity)+'</span><span class="magic-item-tag">'+esc(item.type)+'</span><span class="magic-item-tag">'+(item.attunement?'Requires attunement':'No attunement')+'</span></span></summary><button type="button" class="magic-item-favourite '+(fav?'active':'')+'" data-item-favourite="'+esc(item.name)+'" aria-label="'+(fav?'Remove from':'Add to')+' favourites" aria-pressed="'+fav+'">'+(fav?'★':'☆')+'</button><div class="magic-item-description"><p>'+esc(item.description||'No description is available for this item.')+'</p></div></details>';
  }).join('');
 }
 document.getElementById('itemSearch').addEventListener('input',renderMagicItems);
@@ -645,7 +645,7 @@ document.getElementById('randomMagicItem').addEventListener('click',()=>{
  let roll=Math.random()*weights.reduce((a,b)=>a+b,0),chosen=pool[0];for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0){chosen=pool[i];break;}}
  itemState.collection='all';itemState.expanded=chosen.name;
  document.getElementById('itemSearch').value='';document.getElementById('itemRarityFilter').value='';document.getElementById('itemTypeFilter').value='';document.getElementById('itemAttunementFilter').value='';
- renderMagicItems();const card=[...document.querySelectorAll('.magic-item')].find(el=>el.querySelector('[data-item-expand]')?.dataset.itemExpand===chosen.name);card?.scrollIntoView({behavior:'smooth',block:'center'});
+ renderMagicItems();const card=document.querySelector('.magic-item[data-item-name="'+CSS.escape(chosen.name)+'"]');if(card){requestAnimationFrame(()=>card.scrollIntoView({behavior:'smooth',block:'center'}));}
 });
 document.getElementById('itemList').addEventListener('click',event=>{
  const fav=event.target.closest('[data-item-favourite]');

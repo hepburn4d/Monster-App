@@ -1,2 +1,2 @@
-# Monster-App
-Monster manual in an app
+# Monster App
+Simple monster

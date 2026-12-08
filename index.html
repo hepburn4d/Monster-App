@@ -306,6 +306,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .campaign-card{--card-accent:#9a9a9a;--card-glow:rgba(154,154,154,.14)}
 .campaign-screen{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
 .campaign-heading{display:flex;align-items:center;gap:14px;margin:0 0 14px}.campaign-heading h2{margin:2px 0 0;color:#f1d9a8;font:700 27px Georgia,serif}
+.campaign-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 9px;margin:10px 0 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.campaign-tab,.campaign-tab-add{width:auto;min-width:max-content;min-height:39px;padding:7px 13px;font-size:12px;border-radius:9px;background:#202b38;border-color:#46566b;color:#cbd5e1}.campaign-tab.active{background:#3b3020;border:2px solid var(--gold);color:#ffe6a8;font-weight:800}.campaign-tab-add{border-style:dashed;color:#f1d9a8}.campaign-delete-current{border-color:#78434b;background:#392329;color:#ffc1c1}.campaign-delete-current:disabled{opacity:.35;cursor:not-allowed}
 .campaign-overview,.campaign-session,.campaign-composer{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}
 .campaign-overview>label,.campaign-field label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
 .campaign-overview input,.campaign-field input,.campaign-field select,.campaign-field textarea{width:100%;min-width:0;background:#0f141b;color:var(--text);border:1px solid #46566b;border-radius:8px;padding:10px;font:inherit;min-height:42px}
@@ -372,10 +373,11 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 
 <section id="campaignScreen" class="campaign-screen" hidden>
  <div class="campaign-heading"><button class="back-home" type="button" data-back-home>← Menu</button></div>
+ <div id="campaignTabs" class="campaign-tabs" aria-label="Your campaigns"></div>
  <div class="campaign-overview">
   <label for="campaignName">Campaign name</label><input id="campaignName" type="text" maxlength="80" placeholder="Name your campaign">
   <div class="campaign-calendar-picker"><div class="campaign-field"><label for="campaignYear">Year (DR)</label><input id="campaignYear" type="number" min="1" max="9999" value="1492"></div><div class="campaign-field"><label for="campaignMonth">Month / festival</label><select id="campaignMonth"><option value="">Choose a month</option><option>Hammer</option><option>Midwinter</option><option>Alturiak</option><option>Ches</option><option>Tarsakh</option><option>Greengrass</option><option>Mirtul</option><option>Kythorn</option><option>Flamerule</option><option>Midsummer</option><option>Shieldmeet</option><option>Eleasis</option><option>Eleint</option><option>Highharvestide</option><option>Marpenoth</option><option>Uktar</option><option>Feast of the Moon</option><option>Nightal</option></select></div><div class="campaign-field"><label for="campaignDay">Day</label><select id="campaignDay"><option value="">Choose a day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></div></div><div class="campaign-clock"><span>Current campaign time</span><strong id="campaignClock">1 Hammer, 1492 DR · 08:00</strong></div>
-  <div class="campaign-top-actions"><button type="button" class="campaign-primary" id="newCampaignSession">＋ New session</button><button type="button" id="campaignAdvanceTime">＋ Time passed</button><button type="button" class="campaign-rest" id="campaignLongRest">☾ Long rest · +1 day</button></div>
+  <div class="campaign-top-actions"><button type="button" class="campaign-primary" id="newCampaignSession">＋ New session</button><button type="button" id="campaignAdvanceTime">＋ Time passed</button><button type="button" class="campaign-rest" id="campaignLongRest">☾ Long rest · +1 day</button><button type="button" class="campaign-delete-current" id="deleteCampaign">Delete campaign</button></div>
  </div>
  <div id="campaignComposer" class="campaign-composer" hidden></div>
  <div class="campaign-sessions-heading"><h3>Sessions</h3><span id="campaignSessionCount">0 sessions</span></div>
@@ -1381,9 +1383,18 @@ document.getElementById('itemList').addEventListener('click',event=>{
 
 /* Campaign journal: sessions, linked references and a persistent in-world clock */
 const campaignStoreKey='dm-companion-campaign-journal-v1';
-let campaignState={name:'My Campaign',clockMinute:480,calendarStart:{year:1492,month:null,day:null},sessions:[]};
-try{const saved=JSON.parse(localStorage.getItem(campaignStoreKey)||'null');if(saved&&typeof saved==='object'){campaignState={...campaignState,...saved};if(!Array.isArray(campaignState.sessions))campaignState.sessions=[];if(!Number.isFinite(campaignState.clockMinute))campaignState.clockMinute=480;if(!campaignState.calendarStart)campaignState.calendarStart={year:1492,month:null,day:null};}}catch{}
-function saveCampaign(){try{localStorage.setItem(campaignStoreKey,JSON.stringify(campaignState));}catch{alert('Unable to save the campaign journal. Check available browser storage.');}}
+function makeCampaign(name='My Campaign'){return {id:campaignId(),name,clockMinute:480,calendarStart:{year:1492,month:null,day:null},sessions:[]};}
+function normalizeCampaign(c){return {...c,id:c.id||campaignId(),name:c.name||'Untitled Campaign',clockMinute:Number.isFinite(c.clockMinute)?c.clockMinute:480,calendarStart:c.calendarStart||{year:1492,month:null,day:null},sessions:Array.isArray(c.sessions)?c.sessions:[]};}
+let campaignLibrary={campaigns:[],activeCampaignId:null},campaignState;
+try{const saved=JSON.parse(localStorage.getItem(campaignStoreKey)||'null');if(saved&&Array.isArray(saved.campaigns)){campaignLibrary={campaigns:saved.campaigns.map(normalizeCampaign),activeCampaignId:saved.activeCampaignId||null};}else if(saved&&typeof saved==='object'){const legacy=normalizeCampaign(saved);campaignLibrary={campaigns:[legacy],activeCampaignId:legacy.id};}}catch{}
+if(!campaignLibrary.campaigns.length){const initial=makeCampaign();campaignLibrary={campaigns:[initial],activeCampaignId:initial.id};}
+if(!campaignLibrary.campaigns.some(c=>c.id===campaignLibrary.activeCampaignId))campaignLibrary.activeCampaignId=campaignLibrary.campaigns[0].id;
+campaignState=campaignLibrary.campaigns.find(c=>c.id===campaignLibrary.activeCampaignId)||campaignLibrary.campaigns[0];
+function saveCampaign(){try{const index=campaignLibrary.campaigns.findIndex(c=>c.id===campaignState.id);if(index>=0)campaignLibrary.campaigns[index]=campaignState;campaignLibrary.activeCampaignId=campaignState.id;localStorage.setItem(campaignStoreKey,JSON.stringify(campaignLibrary));}catch{alert('Unable to save the campaign journal. Check available browser storage.');}}
+function renderCampaignTabs(){const host=document.getElementById('campaignTabs');if(!host)return;host.innerHTML=campaignLibrary.campaigns.map(c=>'<button type="button" class="campaign-tab '+(c.id===campaignState.id?'active':'')+'" data-campaign-switch="'+esc(c.id)+'" aria-pressed="'+(c.id===campaignState.id?'true':'false')+'">'+esc(c.name||'Untitled Campaign')+'</button>').join('')+'<button type="button" class="campaign-tab-add" id="createCampaign">＋ New campaign</button>';}
+function switchCampaign(id){const next=campaignLibrary.campaigns.find(c=>c.id===id);if(!next)return;saveCampaign();campaignState=next;document.getElementById('campaignComposer').hidden=true;document.getElementById('campaignComposer').innerHTML='';renderCampaign();}
+function createCampaign(){const name=prompt('What would you like to call this campaign?','New Campaign');if(name===null)return;const clean=name.trim().slice(0,80);if(!clean){alert('Please enter a campaign name.');return;}saveCampaign();const next=makeCampaign(clean);campaignLibrary.campaigns.push(next);campaignState=next;renderCampaign();document.getElementById('campaignName').focus();}
+function deleteCampaign(){if(campaignLibrary.campaigns.length===1){alert('You need to keep at least one campaign. You can rename it or create another campaign first.');return;}if(!confirm('Delete “'+(campaignState.name||'Untitled Campaign')+'” and all of its sessions, quests, notes and entries? This cannot be undone.'))return;campaignLibrary.campaigns=campaignLibrary.campaigns.filter(c=>c.id!==campaignState.id);campaignState=campaignLibrary.campaigns[0];campaignLibrary.activeCampaignId=campaignState.id;saveCampaign();renderCampaign();}
 function campaignTime(minute){const total=Math.max(0,Math.floor(Number(minute)||0)),offset=Math.floor(total/1440),within=total%1440,hour=Math.floor(within/60),mins=within%60;return {day:offset+1,hour,minute:mins,label:campaignCalendarLabel(offset)+' · '+String(hour).padStart(2,'0')+':'+String(mins).padStart(2,'0')};}
 function campaignCalendarOrdinal(c){const starts=[0,30,31,61,91,121,122,152,182,212,213,214,244,274,275,305,335,336];return starts[Math.max(0,Math.min(17,Number(c.month)||0))]+Math.max(0,(Number(c.day)||1)-1);}
 function campaignCalendarLabel(offset){const c=campaignState.calendarStart||{year:1492,month:null,day:null};if(!Number.isInteger(Number(c.month))||!Number.isInteger(Number(c.day))||Number(c.day)<1)return 'Choose a start date';const names=['Hammer','Midwinter','Alturiak','Ches','Tarsakh','Greengrass','Mirtul','Kythorn','Flamerule','Midsummer','Shieldmeet','Eleasis','Eleint','Highharvestide','Marpenoth','Uktar','Feast of the Moon','Nightal'],starts=[0,30,31,61,91,121,122,152,182,212,213,214,244,274,275,305,335,336],lengths=[30,1,30,30,30,1,30,30,30,1,1,30,30,1,30,30,1,30];let n=campaignCalendarOrdinal(c)+Math.max(0,offset),year=Number(c.year)||1492;while(n>=365){n-=365;year++;}let i=starts.length-1;while(i>0&&n<starts[i])i--;return (lengths[i]===1?names[i]:(n-starts[i]+1)+' '+names[i])+', '+year+' DR';}
@@ -1397,6 +1408,8 @@ function campaignMonsterSnapshot(){
 }
 function openCampaignScreen(){renderCampaign();showAppScreen('campaignScreen');}
 function renderCampaign(){
+ renderCampaignTabs();
+ const deleteButton=document.getElementById('deleteCampaign');if(deleteButton)deleteButton.disabled=campaignLibrary.campaigns.length===1;
  const nameInput=document.getElementById('campaignName');if(document.activeElement!==nameInput)nameInput.value=campaignState.name||'My Campaign';
  document.getElementById('campaignClock').textContent=campaignTime(campaignState.clockMinute).label;
  const cal=campaignState.calendarStart||{year:1492,month:0,day:1},monthNames=['Hammer','Midwinter','Alturiak','Ches','Tarsakh','Greengrass','Mirtul','Kythorn','Flamerule','Midsummer','Shieldmeet','Eleasis','Eleint','Highharvestide','Marpenoth','Uktar','Feast of the Moon','Nightal'];document.getElementById('campaignYear').value=cal.year||1492;document.getElementById('campaignMonth').value=Number.isInteger(Number(cal.month))?monthNames[cal.month]:'';document.getElementById('campaignDay').value=Number(cal.day)>=1?cal.day:'';
@@ -1448,7 +1461,9 @@ function campaignAdvanceTime(hours,note,kind='time'){
  const session=campaignCurrentSession();if(!session){alert('Create a session before advancing campaign time.');return;}
  addCampaignEvent(kind,session.id,{title:kind==='rest'?'Long rest':'Time passes',summary:note||((minutes/60)+' hours pass'),details:note||'',hours:minutes/60});
 }
-document.getElementById('campaignName').addEventListener('input',event=>{campaignState.name=event.target.value;saveCampaign();});
+document.getElementById('campaignName').addEventListener('input',event=>{campaignState.name=event.target.value;saveCampaign();renderCampaignTabs();});
+document.getElementById('campaignTabs').addEventListener('click',event=>{const tab=event.target.closest('[data-campaign-switch]');if(tab)switchCampaign(tab.dataset.campaignSwitch);if(event.target.closest('#createCampaign'))createCampaign();});
+document.getElementById('deleteCampaign').addEventListener('click',deleteCampaign);
 const campaignMonthNames=['Hammer','Midwinter','Alturiak','Ches','Tarsakh','Greengrass','Mirtul','Kythorn','Flamerule','Midsummer','Shieldmeet','Eleasis','Eleint','Highharvestide','Marpenoth','Uktar','Feast of the Moon','Nightal'];
 document.getElementById('campaignYear').addEventListener('change',()=>{campaignState.calendarStart.year=Math.max(1,Number(document.getElementById('campaignYear').value)||1492);saveCampaign();renderCampaign();});
 document.getElementById('campaignMonth').addEventListener('change',e=>{campaignState.calendarStart.month=campaignMonthNames.indexOf(e.target.value);campaignState.calendarStart.day=null;saveCampaign();renderCampaign();});
@@ -1503,7 +1518,7 @@ const APP_STORAGE_KEYS={
 function readBackupData(){
  const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}};
  return {
-  campaign:read(APP_STORAGE_KEYS.campaign,{name:'My Campaign',clockMinute:480,sessions:[]}),
+  campaign:read(APP_STORAGE_KEYS.campaign,{campaigns:[],activeCampaignId:null}),
   shops:read(APP_STORAGE_KEYS.shops,[]),
   npcs:read(APP_STORAGE_KEYS.npcs,{saved:[]}),
   spells:read(APP_STORAGE_KEYS.spells,{favourites:[],groups:[]}),
@@ -1523,7 +1538,7 @@ function validateAppBackup(backup){
  if(!backup||backup.app!==APP_BACKUP_NAME||backup.version!==APP_BACKUP_VERSION||!backup.data||typeof backup.data!=='object')throw new Error('This file is not a recognised Dungeon Master’s Toolkit backup, or its version is not supported.');
  const d=backup.data;
  if(!Array.isArray(d.shops)||!d.npcs||!Array.isArray(d.npcs.saved)||!d.spells||!Array.isArray(d.spells.favourites)||!Array.isArray(d.spells.groups)||!d.items||!Array.isArray(d.items.favourites)||!Array.isArray(d.recent))throw new Error('The backup is missing required data or contains an invalid structure.');
- if(d.campaign!==undefined&&(!d.campaign||typeof d.campaign!=='object'||!Array.isArray(d.campaign.sessions)||!Number.isFinite(d.campaign.clockMinute)||d.campaign.sessions.length>2000))throw new Error('The campaign journal in this backup is invalid.');
+ if(d.campaign!==undefined&&(!d.campaign||typeof d.campaign!=='object'||(Array.isArray(d.campaign.campaigns)?(!d.campaign.campaigns.every(c=>c&&typeof c==='object'&&Array.isArray(c.sessions)&&Number.isFinite(c.clockMinute))||d.campaign.campaigns.length>200):(!Array.isArray(d.campaign.sessions)||!Number.isFinite(d.campaign.clockMinute)||d.campaign.sessions.length>2000))))throw new Error('The campaign journal in this backup is invalid.');
  if(d.shops.length>5000||d.npcs.saved.length>5000||d.spells.favourites.length>5000||d.spells.groups.length>5000||d.items.favourites.length>5000||d.recent.length>100)throw new Error('The backup contains an unexpectedly large amount of data.');
  if(!d.shops.every(x=>x&&typeof x==='object')||!d.npcs.saved.every(x=>x&&typeof x==='object'&&typeof x.id==='string')||!d.spells.groups.every(x=>x&&typeof x==='object'))throw new Error('Some saved records in this backup are invalid.');
  if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
@@ -1538,7 +1553,7 @@ function restoreAppData(file){
    const backup=JSON.parse(String(reader.result)),data=validateAppBackup(backup);
    if(!confirm('Import this backup and replace the saved NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
    const values={
-    [APP_STORAGE_KEYS.campaign]:JSON.stringify(data.campaign||{name:'My Campaign',clockMinute:480,sessions:[]}),
+    [APP_STORAGE_KEYS.campaign]:JSON.stringify(data.campaign||{campaigns:[],activeCampaignId:null}),
     [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),
     [APP_STORAGE_KEYS.npcs]:JSON.stringify({saved:data.npcs.saved}),
     [APP_STORAGE_KEYS.spells]:JSON.stringify({favourites:data.spells.favourites,groups:data.spells.groups}),

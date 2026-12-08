@@ -350,7 +350,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
   <h3>Loot from your monsters</h3>
   <p class="loot-muted">Uses the monsters currently open in the Monsters section, including repeated tabs. Creature treasure categories are used as guidance; the individual finds are generated to fit the creature and its challenge rating.</p>
   <div id="lootEncounterSummary" class="loot-muted">No monsters have been added yet.</div>
-  <div class="loot-actions"><button type="button" class="loot-primary" id="generateMonsterLoot">Generate encounter loot</button></div>
+  <div class="loot-actions"><button type="button" class="loot-primary" id="generateMonsterLoot">Generate encounter loot</button><button type="button" id="clearMonsterLoot">Clear treasure</button></div>
   <div id="monsterLootResults" class="loot-results" aria-live="polite"></div>
  </div>
  <div class="loot-panel">
@@ -361,7 +361,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
    <div><label for="lootAmount">Treasure amount</label><select id="lootAmount"><option value="low">Modest</option><option value="standard" selected>Standard</option><option value="generous">Generous</option></select></div>
    <div><label for="lootStyle">Treasure focus</label><select id="lootStyle"><option value="mixed">Mixed treasure</option><option value="coins">Mostly coins</option><option value="gems">Gems and valuables</option><option value="magic">Magical discovery</option></select></div>
   </div>
-  <div class="loot-actions"><button type="button" class="loot-primary" id="generateCrLoot">🎲 Generate treasure</button></div>
+  <div class="loot-actions"><button type="button" class="loot-primary" id="generateCrLoot">🎲 Generate treasure</button><button type="button" id="clearCrLoot">Clear treasure</button></div>
   <div id="crLootResults" class="loot-results" aria-live="polite"></div>
  </div>
 </section>
@@ -842,8 +842,13 @@ function lootMagicItem(cr){
  const choices=items.filter(x=>allowed.includes(x.rarity));return choices.length?lootPick(choices):null;
 }
 function lootMagicChance(cr,style){const base=[.015,.06,.16,.28,.42][lootTier(cr)];return Math.min(.85,base+(style==='magic'?.35:0));}
-function renderLootCard(title,subtitle,coins,finds,magic){
- return '<div class="loot-result-card"><h4>'+esc(title)+'</h4>'+(subtitle?'<p class="loot-muted">'+esc(subtitle)+'</p>':'')+'<div class="loot-total">'+lootCoinHtml(coins)+'</div><ul>'+finds.map(x=>'<li>'+esc(x)+'</li>').join('')+(magic?'<li><strong>Magic item:</strong> '+esc(magic.name)+' ('+esc(magic.rarity)+') — '+esc(magic.description)+'</li>':'')+'</ul></div>';
+const lootGenerated={monster:[],cr:[]};
+function lootDetailsText(coins,finds,magic){
+ const coinText=Object.entries(coins||{}).map(([unit,value])=>value+' '+unit).join(', ')||'No loose coins';
+ return ['Coins: '+coinText,...(finds||[]).map(x=>'• '+x),...(magic?['Magical item: '+magic.name+' ('+magic.rarity+') — '+magic.description]:[])].join('\\n');
+}
+function renderLootCard(title,subtitle,coins,finds,magic,addType=null,addIndex=null){
+ return '<div class="loot-result-card"><h4>'+esc(title)+'</h4>'+(subtitle?'<p class="loot-muted">'+esc(subtitle)+'</p>':'')+'<div class="loot-total">'+lootCoinHtml(coins)+'</div><ul>'+finds.map(x=>'<li>'+esc(x)+'</li>').join('')+(magic?'<li><strong>Magic item:</strong> '+esc(magic.name)+' ('+esc(magic.rarity)+') — '+esc(magic.description)+'</li>':'')+'</ul>'+(addType?'<div class="loot-card-actions"><button type="button" class="loot-add-campaign" data-loot-add="'+addType+'" data-loot-index="'+addIndex+'">＋ Add to campaign</button></div>':'')+'</div>';
 }
 function openLootScreen(){refreshLootSummary();showAppScreen('lootScreen');}
 function refreshLootSummary(){
@@ -862,13 +867,17 @@ document.getElementById('generateMonsterLoot').addEventListener('click',()=>{
   // treasure entry, ordinary Beasts are treated as natural creatures, not loot carriers.
   const category=declaredTreasure?declaredTreasure.split(',').map(x=>x.trim()).filter(Boolean)[0]:(creatureType(m)==='Beast'?'None':'Any');
   if(category.toLowerCase()==='none'){
-   return renderLootCard(name+(count>1?' ×'+count:''),'CR '+crValue(m)+' · No carried treasure',{},['This creature carries no coins, valuables or magical items.'],null);
+   const title=name+(count>1?' ×'+count:'')+' — no carried treasure',finds=['This creature carries no coins, valuables or magical items.'];
+   const index=lootGenerated.monster.push({title,details:lootDetailsText({},finds,null)})-1;
+   return renderLootCard(title,'CR '+crValue(m)+' · No carried treasure',{},finds,null,'monster',index);
   }
   const coins=lootCoinPurse(cr,'standard','mixed'),finds=[],pool=lootMonsterFinds[category]||lootMonsterFinds.Any;
   finds.push(...Array.from({length:Math.max(1,Math.min(3,1+Math.floor(cr/7)))},()=>lootPick(pool)));
   if(Math.random()<.45)finds.push(lootPick(lootMundane));
   const magic=Math.random()<lootMagicChance(cr,'mixed')?lootMagicItem(cr):null;
-  return renderLootCard(name+(count>1?' ×'+count:''),'CR '+crValue(m)+' · Treasure category: '+category+' · Generated per creature',Object.fromEntries(Object.entries(coins).map(([k,v])=>[k,v*count])),finds.concat(count>1?['Loot represents '+count+' creatures of this type.']:[]),magic);
+  const scaledCoins=Object.fromEntries(Object.entries(coins).map(([k,v])=>[k,v*count])),title=name+(count>1?' ×'+count:'');
+  const index=lootGenerated.monster.push({title,details:lootDetailsText(scaledCoins,finds.concat(count>1?['Loot represents '+count+' creatures of this type.']:[]),magic)})-1;
+  return renderLootCard(title,'CR '+crValue(m)+' · Treasure category: '+category+' · Generated per creature',scaledCoins,finds.concat(count>1?['Loot represents '+count+' creatures of this type.']:[]),magic,'monster',index);
  }).join('');
 });
 document.getElementById('generateCrLoot').addEventListener('click',()=>{
@@ -878,8 +887,19 @@ document.getElementById('generateCrLoot').addEventListener('click',()=>{
  if(style!=='coins'&&Math.random()<(amount==='generous'?.85:.55))finds.push(lootPick(lootMundane));
  const magic=style==='magic'||Math.random()<lootMagicChance(cr,style)?lootMagicItem(cr):null;
  if(style==='magic'&&!magic)finds.push('A strange magical residue or unidentified arcane trinket');
- document.getElementById('crLootResults').innerHTML=renderLootCard('CR '+lootCrSelect.value+' treasure',amount.charAt(0).toUpperCase()+amount.slice(1)+' · '+style+' focus',coins,finds,magic);
+ const title='CR '+lootCrSelect.value+' treasure',index=lootGenerated.cr.push({title,details:lootDetailsText(coins,finds,magic)})-1;
+ document.getElementById('crLootResults').innerHTML=renderLootCard(title,amount.charAt(0).toUpperCase()+amount.slice(1)+' · '+style+' focus',coins,finds,magic,'cr',index);
 });
+
+document.getElementById('clearMonsterLoot').addEventListener('click',()=>{lootGenerated.monster=[];document.getElementById('monsterLootResults').innerHTML='';});
+document.getElementById('clearCrLoot').addEventListener('click',()=>{lootGenerated.cr=[];document.getElementById('crLootResults').innerHTML='';});
+document.getElementById('lootScreen').addEventListener('click',event=>{
+ const add=event.target.closest('[data-loot-add]');if(!add)return;
+ const entry=lootGenerated[add.dataset.lootAdd]?.[Number(add.dataset.lootIndex)];if(!entry)return;
+ const session=campaignCurrentSession();if(!session){alert('Create a campaign session first, then you can add treasure to it.');return;}
+ openCampaignComposer('loot',session.id,entry);
+});
+
 
 
 // Quick Reference: concise rule summaries grouped for fast table lookup.
@@ -1241,8 +1261,8 @@ function campaignCalendarOrdinal(c){const starts=[0,30,31,61,91,121,122,152,182,
 function campaignCalendarLabel(offset){const c=campaignState.calendarStart||{year:1492,month:null,day:null};if(!Number.isInteger(Number(c.month))||!Number.isInteger(Number(c.day))||Number(c.day)<1)return 'Choose a start date';const names=['Hammer','Midwinter','Alturiak','Ches','Tarsakh','Greengrass','Mirtul','Kythorn','Flamerule','Midsummer','Shieldmeet','Eleasis','Eleint','Highharvestide','Marpenoth','Uktar','Feast of the Moon','Nightal'],starts=[0,30,31,61,91,121,122,152,182,212,213,214,244,274,275,305,335,336],lengths=[30,1,30,30,30,1,30,30,30,1,1,30,30,1,30,30,1,30];let n=campaignCalendarOrdinal(c)+Math.max(0,offset),year=Number(c.year)||1492;while(n>=365){n-=365;year++;}let i=starts.length-1;while(i>0&&n<starts[i])i--;return (lengths[i]===1?names[i]:(n-starts[i]+1)+' '+names[i])+', '+year+' DR';}
 function campaignId(){return 'camp-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function campaignCurrentSession(){return campaignState.sessions[0]||null;}
-function campaignEventIcon(kind){return {encounter:'⚔',shop:'⌂',npc:'♙',note:'✎',time:'◷',rest:'☾'}[kind]||'•';}
-function campaignKindLabel(kind){return {encounter:'Monster encounter',shop:'Shop visited',npc:'NPC interaction',note:'Campaign note',time:'Time passed',rest:'Long rest'}[kind]||'Campaign event';}
+function campaignEventIcon(kind){return {encounter:'⚔',shop:'⌂',npc:'♙',note:'✎',time:'◷',rest:'☾',magicItem:'✧',loot:'◈'}[kind]||'•';}
+function campaignKindLabel(kind){return {encounter:'Monster encounter',shop:'Shop visited',npc:'NPC interaction',note:'Campaign note',time:'Time passed',rest:'Long rest',magicItem:'Magical item found',loot:'Treasure recovered'}[kind]||'Campaign event';}
 function campaignMonsterSnapshot(){
  const counts={};tabs.forEach(tab=>{if(tab.monsterIndex!=null){const monster=monsters[Number(tab.monsterIndex)];if(monster){const key=monster.name+'|'+(monster.stats.Challenge||'—');counts[key]=(counts[key]||0)+1;}}});
  return Object.entries(counts).map(([key,count])=>{const [name,cr]=key.split('|');return count+' × '+name+' (CR '+cr+')';});
@@ -1261,10 +1281,10 @@ function renderCampaign(){
    const at=campaignTime(event.atMinute||0),preview=(event.summary||'').trim()||((event.details||'').trim())||campaignKindLabel(event.kind);
    return '<details class="campaign-event" data-kind="'+esc(event.kind)+'"><summary><span class="campaign-event-icon">'+campaignEventIcon(event.kind)+'</span><span class="campaign-event-summary"><strong>'+esc(event.title||campaignKindLabel(event.kind))+'</strong><small>'+esc(preview)+'</small></span><span class="campaign-event-time">'+esc(at.label)+'</span></summary><div class="campaign-event-edit"><label>Title<input type="text" data-campaign-event-field="title" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'" value="'+esc(event.title||'')+'"></label><label>Summary<textarea data-campaign-event-field="summary" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'">'+esc(event.summary||'')+'</textarea></label><label>More details<textarea data-campaign-event-field="details" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'">'+esc(event.details||'')+'</textarea></label><button type="button" class="campaign-event-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(session.id)+'">Delete entry</button></div></details>';
   }).join('');
-  return '<article class="campaign-session" data-campaign-session="'+esc(session.id)+'"><div class="campaign-session-head"><div><h3>'+esc(session.title||'Session')+'</h3><div class="campaign-session-meta">In-game date '+esc(start.label)+' · Added '+esc(session.createdLabel||new Date(session.createdAt||Date.now()).toLocaleDateString())+'</div></div><button type="button" class="campaign-session-delete" data-campaign-delete-session="'+esc(session.id)+'">Delete session</button></div><div class="campaign-optional-notes">'+(session.weather?'<span class="campaign-optional-toggle campaign-optional-saved">Weather and atmosphere added</span>':'<button type="button" class="campaign-optional-toggle" data-campaign-note-toggle="weather" data-session-id="'+esc(session.id)+'">＋ Weather and atmosphere</button>')+(session.dreams?'<span class="campaign-optional-toggle campaign-optional-saved">Dreams, omens and rumours added</span>':'<button type="button" class="campaign-optional-toggle" data-campaign-note-toggle="dreams" data-session-id="'+esc(session.id)+'">＋ Dreams, omens and rumours</button>')+(session.nextTime?'<span class="campaign-optional-toggle campaign-optional-saved">Next time added</span>':'<button type="button" class="campaign-optional-toggle" data-campaign-note-toggle="nextTime" data-session-id="'+esc(session.id)+'">＋ Next time</button>')+'</div><div class="campaign-prompts">'+(session.weather?'<div class="campaign-prompt"><label>Weather and atmosphere</label><textarea data-campaign-session-field="weather" data-session-id="'+esc(session.id)+'" placeholder="Add your note…">'+esc(session.weather)+'</textarea></div>':'')+(session.dreams?'<div class="campaign-prompt"><label>Dreams, omens and rumours</label><textarea data-campaign-session-field="dreams" data-session-id="'+esc(session.id)+'" placeholder="Add your note…">'+esc(session.dreams)+'</textarea></div>':'')+(session.nextTime?'<div class="campaign-prompt"><label>Next time</label><textarea data-campaign-session-field="nextTime" data-session-id="'+esc(session.id)+'" placeholder="What should happen next session?">'+esc(session.nextTime)+'</textarea></div>':'')+'</div><div class="campaign-session-tools"><button type="button" data-campaign-add="encounter" data-session-id="'+esc(session.id)+'">＋ Monster encounter</button><button type="button" data-campaign-add="shop" data-session-id="'+esc(session.id)+'">＋ Shop</button><button type="button" data-campaign-add="npc" data-session-id="'+esc(session.id)+'">＋ NPC</button><button type="button" data-campaign-add="note" data-session-id="'+esc(session.id)+'">＋ Note</button></div><div class="campaign-event-list">'+(events||'<div class="campaign-empty">No entries yet. Add an encounter, shop, NPC interaction or note as the session unfolds.</div>')+'</div></article>';
+  return '<article class="campaign-session" data-campaign-session="'+esc(session.id)+'"><div class="campaign-session-head"><div><h3>'+esc(session.title||'Session')+'</h3><div class="campaign-session-meta">In-game date '+esc(start.label)+' · Added '+esc(session.createdLabel||new Date(session.createdAt||Date.now()).toLocaleDateString())+'</div></div><button type="button" class="campaign-session-delete" data-campaign-delete-session="'+esc(session.id)+'">Delete session</button></div><div class="campaign-optional-notes">'+(session.weather?'<span class="campaign-optional-toggle campaign-optional-saved">Weather and atmosphere added</span>':'<button type="button" class="campaign-optional-toggle" data-campaign-note-toggle="weather" data-session-id="'+esc(session.id)+'">＋ Weather and atmosphere</button>')+(session.dreams?'<span class="campaign-optional-toggle campaign-optional-saved">Dreams, omens and rumours added</span>':'<button type="button" class="campaign-optional-toggle" data-campaign-note-toggle="dreams" data-session-id="'+esc(session.id)+'">＋ Dreams, omens and rumours</button>')+(session.nextTime?'<span class="campaign-optional-toggle campaign-optional-saved">Next time added</span>':'<button type="button" class="campaign-optional-toggle" data-campaign-note-toggle="nextTime" data-session-id="'+esc(session.id)+'">＋ Next time</button>')+'</div><div class="campaign-prompts">'+(session.weather?'<div class="campaign-prompt"><label>Weather and atmosphere</label><textarea data-campaign-session-field="weather" data-session-id="'+esc(session.id)+'" placeholder="Add your note…">'+esc(session.weather)+'</textarea></div>':'')+(session.dreams?'<div class="campaign-prompt"><label>Dreams, omens and rumours</label><textarea data-campaign-session-field="dreams" data-session-id="'+esc(session.id)+'" placeholder="Add your note…">'+esc(session.dreams)+'</textarea></div>':'')+(session.nextTime?'<div class="campaign-prompt"><label>Next time</label><textarea data-campaign-session-field="nextTime" data-session-id="'+esc(session.id)+'" placeholder="What should happen next session?">'+esc(session.nextTime)+'</textarea></div>':'')+'</div><div class="campaign-session-tools"><button type="button" data-campaign-add="encounter" data-session-id="'+esc(session.id)+'">＋ Monster encounter</button><button type="button" data-campaign-add="shop" data-session-id="'+esc(session.id)+'">＋ Shop</button><button type="button" data-campaign-add="npc" data-session-id="'+esc(session.id)+'">＋ NPC</button><button type="button" data-campaign-add="magicItem" data-session-id="'+esc(session.id)+'">＋ Magical item</button><button type="button" data-campaign-add="loot" data-session-id="'+esc(session.id)+'">＋ Loot</button><button type="button" data-campaign-add="note" data-session-id="'+esc(session.id)+'">＋ Note</button></div><div class="campaign-event-list">'+(events||'<div class="campaign-empty">No entries yet. Add an encounter, shop, NPC interaction or note as the session unfolds.</div>')+'</div></article>';
  }).join(''):'<div class="campaign-empty">No sessions yet. Create your first session to start the campaign journal. Choose your campaign start date above to set the in-game calendar.</div>';
 }
-function campaignComposerMarkup(kind,sessionId){
+function campaignComposerMarkup(kind,sessionId,preset={}){
  const session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return '';
  const monstersHere=campaignMonsterSnapshot(),savedShopOptions=savedShops.map(shop=>'<option value="'+esc(shop.id)+'">'+esc(shop.title||'Saved shop')+'</option>').join(''),savedNpcOptions=npcState.saved.map(npc=>'<option value="'+esc(npc.id)+'">'+esc(npc.name)+'</option>').join('');
  const heading=campaignKindLabel(kind),monsterText=monstersHere.length?monstersHere.join('\n'):'No monsters currently selected in the Monsters section.';
@@ -1272,12 +1292,14 @@ function campaignComposerMarkup(kind,sessionId){
  if(kind==='encounter')fields='<div class="campaign-field"><label>Monsters currently open</label><textarea id="campaignEncounterMonsters">'+esc(monsterText)+'</textarea></div><div class="campaign-field"><label>Encounter outcome / notes</label><textarea id="campaignComposerSummary" placeholder="What happened? Who escaped? Any important consequences?"></textarea></div>';
  else if(kind==='shop')fields='<div class="campaign-field"><label>Choose a saved shop</label><select id="campaignLinkedShop"><option value="">Enter a shop name instead…</option>'+savedShopOptions+'</select></div><div class="campaign-field"><label>Shop name (if not in saved shops)</label><input id="campaignManualName" placeholder="e.g. The Copper Kettle"></div><div class="campaign-field"><label>What happened here?</label><textarea id="campaignComposerSummary" placeholder="Purchases, prices, proprietor, rumours or discoveries…"></textarea></div>';
  else if(kind==='npc')fields='<div class="campaign-field"><label>Choose a saved NPC</label><select id="campaignLinkedNpc"><option value="">Enter an NPC name instead…</option>'+savedNpcOptions+'</select></div><div class="campaign-field"><label>NPC name (if not saved)</label><input id="campaignManualName" placeholder="Who did the party meet?"></div><div class="campaign-field"><label>Interaction notes</label><textarea id="campaignComposerSummary" placeholder="What did they say? What changed? What does the party know?"></textarea></div>';
+ else if(kind==='magicItem')fields='<div class="campaign-field"><label>Magical item</label><input id="campaignManualName" maxlength="120" placeholder="Item name" value="'+esc(preset.title||'')+'"></div><div class="campaign-field"><label>Item details (optional)</label><textarea id="campaignComposerDetails" placeholder="Rarity, properties, who received it…">'+esc(preset.details||'')+'</textarea></div><div class="campaign-field"><label>Note</label><textarea id="campaignComposerSummary" placeholder="Who found it? Who has it now? Any story behind it?"></textarea></div>';
+ else if(kind==='loot')fields='<div class="campaign-field"><label>Treasure / loot</label><input id="campaignManualName" maxlength="160" value="'+esc(preset.title||'Treasure recovered')+'"></div><div class="campaign-field"><label>Generated treasure</label><textarea id="campaignComposerDetails" rows="5">'+esc(preset.details||'')+'</textarea></div><div class="campaign-field"><label>Campaign note</label><textarea id="campaignComposerSummary" placeholder="Who found it? How was it divided? Where is it stored?"></textarea></div>';
  else fields='<div class="campaign-field"><label>Note</label><textarea id="campaignComposerSummary" placeholder="A discovery, clue, decision, event or reminder…"></textarea></div>';
  fields+='<div class="campaign-field"><label>Hours passed during this event (optional)</label><input id="campaignComposerHours" type="number" min="0" max="720" step="0.25" value="0"></div>';
  return '<h3>＋ '+heading+'</h3><div class="campaign-composer-grid">'+fields+'</div><div class="campaign-composer-actions"><button type="button" class="campaign-primary" data-campaign-save-event="'+kind+'" data-session-id="'+esc(sessionId)+'">Add to session</button><button type="button" data-campaign-cancel-composer>Cancel</button></div>';
 }
-function openCampaignComposer(kind,sessionId){
- const composer=document.getElementById('campaignComposer');composer.innerHTML=campaignComposerMarkup(kind,sessionId);composer.hidden=false;composer.dataset.kind=kind;composer.dataset.sessionId=sessionId;composer.scrollIntoView({behavior:'smooth',block:'nearest'});
+function openCampaignComposer(kind,sessionId,preset={}){
+ const composer=document.getElementById('campaignComposer');composer.innerHTML=campaignComposerMarkup(kind,sessionId,preset);composer.hidden=false;composer.dataset.kind=kind;composer.dataset.sessionId=sessionId;composer.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function addCampaignEvent(kind,sessionId,data={}){
  const session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return;
@@ -1319,6 +1341,8 @@ document.getElementById('campaignComposer').addEventListener('click',event=>{
  if(kind==='encounter'){const list=document.getElementById('campaignEncounterMonsters').value.trim();summary=document.getElementById('campaignComposerSummary').value.trim();details=list;title=list.split('\n').filter(Boolean).join(', ')||'Monster encounter';}
  else if(kind==='shop'){const id=document.getElementById('campaignLinkedShop').value,shop=savedShops.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=shop?.title||manual||'Unnamed shop';linkedId=shop?.id||null;linkedType=shop?'shop':null;summary=document.getElementById('campaignComposerSummary').value.trim();details=shop?(shop.summary||'')+(shop.notes?'\nCampaign notes: '+shop.notes:''):'';}
  else if(kind==='npc'){const id=document.getElementById('campaignLinkedNpc').value,npc=npcState.saved.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=npc?.name||manual||'Unnamed NPC';linkedId=npc?.id||null;linkedType=npc?'npc':null;summary=document.getElementById('campaignComposerSummary').value.trim();details=npc?[(npc.race||''),(npc.occupation||''),(npc.background||''),(npc.secret?'Secret: '+npc.secret:'')].filter(Boolean).join('\n'):'';}
+ else if(kind==='magicItem'){title=document.getElementById('campaignManualName').value.trim()||'Unnamed magical item';summary=document.getElementById('campaignComposerSummary').value.trim();details=document.getElementById('campaignComposerDetails').value.trim();}
+ else if(kind==='loot'){title=document.getElementById('campaignManualName').value.trim()||'Treasure recovered';summary=document.getElementById('campaignComposerSummary').value.trim();details=document.getElementById('campaignComposerDetails').value.trim();}
  else{summary=document.getElementById('campaignComposerSummary').value.trim();title='Campaign note';}
  addCampaignEvent(kind,sessionId,{title,summary,details,hours,linkedId,linkedType});const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';
 });

@@ -44,8 +44,9 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .hp-metric>*{position:relative;z-index:1}
 .hp-value-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hp-value-row strong{font-variant-numeric:tabular-nums}
-.hp-controls{display:flex;gap:5px}
-.hp-controls button{width:29px;min-width:29px;min-height:28px;height:28px;padding:0;border-radius:6px;font-size:18px;line-height:1;background:#512d35;border-color:#8e4c56}
+.hp-controls{display:flex;gap:4px}
+.hp-controls button{width:31px;min-width:31px;min-height:28px;height:28px;padding:0 2px;border-radius:6px;font-size:15px;line-height:1;background:#512d35;border-color:#8e4c56}
+.hp-controls button[data-hp-step="-10"],.hp-controls button[data-hp-step="10"]{width:35px;min-width:35px;font-size:12px}
 .hp-controls button:hover{background:#713b45}
 
 .content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);gap:14px;margin-top:14px}
@@ -134,7 +135,7 @@ function showMonster(index){
  const sectionHtml=orderedSections.map(sec=>`<details><summary>${esc(sec.title)}</summary><div class="inside">${features([sec])}</div></details>`).join('');
  const intro=m.intro;
  result.innerHTML=`<div class="hero"><div class="eyebrow">${esc((m.sizeType||'').split(',')[0])}</div><h2>${esc(m.name)}</h2><div class="sub">${esc(m.sizeType||'')}</div></div>
- <div class="metrics">${metric('Armor Class',ac,'<path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.7 7.5 9.5 4.3-1.8 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/>')}<div class="metric hp-metric" style="--hp-percent:${hpPercent}%"><span class="metric-label"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>Hit Points</span><div class="hp-value-row"><strong>${hpCurrent}${hpMax?' / '+hpMax:''}</strong><div class="hp-controls"><button type="button" data-hp-step="-1" aria-label="Decrease hit points">−</button><button type="button" data-hp-step="1" aria-label="Increase hit points">＋</button></div></div></div>${metric('Speed',speed,'<path d="M3 9h16"/><path d="m15 5 4 4-4 4"/><path d="M3 15h16"/><path d="m15 11 4 4-4 4"/>')}${metric('Challenge',cr,'<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/>')}</div>
+ <div class="metrics">${metric('Armor Class',ac,'<path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.7 7.5 9.5 4.3-1.8 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/>')}<div class="metric hp-metric" style="--hp-percent:${hpPercent}%"><span class="metric-label"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>Hit Points</span><div class="hp-value-row"><strong>${hpCurrent}${hpMax?' / '+hpMax:''}</strong><div class="hp-controls"><button type="button" data-hp-step="-10" aria-label="Decrease hit points by 10">−10</button><button type="button" data-hp-step="-1" aria-label="Decrease hit points by 1">−</button><button type="button" data-hp-step="1" aria-label="Increase hit points by 1">＋</button><button type="button" data-hp-step="10" aria-label="Increase hit points by 10">＋10</button></div></div></div>${metric('Speed',speed,'<path d="M3 9h16"/><path d="m15 5 4 4-4 4"/><path d="M3 15h16"/><path d="m15 11 4 4-4 4"/>')}${metric('Challenge',cr,'<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/>')}</div>
  <div class="content">
  <section class="panel"><h3>Ability Scores</h3><div class="abilities">${abilityHtml}</div><h3 style="margin-top:18px">Combat details</h3><div class="details">${detail('Initiative',init)}${detail('Hit Dice',s['Hit Points']?.match(/\((.*?)\)/)?.[1]||'')}${other}</div></section>
  <section class="panel"><h3>At a glance</h3><div class="details">${detail('Creature',m.sizeType)}${detail('Habitat',intro.habitat)}${detail('Treasure',intro.treasure)}</div>
@@ -189,9 +190,13 @@ function removeMonsterTab(id){
 }
 select.addEventListener('change',()=>{
  if(!select.value)return;
- if(activeTabId==null)addMonsterTab();
+ const selectedIndex=select.value;
+ if(activeTabId==null){
+   const tab={id:nextTabId++,monsterIndex:null};
+   tabs.push(tab);activeTabId=tab.id;
+ }
  const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;
- tab.monsterIndex=select.value;showMonster(tab.monsterIndex);renderTabs();setSelectionVisible(false);
+ tab.monsterIndex=selectedIndex;showMonster(tab.monsterIndex);renderTabs();setSelectionVisible(false);
 });
 search.addEventListener('input',()=>fillOptions());
 document.getElementById('menuToggle').addEventListener('click',()=>{

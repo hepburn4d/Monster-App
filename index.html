@@ -1161,13 +1161,13 @@ function openItemScreen(){populateItemFilters();renderMagicItems();showAppScreen
 function formatMagicItemDescription(value){
  const escapeHtml=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
  const inline=value=>escapeHtml(value)
-  .replace(/\\*\\*\\*(.+?)\\*\\*\\*/g,'<strong><em>$1</em></strong>')
-  .replace(/\\*\\*(.+?)\\*\\*/g,'<strong>$1</strong>')
-  .replace(/\\*(.+?)\\*/g,'<em>$1</em>');
- return String(value||'').trim().split(/\\n\\s*\\n/).filter(Boolean).map(block=>{
-  const lines=block.split('\\n');
-  if(lines.every(line=>/^\\s*[-*]\\s+/.test(line))){
-   return '<ul>'+lines.map(line=>'<li>'+inline(line.replace(/^\\s*[-*]\\s+/,''))+'</li>').join('')+'</ul>';
+  .replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>')
+  .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+  .replace(/\*(.+?)\*/g,'<em>$1</em>');
+ return String(value||'').trim().split(/\n\s*\n/).filter(Boolean).map(block=>{
+  const lines=block.split('\n');
+  if(lines.every(line=>/^\s*[-*]\s+/.test(line))){
+   return '<ul>'+lines.map(line=>'<li>'+inline(line.replace(/^\s*[-*]\s+/,''))+'</li>').join('')+'</ul>';
   }
   return '<p>'+lines.map(inline).join('<br>')+'</p>';
  }).join('');

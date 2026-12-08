@@ -219,19 +219,21 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 
 /* Quick reference */
 .quickref-screen{max-width:1080px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}
-.quickref-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px}.quickref-heading h2{margin:0;color:#f1d9a8;font:bold 27px Georgia,serif}.quickref-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.quickref-heading{display:flex;align-items:center;margin:0 0 12px}
 .quickref-toolbar{position:sticky;top:8px;z-index:4;display:flex;align-items:center;gap:12px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px #0005}
 .quickref-toolbar input{min-width:0;flex:1}.quickref-count{flex:none;color:var(--muted);font-size:12px;white-space:nowrap}
 .quickref-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-.quickref-group{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.quickref-group h3{margin:0 0 10px;color:var(--gold);font:bold 20px Georgia,serif}
-.quickref-entry{margin:7px 0 0;background:#202936;border:1px solid #344253;border-radius:8px;overflow:hidden}
-.quickref-entry summary{padding:11px 12px;color:#f1d9a8;font-size:14px}
-.quickref-entry summary:after{font-size:14px}
-.quickref-entry p{margin:0;padding:0 12px 12px;color:#d5dde7;font-size:13px;line-height:1.55}
+.quickref-group{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+.quickref-group>summary{padding:14px 16px;color:var(--gold);font:bold 20px Georgia,serif;background:#202936}
+.quickref-group>summary:after{font-size:17px}
+.quickref-group-content{padding:0 13px 13px}
+.quickref-entry{margin:11px 0 0;padding:0 0 10px;background:transparent;border:0;border-bottom:1px solid #344253;border-radius:0;overflow:visible}
+.quickref-entry:last-child{border-bottom:0;padding-bottom:0}
+.quickref-entry h4{margin:0 0 3px;color:#f1d9a8;font-size:14px;font-weight:700}
+.quickref-entry p{margin:0;color:#d5dde7;font-size:13px;line-height:1.55}
 .quickref-empty{grid-column:1/-1;padding:20px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:10px}
 .quickref-source{margin:16px 2px 0;color:var(--muted);font-size:11px}.quickref-source a{color:#e5c47f}
-@media(max-width:700px){.quickref-groups{grid-template-columns:1fr}.quickref-toolbar{top:6px}.quickref-heading{align-items:flex-start}.quickref-heading h2{font-size:24px}}
+@media(max-width:700px){.quickref-groups{grid-template-columns:1fr}.quickref-toolbar{top:6px}}
 </style>
 </head>
 <body>
@@ -252,7 +254,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 
 
 <section id="quickReferenceScreen" class="quickref-screen" hidden>
- <div class="quickref-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Quick Reference</h2><p>Fast reminders for common rules at the table</p></div></div>
+ <div class="quickref-heading"><button class="back-home" type="button" data-back-home>← Menu</button></div>
  <div class="quickref-toolbar"><input id="quickRefSearch" type="search" placeholder="Search actions, conditions, movement…" aria-label="Search quick reference"><span id="quickRefCount" class="quickref-count"></span></div>
  <div id="quickRefGroups" class="quickref-groups"></div>
  <p class="quickref-source">Rules reference adapted into concise summaries from <a href="https://donjon.bin.sh/5e5/quickref/" target="_blank" rel="noopener noreferrer">donjon’s D&D 5.5 Quick Reference</a>. Check the relevant rulebook for full wording and edge cases.</p>
@@ -838,7 +840,7 @@ function renderQuickReference(){
   const items=group.items.filter(([title,description])=>!query||(group.title+' '+title+' '+description).toLowerCase().includes(query));
   if(!items.length)return '';
   count+=items.length;
-  return '<section class="quickref-group"><h3>'+esc(group.title)+'</h3>'+items.map(([title,description])=>'<details class="quickref-entry"><summary>'+esc(title)+'</summary><p>'+esc(description)+'</p></details>').join('')+'</section>';
+  return '<details class="quickref-group" open><summary>'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
  }).join('');
  document.getElementById('quickRefGroups').innerHTML=html||'<div class="quickref-empty">No quick-reference entries match that search.</div>';
  document.getElementById('quickRefCount').textContent=count+' '+(count===1?'entry':'entries');

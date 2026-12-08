@@ -119,6 +119,7 @@ function recentIndexes(){try{return JSON.parse(localStorage.getItem(recentKey)||
 function rememberMonster(index){let recent=recentIndexes().filter(i=>i!==Number(index));recent.unshift(Number(index));localStorage.setItem(recentKey,JSON.stringify(recent.slice(0,8)));}
 function monsterButton(m){const i=monsters.indexOf(m);return `<button type="button" class="monster-row" data-monster-index="${i}"><span class="monster-row-name">${esc(m.name)}</span><span class="monster-row-meta">${esc(creatureType(m))} · CR ${esc(crValue(m))}</span></button>`;}
 function populateFilters(){
+ select.innerHTML='<option value="">Select a monster…</option>'+monsters.map((m,i)=>`<option value="${i}">${esc(optionLabel(m))}</option>`).join('');
  const types=[...new Set(monsters.map(creatureType))].sort();
  typeFilter.innerHTML='<option value="">All creature types</option>'+types.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
  const crs=[...new Map(monsters.map(m=>[crValue(m),crValue(m)])).values()].sort((a,b)=>crNumber({stats:{Challenge:a}})-crNumber({stats:{Challenge:b}}));
@@ -288,7 +289,7 @@ crFilter.addEventListener('change',renderMonsterResults);
 typeFilter.addEventListener('change',renderMonsterResults);
 document.getElementById('monsterResults').addEventListener('click',event=>{const b=event.target.closest('[data-monster-index]');if(b)chooseMonster(Number(b.dataset.monsterIndex));});
 document.getElementById('recentResults').addEventListener('click',event=>{const b=event.target.closest('[data-monster-index]');if(b)chooseMonster(Number(b.dataset.monsterIndex));});
-document.getElementById('randomMonster').addEventListener('click',()=>{const pool=monsters.filter(m=>(!crFilter.value||document.getElementById('monsterResults').querySelector('[data-monster-index]'))&&(!typeFilter.value||creatureType(m)===typeFilter.value));const candidates=pool.filter(m=>{const cr=crNumber(m);return !crFilter.value||(crFilter.value==='0-1'?cr<=1:crFilter.value==='2-4'?cr>=2&&cr<=4:crFilter.value==='5-10'?cr>=5&&cr<=10:crFilter.value==='11-16'?cr>=11&&cr<=16:crFilter.value==='17-20'?cr>=17&&cr<=20:cr>=21);});const list=candidates.length?candidates:monsters;chooseMonster(monsters.indexOf(list[Math.floor(Math.random()*list.length)]));});
+document.getElementById('randomMonster').addEventListener('click',()=>{const candidates=monsters.map((m,i)=>({m,i})).filter(x=>{const cr=crNumber(x.m);const crOk=!crFilter.value||(crFilter.value==='0-1'?cr<=1:crFilter.value==='2-4'?cr>=2&&cr<=4:crFilter.value==='5-10'?cr>=5&&cr<=10:crFilter.value==='11-16'?cr>=11&&cr<=16:crFilter.value==='17-20'?cr>=17&&cr<=20:cr>=21);return crOk&&(!typeFilter.value||creatureType(x.m)===typeFilter.value);});const list=candidates.length?candidates:monsters.map((m,i)=>({m,i}));const chosen=list[Math.floor(Math.random()*list.length)];chooseMonster(chosen.i);});
 document.getElementById('randomByCr').addEventListener('click',()=>{if(!randomCr.value){randomCr.focus();return;}const candidates=monsters.map((m,i)=>({m,i})).filter(x=>crValue(x.m)===randomCr.value);if(candidates.length){const chosen=candidates[Math.floor(Math.random()*candidates.length)];chooseMonster(chosen.i);}});
 
 document.getElementById('menuToggle').addEventListener('click',()=>{

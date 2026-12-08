@@ -113,8 +113,8 @@ function crValue(m){return (m.stats.Challenge||'').trim().split(/\s+/)[0]||'Unkn
 function optionLabel(m){return m.name+(m.stats.Challenge?' · CR '+crValue(m):'')}
 const crFilter=document.getElementById('crFilter'),typeFilter=document.getElementById('typeFilter'),randomCr=document.getElementById('randomCr');
 const recentKey='monster-manual-recent-v1';
-function crNumber(m){const v=crValue(m).replace(/\\s/g,'');if(v.includes('/')){const [a,b]=v.split('/').map(Number);return a/b;}const n=Number(v);return Number.isFinite(n)?n:999;}
-function creatureType(m){return (m.sizeType||'').match(/\\b(Aberration|Beast|Celestial|Construct|Dragon|Elemental|Fey|Fiend|Giant|Humanoid|Monstrosity|Ooze|Plant|Undead)\\b/i)?.[0]||'Other';}
+function crNumber(m){const v=crValue(m).replace(/\s/g,'');if(v.includes('/')){const [a,b]=v.split('/').map(Number);return a/b;}const n=Number(v);return Number.isFinite(n)?n:999;}
+function creatureType(m){return (m.sizeType||'').match(/\b(Aberration|Beast|Celestial|Construct|Dragon|Elemental|Fey|Fiend|Giant|Humanoid|Monstrosity|Ooze|Plant|Undead)\b/i)?.[0]||'Other';}
 function recentIndexes(){try{return JSON.parse(localStorage.getItem(recentKey)||'[]').filter(i=>Number.isInteger(i)&&monsters[i]);}catch{return [];}}
 function rememberMonster(index){let recent=recentIndexes().filter(i=>i!==Number(index));recent.unshift(Number(index));localStorage.setItem(recentKey,JSON.stringify(recent.slice(0,8)));}
 function monsterButton(m){const i=monsters.indexOf(m);return `<button type="button" class="monster-row" data-monster-index="${i}"><span class="monster-row-name">${esc(m.name)}</span><span class="monster-row-meta">${esc(creatureType(m))} · CR ${esc(crValue(m))}</span></button>`;}

@@ -492,7 +492,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
  <div class="workspace-controls"><button id="menuToggle" class="back-home" type="button" aria-label="Return to main menu">← Menu</button><button id="encounterCr" class="encounter-cr" type="button" aria-haspopup="dialog" aria-controls="encounterModal" title="Open the 2024 DMG encounter difficulty calculator.">CR —</button><div class="tab-navigation"><button type="button" class="tab-page-button" id="tabsPrev" aria-label="Previous monster" title="Previous monster">‹</button><button type="button" class="tab-page-button" id="tabsNext" aria-label="Next monster" title="Next monster">›</button><button type="button" class="add-tab" id="addMonsterTab" aria-label="Add monster" title="Add another monster">＋</button></div></div>
  <div id="encounterModal" class="encounter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="encounterModalTitle">
   <section class="encounter-modal">
-   <div class="encounter-modal-head"><div><h2 id="encounterModalTitle">Encounter difficulty</h2><div class="encounter-modal-sub">2024 Dungeon Master's Guide · Party XP budgets</div></div><button type="button" class="encounter-close" id="closeEncounterModal" aria-label="Close calculator">×</button></div>
+   <div class="encounter-modal-head"><div><h2 id="encounterModalTitle">Encounter difficulty</h2><div class="encounter-modal-sub">2024 Dungeon Master's Guide · Party XP budgets</div><div class="encounter-modal-sub" id="partySummary"></div></div><button type="button" class="encounter-close" id="closeEncounterModal" aria-label="Close calculator">×</button></div>
    <div class="encounter-small-actions"><button type="button" class="encounter-primary" id="addPartyMember">＋ Add character</button><button type="button" id="resetParty">Reset party</button></div>
    <div id="partyList" class="party-list"></div>
    <div id="encounterResult" class="encounter-result" aria-live="polite"></div>
@@ -787,6 +787,8 @@ function encounterDifficulty(totalXp,budgets){
 }
 function renderPartyMembers(){
  const list=document.getElementById('partyList');if(!list)return;
+ const average=partyMembers.length?partyMembers.reduce((sum,m)=>sum+m.level,0)/partyMembers.length:0;
+ document.getElementById('partySummary').textContent=partyMembers.length+' character'+(partyMembers.length===1?'':'s')+' · average level '+average.toFixed(1);
  list.innerHTML=partyMembers.map((m,i)=>'<div class="party-row"><input type="text" maxlength="32" aria-label="Character '+(i+1)+' name" data-party-name="'+i+'" value="'+esc(m.name)+'" placeholder="Character '+(i+1)+'"><select aria-label="'+esc(m.name)+' level" data-party-level="'+i+'">'+Array.from({length:20},(_,n)=>'<option value="'+(n+1)+'"'+(m.level===n+1?' selected':'')+'>Level '+(n+1)+'</option>').join('')+'</select><button type="button" class="party-remove" data-party-remove="'+i+'" aria-label="Remove character '+(i+1)+'" '+(partyMembers.length<=1?'disabled':'')+'>×</button></div>').join('');
  updateEncounterCr();
 }

@@ -82,7 +82,15 @@ function showMonster(index){
  const abilityHtml=['STR','DEX','CON','INT','WIS','CHA'].map(k=>`<div class="ability"><b>${k}</b><span>${esc(a[k]||'—')}</span></div>`).join('');
  const statFields=['Saving Throws','Skills','Damage Resistances','Damage Vulnerabilities','Immunities','Gear','Senses','Languages','Proficiency Bonus'];
  const other=statFields.map(k=>detail(k,s[k])).join('');
- const sectionHtml=m.sections.map((sec,i)=>`<details ${i===0?'':' ' }><summary>${esc(sec.title)}</summary><div class="inside">${features([sec])}</div></details>`).join('');
+ const sectionPriority=title=>{
+   const t=title.toLowerCase();
+   if(t==='actions')return 0;
+   if(t==='legendary actions')return 1;
+   if(t==='traits')return 2;
+   return 3;
+ };
+ const orderedSections=[...m.sections].sort((a,b)=>sectionPriority(a.title)-sectionPriority(b.title));
+ const sectionHtml=orderedSections.map(sec=>`<details><summary>${esc(sec.title)}</summary><div class="inside">${features([sec])}</div></details>`).join('');
  const intro=m.intro;
  result.innerHTML=`<div class="hero"><div class="eyebrow">${esc((m.sizeType||'').split(',')[0])}</div><h2>${esc(m.name)}</h2><div class="sub">${esc(m.sizeType||'')}</div></div>
  <div class="metrics">${metric('Armor Class',ac,'<path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.7 7.5 9.5 4.3-1.8 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/>')}${metric('Hit Points',hp,'<path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/>')}${metric('Speed',speed,'<path d="M3 9h16"/><path d="m15 5 4 4-4 4"/><path d="M3 15h16"/><path d="m15 11 4 4-4 4"/>')}${metric('Challenge',cr,'<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/>')}</div>

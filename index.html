@@ -257,7 +257,7 @@ function renderTabs(){
   const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\s*(\d+)/)?.[1]||0):0;
   const hpCurrent=hpMax?(typeof tab.hpCurrent==='number'?tab.hpCurrent:hpMax):0;
   const hpPercent=hpMax?Math.max(0,Math.min(100,hpCurrent/hpMax*100)):0;let label='Choose monster',groupColor='#99505a';
-  if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=groupColors[index];if(hpMax>0&&hpCurrent===0)label='☠ '+label;}
+  if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=groupColors[index];if(hpMax>0&&hpCurrent===0)label='☠ '+label;else if(hpMax>0&&hpPercent<50)label='🩸 '+label;}
   return '<div class="monster-tab '+(tab.id===activeTabId?'active':'')+'" data-tab-id="'+tab.id+'" style="--tab-hp-percent:'+hpPercent+'%;--tab-group-color:'+groupColor+'"><button class="tab-select" type="button" data-tab-id="'+tab.id+'" aria-current="'+(tab.id===activeTabId?'page':'false')+'">'+esc(label)+'</button><button class="tab-close" type="button" data-close-id="'+tab.id+'" aria-label="Remove '+esc(label)+' tab" title="Remove monster">×</button></div>';
  }).join('');
  const activeIndex=tabs.findIndex(tab=>tab.id===activeTabId);

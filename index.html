@@ -14,23 +14,22 @@ label{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;l
 input,select,button{width:100%;background:#0f141b;color:var(--text);border:1px solid #46566b;border-radius:8px;padding:11px 12px;font:inherit;min-height:44px}
 input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offset:2px}button{cursor:pointer;background:#28384a;border-color:#53677f;font-weight:650}button:hover{background:#354a61}
 #resultCount{align-self:end;color:var(--muted);font-size:13px;white-space:nowrap;padding:12px 2px}
-.workspace-bar{max-width:1180px;margin:0 auto;padding:18px 22px 8px;display:flex;align-items:center;gap:13px}
-.menu-toggle{width:44px;min-width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.workspace-bar{max-width:1180px;margin:0 auto;padding:18px 22px 8px;display:flex;align-items:flex-start;gap:10px}
+.menu-toggle{width:44px;min-width:44px;height:44px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:5px;flex:none}
 .menu-toggle span{display:block;width:21px;height:2px;background:var(--text);border-radius:2px}
-.workspace-title{font: bold 22px Georgia,serif;color:#f1d9a8}
-.workspace-hint{margin-left:auto;color:var(--muted);font-size:12px}
-.monster-tabs{max-width:1180px;margin:0 auto;padding:8px 22px 0;display:flex;align-items:stretch;gap:6px;overflow-x:auto}
-.monster-tab{display:flex;align-items:center;min-width:0;max-width:220px;background:#171e27;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0}
-.monster-tab.active{background:var(--panel);border-color:#64758b}
-.tab-select{background:transparent;border:0;min-height:42px;padding:8px 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.monster-tabs{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:stretch;align-content:flex-start;gap:6px;overflow:visible}
+.monster-tab{position:relative;isolation:isolate;display:flex;align-items:center;flex:0 1 auto;min-width:0;max-width:220px;background:#2b2025;border:1px solid #68404a;border-radius:9px;overflow:hidden}
+.monster-tab:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--tab-hp-percent,0%);background:linear-gradient(90deg,rgba(153,42,52,.72),rgba(190,65,72,.4));transition:width .22s ease}
+.monster-tab.active{border-color:#a87980;box-shadow:0 0 0 1px #a8798040}
+.tab-select{position:relative;z-index:1;flex:1 1 auto;width:auto;min-width:0;background:transparent;border:0;min-height:42px;padding:8px 9px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
 .tab-select:hover{background:#ffffff0a}
-.tab-close{width:32px;min-width:32px;min-height:38px;padding:4px;background:transparent;border:0;color:var(--muted);font-size:20px}
+.tab-close{position:relative;z-index:1;flex:none;width:29px;min-width:29px;min-height:38px;padding:4px;background:transparent;border:0;color:var(--muted);font-size:20px}
 .tab-close:hover{color:#fff;background:#a84c4c55}
-.add-tab{width:42px;min-width:42px;min-height:42px;padding:4px;border-radius:9px 9px 0 0;font-size:22px}
-#selectionPanel{margin-top:0;border-top-left-radius:0}
+.add-tab{width:42px;min-width:42px;min-height:42px;padding:4px;border-radius:9px;font-size:22px;flex:none}
+#selectionPanel{margin-top:0}
 #selectionPanel[hidden]{display:none}
 #monsterTabs:empty{display:none}
-@media(max-width:760px){.workspace-bar{padding:14px 12px 6px}.monster-tabs{padding:8px 12px 0}.workspace-hint{display:none}}
+@media(max-width:760px){.workspace-bar{padding:14px 12px 6px;gap:8px}.monster-tabs{gap:5px}.monster-tab{max-width:100%}.tab-select{font-size:12px;padding:7px 8px}}
 
 .metric-label{display:flex!important;align-items:center;gap:6px}
 .metric-icon{width:16px;height:16px;flex:none;vertical-align:middle;color:var(--gold)}
@@ -42,7 +41,8 @@ input:focus,select:focus,button:focus{outline:2px solid var(--gold);outline-offs
 .metric.hp-metric{position:relative;overflow:hidden;background:#2b2025;border-color:#68404a}
 .metric.hp-metric:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--hp-percent,100%);background:linear-gradient(90deg,rgba(153,42,52,.62),rgba(190,65,72,.34));transition:width .22s ease;pointer-events:none}
 .hp-metric>*{position:relative;z-index:1}
-.hp-value-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hp-value-row{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.hp-value-row strong{font-variant-numeric:tabular-nums;line-height:1.15}
 .hp-value-row strong{font-variant-numeric:tabular-nums}
 .hp-controls{display:flex;gap:4px}
 .hp-controls button{width:31px;min-width:31px;min-height:28px;height:28px;padding:0 2px;border-radius:6px;font-size:15px;line-height:1;background:#512d35;border-color:#8e4c56}
@@ -64,10 +64,8 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <main>
 <div class="workspace-bar">
  <button id="menuToggle" class="menu-toggle" type="button" aria-label="Show monster selection" aria-expanded="false"><span></span><span></span><span></span></button>
- <div class="workspace-title">Monster Manual</div>
- <div class="workspace-hint">Encounter workspace</div>
+ <nav id="monsterTabs" class="monster-tabs" aria-label="Open monsters"></nav>
 </div>
-<nav id="monsterTabs" class="monster-tabs" aria-label="Open monsters"></nav>
 <section id="selectionPanel" class="toolbar" aria-label="Monster selection">
  <div><label for="monsterSelect">Choose a monster</label><select id="monsterSelect"><option value="">Select a monster…</option></select></div>
  <div><label for="search">Search monsters</label><input id="search" type="search" placeholder="Name, type, CR, habitat…"></div>
@@ -152,7 +150,10 @@ function renderTabs(){
  nav.innerHTML=tabs.map(tab=>{
    const monster=tab.monsterIndex==null?null:monsters[Number(tab.monsterIndex)];
    const label=monster?shortName(monster.name):'Choose monster';
-   return `<div class="monster-tab ${tab.id===activeTabId?'active':''}" data-tab-id="${tab.id}">
+   const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\\s*(\\d+)/)?.[1]||0):0;
+   const hpCurrent=hpMax?(typeof tab.hpCurrent==='number'?tab.hpCurrent:hpMax):0;
+   const hpPercent=hpMax?Math.max(0,Math.min(100,hpCurrent/hpMax*100)):0;
+   return `<div class="monster-tab ${tab.id===activeTabId?'active':''}" data-tab-id="${tab.id}" style="--tab-hp-percent:${hpPercent}%">
      <button class="tab-select" type="button" data-tab-id="${tab.id}" aria-current="${tab.id===activeTabId?'page':'false'}">${esc(label)}</button>
      <button class="tab-close" type="button" data-close-id="${tab.id}" aria-label="Remove ${esc(label)} tab" title="Remove monster">×</button>
    </div>`;
@@ -219,6 +220,7 @@ result.addEventListener('click',event=>{
  tab.hpMax=max;
  tab.hpCurrent=Math.max(0,Math.min(max,(typeof tab.hpCurrent==='number'?tab.hpCurrent:max)+Number(button.dataset.hpStep)));
  showMonster(tab.monsterIndex);
+ renderTabs();
 });
 fillOptions();
 setSelectionVisible(true);

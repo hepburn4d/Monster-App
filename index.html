@@ -1551,7 +1551,7 @@ function restoreAppData(file){
  reader.onload=()=>{
   try{
    const backup=JSON.parse(String(reader.result)),data=validateAppBackup(backup);
-   if(!confirm('Import this backup and replace the saved NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
+   if(!confirm('Import this backup and replace the saved campaigns, NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
    const values={
     [APP_STORAGE_KEYS.campaign]:JSON.stringify(data.campaign||{campaigns:[],activeCampaignId:null}),
     [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),

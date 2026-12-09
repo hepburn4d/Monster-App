@@ -955,3 +955,27 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #playersScreen .player-tab-navigation .tab-page-button:disabled{opacity:.28}
 #playersScreen .player-tab-navigation .player-add{width:40px;min-width:40px;min-height:40px;padding:4px;font-size:22px}
 @media(max-width:420px){.player-tab-navigation{gap:5px}}
+
+
+/* Monster card: finish the outer frame with the same rounded lower corners. */
+#monsterScreen #monster .metrics{border-radius:0 0 14px 14px}
+
+/* Condition count: clear red ring around a black centre with white numerals. */
+#monsterScreen .tab-condition-badge{
+ border:2px solid #d84b58;
+ background:#080a0e;
+ color:#fff;
+}
+#monsterScreen .monster-tab.active .tab-condition-badge{
+ border-color:#f06a73;
+ background:#080a0e;
+ color:#fff;
+}
+
+/* Injured monsters use a hatched health fill instead of a blood symbol. */
+#monsterScreen .monster-tab:before{border-radius:inherit}
+#monsterScreen .monster-tab.injured:before{
+ background-image:
+  repeating-linear-gradient(135deg,rgba(255,255,255,.24) 0 2px,transparent 2px 7px),
+  linear-gradient(90deg,color-mix(in srgb,var(--tab-group-color,#99505a) 78%,transparent),color-mix(in srgb,var(--tab-group-color,#99505a) 42%,transparent));
+}

@@ -436,3 +436,10 @@ Useful links:
 - Moved the **Available actions** panel to the bottom of the Actions section, below Equipped Items, Spell Slots and Spells.
 - Removed a literal escaped newline (\n) between the item-picker and player-info modal markup that was being rendered as visible text at the bottom of the app.
 - HTML-only; all existing panel IDs, JavaScript handlers, player data and storage formats are unchanged. Awaiting owner verification on the live app, including mobile Safari.
+
+### Player overview compact stats and green character tabs — 9 December 2026
+
+- Changed the character tabs back to a green health-fill treatment, with active/inactive states and proportional fill retained. The Overview Hit Points card remains crimson.
+- Reworked the Hit Points card into a compact grid: the current/max HP value sits at the top right opposite the label, with temporary HP and the existing damage/healing controls below.
+- Hid the redundant explanatory subheadings beneath the other Overview combat-stat values (for example, level, walking speed and spellcasting basis) to reduce card height and make better use of the available space.
+- CSS-only; no JavaScript, player records, storage keys or saved data changed. Awaiting owner visual verification on desktop and mobile Safari.

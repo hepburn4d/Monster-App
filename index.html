@@ -2657,6 +2657,7 @@ function restoreAppData(file){
     [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),
     [APP_STORAGE_KEYS.npcs]:JSON.stringify({saved:data.npcs.saved}),
     [APP_STORAGE_KEYS.spells]:JSON.stringify({favourites:data.spells.favourites,groups:data.spells.groups}),
+    [APP_STORAGE_KEYS.players]:JSON.stringify(data.players||{players:[],activeId:null}),
     [APP_STORAGE_KEYS.items]:JSON.stringify({favourites:data.items.favourites}),
     [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
     [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[])

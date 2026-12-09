@@ -158,10 +158,11 @@ function features(items,tab,monsterIndex){
      const recharge=/\brecharge\s+\d+(?:\s*[–-]\s*\d+)?/i.test(heading[1]);
      const daily=heading[1].match(/\((\d+)\s*\/\s*day(?:,\s*or\s*(\d+)\s*\/\s*day\s+in\s+lair)?\)/i);
      const title=daily?heading[1].replace(daily[0],'').trim():heading[1];
-     const key=monsterIndex+":"+item.title+":"+title.replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();
-     const used=!!tab?.rechargeUsed?.[key];
-     const dailyTracker=daily?limitedUseTracker(key,Number(daily[1]),tab,title,daily[2]?Number(daily[2]):null):'';
-     rendered.push('<div class="feature"><div class="feature-title-row"><strong>'+inline(title)+'</strong><span class="feature-title-controls">'+dailyTracker+(recharge?'<button type="button" class="recharge-toggle '+(used?'used':'')+'" data-recharge-key="'+esc(key)+'" aria-pressed="'+used+'" aria-label="'+esc(title)+': '+(used?'used':'ready')+'">'+(used?'Used':'Ready')+'</button>':'')+'</span></div><p>'+inline(heading[2])+'</p></div>');
+     const rechargeKey=monsterIndex+":"+heading[1].replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();
+     const dailyKey=monsterIndex+":"+item.title+":"+title.replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();
+     const used=!!tab?.rechargeUsed?.[rechargeKey];
+     const dailyTracker=daily?limitedUseTracker(dailyKey,Number(daily[1]),tab,title,daily[2]?Number(daily[2]):null):'';
+     rendered.push('<div class="feature"><div class="feature-title-row"><strong>'+inline(title)+'</strong><span class="feature-title-controls">'+dailyTracker+(recharge?'<button type="button" class="recharge-toggle '+(used?'used':'')+'" data-recharge-key="'+esc(rechargeKey)+'" aria-pressed="'+used+'" aria-label="'+esc(title)+': '+(used?'used':'ready')+'">'+(used?'Used':'Ready')+'</button>':'')+'</span></div><p>'+inline(heading[2])+'</p></div>');
      continue;
     }
     const dailyMarkup=dailyUseLine(line,tab,monsterIndex,item.title);

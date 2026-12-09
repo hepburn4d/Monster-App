@@ -682,6 +682,26 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  #monsterScreen #monster .panel{padding:13px}
 }
 
+
+/* Keep the encounter summary difficulty-coded, as in the original UI. */
+#monsterScreen .workspace-controls>.encounter-cr.difficulty-low{border-color:#4d9b70;background:#20372b;color:#a9e2bd}
+#monsterScreen .workspace-controls>.encounter-cr.difficulty-moderate{border-color:#b79a43;background:#3a321d;color:#f2d77c}
+#monsterScreen .workspace-controls>.encounter-cr.difficulty-high{border-color:#c77b3e;background:#422b1d;color:#ffc18a}
+#monsterScreen .workspace-controls>.encounter-cr.difficulty-beyond{border-color:#bd4c55;background:#481f27;color:#ffadb4;box-shadow:0 0 10px #bd4c5550}
+/* Show active conditions as a named status badge rather than an unexplained symbol. */
+#monsterScreen .tab-select.has-conditions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+#monsterScreen .tab-monster-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#monsterScreen .tab-condition-badge{
+ display:inline-flex;align-items:center;gap:4px;max-width:100%;
+ padding:2px 6px;border:1px solid #bd6c76;border-radius:99px;
+ background:rgba(126,43,58,.48);color:#ffd2cd;
+ font-size:9px;font-weight:800;line-height:1.25;letter-spacing:.015em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#monsterScreen .tab-condition-badge:before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:#f09a9c;box-shadow:0 0 5px #f09a9c88}
+#monsterScreen .monster-tab.active .tab-condition-badge{border-color:#e19a9a;background:#693541;color:#fff0e9}
+@media(max-width:760px){#monsterScreen .tab-condition-badge{font-size:8px;padding:2px 5px}}
+
 </style>
 </head>
 <body>
@@ -1278,8 +1298,9 @@ function renderTabs(){
   const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\s*(\d+)/)?.[1]||0):0;
   const hpCurrent=hpMax?(typeof tab.hpCurrent==='number'?tab.hpCurrent:hpMax):0;
   const hpPercent=hpMax?Math.max(0,Math.min(100,hpCurrent/hpMax*100)):0;let label='Choose monster',groupColor='#99505a';
-  if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=groupColors[index];if(hpMax>0&&hpCurrent===0)label='☠ '+label;else if(hpMax>0&&hpPercent<50)label='🩸 '+label;if(Array.isArray(tab.conditions)&&tab.conditions.length)label+=' !';}
-  return '<div class="monster-tab '+(tab.id===activeTabId?'active':'')+'" data-tab-id="'+tab.id+'" style="--tab-hp-percent:'+hpPercent+'%;--tab-group-color:'+groupColor+'"><button class="tab-select" type="button" data-tab-id="'+tab.id+'" aria-current="'+(tab.id===activeTabId?'page':'false')+'">'+esc(label)+'</button><button class="tab-close" type="button" data-close-id="'+tab.id+'" aria-label="Remove '+esc(label)+' tab" title="Remove monster">×</button></div>';
+  if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=groupColors[index];if(hpMax>0&&hpCurrent===0)label='☠ '+label;else if(hpMax>0&&hpPercent<50)label='🩸 '+label;const conditionCount=Array.isArray(tab.conditions)?tab.conditions.length:0;}
+  const conditionBadge=conditionCount?'<span class="tab-condition-badge" title="'+conditionCount+' active condition'+(conditionCount===1?'':'s')+'">'+conditionCount+' condition'+(conditionCount===1?'':'s')+'</span>':'';
+  return '<div class="monster-tab '+(tab.id===activeTabId?'active':'')+'" data-tab-id="'+tab.id+'" style="--tab-hp-percent:'+hpPercent+'%;--tab-group-color:'+groupColor+'"><button class="tab-select '+(conditionCount?'has-conditions':'')+'" type="button" data-tab-id="'+tab.id+'" aria-label="'+esc(label)+(conditionCount?'. '+conditionCount+' active condition'+(conditionCount===1?'':'s'):'')+'" aria-current="'+(tab.id===activeTabId?'page':'false')+'"><span class="tab-monster-name">'+esc(label)+'</span>'+conditionBadge+'</button><button class="tab-close" type="button" data-close-id="'+tab.id+'" aria-label="Remove '+esc(label)+' tab" title="Remove monster">×</button></div>';
  }).join('');
  const activeIndex=tabs.findIndex(tab=>tab.id===activeTabId);
  document.getElementById('tabsPrev').disabled=activeIndex<=0;

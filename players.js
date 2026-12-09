@@ -81,9 +81,20 @@ $('playerFeatList').addEventListener('click',e=>{
  const featInfo=e.target.closest('[data-player-feat-info]');
  if(featInfo){const name=p.feats[num(featInfo.dataset.playerFeatInfo)],feat=(window.FAERUN_DATA?.feats||[]).find(x=>x.name===name);if(feat)info(feat.name,feat.category+' feat · '+feat.prerequisite,feat.summary);}
 });
-$('addPlayerItem').addEventListener('click',()=>{
- const name=$('playerItemSelect').value;
- if(name)addMagicItem(name);else $('playerSaveStatus').textContent='Choose an item first';
+$('openPlayerItemPicker').addEventListener('click',()=>{
+ populateItemChoices();
+ $('playerItemPicker').hidden=false;
+ $('playerItemSearch').focus();
+});
+$('closePlayerItemPicker').addEventListener('click',()=>$('playerItemPicker').hidden=true);
+$('playerItemPicker').addEventListener('click',e=>{if(e.target===$('playerItemPicker'))$('playerItemPicker').hidden=true;});
+$('playerItemSearch').addEventListener('input',renderItemPicker);
+$('playerItemCategory').addEventListener('change',renderItemPicker);
+$('playerItemPickerResults').addEventListener('click',e=>{
+ const result=e.target.closest('[data-picker-index]');
+ if(!result)return;
+ const item=window._playerPickerResults?.[num(result.dataset.pickerIndex)];
+ if(item)addInventoryItem(item);
 });
 $('addPlayerCustomItem').addEventListener('click',()=>{
  const p=active();if(!p){$('playerSaveStatus').textContent='Select a character first';return;}

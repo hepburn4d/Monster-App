@@ -1302,7 +1302,7 @@ function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
  const latestSession=campaignState?.sessions?.[0];
  set('campaign',latestSession?(latestSession.number||campaignState.sessions.length):'—','Latest session');
- set('encounters',document.getElementById('encounterCr')?.textContent?.replace(/^CR\\s*/,'').split(' · ')[0]||'—','Current encounter challenge rating');
+ set('encounters',document.getElementById('encounterCr')?.textContent?.replace(/^CR\s*/,'').split(' · ')[0]||'—','Current encounter challenge rating');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
  set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');

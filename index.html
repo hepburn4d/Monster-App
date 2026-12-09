@@ -212,10 +212,10 @@
    <div class="player-panel"><div class="player-panel-title"><h3>Spellbook</h3><span>Linked to the toolkit spell library</span></div><div class="player-add-row"><input id="playerSpellSearch" list="playerSpellOptions" placeholder="Search and choose a spell…"><datalist id="playerSpellOptions"></datalist><button type="button" id="addPlayerSpell" class="player-primary">＋ Add spell</button></div><div id="playerSpellList" class="player-spell-list"></div><div class="player-spell-metrics" id="playerSpellMetrics"></div></div>
   </section>
   <section class="player-section" id="playerActions" hidden>
-   <div class="player-panel"><div class="player-panel-title"><h3>Available actions</h3><span>Core combat options</span></div><div id="playerCoreActions" class="player-action-grid"></div></div>
    <div class="player-panel"><div class="player-panel-title"><h3>Equipped items</h3><span>Actions from your current gear</span></div><div id="playerEquipmentActions" class="player-action-grid"></div></div>
    <div class="player-panel"><div class="player-panel-title"><h3>Spell slots</h3><span>Tap a marker to expend a slot</span></div><div id="playerSpellSlotTracker" class="player-spell-slots"></div><button type="button" id="resetPlayerSpellSlots" class="player-slot-reset">↻ Reset slots after rest</button></div><div class="player-panel"><div class="player-panel-title"><h3>Spells</h3><span>Cast a spell from your spellbook</span></div><div id="playerSpellActions" class="player-action-grid"></div></div>
-  </section>
+   <div class="player-panel"><div class="player-panel-title"><h3>Available actions</h3><span>Core combat options</span></div><div id="playerCoreActions" class="player-action-grid"></div></div>
+     </section>
   <section class="player-section" id="playerEdit" hidden>
    <div class="player-panel"><div class="player-panel-title"><h3>Character identity</h3><span>Core character choices</span></div><div class="player-form-grid">
     <label>Character name<input id="pName" maxlength="48" placeholder="Character name"></label>
@@ -233,7 +233,8 @@
   </section>
  </div>
 </section>
-<div id="playerItemPicker" class="player-picker-backdrop" hidden><section class="player-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="playerItemPickerTitle"><div class="player-picker-head"><div><h2 id="playerItemPickerTitle">Add an item</h2><small id="playerItemPickerCount">Items</small></div><button type="button" id="closePlayerItemPicker" aria-label="Close item picker">×</button></div><input id="playerItemSearch" type="search" placeholder="Search weapons, gear, tools, magic items…"><select id="playerItemCategory" aria-label="Filter item category"><option>All items</option></select><div id="playerItemPickerResults" class="player-picker-results"></div></section></div>\n<div id="playerInfoModal" class="player-info-backdrop" hidden><section class="player-info-dialog" role="dialog" aria-modal="true" aria-labelledby="playerInfoTitle"><button type="button" id="closePlayerInfo" class="player-info-close" aria-label="Close">×</button><div id="playerInfoContent"></div></section></div>
+<div id="playerItemPicker" class="player-picker-backdrop" hidden><section class="player-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="playerItemPickerTitle"><div class="player-picker-head"><div><h2 id="playerItemPickerTitle">Add an item</h2><small id="playerItemPickerCount">Items</small></div><button type="button" id="closePlayerItemPicker" aria-label="Close item picker">×</button></div><input id="playerItemSearch" type="search" placeholder="Search weapons, gear, tools, magic items…"><select id="playerItemCategory" aria-label="Filter item category"><option>All items</option></select><div id="playerItemPickerResults" class="player-picker-results"></div></section></div>
+<div id="playerInfoModal" class="player-info-backdrop" hidden><section class="player-info-dialog" role="dialog" aria-modal="true" aria-labelledby="playerInfoTitle"><button type="button" id="closePlayerInfo" class="player-info-close" aria-label="Close">×</button><div id="playerInfoContent"></div></section></div>
 
 <section id="shopsScreen" class="shop-screen" hidden>
  <div class="shop-toolbar">

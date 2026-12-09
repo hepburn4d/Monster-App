@@ -637,6 +637,33 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  border:1px solid rgba(155,72,83,.58);
 }
 #monsterScreen #monster .ability small{color:#e2b47d}
+/* Keep crimson on the main encounter containers; soften nested cards. */
+#monsterScreen #monster .metric:not(.hp-metric){
+ border-color:#394858;
+ background:linear-gradient(145deg,rgba(75,91,108,.12),#202b36 76%);
+ box-shadow:inset 0 1px 0 rgba(190,207,222,.035);
+}
+#monsterScreen #monster .metric.hp-metric{
+ border-color:#96515b;
+ background:linear-gradient(145deg,#482b34,#34232c);
+ box-shadow:inset 0 0 0 1px rgba(220,120,128,.045);
+}
+#monsterScreen #monster .ability{
+ background:linear-gradient(145deg,rgba(75,91,108,.12),#202b36 76%);
+ border:1px solid #394858;
+}
+#monsterScreen #monster .combat-collapse>.details .detail{
+ background:rgba(65,82,99,.12);
+ border:1px solid #394858;
+}
+#monsterScreen #monster .monster-condition-box{
+ border-color:#596273;
+ background:rgba(75,91,108,.10);
+}
+#monsterScreen #monster .monster-condition-chip{border-color:#596273}
+#monsterScreen #monster .monster-condition-chip[aria-pressed="true"]{
+ border-color:#bd777c;background:rgba(126,43,58,.28);
+}
 #monsterScreen #monster .combat-collapse{
  background:#202630;
  border-color:#874652;

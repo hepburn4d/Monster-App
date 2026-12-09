@@ -140,6 +140,13 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .challenge-metric strong{font-size:clamp(27px,5.4vw,42px)!important;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
 .monster-spell-link{display:inline;border:0;border-bottom:1px dashed var(--gold);padding:0 1px;background:transparent;color:#f0cd86;font:inherit;font-style:italic;cursor:pointer}
 .monster-spell-link:hover,.monster-spell-link:focus-visible{color:#fff1c9;background:#d6ad6220;outline:0;border-bottom-style:solid}
+.monster-spell-entry{display:inline-flex;align-items:baseline;gap:7px;width:100%;max-width:100%;padding:2px 8px;border-radius:7px;background:linear-gradient(90deg,rgba(120,65,76,.12),transparent 82%);vertical-align:middle}
+.monster-spell-entry .monster-spell-link{display:inline-flex!important;align-items:center;width:auto!important;min-height:0!important;max-width:100%;padding:2px 3px;flex:none}
+.monster-spell-note{display:inline-block;min-width:0;color:#aeb9c7;font-size:.88em;font-style:italic;line-height:1.35}
+#monsterScreen #monster .monster-spell-entry{border-left:2px solid rgba(189,119,124,.42)}
+#monsterScreen #monster .monster-spell-note{color:#c3b5b7}
+@media(max-width:520px){.monster-spell-entry{gap:5px;padding:3px 7px}.monster-spell-note{font-size:.82em}}
+
 .monster-spell-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#05080dcc;backdrop-filter:blur(5px)}
 .monster-spell-overlay[hidden]{display:none}
 .monster-spell-dialog{width:min(620px,100%);max-height:min(82vh,760px);overflow:auto;background:var(--panel);border:1px solid #806a46;border-radius:15px;box-shadow:0 20px 70px #000b;padding:20px}
@@ -964,7 +971,17 @@ const select=document.getElementById('monsterSelect'),search=document.getElement
 const result=document.getElementById('monster'),empty=document.getElementById('empty');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const monsterSpellLookup=new Map((window.SPELLS||[]).map(sp=>[sp.name.toLowerCase(),sp]));
-function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,(match,name)=>{const sp=monsterSpellLookup.get(name.toLowerCase());return sp?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(sp.name)+'">'+esc(name)+'</button>':'<em>('+name+')</em>';}).replace(/(<\/button>),\s*(?=<button type="button" class="monster-spell-link")/g,'$1 ').replace(/\n/g,'<br>')}
+function inline(s){
+ return esc(s)
+  .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+  .replace(/\*(.+?)\*/g,(match,name)=>{
+   const sp=monsterSpellLookup.get(name.toLowerCase());
+   return sp?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(sp.name)+'">'+esc(name)+'</button>':'<em>('+name+')</em>';
+  })
+  .replace(/(<\/button>),\s*(?=<button type="button" class="monster-spell-link")/g,'$1')
+  .replace(/(<button type="button" class="monster-spell-link"[^>]*>.*?<\/button>)(\s*\([^)]*\))?/g,(match,link,note)=>'<span class="monster-spell-entry">'+link+(note?'<span class="monster-spell-note">'+note.trim()+'</span>':'')+'</span>')
+  .replace(/\n/g,'<br>');
+}
 
 /* Shop catalogue and generator */
 const shopFormats={

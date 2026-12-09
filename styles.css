@@ -1009,3 +1009,20 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 /* Small finishing adjustments to the player identity and combat navigation. */
 .player-ac-shield span,.player-ac-shield strong{transform:translateY(-15px)}
 .player-owner-name{display:block;margin-top:4px;color:#d5c49e;font-size:12px;font-weight:700;letter-spacing:.02em}
+
+
+
+/* Encounters AC: match the larger, vertically balanced Player shield treatment. */
+#monsterScreen #monster .ac-metric{min-height:112px;justify-content:center;padding:8px 5px}
+#monsterScreen #monster .ac-shield{position:relative;display:flex;flex:0 0 76px;width:76px;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:1px;margin:0;padding:5px 8px}
+#monsterScreen #monster .ac-shield svg{position:absolute;inset:0;width:100%;height:100%;max-height:none;overflow:visible}
+#monsterScreen #monster .ac-shield span,
+#monsterScreen #monster .ac-shield strong{position:relative;z-index:1;transform:translateY(-15px)}
+#monsterScreen #monster .ac-shield span{margin-top:7px;color:#e5d2a9;font-size:9px;font-weight:800;letter-spacing:.1em}
+#monsterScreen #monster .ac-shield strong{font-size:27px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums;color:#fff1c9;text-shadow:0 2px 4px #000b}
+#monsterScreen .monster-tabs{padding:10px 10px 5px}
+@media(max-width:760px){
+ #monsterScreen #monster .ac-metric{min-height:108px}
+ #monsterScreen #monster .ac-shield{flex-basis:84px;width:84px;min-height:84px}
+ #monsterScreen .monster-tabs{padding:10px 10px 5px}
+}

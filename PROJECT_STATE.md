@@ -463,5 +463,5 @@ Useful links:
 
 - Replaced the previous plain DM icon with a dark fantasy-style gold-framed icon featuring prominent **DM** lettering and a smaller **5.5e** subtitle.
 - Updated the SVG favicon, the web app manifest icon and the iOS home-screen `apple-touch-icon` reference. No app navigation, JavaScript or stored user data changed.
-- The icon is vector-based so it remains crisp at different display sizes. iOS home-screen icon rendering should be verified on the live site after deployment; if Safari does not accept the SVG touch icon, add a PNG touch-icon asset as a follow-up.
+- The browser favicon and manifest use the crisp vector icon; the iOS home-screen link uses a dedicated 180×180 PNG touch icon embedded in the page, avoiding an additional binary asset file.
 - Awaiting owner verification on iPhone Safari and when adding the app to the Home Screen.

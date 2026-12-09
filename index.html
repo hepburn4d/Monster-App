@@ -597,7 +597,7 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 </section>
 
 <section id="lootScreen" class="loot-screen" hidden>
- <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>RNG Options</h2></div></div>
+ <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Generator</h2></div></div>
  <details class="loot-panel rng-panel loot-collapsible">
   <summary class="rng-summary"><span><strong>Loot from your monsters</strong><small>Generate treasure for the creatures currently selected in Monsters.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">
@@ -685,7 +685,7 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 
 <section id="itemsScreen" class="items-screen" hidden>
  <div class="item-toolbar">
-  <div class="item-heading"><button class="back-home" type="button" data-back-home>← Menu</button></div>
+  <div class="item-heading"><button class="back-home" type="button" data-back-home>← Menu</button><h2>Magical items</h2></div>
   <div class="item-search-row"><input id="itemSearch" type="search" placeholder="Search items or magical effects…" aria-label="Search magical items"><button type="button" class="item-filter-toggle" id="itemFiltersToggle" aria-expanded="false" aria-controls="itemControls">Show filters ▾</button></div>
   <div class="item-controls" id="itemControls" hidden><div class="item-filter-row"><select id="itemRarityFilter" aria-label="Filter by rarity"><option value="">All rarities</option></select><select id="itemTypeFilter" aria-label="Filter by item type"><option value="">All types</option></select><select id="itemAttunementFilter" aria-label="Filter by attunement"><option value="">Any attunement</option><option value="yes">Requires attunement</option><option value="no">No attunement</option></select></div>
    <div class="item-collections"><button type="button" class="item-collection-chip" id="randomMagicItem">Random item</button><select id="itemRandomBias" aria-label="Random item rarity weighting" style="max-width:190px;min-width:0"><option value="0">Standard odds</option><option value="1">Slightly rarer</option><option value="2">Rare item bias</option><option value="3">Very rare bias</option><option value="4">Legendary bias</option></select><button type="button" class="item-collection-chip" data-item-collection="favourites">★ Favourites (<span id="itemFavouriteCount">0</span>)</button></div>

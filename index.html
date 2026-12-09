@@ -371,9 +371,9 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <section id="homeScreen" class="home-screen">
  <div class="home-grid">
   <button class="home-card campaign-card" type="button" data-screen="campaign"><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small>Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
-  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong class="home-card-title">Quick reference</strong><span class="home-card-badge" data-home-badge="quickref" aria-label="Quick reference status"></span><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
+  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
   <button class="home-card monster-card" type="button" data-screen="monsters"><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
-  <button class="home-card loot-card" type="button" data-screen="loot"><strong class="home-card-title">Random generator</strong><span class="home-card-badge" data-home-badge="loot" aria-label="Random generator status"></span><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
+  <button class="home-card loot-card" type="button" data-screen="loot"><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
   <button class="home-card shops-card" type="button" data-screen="shops"><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
   <button class="home-card items-card" type="button" data-screen="items"><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
   <button class="home-card spells-card" type="button" data-screen="spells"><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
@@ -1302,9 +1302,7 @@ function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
  const latestSession=campaignState?.sessions?.[0];
  set('campaign',latestSession?(latestSession.number||campaignState.sessions.length):'—','Latest session');
- set('quickref','6','Quick reference sections');
  set('encounters',document.getElementById('encounterCr')?.textContent?.replace(/^CR\\s*/,'').split(' · ')[0]||'—','Current encounter challenge rating');
- set('loot','', 'Random generator');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
  set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');
@@ -1721,6 +1719,7 @@ renderSpellCollections();
 renderSpellList();
 
 setSelectionVisible(true);
+refreshHomeBadges();
 showAppScreen('homeScreen');
 </script>
 </body></html>

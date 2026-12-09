@@ -382,3 +382,9 @@ Useful links:
 - Changed the Feats editor row to a dedicated two-column layout. The Add Feat button now has a compact intrinsic width and fixed 42px control height instead of stretching to fill half the grid.
 - Existing character, feat, inventory and spell record shapes and browser storage keys are unchanged.
 - JavaScript syntax and classic-script compatibility checks are required before commit; awaiting owner live testing, including mobile Safari.
+
+### Players and Locations top spacing — 9 December 2026
+
+- Added 12px of top margin to the Players and Locations toolbars so their Menu and section controls have the same breathing room as the other workspace headers.
+- CSS-only in `styles.css`; no JavaScript, navigation, button styling, saved data or storage formats changed.
+- Awaiting owner verification on the live GitHub Pages app, including mobile Safari.

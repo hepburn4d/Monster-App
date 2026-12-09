@@ -1,0 +1,204 @@
+# Dungeon Master's Toolkit — Project State
+
+Last updated: 9 December 2026  
+Repository: https://github.com/hepburn4d/Monster-App  
+Live app: https://hepburn4d.github.io/Monster-App/  
+Primary branch: `main`
+
+This document is the handover point for future development conversations. Read it before making code changes, then update it whenever a feature, important design decision, known issue, or development convention changes.
+
+## 1. Development rules
+
+These are the working rules agreed with the project owner:
+
+1. **Commit directly to `main`** so changes can be tested on the normal GitHub Pages site from an iPhone.
+2. Do not create pull requests, switch branches, or merge PRs unless explicitly requested.
+3. Make small, focused changes where possible. Avoid broad rewrites of working sections.
+4. Preserve existing user data and browser-storage formats. Treat migrations and storage-key changes as high risk.
+5. Check the surrounding code and script load order before editing. This is a single-page app made from multiple classic JavaScript files, so top-level `const`/`let` declarations share a global lexical scope. Duplicate top-level declarations can prevent a script from parsing and stop later features from initialising.
+6. After edits, inspect the complete changed file and verify the commit is on `main`. Do not claim a fix is confirmed until the owner has tested it in the live app.
+7. Prioritise mobile Safari/iPhone behaviour and responsive layouts.
+8. Keep the existing visual language: dark fantasy styling, warm/gold typography, section-specific accent colours, restrained red treatment for Encounters, and subtle rather than overpowering colour.
+9. Do not remove, rename, or redesign features unless requested. Ask before making a product/design decision that changes established behaviour.
+10. Allow GitHub Pages a short time to deploy before asking the owner to test. If an old version persists, suggest a hard refresh or private tab before assuming the code change failed.
+
+## 2. Application overview
+
+The application is a browser-based Dungeon Master toolkit for D&D. It is currently a single-page application with the main HTML and embedded data in `index.html`, styles in `styles.css`, and feature logic split across JavaScript files.
+
+The app is hosted using GitHub Pages. The owner primarily tests using the live site on an iPhone.
+
+### Main sections currently present
+
+- **Campaign** — campaign journal, multiple campaigns, sessions, quests/goals, session events and in-world clock/calendar.
+- **Quick Reference** — grouped rules reference.
+- **Encounters** — monster selection, encounter difficulty/XP budgeting, combat tracking, hit points, conditions, and saved encounters.
+- **Random Generator** — random generation tools, including treasure/loot and other DM prompts.
+- **Magical Items** — searchable item library, rarity/type/attunement filters, favourites and random selection.
+- **Spells** — searchable spell reference and collections/favourites.
+- **Players** — player character records, character details, HP tracking, abilities, inventory/equipment, spells and related actions.
+- **Locations** — saved shops and other campaign locations.
+- **NPCs** — random/custom NPC creation, saved NPCs, notes and campaign visibility.
+
+There are also backup/import/export tools and placeholder/navigation infrastructure.
+
+## 3. Code layout and load order
+
+Current script order in `index.html` (keep dependencies in mind):
+
+1. `spells-data.js`
+2. `magic-items-data.js`
+3. `shops-data.js`
+4. `core/storage.js`
+5. `app.js`
+6. `quick-reference.js`
+7. `encounters.js`
+8. `players.js`
+9. `shops.js`
+10. `loot.js`
+11. `random-generator.js`
+12. `npcs.js`
+13. `spells.js`
+14. `magic-items.js`
+15. `campaign.js`
+16. `backup.js`
+17. `navigation.js`
+
+Key files:
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Main page structure, home menu, screen markup, embedded monster data and script references |
+| `styles.css` | Global styles, responsive layouts and section themes |
+| `app.js` | Shared app helpers, screen switching and home-screen badge/description refresh |
+| `navigation.js` | Central delegated handling for menu cards and back-to-home controls |
+| `core/storage.js` | Shared browser storage wrapper (`DMStorage`) |
+| `encounters.js` | Monster/encounter UI, combat state and encounter difficulty calculations |
+| `players.js` | Player character management |
+| `campaign.js` | Campaigns, sessions, quests, calendar and campaign clock |
+| `npcs.js` | NPC generation and saved NPC library |
+| `shops.js` | Locations/shops library |
+| `spells.js` | Spell browser and favourites/collections |
+| `magic-items.js` | Magical item browser and favourites |
+| `loot.js` | Loot and treasure generation |
+| `random-generator.js` | Other random generation tools |
+| `quick-reference.js` | Quick rules reference |
+| `backup.js` | Backup and restore functionality |
+
+The app uses classic script tags rather than JavaScript modules. **Important:** top-level `const` and `let` declarations in these files share the same global lexical environment. Use distinctive names for top-level declarations; do not reuse generic names such as `saved`, `stored`, `types`, `list`, or `result` without checking every other loaded script. Function-local declarations are safe to reuse.
+
+## 4. Navigation and screen IDs
+
+The shared screen-switching function is in `app.js`:
+
+- `homeScreen`
+- `monsterScreen`
+- `placeholderScreen`
+- `spellScreen`
+- `itemsScreen`
+- `shopsScreen`
+- `npcScreen`
+- `lootScreen`
+- `quickReferenceScreen`
+- `campaignScreen`
+- `playersScreen`
+
+Home menu buttons use `data-screen` values such as `campaign`, `items`, `npcs`, and `players`. `navigation.js` delegates clicks and calls each section's opening function where one exists. Prefer the feature's opening function over directly showing its screen: opening functions may refresh data, populate filters, or reset the selected sub-view.
+
+Known global opening functions include:
+- `window.openCampaignScreen()`
+- `window.openNpcScreen()`
+- `window.openPlayer()`
+- `window.openItemScreen()`
+- `window.openSpellScreen()`
+- `window.openShopScreen()`
+- `window.openLootScreen()`
+- `window.openQuickReference()`
+
+The central back controls use `#menuToggle` and `[data-back-home]`.
+
+## 5. Persistence and data safety
+
+The app stores user data in browser storage through `DMStorage`. Some known storage keys:
+
+- Campaign journal: `dm-companion-campaign-journal-v1`
+- Player library: `dm-companion-player-library-v1`
+- NPC library: `dm-companion-npc-library-v1`
+- Magical item preferences: `dm-companion-magic-item-library-v1`
+
+Other feature keys are defined in their respective JavaScript files. Before changing any key or stored object shape:
+- inspect the current read/write logic;
+- preserve compatibility with existing records;
+- provide a migration or backwards-compatible read path if required;
+- never clear a user's local storage as a debugging shortcut.
+
+The backup feature is intended to export and restore campaign-related app data. Test backup/restore after any changes to stored data structures.
+
+## 6. Current known work and recent changes
+
+### Latest changes on `main` — 9 December 2026
+
+Recent work has included:
+- Main menu and section navigation repairs.
+- A small build/version label at the bottom of the home screen. It currently uses a GitHub Pages Liquid expression intended to display the first seven characters of the build revision. Confirm that this renders correctly on the live site before relying on it.
+- Home menu badges for campaign/session, encounter CR, saved locations, magical item count, player count, spell count and saved NPC count.
+- A campaign name/description treatment on the home card.
+- Section-specific visual themes and mobile layout refinements.
+- Campaign clock and long-rest behaviour refinements.
+- Random Generator tools and collapsible generator panels.
+- Encounter condition button styling and combat UI refinements.
+
+### Recent JavaScript initialisation repair — not yet owner-verified
+
+The owner reported that Magical Items would not open, Campaign and NPC pages appeared but their internal buttons stopped working, and home-screen badges were absent.
+
+Inspection found duplicate top-level lexical declarations named `saved` in multiple classic scripts. In particular:
+- `npcs.js` used a top-level `saved` variable;
+- `magic-items.js` used a top-level `saved` variable;
+- `campaign.js` used a top-level `saved` variable;
+- `spells.js` also uses a top-level `saved` variable.
+
+This can trigger a global lexical redeclaration syntax error and prevent scripts from executing. The following changes have since been committed directly to `main`:
+- NPC storage variable renamed to `npcStoredState`.
+- Magical Items storage variable renamed to `itemSavedState`.
+- Campaign storage variable renamed to `campaignSavedState`.
+- Navigation restored to call the normal open functions for Campaign, NPCs and Players.
+
+Relevant latest commits:
+- `0d2581c` — NPC variable rename
+- `51469ef` — Magical Items variable rename
+- `c8dff65` — Campaign variable rename
+- `30e6af6` — navigation opening functions restored
+
+These commits are code changes, **not proof of successful live behaviour**. The owner still needs to test:
+1. Magical Items opens and its search, filters, favourites and random-item control work.
+2. Campaign opens and its internal controls work (campaign tabs, edit details, new campaign, session creation, quest controls, clock/rest controls and event actions).
+3. NPCs opens and its internal controls work (generator modes, generate, save, saved NPC tab, open/edit and delete).
+4. Players still opens and its character controls work.
+5. Home-screen badges appear and show sensible values.
+6. Back-to-home navigation works from all sections.
+
+If any script still fails, inspect the browser console for the **first** syntax/runtime error. Check the entire script list for other duplicate top-level `const`/`let` names before making another navigation-only workaround.
+
+## 7. Outstanding verification / likely next steps
+
+1. Complete the live regression test above after GitHub Pages deploys the latest `main` commits.
+2. If badges remain absent, inspect the first console error and verify `refreshHomeBadges()` runs after all relevant feature data has initialised. Also verify that badge elements with `data-home-badge` exist and are not hidden by CSS.
+3. Confirm the version footer renders the expected build identifier. If the Liquid variable is not rendered by the current Pages setup, replace it with a reliable build/version approach rather than leaving template syntax visible.
+4. Audit all top-level declarations across classic scripts for collisions. Use unique names or wrap feature code in an IIFE/module pattern carefully; do not do a sweeping refactor without testing.
+5. Keep the open shared-utilities refactor PR (#3, branch `refactor/shared-utilities`) separate. It has not been merged; do not merge it unless the owner asks. The live app is based on `main`.
+6. Continue improving features only after the current regression has been tested and stabilised.
+
+## 8. How to resume in a new ChatGPT conversation
+
+Start by reading this file from the repository's `main` branch. Then:
+- check the latest commit and the actual current contents of files relevant to the request;
+- ask the owner what they observed in the live app if the result of the last test is not recorded;
+- do not assume the last code change worked just because it committed;
+- make the smallest safe change on `main`;
+- update this file when the project state materially changes.
+
+Useful links:
+- Live app: https://hepburn4d.github.io/Monster-App/
+- Repository: https://github.com/hepburn4d/Monster-App
+- Main branch: https://github.com/hepburn4d/Monster-App/tree/main

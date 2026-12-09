@@ -974,7 +974,7 @@ function renderMonsterResults(){
   return matchesSearch&&matchesCr&&(!type||creatureType(m)===type);
  });
  count.textContent=`${filtered.length} of ${monsters.length} monsters`;
- const recent=recentIndexes().map(i=>monsters[i]).filter(m=>filtered.includes(m));
+ const recent=recentIndexes().slice(0,3).map(i=>monsters[i]).filter(m=>filtered.includes(m));
  const recentSection=document.getElementById('recentSection');
  recentSection.hidden=recent.length===0||!!q||!!crBand||!!type;
  document.getElementById('recentResults').innerHTML=recent.map(monsterButton).join('');

@@ -483,3 +483,9 @@ Useful links:
 - Moved the build version from the top of the home screen to a centred position beneath the home-screen content.
 - Added the subtle centred tagline **A D&D 5.5e toolkit** above the home menu cards, using muted text and restrained letter spacing.
 - HTML/CSS only. No navigation, JavaScript behaviour, storage keys or saved user data changed. Awaiting owner verification on desktop and mobile Safari.
+
+### Home screen footer alignment — 9 December 2026
+
+- Moved **A D&D 5.5e toolkit** from above the menu cards to the bottom footer, aligned left.
+- Kept the build version in the bottom footer and aligned it right, with a small additional downward offset.
+- Both labels now share a responsive footer row beneath the campaign backup controls. HTML/CSS only; no JavaScript, navigation or user data changed. Awaiting owner verification on mobile Safari.

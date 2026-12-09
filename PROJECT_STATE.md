@@ -410,3 +410,10 @@ Useful links:
 - Added a matching top margin so the toolbar retains breathing room below the page edge.
 - CSS-only change in `styles.css`; no JavaScript, navigation, monster data or saved encounter data changed.
 - Awaiting owner verification on the live GitHub Pages app, especially the toolbar alignment on mobile Safari.
+
+### Player controls initialisation repair — 9 December 2026
+
+- Fixed a fatal stale event binding left behind when the old item dropdown was replaced by the new item-picker modal. The script attempted to attach a listener to the removed `addPlayerItem` element, throwing before the Add Spell and HP click handlers could be registered.
+- Wired the new Add Item button, modal close/backdrop controls, search, category filter and result selection to the item-picker functions.
+- This allows the remainder of the Player script to initialise, including the spell and HP handlers. No stored data format or existing player records were changed.
+- JavaScript syntax checked; awaiting owner testing on the live app, including mobile Safari.

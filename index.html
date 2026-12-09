@@ -2233,6 +2233,7 @@ document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListen
  else if(screen==='loot'){openLootScreen();}
  else if(screen==='quickref'){openQuickReference();}
  else if(screen==='campaign'){openCampaignScreen();}
+ else if(screen==='players'){openPlayer();}
  else{document.getElementById('placeholderTitle').textContent=button.querySelector('strong').textContent;showAppScreen('placeholderScreen');}
 }));
 document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));

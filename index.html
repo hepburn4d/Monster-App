@@ -192,11 +192,11 @@
  </div>
  <div id="playerEmpty" class="player-empty" hidden><div class="player-empty-icon">♙</div><h3>Your adventuring party starts here</h3><p>Create a character to build their sheet, track equipment and manage spells.</p><button type="button" class="player-primary" id="createFirstPlayer">＋ Create first player</button></div>
  <div id="playerWorkspace" hidden>
-  <div class="player-identity"><div><div class="player-eyebrow">CHARACTER</div><h2 id="playerCharacterName">New character</h2><p id="playerCharacterMeta">Level 1 · Class not set</p></div><div class="player-level-control"><span>LEVEL</span><strong id="playerHeaderLevel">1</strong></div></div>
+  <div class="player-identity"><div class="player-identity-copy"><h2 id="playerCharacterName">New character</h2><p id="playerCharacterMeta">Level 1 · Class not set</p></div><div class="player-ac-shield" aria-label="Armour class"><svg viewBox="0 0 72 82" aria-hidden="true" focusable="false"><path class="player-ac-shield-outline" d="M36 4 7 15v22c0 19 12 31 29 40 17-9 29-21 29-40V15L36 4Z"/><path class="player-ac-shield-inner" d="M36 11 14 19v18c0 15 9 26 22 33 13-7 22-18 22-33V19L36 11Z"/></svg><span>AC</span><strong id="playerHeaderAc">10</strong></div></div>
   <nav class="player-jumpbar" aria-label="Character sheet sections"><button type="button" class="active" data-player-jump="overview">Overview</button><button type="button" data-player-jump="abilities">Abilities</button><button type="button" data-player-jump="inventory">Inventory</button><button type="button" data-player-jump="spells">Spells</button><button type="button" data-player-jump="actions">Actions</button><button type="button" data-player-jump="edit">Edit</button></nav>
   <section class="player-section" id="playerOverview">
    <div class="player-stat-grid" id="playerCombatStats"></div>
-   <div class="player-panel player-hp-panel"><div class="player-panel-title"><h3>Hit points</h3><span>Adjust damage or healing</span></div><div class="player-hp-control"><div class="player-hp-current"><strong id="playerHpValue">8 / 8</strong><span id="playerTempHpValue">0 temporary HP</span></div><div class="player-hp-buttons"><button type="button" data-hp-change="-10">−10</button><button type="button" data-hp-change="-1">−1</button><button type="button" data-hp-change="1">+1</button><button type="button" data-hp-change="10">+10</button></div></div></div>
+   
   </section>
   <section class="player-section" id="playerAbilities" hidden>
    <div class="player-panel"><div class="player-panel-title"><h3>Ability scores</h3><span>Modifiers update automatically</span></div><div class="player-ability-grid" id="playerAbilityGrid"></div></div>

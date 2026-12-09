@@ -388,3 +388,13 @@ Useful links:
 - Added 12px of top margin to the Players and Locations toolbars so their Menu and section controls have the same breathing room as the other workspace headers.
 - CSS-only in `styles.css`; no JavaScript, navigation, button styling, saved data or storage formats changed.
 - Awaiting owner verification on the live GitHub Pages app, including mobile Safari.
+
+### Player inventory, spell slots and HP presentation — 9 December 2026
+
+- Renamed the character inventory panel to **Items** and added a touch-friendly searchable item picker with category filtering instead of a long native dropdown.
+- Added mundane 2024 Player's Handbook equipment entries for weapons, armour, adventuring gear, tools, mounts and vehicles alongside the existing magical-item library. Existing inventory records and custom-item entry are preserved.
+- Added class/level-based spell-slot markers in Actions for full casters, half casters, third-caster subclasses and Warlock Pact Magic. Slot use is saved with the existing character record; a reset control is provided for rests.
+- Corrected the Animal Handling/skill row layout by preventing the label from expanding or wrapping inconsistently.
+- Changed the Player HP card's proportional fill from green to crimson; the fill width continues to reflect current HP and decreases as damage is taken.
+- Existing browser storage keys and inventory/spell record formats remain compatible; new spell-slot usage is an optional character property.
+- Awaiting owner testing on the live GitHub Pages app, especially the picker, spell-slot behaviour and mobile Safari layout.

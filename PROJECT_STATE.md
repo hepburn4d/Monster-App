@@ -200,6 +200,14 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
 - Awaiting owner testing on live app and mobile Safari.
 
+### Campaign session journal tab refinement — 9 December 2026
+
+- Removed the redundant “Sessions” heading and “X sessions” count; session cards already identify their own session.
+- Restyled “＋ New session” as a compact folder-style tab attached to the top edge of the session list, aligned to the right so it reads as a new journal page.
+- Preserved the existing `newCampaignSession` control ID and click handler; session creation logic and stored campaign/session data are unchanged.
+- Responsive sizing and focus-visible styling included for mobile/touch and keyboard use.
+- Awaiting owner verification on the live app, especially the visual tab/card alignment on mobile Safari.
+
 ### Encounter AC shield and tab-strip spacing — 9 December 2026
 
 - Reused the Player Overview shield structure and styling for monster AC: larger shield, centred AC label and value, matching typography and vertical placement. Encounter-specific muted crimson shield outline remains intact.

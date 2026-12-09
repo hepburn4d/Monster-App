@@ -10,7 +10,7 @@
 - `navigation.js`: central navigation-card, menu-toggle and back-to-menu event wiring. It loads after the feature scripts so all entry points are available.
 - `spells-data.js`, `magic-items-data.js`, `shops-data.js`: existing data catalogues.
 
-The HTML loads the data catalogues first, then `app.js`, then `players.js`. Keep this order until the remaining legacy globals have been replaced with explicit module interfaces.
+The HTML loads the data catalogues first, then `app.js`, `encounters.js`, `players.js`, and `navigation.js`. Keep this order until the remaining legacy globals have been replaced with explicit module interfaces.
 
 ## Existing feature boundaries inside app.js
 
@@ -45,10 +45,11 @@ These are logical boundaries, not yet independent modules. Many currently depend
 1. Extract CSS and the Players workspace (completed on this branch).
 2. Centralise navigation-card, menu-toggle and back-to-menu listeners in `navigation.js` (completed on this branch).
 3. Introduce shared storage helpers and migrate Players to them without changing its key or data format (completed on this branch).
-4. Migrate one self-contained feature at a time, starting with Quick Reference and then other low-dependency libraries.
-5. Migrate larger interconnected features (Spells, Items, NPCs, Locations, Encounters, Campaign) only after their shared dependencies are explicit.
-6. Add a repeatable smoke-test checklist for desktop, mobile, navigation, save/reload and backup/restore.
-7. Only consider ES modules or a build system after the plain-file modular structure is stable.
+4. Extract the Encounters workspace as one cohesive feature module while retaining its existing shared helper contracts (completed in this change).
+5. Migrate lower-dependency libraries (Quick Reference, Spells, Items), then NPCs and Locations.
+6. Migrate Campaign only after shared campaign visibility and event contracts are explicit.
+7. Add a repeatable smoke-test checklist for desktop, mobile, navigation, save/reload and backup/restore.
+8. Only consider ES modules or a build system after the plain-file modular structure is stable.
 
 ## Safety rules
 

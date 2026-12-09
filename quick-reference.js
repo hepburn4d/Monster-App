@@ -62,8 +62,7 @@ const quickReferenceData=[
   ['Falling','A fall deals 1d6 Bludgeoning damage per 10 feet fallen, up to 20d6. You land Prone unless you avoid all damage.'],
   ['Malnutrition','A creature needs food each day according to its size. Eating less than half the required amount calls for a Constitution save or one Exhaustion level; going without food for five days causes Exhaustion automatically.'],
   ['Suffocation','A creature can hold its breath for 1 + its Constitution modifier minutes (minimum 30 seconds). Once it runs out of breath or is choking, it gains one Exhaustion level at the end of each turn until it can breathe again.']
- ]}
-];
+ ]},
  {title:'Circle Magic',items:[
   ['Eligible Spells','A spell can be cast as a Circle spell if it has a casting time of an action or at least 1 minute and is cast using a spell slot. One or more secondary casters must contribute.'],
   ['Primary Caster','The primary caster initiates the spell with a Magic action, chooses one Circle casting option, provides the spell components, expends the spell slot, chooses the targets and other spell choices, and maintains Concentration when required. The spell’s effects originate from the primary caster.'],
@@ -79,7 +78,9 @@ const quickReferenceData=[
   ['Spell-Specific Circle Effects','Some spells include their own “Casting as a Circle Spell” rule. Use that spell-specific effect instead of choosing one of the six standard Circle casting options. Only one standard option can be used for a spell.'],
   ['NPC Secondary Casters','At the DM’s discretion, an NPC spellcaster can meet a required spell-slot contribution by expending limited uses of spells of the same level or higher instead.'],
   ['Using Circle Magic','Characters of any level can use Circle magic, though access to higher-level spells creates more options. It often works best when participants plan ahead; many options are especially useful outside combat.']
- ]},
+ ]}
+];
+
 function renderQuickReference(){
  const query=document.getElementById('quickRefSearch').value.trim().toLowerCase();
  let count=0;

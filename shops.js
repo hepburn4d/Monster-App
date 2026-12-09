@@ -42,9 +42,9 @@ let selectedShopId=SHOP_TYPES[0].id;
 function getSelectedShop(){return SHOP_TYPES.find(x=>x.id===selectedShopId)||SHOP_TYPES[0];}
 const shopStoreKey='dm-companion-saved-shops-v1';
 let savedShops=[];
-try{const stored=JSON.parse(localStorage.getItem(shopStoreKey)||'[]');savedShops=Array.isArray(stored)?stored:[];}catch{}
+const stored=DMStorage.read(shopStoreKey,[]);savedShops=Array.isArray(stored)?stored:[];
 let latestGeneratedShop=null;
-function persistSavedShops(){localStorage.setItem(shopStoreKey,JSON.stringify(savedShops));renderSavedShops();}
+function persistSavedShops(){if(!DMStorage.write(shopStoreKey,savedShops)){alert('Unable to save locations in this browser. Check available storage.');return false;}renderSavedShops();return true;}
 function saveShop(shop){savedShops.unshift({...shop,campaignId:shop.campaignId||'all',locationType:shop.locationType||'shop',id:Date.now()+'-'+Math.random().toString(36).slice(2,8),notes:shop.notes||''});persistSavedShops();document.getElementById('shopSavedCount').textContent='('+savedShops.length+')';}
 function renderSavedShops(){
  const list=document.getElementById('shopSavedList');if(!list)return;const visible=savedShops.filter(isVisibleInActiveCampaign);
@@ -86,8 +86,8 @@ document.getElementById('saveTavern').addEventListener('click',()=>{const title=
 document.getElementById('shopTypeSelect').addEventListener('change',e=>{selectedShopId=e.target.value;renderShopCatalogue();document.getElementById('shopFindResults').innerHTML='';});
 document.getElementById('shopStockSearch').addEventListener('input',renderShopCatalogue);
 document.getElementById('saveCatalogueShop').addEventListener('click',()=>{const shop=getSelectedShop();saveShop({title:shop.name,kind:'Shop catalogue',locationType:'shop',summary:shop.tagline+' — '+shop.description,shopType:shop.id,stock:shop.stock.map(x=>x.slice()),campaignId:document.getElementById('catalogueCampaignVisibility')?.value||'all'});});
-document.getElementById('shopSavedList').addEventListener('change',e=>{const q=e.target.closest('[data-campaign-visibility]');if(!q)return;const shop=savedShops.find(x=>x.id===q.id.replace(/^shopScope-/,''));if(shop){shop.campaignId=q.value;localStorage.setItem(shopStoreKey,JSON.stringify(savedShops));renderSavedShops();}});
-document.getElementById('shopSavedList').addEventListener('input',e=>{const id=e.target.dataset.shopNote;if(!id)return;const shop=savedShops.find(x=>x.id===id);if(shop){shop.notes=e.target.value;localStorage.setItem(shopStoreKey,JSON.stringify(savedShops));}});
+document.getElementById('shopSavedList').addEventListener('change',e=>{const q=e.target.closest('[data-campaign-visibility]');if(!q)return;const shop=savedShops.find(x=>x.id===q.id.replace(/^shopScope-/,''));if(shop){shop.campaignId=q.value;if(DMStorage.write(shopStoreKey,savedShops))renderSavedShops();else alert('Unable to save locations in this browser. Check available storage.');}});
+document.getElementById('shopSavedList').addEventListener('input',e=>{const id=e.target.dataset.shopNote;if(!id)return;const shop=savedShops.find(x=>x.id===id);if(shop){shop.notes=e.target.value;if(!DMStorage.write(shopStoreKey,savedShops))console.warn('Unable to save location notes in browser storage.');}});
 document.getElementById('shopSavedList').addEventListener('click',e=>{const id=e.target.dataset.deleteShop;if(!id)return;savedShops=savedShops.filter(x=>x.id!==id);persistSavedShops();});
 
 document.getElementById('rollShopFinds').addEventListener('click',()=>{const shop=getSelectedShop(),count=1+Math.floor(Math.random()*6),bias=Number(document.getElementById('shopRarityBias').value);showShopFinds(shop,shopFindCards(shop,bias,count),'shopFindResults');});

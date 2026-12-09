@@ -5,8 +5,8 @@ const crFilter=document.getElementById('crFilter'),typeFilter=document.getElemen
 const recentKey='monster-manual-recent-v1';
 function crNumber(m){const v=crValue(m).replace(/\s/g,'');if(v.includes('/')){const [a,b]=v.split('/').map(Number);return a/b;}const n=Number(v);return Number.isFinite(n)?n:999;}
 function creatureType(m){return (m.sizeType||'').match(/\b(Aberration|Beast|Celestial|Construct|Dragon|Elemental|Fey|Fiend|Giant|Humanoid|Monstrosity|Ooze|Plant|Undead)\b/i)?.[0]||'Other';}
-function recentIndexes(){try{return JSON.parse(localStorage.getItem(recentKey)||'[]').filter(i=>Number.isInteger(i)&&monsters[i]);}catch{return [];}}
-function rememberMonster(index){let recent=recentIndexes().filter(i=>i!==Number(index));recent.unshift(Number(index));localStorage.setItem(recentKey,JSON.stringify(recent.slice(0,8)));}
+function recentIndexes(){return DMStorage.read(recentKey,[]).filter(i=>Number.isInteger(i)&&monsters[i]);}
+function rememberMonster(index){let recent=recentIndexes().filter(i=>i!==Number(index));recent.unshift(Number(index));DMStorage.write(recentKey,recent.slice(0,8));}
 function monsterButton(m){const i=monsters.indexOf(m);return `<button type="button" class="monster-row" data-monster-index="${i}"><span class="monster-row-name">${esc(m.name)}</span><span class="monster-row-meta">${esc(creatureType(m))} · CR ${esc(crValue(m))}</span></button>`;}
 function populateFilters(){
  select.innerHTML='<option value="">Select a monster…</option>'+monsters.map((m,i)=>`<option value="${i}">${esc(optionLabel(m))}</option>`).join('');
@@ -211,11 +211,11 @@ const DMG_XP_BUDGETS=[
 ];
 const PARTY_STORE_KEY='dm-companion-party-config-v1';
 function loadPartyConfig(){
- try{const saved=JSON.parse(localStorage.getItem(PARTY_STORE_KEY)||'null');if(saved&&Array.isArray(saved.members)&&saved.members.length)return saved.members.filter(x=>x&&Number.isInteger(Number(x.level))).map((x,i)=>({name:String(x.name||'Character '+(i+1)).slice(0,32),level:Math.max(1,Math.min(20,Number(x.level)||1))})).slice(0,12);}catch{}
+ const saved=DMStorage.read(PARTY_STORE_KEY,null);if(saved&&Array.isArray(saved.members)&&saved.members.length)return saved.members.filter(x=>x&&Number.isInteger(Number(x.level))).map((x,i)=>({name:String(x.name||'Character '+(i+1)).slice(0,32),level:Math.max(1,Math.min(20,Number(x.level)||1))})).slice(0,12);
  return Array.from({length:4},(_,i)=>({name:'Character '+(i+1),level:5}));
 }
 let partyMembers=loadPartyConfig();
-function savePartyConfig(){try{localStorage.setItem(PARTY_STORE_KEY,JSON.stringify({members:partyMembers}));}catch{}}
+function savePartyConfig(){if(!DMStorage.write(PARTY_STORE_KEY,{members:partyMembers}))console.warn('Unable to save party configuration in browser storage.');}
 function encounterTotals(){
  const selected=tabs.filter(t=>t.monsterIndex!=null);
  const totalXp=selected.reduce((sum,t)=>sum+monsterXp(monsters[Number(t.monsterIndex)]),0);
@@ -342,10 +342,10 @@ function removeMonsterTab(id){
 
 const SAVED_ENCOUNTERS_KEY='dm-companion-saved-encounters-v1';
 function readSavedEncounters(){
- try{const value=JSON.parse(localStorage.getItem(SAVED_ENCOUNTERS_KEY)||'[]');return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters)):[];}
+ try{const value=DMStorage.read(SAVED_ENCOUNTERS_KEY,[]);return Array.isArray(value)?value.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters)):[];}
  catch{return [];}
 }
-function writeSavedEncounters(items){try{localStorage.setItem(SAVED_ENCOUNTERS_KEY,JSON.stringify(items));}catch(error){alert('Unable to save encounters on this device. Check available browser storage.');}}
+function writeSavedEncounters(items){if(!DMStorage.write(SAVED_ENCOUNTERS_KEY,items))alert('Unable to save encounters on this device. Check available browser storage.');}
 function renderSavedEncounters(){
  const items=readSavedEncounters(),list=document.getElementById('savedEncounterList'),count=document.getElementById('savedEncounterCount');
  count.textContent=items.length+' saved';

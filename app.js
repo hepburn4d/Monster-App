@@ -16,12 +16,12 @@ function inline(s){
 }
 
 function campaignChoicesHtml(selected='all',id='campaignVisibility'){
- let library={campaigns:[]};try{const x=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');if(x&&Array.isArray(x.campaigns))library=x;else if(x&&x.id)library={campaigns:[x]};}catch{}
+ let library={campaigns:[]};const x=DMStorage.read('dm-companion-campaign-journal-v1',null);if(x&&Array.isArray(x.campaigns))library=x;else if(x&&x.id)library={campaigns:[x]};
  const campaigns=Array.isArray(library.campaigns)?library.campaigns:[];
  return '<div class="campaign-visibility-field"><label for="'+esc(id)+'">Campaign visibility</label><select id="'+esc(id)+'" data-campaign-visibility><option value="all"'+(selected==='all'?' selected':'')+'>All campaigns</option>'+campaigns.map(c=>'<option value="'+esc(c.id)+'"'+(selected===c.id?' selected':'')+'>'+esc(c.name||'Untitled Campaign')+'</option>').join('')+'</select></div>';
 }
 function populateCampaignVisibilitySelects(){
- let library={campaigns:[]};try{const x=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');if(x&&Array.isArray(x.campaigns))library=x;else if(x&&x.id)library={campaigns:[x]};}catch{}
+ let library={campaigns:[]};const x=DMStorage.read('dm-companion-campaign-journal-v1',null);if(x&&Array.isArray(x.campaigns))library=x;else if(x&&x.id)library={campaigns:[x]};
  const campaigns=Array.isArray(library.campaigns)?library.campaigns:[];
  document.querySelectorAll('[data-campaign-visibility]').forEach(select=>{
   if(select.options.length>1)return;const selected=select.value||'all';
@@ -29,7 +29,7 @@ function populateCampaignVisibilitySelects(){
   select.value=selected;
  });
 }
-function activeCampaignIdForLibrary(){try{const x=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');return x?.activeCampaignId||x?.id||null;}catch{return null;}}
+function activeCampaignIdForLibrary(){const x=DMStorage.read('dm-companion-campaign-journal-v1',null);return x?.activeCampaignId||x?.id||null;}
 function isVisibleInActiveCampaign(item){const scope=item?.campaignId||'all',active=activeCampaignIdForLibrary();return scope==='all'||!scope||scope===active;}
 function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen','playersScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function refreshHomeBadges(){
@@ -37,7 +37,7 @@ function refreshHomeBadges(){
  /* Read the active campaign directly from storage as well as the in-memory state.
     This keeps the home card correct after mobile Safari/PWA page restores. */
  let homeCampaign=campaignState;
- try{const stored=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');if(stored&&Array.isArray(stored.campaigns)){const activeId=stored.activeCampaignId||campaignState?.id;homeCampaign=stored.campaigns.find(c=>c.id===activeId)||homeCampaign;}else if(stored&&stored.id){homeCampaign=stored;}}catch{}
+ const stored=DMStorage.read('dm-companion-campaign-journal-v1',null);if(stored&&Array.isArray(stored.campaigns)){const activeId=stored.activeCampaignId||campaignState?.id;homeCampaign=stored.campaigns.find(c=>c.id===activeId)||homeCampaign;}else if(stored&&stored.id){homeCampaign=stored;}
  const campaignDescription=document.getElementById('campaignHomeDescription');
  const campaignTitle=document.getElementById('campaignHomeTitle');
  const campaignName=(homeCampaign?.name||'').trim();
@@ -49,7 +49,7 @@ function refreshHomeBadges(){
  set('encounters','CR '+(document.getElementById('encounterCr')?.textContent?.replace(/^CR\s*/,'').split(' · ')[0]||'—'),'Current encounter challenge rating');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
- set('players',(()=>{try{return JSON.parse(localStorage.getItem('dm-companion-player-library-v1')||'{\"players\":[]}').players?.length||0;}catch{return 0;}})(),'Player characters');
+ set('players',(DMStorage.read('dm-companion-player-library-v1',{players:[]})?.players?.length||0),'Player characters');
  set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');
  set('npcs',typeof npcState!=='undefined'?npcState.saved.filter(isVisibleInActiveCampaign).length:0,'Saved NPCs');
 }

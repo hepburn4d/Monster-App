@@ -1,8 +1,8 @@
 const itemStoreKey='dm-companion-magic-item-library-v1';
 let itemState={collection:'all',expanded:null,favourites:[]};
-try{const saved=JSON.parse(localStorage.getItem(itemStoreKey)||'{}');itemState.favourites=Array.isArray(saved.favourites)?saved.favourites:[];}catch{}
+const saved=DMStorage.read(itemStoreKey,{});itemState.favourites=Array.isArray(saved.favourites)?saved.favourites:[];
 itemState.favourites=itemState.favourites.filter(name=>(window.MAGIC_ITEMS||[]).some(item=>item.name===name));
-function saveItemState(){try{localStorage.setItem(itemStoreKey,JSON.stringify({favourites:itemState.favourites}));}catch{}}
+function saveItemState(){if(!DMStorage.write(itemStoreKey,{favourites:itemState.favourites}))console.warn('Unable to save magical-item preferences in browser storage.');}
 function populateItemFilters(){
  const rarities=['Common','Uncommon','Rare','Very Rare','Legendary','Artifact','Varies','Unspecified'];
  const types=[...new Set(MAGIC_ITEMS.map(item=>item.type))].sort();

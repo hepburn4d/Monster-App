@@ -1,33 +1,56 @@
-/* Central application navigation. Loaded after app.js and players.js. */
+/* Central application navigation. Loaded after all feature modules. */
 (function(){
   'use strict';
-  document.getElementById('menuToggle').addEventListener('click', window.showHome);
-  document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>{
-    const screen=button.dataset.screen;
-    if(screen==='monsters'){window.showAppScreen('monsterScreen');window.setSelectionVisible(true);}
-    else if(screen==='spells'){window.openSpellScreen();}
-    else if(screen==='items'){window.openItemScreen();}
-    else if(screen==='shops'){window.openShopScreen();}
-    else if(screen==='npcs'){window.openNpcScreen();}
-    else if(screen==='loot'){window.openLootScreen();}
-    else if(screen==='quickref'){window.openQuickReference();}
-    else if(screen==='campaign'){window.openCampaignScreen();}
-    else if(screen==='players'){window.openPlayer();}
-    else{
-      document.getElementById('placeholderTitle').textContent=button.querySelector('strong').textContent;
-      window.showAppScreen('placeholderScreen');
-    }
-  }));
-  // Delegate back navigation at the document level so it remains reliable even if a
-  // feature module rebuilds part of its screen after initial navigation setup.
+
+  // Delegate navigation from the document so screen controls continue to work
+  // when feature modules update or replace parts of their own markup.
   document.addEventListener('click',event=>{
-    const button=event.target.closest('[data-back-home]');
+    const target=event.target instanceof Element ? event.target : event.target?.parentElement;
+    if(!target)return;
+
+    if(target.closest('#menuToggle') || target.closest('[data-back-home]')){
+      event.preventDefault();
+      showHome();
+      return;
+    }
+
+    const button=target.closest('[data-screen]');
     if(!button)return;
+
     event.preventDefault();
-    window.showHome();
-  },true);
+    const screen=button.dataset.screen;
+    if(screen==='monsters'){
+      showAppScreen('monsterScreen');
+      setSelectionVisible(true);
+    }else if(screen==='spells'){
+      openSpellScreen();
+    }else if(screen==='items'){
+      openItemScreen();
+    }else if(screen==='shops'){
+      openShopScreen();
+    }else if(screen==='npcs'){
+      openNpcScreen();
+    }else if(screen==='loot'){
+      openLootScreen();
+    }else if(screen==='quickref'){
+      openQuickReference();
+    }else if(screen==='campaign'){
+      openCampaignScreen();
+    }else if(screen==='players'){
+      openPlayer();
+    }else{
+      const title=button.querySelector('strong');
+      document.getElementById('placeholderTitle').textContent=title?.textContent||'Coming soon';
+      showAppScreen('placeholderScreen');
+    }
+  });
+
+  // Expose the navigation entry points for other modules and browser tooling.
+  window.showAppScreen=showAppScreen;
+  window.showHome=showHome;
+  window.refreshHomeBadges=refreshHomeBadges;
 
   // Boot only after all feature modules have initialised their shared state.
-  window.refreshHomeBadges();
-  window.showAppScreen('homeScreen');
+  refreshHomeBadges();
+  showAppScreen('homeScreen');
 })();

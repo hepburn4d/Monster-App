@@ -40,6 +40,7 @@
         case 'quickref': window.openQuickReference(); break;
         case 'campaign': window.openCampaignScreen(); break;
         case 'players': window.openPlayer(); break;
+        case 'faerun': window.openFaerunScreen(); break;
         default:
           document.getElementById('placeholderTitle').textContent =
             button.querySelector('strong')?.textContent || 'Coming soon';

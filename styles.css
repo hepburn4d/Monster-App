@@ -1239,3 +1239,52 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  color:#fff0f0;
  box-shadow:inset 0 -2px #d08a91;
 }
+
+
+/* Player overview: compact combat stats and return character tabs to green. */
+#playersScreen .player-stat:not(.player-hp-stat)>small{display:none}
+#playersScreen .player-hp-stat{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-rows:auto auto auto;
+ align-items:center;
+ column-gap:10px;
+ row-gap:4px;
+ padding:11px 13px;
+}
+#playersScreen .player-hp-stat>span{grid-column:1;grid-row:1}
+#playersScreen .player-hp-stat>strong{
+ grid-column:2;
+ grid-row:1;
+ justify-self:end;
+ margin:0;
+ font-size:clamp(20px,3vw,25px);
+ line-height:1.1;
+}
+#playersScreen .player-hp-stat>small{
+ grid-column:1/-1;
+ grid-row:2;
+ min-height:0;
+}
+#playersScreen .player-hp-stat .player-hp-buttons{
+ grid-column:1/-1;
+ grid-row:3;
+ margin-top:3px;
+}
+#playersScreen .player-tab{
+ border-color:#486b50;
+ background-color:#24372b;
+ background-image:linear-gradient(90deg,
+  rgba(65,137,81,.76) 0 var(--player-hp-percent,100%),
+  rgba(34,48,40,.94) var(--player-hp-percent,100%) 100%);
+ color:#dce9df;
+}
+#playersScreen .player-tab.active{
+ border-color:#8eb69a;
+ background-color:#304c38;
+ background-image:linear-gradient(90deg,
+  rgba(75,157,92,.88) 0 var(--player-hp-percent,100%),
+  rgba(39,59,46,.97) var(--player-hp-percent,100%) 100%);
+ color:#f0f8f1;
+ box-shadow:inset 0 -2px #a6d1ae;
+}

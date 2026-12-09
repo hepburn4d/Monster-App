@@ -1068,3 +1068,7 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 .player-feat-chip small{color:#b9adc9;font-size:10px}
 .player-feat-chip .player-feat-remove{width:25px;min-width:25px;min-height:25px;height:25px;padding:0;border-radius:50%;background:#403754;border-color:#796b9a;font-size:15px;line-height:1;cursor:pointer}
 @media(max-width:700px){.player-feat-add{align-items:stretch}}
+
+
+/* Align the encounter monster tabs with the toolbar controls and picker content. */
+#monsterScreen .monster-tabs{padding-left:0}

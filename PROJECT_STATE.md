@@ -200,6 +200,12 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
 - Awaiting owner testing on live app and mobile Safari.
 
+### Encounter AC shield and tab-strip spacing — 9 December 2026
+
+- Reused the Player Overview shield structure and styling for monster AC: larger shield, centred AC label and value, matching typography and vertical placement. Encounter-specific muted crimson shield outline remains intact.
+- Added balanced horizontal padding to the monster tab strip so the tabs have consistent left/right breathing room and align more cleanly with the content below, including on mobile Safari.
+- No monster, player, campaign or other saved data formats changed. Awaiting owner verification on the live app.
+
 ### Encounter empty glance panel and description fallback — 9 December 2026
 
 - The At a glance details wrapper is now rendered only when Habitat or Treasure has a value, removing the empty outlined box when both fields are blank.

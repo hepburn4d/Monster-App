@@ -1160,3 +1160,17 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 
 /* Keep the item picker height reliable on older iOS Safari as well as dynamic viewport browsers. */
 .player-picker-dialog{max-height:90vh;max-height:90dvh}
+
+
+/* Encounters: align the top toolbar with the same outer content edges as Players. */
+#monsterScreen > .workspace-bar{
+  max-width:none;
+  margin:12px 0 0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}

@@ -671,6 +671,17 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 }
 #monsterScreen #monster .feature{border-top-color:rgba(151,72,83,.4)}
 #monsterScreen #monster .monster-spell-link{border-bottom-color:#bd777c}
+/* Spellcasting lists use generous, full-width tap targets with their notes attached. */
+#monsterScreen #monster .spellcasting-feature{padding-top:12px}
+#monsterScreen #monster .monster-spellcast-group{margin-top:13px}
+#monsterScreen #monster .monster-spellcast-frequency{margin:0 0 6px;color:#d6c3a0;font-size:.92em;font-weight:700}
+#monsterScreen #monster .monster-spellcast-list{display:grid;gap:6px}
+#monsterScreen #monster .monster-spellcast-entry{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;padding:5px 9px;border:1px solid rgba(189,119,124,.25);border-left:3px solid rgba(189,119,124,.55);border-radius:9px;background:linear-gradient(100deg,rgba(117,53,66,.16),rgba(117,53,66,.035))}
+#monsterScreen #monster .monster-spellcast-entry .monster-spell-link{display:flex!important;align-items:center;justify-content:flex-start;width:100%!important;min-height:44px!important;padding:7px 5px!important;border:0!important;border-radius:5px;text-align:left;font-size:1em;font-style:italic;line-height:1.25}
+#monsterScreen #monster .monster-spellcast-entry .monster-spell-link:focus-visible{outline:2px solid #d99ba0;outline-offset:1px}
+#monsterScreen #monster .monster-spellcast-note{display:block;padding:0 5px 7px 7px;color:#c4b5b8;font-size:.86em;font-style:italic;line-height:1.35}
+#monsterScreen #monster .monster-spellcast-plain{display:block;padding:10px 5px;color:#f0cd86;font-style:italic}
+
 #monsterScreen .monster-tab{
  border-color:#75414b;
  background:#2b2028;
@@ -1136,12 +1147,39 @@ function renderMonsterResults(){
 }
 function metric(label,value,icon=''){return `<div class="metric ${label==='Challenge'?'challenge-metric':''}"><span class="metric-label">${icon?`<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`:''}${esc(label)}</span><strong>${esc(value||'—')}</strong></div>`}
 function detail(label,value){if(!value)return '';return `<div class="detail"><b>${esc(label)}</b><span>${esc(value)}</span></div>`}
+function spellcastingContent(lines){
+ const intro=[];
+ const groups=[];
+ lines.forEach(line=>{
+  const match=line.match(/^([^:]+):\\s*(.*)$/);
+  if(!match){if(line.trim())intro.push(line);return;}
+  const frequency=match[1].trim(),body=match[2];
+  const spells=[];
+  const re=/\\*([^*]+)\\*(?:\\s*\\(([^)]*)\\))?/g;
+  let token;
+  while((token=re.exec(body))!==null){
+   const name=token[1].trim(),note=token[2]||'';
+   const spell=monsterSpellLookup.get(name.toLowerCase());
+   spells.push(spell
+    ?'<div class="monster-spellcast-entry"><button type="button" class="monster-spell-link" data-monster-spell="'+esc(spell.name)+'">'+esc(name)+'</button>'+(note?'<span class="monster-spellcast-note">'+esc(note)+'</span>':'')+'</div>'
+    :'<div class="monster-spellcast-entry"><span class="monster-spellcast-plain">'+esc(name)+'</span>'+(note?'<span class="monster-spellcast-note">'+esc(note)+'</span>':'')+'</div>');
+  }
+  if(spells.length)groups.push('<div class="monster-spellcast-group"><div class="monster-spellcast-frequency">'+esc(frequency)+'</div><div class="monster-spellcast-list">'+spells.join('')+'</div></div>');
+  else intro.push(line);
+ });
+ return (intro.length?'<p>'+intro.map(inline).join('<br>')+'</p>':'')+groups.join('');
+}
 function features(items,tab,monsterIndex){
  return items.map(item=>{
-   const raw=item.content.split(/\n/).map(x=>x.trim()).filter(Boolean);
+   const raw=item.content.split(/\\n/).map(x=>x.trim()).filter(Boolean);
+   const title=(item.title||'').toLowerCase();
+   if(title==='spellcasting'){
+    const first=raw.shift()||'';
+    return '<div class="feature spellcasting-feature"><div class="feature-title-row"><strong>Spellcasting</strong></div>'+spellcastingContent([first,...raw])+'</div>';
+   }
    return raw.map(line=>{
-     let m=line.match(/^\*{2,3}(.+?)\*{2,3}\.?\s*(.*)$/);
-     if(m){const recharge=/\brecharge\s+\d+(?:\s*[–-]\s*\d+)?/i.test(m[1]);const key=monsterIndex+":"+m[1].replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();const used=!!tab?.rechargeUsed?.[key];return `<div class="feature"><div class="feature-title-row"><strong>${inline(m[1])}</strong>${recharge?`<button type="button" class="recharge-toggle ${used?"used":""}" data-recharge-key="${esc(key)}" aria-pressed="${used}" aria-label="${esc(m[1])}: ${used?"used":"ready"}">${used?"Used":"Ready"}</button>`:""}</div><p>${inline(m[2])}</p></div>`;}
+     let m=line.match(/^\\*{2,3}(.+?)\\*{2,3}\\.?\\s*(.*)$/);
+     if(m){const recharge=/\\brecharge\\s+\\d+(?:\\s*[–-]\\s*\\d+)?/i.test(m[1]);const key=monsterIndex+":"+m[1].replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();const used=!!tab?.rechargeUsed?.[key];return `<div class="feature"><div class="feature-title-row"><strong>${inline(m[1])}</strong>${recharge?`<button type="button" class="recharge-toggle ${used?"used":""}" data-recharge-key="${esc(key)}" aria-pressed="${used}" aria-label="${esc(m[1])}: ${used?"used":"ready"}">${used?"Used":"Ready"}</button>`:""}</div><p>${inline(m[2])}</p></div>`;}
      if(line.startsWith('- '))return `<div class="feature"><p>• ${inline(line.slice(2))}</p></div>`;
      return `<div class="feature"><p>${inline(line)}</p></div>`;
    }).join('');

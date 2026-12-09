@@ -210,6 +210,14 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Shifted the AC label and number down by 7px within the existing shield to centre the text group more naturally. The shield size, card layout and Player shield styling remain otherwise unchanged.
 - CSS-only; no data or behaviour changes. Awaiting owner confirmation on the live app.
 
+### Campaign new-session tab layering and entrance animation — 9 December 2026
+
+- Changed the folder-style “＋ New session” tab to sit behind the session card edge rather than in front of it. The card stack now has the higher stacking order.
+- Removed the hover brightening/glow and pointer-focus outline from this control so clicking does not leave it looking raised or highlighted. A restrained keyboard-only focus outline remains.
+- Newly created session cards now animate upward into place with a short fade/slide. Respects the device's reduced-motion preference.
+- Existing session creation, ordering, persistence and scroll-into-view behaviour are preserved.
+- Awaiting owner verification on the live app, including mobile Safari.
+
 ### Campaign session journal tab refinement — 9 December 2026
 
 - Removed the redundant “Sessions” heading and “X sessions” count; session cards already identify their own session.

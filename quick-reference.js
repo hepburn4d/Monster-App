@@ -64,6 +64,22 @@ const quickReferenceData=[
   ['Suffocation','A creature can hold its breath for 1 + its Constitution modifier minutes (minimum 30 seconds). Once it runs out of breath or is choking, it gains one Exhaustion level at the end of each turn until it can breathe again.']
  ]}
 ];
+ {title:'Circle Magic',items:[
+  ['Eligible Spells','A spell can be cast as a Circle spell if it has a casting time of an action or at least 1 minute and is cast using a spell slot. One or more secondary casters must contribute.'],
+  ['Primary Caster','The primary caster initiates the spell with a Magic action, chooses one Circle casting option, provides the spell components, expends the spell slot, chooses the targets and other spell choices, and maintains Concentration when required. The spell’s effects originate from the primary caster.'],
+  ['Secondary Casters','Each secondary caster must have the Spellcasting or Pact Magic feature. After the spell is initiated, each takes a Magic action to contribute while within 30 feet of the primary caster and before the start of the primary caster’s next turn.'],
+  ['Completing the Casting','For a spell with an action casting time, the spell takes effect immediately after the final secondary caster contributes. For a spell with a casting time of 1 minute or longer, every caster must take the Magic action on each of their turns throughout the casting and maintain Concentration. If any caster’s Concentration is broken, the spell fails.'],
+  ['Spell Failure','If a Circle spell fails, nothing happens: the primary caster’s spell slot is not expended and Material components are not consumed. The casting must be started over. Spell slots spent by secondary casters for an option are also not expended if the spell fails.'],
+  ['Augment','For a spell with a range of at least 5 feet, increase its range by 1,000 feet per secondary caster, up to a maximum increase of 1 mile.'],
+  ['Distribute','For a spell that requires Concentration, the primary caster and all secondary casters can maintain Concentration after the casting is complete. The spell remains active as long as at least one contributing caster maintains it.'],
+  ['Expand','For a spell that creates an area of effect, increase one dimension of that area by 10 feet per secondary caster. Each secondary caster must expend a spell slot; those slots are not spent if the spell fails.'],
+  ['Prolong','For a spell with a duration of at least 1 minute, increase its duration according to the number of secondary casters: 1–3 casters add 1 hour; 4–6 add 8 hours; 7 or more add 24 hours. Each secondary caster expends a spell slot; those slots are not spent if the spell fails.'],
+  ['Safeguard','For a spell that creates an area of effect, carve out a safe zone unaffected by the spell. It contains a number of 5-foot Cubes equal to the primary caster’s spellcasting ability modifier plus the number of secondary casters (minimum 1 Cube). The Cubes must form one contiguous area. If the spell’s area can move, the safe zone moves with it.'],
+  ['Supplant','For a spell that consumes a Material component with a specified cost, reduce the minimum cost of one such component by 50 GP per secondary caster. Each secondary caster must expend a spell slot of at least the spell’s level; those slots are not spent if the spell fails.'],
+  ['Spell-Specific Circle Effects','Some spells include their own “Casting as a Circle Spell” rule. Use that spell-specific effect instead of choosing one of the six standard Circle casting options. Only one standard option can be used for a spell.'],
+  ['NPC Secondary Casters','At the DM’s discretion, an NPC spellcaster can meet a required spell-slot contribution by expending limited uses of spells of the same level or higher instead.'],
+  ['Using Circle Magic','Characters of any level can use Circle magic, though access to higher-level spells creates more options. It often works best when participants plan ahead; many options are especially useful outside combat.']
+ ]},
 function renderQuickReference(){
  const query=document.getElementById('quickRefSearch').value.trim().toLowerCase();
  let count=0;

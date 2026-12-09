@@ -140,6 +140,13 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ### Latest changes on `main` — 9 December 2026
 
+### Circle Magic Quick Reference — 9 December 2026
+
+- Added a collapsed-by-default **Circle Magic** group to the existing Quick Reference renderer, using the same searchable expandable-entry style as the other rules groups.
+- Summarises eligibility, primary and secondary caster requirements, initiating/completing the casting, failure, all six options (Augment, Distribute, Expand, Prolong, Safeguard and Supplant), spell-specific Circle effects, NPC secondary caster discretion and table-use guidance.
+- Rules are summarised from *Forgotten Realms: Heroes of Faerûn*, Chapter 5. No new screen, navigation item or storage change was introduced.
+- Awaiting owner testing on the live app, including mobile Safari.
+
 ### Forgotten Realms: Heroes of Faerûn integration — awaiting owner testing
 
 - Retained the supplemental Heroes of Faerûn data in `faerun-data.js` without a separate Faerûn Reference screen. The 19 new spells are merged into the main spell library; backgrounds, subclasses and feats are available in character editing. Remaining equipment and setting reference data is retained for future integration.
@@ -147,7 +154,7 @@ The backup feature is intended to export and restore campaign-related app data. 
 - Player character editing now offers the new backgrounds and subclasses and supports a backwards-compatible `feats` array with add/remove/detail controls. Existing records and values are retained.
 - Locations/shops remains unchanged; equipment integration into Locations is deferred.
 - Full rules text is not duplicated; entries are concise table summaries. The book does not provide a new dedicated magic-item catalogue.
-- Player-section reliability work now delegates add-feat/item/spell/custom-item actions from the persistent workspace, updates ability modifiers and AC as ability scores are edited, and preserves the existing player storage format. Awaiting owner testing on live GitHub Pages, especially character add/edit/save/reload, derived values and spell/item additions.
+- A Player-section reliability patch attempted delegated add-feat/item/spell/custom-item actions and live ability-modifier/AC updates while preserving the existing storage format. **Owner testing on 9 December 2026 confirmed these changes did not work:** the controls still did nothing and derived values did not update. Treat the Player reliability issue as unresolved; do not assume the previous patch fixed it. The next investigation must identify the runtime/event-wiring failure before applying another patch.
 
 Recent work has included:
 - Main menu and section navigation repairs.

@@ -24,7 +24,7 @@ const npcSecrets=['has been quietly feeding information to a rival faction','is 
 const npcGoals=['earn enough to leave town','find a missing person','gain influence with the local council','clear their family name','protect their community from a looming threat','recover a stolen heirloom','expose corruption','become respected for their own merits'];
 const npcLooks=['a scar crossing one eyebrow','ink-stained fingers and immaculate clothes','a weathered face and a bright smile','a missing front tooth and expensive boots','a collection of mismatched rings','a neatly braided beard','a faded uniform worn with pride','a cloak patched with different fabrics','a silver streak through their hair','a nervous habit of tapping one foot'];
 const npcVoices=['a gravelly whisper','a rapid-fire northern lilt','a slow, careful manner of speaking','a bright theatrical voice','a clipped military cadence','a warm and reassuring tone','a dry, sarcastic drawl','a breathless voice that trails off'];
-const npcPick=a=>a[Math.floor(Math.random()*a.length)];
+const npcPick=DMUtils.pick;
 function makeNpc(custom=false){
  const race=document.getElementById('npcRace')?.value||'',alignment=document.getElementById('npcAlignment')?.value||'',role=document.getElementById('npcRole')?.value||'',disposition=document.getElementById('npcDisposition')?.value||'',age=document.getElementById('npcAge')?.value||'',gender=document.getElementById('npcGender')?.value||'';
  const chosenRace=custom&&race?race:npcPick(['Human','Elf','Dwarf','Halfling','Dragonborn','Gnome','Half-Elf','Half-Orc','Tiefling','Orc','Goblin','Tabaxi','Goliath','Aasimar','Firbolg','Triton','Genasi','Kenku']);

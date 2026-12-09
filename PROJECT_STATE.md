@@ -495,3 +495,9 @@ Useful links:
 - Restored the footer's earlier vertical spacing (24px above the footer) and removed the extra downward offset from the build label. The tagline remains left-aligned and the build version right-aligned.
 - Updated the main menu card titles to use the same clean system sans-serif font as the **A D&D 5.5e toolkit** tagline. Supporting descriptions and all other sections retain their existing typography.
 - CSS-only change; no JavaScript, navigation, storage keys or saved user data changed. Awaiting owner verification on mobile Safari.
+
+### Fix Players screen navigation — 9 December 2026
+
+- Fixed a literal escaped newline accidentally inserted between `playerEquippedCategory()` and `playerWeaponDamage()` in `players.js`. This made the entire Players script fail to parse, so its `window.openPlayer` entry point was never registered and the menu button could not open the section.
+- Corrected the line break and validated the complete Players script with JavaScript syntax compilation before committing.
+- No player/campaign data, storage keys or other application behaviour intentionally changed. Awaiting owner verification on Firefox mobile after GitHub Pages deployment.

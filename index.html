@@ -30,12 +30,12 @@
  </div>
  <section class="data-tools" aria-labelledby="dataToolsTitle">
   <button type="button" class="data-tools-toggle" id="dataToolsToggle" aria-expanded="false" aria-controls="dataToolsPanel">
-   <span id="dataToolsTitle">Campaign data backup</span><span class="data-tools-toggle-hint">Backup and restore <span aria-hidden="true">＋</span></span>
+   <span id="dataToolsTitle">Settings</span><span class="data-tools-toggle-hint">Backup, restore and data controls <span aria-hidden="true">＋</span></span>
   </button>
   <div class="data-tools-panel" id="dataToolsPanel" hidden>
-   <div class="data-tools-copy"><p>Export your campaign journal, saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>
+   <div class="data-tools-copy"><p>Manage your toolkit data. Export a backup to keep a copy or import one to restore your saved campaigns, characters, encounters and other records on this device.</p></div>
    <div class="data-tools-actions"><button type="button" class="data-export-button" id="exportAppData">↓ Export data</button><button type="button" id="importAppData">↑ Import data</button><input type="file" id="importAppDataFile" accept=".json,application/json" hidden></div>
-   <p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>
+   <button type="button" id="clearAppData" class="data-clear-button">Clear all app data</button><p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>
   </div>
  </section>
  <div class="home-footer">

@@ -1,6 +1,6 @@
 // RNG Options: reusable, system-light generators for session inspiration.
 const rngGenerated={};
-const rngPick=list=>list[Math.floor(Math.random()*list.length)];
+const rngPick=DMUtils.pick;
 const rngEncounterPools={
  Forest:[
   ['The Silent Stag','A huge white stag stands in the path. Its antlers are tangled with silver thread and it refuses to move.','Following the thread leads to a hidden shrine; disturbing the stag draws territorial fey.','A sudden shower of leaves reveals footprints circling the party.'],

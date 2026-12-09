@@ -114,7 +114,7 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .metric-label{display:flex!important;align-items:center;gap:6px}
 .metric-icon{width:16px;height:16px;flex:none;vertical-align:middle;color:var(--gold)}
 #empty{color:var(--muted);text-align:center;padding:50px 20px}
-.app-version{margin-top:12px;font-size:11px;letter-spacing:.06em;color:#788697}
+.app-version{display:block;width:100%;margin:18px auto 0;text-align:center;font-size:9px;line-height:1.4;letter-spacing:.08em;color:#788697;opacity:.8}
 #monster{margin-top:20px}.hero{padding:22px 24px;background:linear-gradient(120deg,#263345,#19212c);border:1px solid #46566b;border-radius:14px 14px 0 0}
 .eyebrow{color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}.hero h2{font: bold clamp(25px,4vw,36px)/1.15 Georgia,serif;margin:5px 0}.sub{color:#c2cbd6}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px;background:var(--panel);border:1px solid var(--line);border-top:0}

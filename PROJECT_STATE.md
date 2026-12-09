@@ -191,6 +191,15 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - CSS-only change in `styles.css`; no JavaScript, navigation, or storage behaviour changed.
 - Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
 
+### Player overview combat header and HP tracker — 9 December 2026
+
+- Removed the redundant CHARACTER eyebrow and separate level number from the identity header; level remains in the character subtitle.
+- Replaced the right-side level block with a prominent AC shield, populated from the same derived armour calculation used by the character sheet.
+- Removed the duplicate standalone Hit Points panel from the bottom of Overview.
+- Promoted Hit Points into the first combat-stat card with the existing damage/healing controls and temporary HP display. Existing HP button logic still applies damage to temporary HP first, clamps healing at max HP, and saves through the existing player storage flow.
+- Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
+- Awaiting owner testing on live app and mobile Safari.
+
 ### Player deletion and encounter status polish — 9 December 2026
 
 - Player tab close now asks for confirmation, naming the character and warning that deletion cannot be undone. Cancelling leaves the player and active selection untouched.

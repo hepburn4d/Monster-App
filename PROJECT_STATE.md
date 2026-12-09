@@ -443,3 +443,11 @@ Useful links:
 - Reworked the Hit Points card into a compact grid: the current/max HP value sits at the top right opposite the label, with temporary HP and the existing damage/healing controls below.
 - Hid the redundant explanatory subheadings beneath the other Overview combat-stat values (for example, level, walking speed and spellcasting basis) to reduce card height and make better use of the available space.
 - CSS-only; no JavaScript, player records, storage keys or saved data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+### Player equipment descriptions and equipped-item details — 9 December 2026
+
+- Added a dedicated equipment-data.js reference populated with concise equipment details derived from the attached 2024 Player's Handbook: weapon damage/properties/mastery, armour AC/requirements/Stealth notes, and selected adventuring gear/tool uses.
+- Removed the generic Player's Handbook 2024 equipment/weapon placeholder from the mundane item picker. Items now use their matching reference description where one is available.
+- Existing inventory records that contain the old generic placeholder now resolve their description from the reference data when viewed; custom descriptions remain unchanged.
+- Equipped item cards in Actions now show a short Tap for details prompt and open the item's actual description in the existing details modal, rather than a generic instruction.
+- No inventory data shape, player storage key, equip logic or character records changed. JavaScript parse check passed; awaiting owner testing on live GitHub Pages, including mobile Safari.

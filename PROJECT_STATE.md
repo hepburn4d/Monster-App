@@ -147,6 +147,7 @@ Recent work has included:
 - Campaign clock and long-rest behaviour refinements.
 - Random Generator tools and collapsible generator panels.
 - Encounter condition button styling and combat UI refinements.
+- Encounter condition counts redesigned as small circular notification badges in the top-right corner of each monster tab; the count remains available to assistive technology.
 
 ### Recent JavaScript initialisation repair — not yet owner-verified
 

@@ -1,0 +1,86 @@
+/* Portable backup and restore for user-created app data */
+const APP_BACKUP_VERSION=1;
+const APP_BACKUP_NAME='dungeon-masters-toolkit-backup';
+const APP_STORAGE_KEYS={
+ players:'dm-companion-player-library-v1',
+ campaign:'dm-companion-campaign-journal-v1',
+ shops:'dm-companion-saved-shops-v1',
+ npcs:'dm-companion-npc-library-v1',
+ spells:'dm-companion-spell-library-v1',
+ items:'dm-companion-magic-item-library-v1',
+ recent:'monster-manual-recent-v1',
+ encounters:SAVED_ENCOUNTERS_KEY
+};
+function readBackupData(){
+ const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}};
+ return {
+  players:read(APP_STORAGE_KEYS.players,{players:[],activeId:null}),
+  campaign:read(APP_STORAGE_KEYS.campaign,{campaigns:[],activeCampaignId:null}),
+  shops:read(APP_STORAGE_KEYS.shops,[]),
+  npcs:read(APP_STORAGE_KEYS.npcs,{saved:[]}),
+  spells:read(APP_STORAGE_KEYS.spells,{favourites:[],groups:[]}),
+  items:read(APP_STORAGE_KEYS.items,{favourites:[]}),
+  recent:read(APP_STORAGE_KEYS.recent,[]),
+  encounters:read(APP_STORAGE_KEYS.encounters,[])
+ };
+}
+function exportAppData(){
+ const backup={app:APP_BACKUP_NAME,version:APP_BACKUP_VERSION,exportedAt:new Date().toISOString(),data:readBackupData()};
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='dungeon-masters-toolkit-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+ document.getElementById('dataToolsStatus').textContent='Backup created. Keep the JSON file somewhere safe so you can restore it later.';
+}
+function validateAppBackup(backup){
+ if(!backup||backup.app!==APP_BACKUP_NAME||backup.version!==APP_BACKUP_VERSION||!backup.data||typeof backup.data!=='object')throw new Error('This file is not a recognised Dungeon Master’s Toolkit backup, or its version is not supported.');
+ const d=backup.data;
+ if(!Array.isArray(d.shops)||!d.npcs||!Array.isArray(d.npcs.saved)||!d.spells||!Array.isArray(d.spells.favourites)||!Array.isArray(d.spells.groups)||!d.items||!Array.isArray(d.items.favourites)||!Array.isArray(d.recent))throw new Error('The backup is missing required data or contains an invalid structure.');
+ if(d.campaign!==undefined&&(!d.campaign||typeof d.campaign!=='object'||(Array.isArray(d.campaign.campaigns)?(!d.campaign.campaigns.every(c=>c&&typeof c==='object'&&Array.isArray(c.sessions)&&Number.isFinite(c.clockMinute))||d.campaign.campaigns.length>200):(!Array.isArray(d.campaign.sessions)||!Number.isFinite(d.campaign.clockMinute)||d.campaign.sessions.length>2000))))throw new Error('The campaign journal in this backup is invalid.');
+ if(d.shops.length>5000||d.npcs.saved.length>5000||d.spells.favourites.length>5000||d.spells.groups.length>5000||d.items.favourites.length>5000||d.recent.length>100)throw new Error('The backup contains an unexpectedly large amount of data.');
+ if(!d.shops.every(x=>x&&typeof x==='object')||!d.npcs.saved.every(x=>x&&typeof x==='object'&&typeof x.id==='string')||!d.spells.groups.every(x=>x&&typeof x==='object'))throw new Error('Some saved records in this backup are invalid.');
+ if(d.encounters!==undefined&&(!Array.isArray(d.encounters)||d.encounters.length>2000||!d.encounters.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters))))throw new Error('The saved encounters in this backup are invalid.');
+ if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
+ return d;
+}
+function restoreAppData(file){
+ if(!file)return;
+ if(file.size>15*1024*1024){alert('This backup is larger than 15 MB and cannot be imported.');return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const backup=JSON.parse(String(reader.result)),data=validateAppBackup(backup);
+   if(!confirm('Import this backup and replace the saved campaigns, NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
+   const values={
+    [APP_STORAGE_KEYS.campaign]:JSON.stringify(data.campaign||{campaigns:[],activeCampaignId:null}),
+    [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),
+    [APP_STORAGE_KEYS.npcs]:JSON.stringify({saved:data.npcs.saved}),
+    [APP_STORAGE_KEYS.spells]:JSON.stringify({favourites:data.spells.favourites,groups:data.spells.groups}),
+    [APP_STORAGE_KEYS.players]:JSON.stringify(data.players||{players:[],activeId:null}),
+    [APP_STORAGE_KEYS.items]:JSON.stringify({favourites:data.items.favourites}),
+    [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
+    [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[])
+   };
+   const previous={};Object.values(APP_STORAGE_KEYS).forEach(key=>previous[key]=localStorage.getItem(key));
+   try{Object.entries(values).forEach(([key,value])=>localStorage.setItem(key,value));}
+   catch(error){Object.entries(previous).forEach(([key,value])=>{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);});throw error;}
+   document.getElementById('dataToolsStatus').textContent='Backup imported. Reloading the toolkit with your restored data…';
+   location.reload();
+  }catch(error){alert('Unable to import this backup: '+(error.message||'The file could not be read.'));}
+  finally{document.getElementById('importAppDataFile').value='';}
+ };
+ reader.onerror=()=>{alert('Unable to read that file. Please try again.');document.getElementById('importAppDataFile').value='';};
+ reader.readAsText(file);
+}
+document.getElementById('dataToolsToggle').addEventListener('click',()=>{
+ const toggle=document.getElementById('dataToolsToggle');
+ const panel=document.getElementById('dataToolsPanel');
+ const expanded=toggle.getAttribute('aria-expanded')==='true';
+ toggle.setAttribute('aria-expanded',String(!expanded));
+ panel.hidden=expanded;
+ toggle.querySelector('.data-tools-toggle-hint').innerHTML=expanded?'Backup and restore <span aria-hidden="true">＋</span>':'Backup and restore <span aria-hidden="true">−</span>';
+});
+document.getElementById('exportAppData').addEventListener('click',exportAppData);
+document.getElementById('importAppData').addEventListener('click',()=>document.getElementById('importAppDataFile').click());
+document.getElementById('importAppDataFile').addEventListener('change',event=>restoreAppData(event.target.files&&event.target.files[0]));
+

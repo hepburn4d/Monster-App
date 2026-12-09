@@ -1,61 +1,44 @@
-# Application architecture and modularisation plan
+# Application architecture and modularisation
 
 ## Current structure
 
-- `index.html`: application markup, navigation cards, screen containers and the embedded monster JSON data block.
-- `styles.css`: the application's original stylesheet, extracted without intentional style changes.
-- `app.js`: the existing main application script. It still owns most feature logic and shared functions.
-- `players.js`: the Players workspace, wrapped in a private scope. It exposes only `window.openPlayer` as its navigation entry point.
-- `core/storage.js`: shared JSON localStorage read/write/remove helpers exposed as the frozen `window.DMStorage` API. The Players workspace now uses this helper while retaining its original storage key and record format.
-- `navigation.js`: central navigation-card, menu-toggle and back-to-menu event wiring. It loads after the feature scripts so all entry points are available.
-- `spells-data.js`, `magic-items-data.js`, `shops-data.js`: existing data catalogues.
+- `index.html`: application shell, navigation, screen markup and embedded monster data.
+- `styles.css`: shared styling and section themes.
+- `app.js`: shared browser helpers, monster lookup/rendering, screen switching, home badges and campaign-visibility helpers.
+- `quick-reference.js`: grouped rules reference and search.
+- `encounters.js`: monster browser, encounter builder, combat tracking, conditions, legendary actions, saved encounters and difficulty calculations.
+- `players.js`: player-character library and character workspace.
+- `shops.js`: shop catalogue, generated shops, saved shops, locations, points of interest and taverns.
+- `loot.js`: monster treasure and CR-based treasure generation.
+- `random-generator.js`: encounter, rumour, location-feature and puzzle generators.
+- `npcs.js`: NPC generation, editing and saved NPC library.
+- `spells.js`: spell search, collections, favourites and spell details.
+- `magic-items.js`: magical-item search, favourites and item details.
+- `campaign.js`: campaigns, sessions, quests, in-world calendar, weather and linked session entries.
+- `backup.js`: portable export and restore of user-created data.
+- `core/storage.js`: shared JSON localStorage helpers exposed as `window.DMStorage`.
+- `spells-data.js`, `magic-items-data.js`, `shops-data.js`: static reference datasets.
+- `backup.index.html`: untouched copy of the original monolithic application, retained as a rollback reference.
 
-The HTML loads the data catalogues first, then `app.js`, `quick-reference.js`, `encounters.js`, `players.js`, and `navigation.js`. Keep this order until the remaining legacy globals have been replaced with explicit module interfaces.
+## Script load order
 
-## Existing feature boundaries inside app.js
+The application uses classic scripts rather than ES modules. The order in `index.html` is intentional:
 
-The current script is a classic browser script, not an ES module. Its top-level lexical bindings and function declarations are shared through the browser's global lexical environment. Feature functions also call shared helpers and read shared state directly. Moving arbitrary functions into separate files would therefore risk breaking name resolution and execution order.
+1. Static data files and shared storage.
+2. `app.js` shared helpers and screen navigation.
+3. `quick-reference.js` before `encounters.js`, because the condition reference data is reused by the encounter UI.
+4. `encounters.js` and `players.js`.
+5. The independent feature modules: shops/locations, loot, random generator, NPCs, spells and magical items.
+6. `campaign.js` after the feature modules it can link to.
+7. `backup.js` after `encounters.js`, which defines the saved-encounter storage key.
+8. `navigation.js` last, so all screen functions are available when navigation is wired.
 
-The main logical groups identified in the current script are:
+Top-level functions and shared lexical declarations remain in the classic-script global environment. Keep names unique across files and preserve this order when adding modules.
 
-1. Monster browser and stat-block rendering.
-2. Shops and locations catalogue / generator.
-3. Encounter builder, party XP budgets, difficulty calculation and saved encounters.
-4. Loot and random generators.
-5. Quick reference.
-6. NPC library and campaign visibility.
-7. Spell library and spell collections.
-8. Magic-item library and favourites.
-9. Campaigns, sessions, calendar, quests, weather and in-game time.
-10. Backup / restore and shared home-screen badges / navigation.
+## Data compatibility
 
-These are logical boundaries, not yet independent modules. Many currently depend on shared variables, DOM elements and helper functions.
+Existing localStorage keys and record formats are intentionally preserved. The refactor moves code between files; it does not migrate, clear or rename saved data. The original application remains available in `backup.index.html`.
 
-## Shared contracts to establish before further extraction
+## Working approach
 
-- **Navigation:** one central route table; each feature registers or exposes one entry point. Avoid multiple click listeners for the same navigation card.
-- **Storage:** central, version-aware read/write helpers. Preserve all existing localStorage keys and backup compatibility during migration.
-- **Shared data:** explicit read-only access to monster, spell, item and shop catalogues.
-- **Shared UI:** common escaping, modal, notification, tab and screen helpers. Avoid copying slightly different versions into each section.
-- **Feature lifecycle:** each section should have a predictable `init()`, `open()` and, where needed, `render()` interface.
-- **Compatibility:** retain current HTML IDs and CSS classes while extracting logic; visual redesign is out of scope for the structural migration.
-
-## Migration sequence
-
-1. Extract CSS and the Players workspace (completed on this branch).
-2. Centralise navigation-card, menu-toggle and back-to-menu listeners in `navigation.js` (completed on this branch).
-3. Introduce shared storage helpers and migrate Players to them without changing its key or data format (completed on this branch).
-4. Extract the Encounters workspace as one cohesive feature module while retaining its existing shared helper contracts (completed in this change).
-5. Extract Quick Reference as a standalone rules-content module (completed in this change).
-6. Migrate Spells and Items, then NPCs and Locations.
-7. Migrate Campaign only after shared campaign visibility and event contracts are explicit.
-8. Add a repeatable smoke-test checklist for desktop, mobile, navigation, save/reload and backup/restore.
-9. Only consider ES modules or a build system after the plain-file modular structure is stable.
-
-## Safety rules
-
-- Keep changes incremental and manually test each extracted feature in the browser before proceeding to the next one.
-- Make small commits with one purpose each.
-- Never rename or discard a localStorage key as part of a code-only extraction.
-- Keep backup export/restore working and test with a copy of real app data before any storage migration.
-- Do not change feature behaviour or styling in the same commit as a structural extraction.
+Keep feature changes incremental, prefer small cohesive modules, and run JavaScript syntax and script-order checks before browser testing. Avoid introducing a framework or changing the existing data model as part of routine modularisation.

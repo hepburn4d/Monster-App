@@ -12,7 +12,7 @@ const APP_STORAGE_KEYS={
  encounters:SAVED_ENCOUNTERS_KEY
 };
 function readBackupData(){
- const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}};
+ const read=(key,fallback)=>DMStorage.read(key,fallback);
  return {
   players:read(APP_STORAGE_KEYS.players,{players:[],activeId:null}),
   campaign:read(APP_STORAGE_KEYS.campaign,{campaigns:[],activeCampaignId:null}),
@@ -61,9 +61,9 @@ function restoreAppData(file){
     [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
     [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[])
    };
-   const previous={};Object.values(APP_STORAGE_KEYS).forEach(key=>previous[key]=localStorage.getItem(key));
-   try{Object.entries(values).forEach(([key,value])=>localStorage.setItem(key,value));}
-   catch(error){Object.entries(previous).forEach(([key,value])=>{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);});throw error;}
+   const previous={};Object.values(APP_STORAGE_KEYS).forEach(key=>previous[key]=DMStorage.readRaw(key));
+   try{Object.entries(values).forEach(([key,value])=>{if(!DMStorage.writeRaw(key,value))throw new Error('Storage write failed for '+key);});}
+   catch(error){Object.entries(previous).forEach(([key,value])=>{if(value===null)DMStorage.remove(key);else DMStorage.writeRaw(key,value);});throw error;}
    document.getElementById('dataToolsStatus').textContent='Backup imported. Reloading the toolkit with your restored data…';
    location.reload();
   }catch(error){alert('Unable to import this backup: '+(error.message||'The file could not be read.'));}

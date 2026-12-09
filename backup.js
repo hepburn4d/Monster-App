@@ -9,7 +9,8 @@ const APP_STORAGE_KEYS={
  spells:'dm-companion-spell-library-v1',
  items:'dm-companion-magic-item-library-v1',
  recent:'monster-manual-recent-v1',
- encounters:SAVED_ENCOUNTERS_KEY
+ encounters:SAVED_ENCOUNTERS_KEY,
+ party:'dm-companion-party-config-v1'
 };
 function readBackupData(){
  const read=(key,fallback)=>DMStorage.read(key,fallback);
@@ -31,6 +32,19 @@ function exportAppData(){
  link.href=url;link.download='dungeon-masters-toolkit-backup-'+new Date().toISOString().slice(0,10)+'.json';
  document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
  document.getElementById('dataToolsStatus').textContent='Backup created. Keep the JSON file somewhere safe so you can restore it later.';
+}
+
+function clearAppData(){
+ const warning='WARNING: This will permanently delete all Dungeon Master’s Toolkit data saved in this browser, including campaigns and session notes, player characters, encounters and party settings, NPCs, locations, spell collections, magical item favourites and recent monsters. This cannot be undone. Export a backup first if you may want any of this data later.\n\nAre you sure you want to clear all app data?';
+ if(!confirm(warning))return;
+ const failed=Object.values(APP_STORAGE_KEYS).filter(key=>!DMStorage.remove(key));
+ if(failed.length){
+  document.getElementById('dataToolsStatus').textContent='Some data could not be cleared. Please check browser storage settings and try again.';
+  alert('Unable to clear all app data. No page reload was performed.');
+  return;
+ }
+ document.getElementById('dataToolsStatus').textContent='All app data cleared. Reloading the toolkit…';
+ location.reload();
 }
 function validateAppBackup(backup){
  if(!backup||backup.app!==APP_BACKUP_NAME||backup.version!==APP_BACKUP_VERSION||!backup.data||typeof backup.data!=='object')throw new Error('This file is not a recognised Dungeon Master’s Toolkit backup, or its version is not supported.');
@@ -81,6 +95,7 @@ document.getElementById('dataToolsToggle').addEventListener('click',()=>{
  toggle.querySelector('.data-tools-toggle-hint').innerHTML=expanded?'Backup and restore <span aria-hidden="true">＋</span>':'Backup and restore <span aria-hidden="true">−</span>';
 });
 document.getElementById('exportAppData').addEventListener('click',exportAppData);
+document.getElementById('clearAppData').addEventListener('click',clearAppData);
 document.getElementById('importAppData').addEventListener('click',()=>document.getElementById('importAppDataFile').click());
 document.getElementById('importAppDataFile').addEventListener('change',event=>restoreAppData(event.target.files&&event.target.files[0]));
 

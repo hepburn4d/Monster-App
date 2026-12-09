@@ -191,6 +191,14 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - CSS-only change in `styles.css`; no JavaScript, navigation, or storage behaviour changed.
 - Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
 
+### Player deletion and encounter status polish — 9 December 2026
+
+- Player tab close now asks for confirmation, naming the character and warning that deletion cannot be undone. Cancelling leaves the player and active selection untouched.
+- Rounded the lower corners of the monster hero/metrics outer information panel.
+- Restyled condition-count badges with a red outer ring, black centre and white count text.
+- Monsters below 50% HP now show an INJURED suffix beside their uppercase size/type heading. The blood-drop symbol has been removed from their tabs and the health-percentage fill becomes a subtle diagonal dashed hatch instead.
+- No storage schema or monster/player data changes. Awaiting owner testing on the live app, including mobile Safari.
+
 ### Player tab navigation refinement — 9 December 2026
 
 - Replaced the text-based New Player button with a compact plus control matching the Encounter add-tab button.

@@ -417,3 +417,9 @@ Useful links:
 - Wired the new Add Item button, modal close/backdrop controls, search, category filter and result selection to the item-picker functions.
 - This allows the remainder of the Player script to initialise, including the spell and HP handlers. No stored data format or existing player records were changed.
 - JavaScript syntax checked; awaiting owner testing on the live app, including mobile Safari.
+
+### Player saving throw and skill row layout repair — 9 December 2026
+
+- Scoped compact checkbox sizing to the Players proficiency rows, overriding the app-wide full-width, 44px form-control defaults that had made saving-throw and skill checkboxes oversized.
+- Reset inherited uppercase label styling and margins inside these rows, allow the ability/skill names to fit within their cards, and align the Expertise control and modifier without overlap.
+- CSS-only; no JavaScript, player records, storage keys or saved data changed. Awaiting owner verification on mobile Safari and desktop.

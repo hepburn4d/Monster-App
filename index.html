@@ -370,7 +370,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <main>
 <section id="homeScreen" class="home-screen">
  <div class="home-grid">
-  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small>Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
+  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
   <button class="home-card quickref-card" type="button" data-screen="quickref"><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
   <button class="home-card monster-card" type="button" data-screen="monsters"><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
   <button class="home-card loot-card" type="button" data-screen="loot"><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
@@ -1301,6 +1301,8 @@ document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventLis
 function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
+ const campaignDescription=document.getElementById('campaignHomeDescription');
+ if(campaignDescription){const campaignName=(campaignState?.name||'').trim();campaignDescription.textContent=campaignName&&campaignName!=='My Campaign'?campaignName:'Keep session notes, encounters, NPCs, locations and the campaign clock together.';campaignDescription.title=campaignName&&campaignName!=='My Campaign'?campaignName:'';}
  const latestSession=campaignState?.sessions?.[0];
  set('campaign',latestSession?'Session '+(latestSession.number||campaignState.sessions.length):'Session —','Latest session');
  set('encounters','CR '+(document.getElementById('encounterCr')?.textContent?.replace(/^CR\s*/,'').split(' · ')[0]||'—'),'Current encounter challenge rating');
@@ -1587,7 +1589,7 @@ function campaignAdvanceTime(hours,note,kind='time'){
  const session=campaignCurrentSession();if(!session){alert('Create a session before advancing campaign time.');return;}
  addCampaignEvent(kind,session.id,{title:kind==='rest'?'Long rest':'Time passes',summary:note||((minutes/60)+' hours pass'),details:note||'',hours:minutes/60});
 }
-document.getElementById('campaignName').addEventListener('input',event=>{campaignState.name=event.target.value;saveCampaign();renderCampaignTabs();});
+document.getElementById('campaignName').addEventListener('input',event=>{campaignState.name=event.target.value;saveCampaign();renderCampaignTabs();refreshHomeBadges();});
 document.getElementById('campaignTabs').addEventListener('click',event=>{const tab=event.target.closest('[data-campaign-switch]');if(tab)switchCampaign(tab.dataset.campaignSwitch);if(event.target.closest('#createCampaign'))createCampaign();});
 document.getElementById('deleteCampaign').addEventListener('click',deleteCampaign);
 document.getElementById('addCampaignQuest').addEventListener('click',()=>{const form=document.getElementById('campaignQuestComposer');form.hidden=!form.hidden;if(!form.hidden){form.scrollIntoView({behavior:'smooth',block:'nearest'});document.getElementById('campaignNewQuestTitle').focus();}});

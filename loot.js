@@ -1,7 +1,7 @@
 /* Loot generator */
 const lootCrSelect=document.getElementById('lootCr');
 function lootRoll(sides){return 1+Math.floor(Math.random()*sides);}
-function lootPick(list){return list[Math.floor(Math.random()*list.length)];}
+const lootPick=DMUtils.pick;
 function lootCrNumber(value){const v=String(value).replace(/\s/g,'');return v.includes('/')?(()=>{const [a,b]=v.split('/').map(Number);return a/b;})():Number(v)||0;}
 function lootTier(cr){return cr<1?0:cr<5?1:cr<11?2:cr<17?3:4;}
 function lootCoinPurse(cr,amount,style){

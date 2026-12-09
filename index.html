@@ -2243,6 +2243,7 @@ function refreshHomeBadges(){
  set('encounters','CR '+(document.getElementById('encounterCr')?.textContent?.replace(/^CR\s*/,'').split(' · ')[0]||'—'),'Current encounter challenge rating');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
+ set('players',(()=>{try{return JSON.parse(localStorage.getItem('dm-companion-player-library-v1')||'{\"players\":[]}').players?.length||0;}catch{return 0;}})(),'Player characters');
  set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');
  set('npcs',typeof npcState!=='undefined'?npcState.saved.filter(isVisibleInActiveCampaign).length:0,'Saved NPCs');
 }
@@ -2614,6 +2615,7 @@ const APP_STORAGE_KEYS={
 function readBackupData(){
  const read=(key,fallback)=>{try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value);}catch{return fallback;}};
  return {
+  players:read(APP_STORAGE_KEYS.players,{players:[],activeId:null}),
   campaign:read(APP_STORAGE_KEYS.campaign,{campaigns:[],activeCampaignId:null}),
   shops:read(APP_STORAGE_KEYS.shops,[]),
   npcs:read(APP_STORAGE_KEYS.npcs,{saved:[]}),
@@ -2744,7 +2746,10 @@ $('playerAbilities').addEventListener('change',e=>{const p=active();if(!p)return
 $('addPlayerItem').addEventListener('click',()=>{const name=$('playerItemSelect').value;if(name)addMagicItem(name);});
 $('addPlayerCustomItem').addEventListener('click',()=>{const p=active(),name=$('playerCustomItem').value.trim();if(!p||!name)return;p.inventory.push({name,meta:'Custom equipment',quantity:1,equipped:false,magic:false});$('playerCustomItem').value='';render();save();});
 $('playerInventoryList').addEventListener('change',e=>{const p=active(),i=num(e.target.dataset.playerQuantity);if(p&&e.target.dataset.playerQuantity!==undefined){p.inventory[i].quantity=Math.max(1,num(e.target.value));save();}});
-$('playerInventoryList').addEventListener('click',e=>{const p=active();if(!p)return;const eq=e.target.closest('[data-player-equip]'),rm=e.target.closest('[data-player-item-remove]'),inf=e.target.closest('[data-player-item-info]');if(eq){const i=num(eq.dataset.playerEquip);p.inventory[i].equipped=!p.inventory[i].equipped;if(p.inventory[i].equipped&&/armou?r|shield/i.test(p.inventory[i].name))p.itemAcBonus=num(p.itemAcBonus);render();save();}if(rm){p.inventory.splice(num(rm.dataset.playerItemRemove),1);render();save();}if(inf){const it=p.inventory[num(inf.dataset.playerItemInfo)],item=(window.MAGIC_ITEMS||[]).find(x=>x.name===it.name);if(item)info(item.name,[item.rarity,item.type,item.attunement?'Requires attunement':''].join(' · '),item.description);else info(it.name,it.meta,'Custom inventory item.');}});
+$('playerInventoryList').addEventListener('click',e=>{const p=active();if(!p)return;const eq=e.target.closest('[data-player-equip]'),rm=e.target.closest('[data-player-item-remove]'),inf=e.target.closest('[data-player-item-info]');if(eq){const i=num(eq.dataset.playerEquip);p.inventory[i].equipped=!p.inventory[i].equipped;if(/shield/i.test(p.inventory[i].name))p.shield=!!p.inventory[i].equipped;
+  if(p.inventory[i].equipped){const n=p.inventory[i].name.toLowerCase();if(/plate/.test(n))p.armour='plate';else if(/chain mail|splint/.test(n))p.armour='heavy';else if(/half plate/.test(n))p.armour='halfplate';else if(/scale mail|breastplate|hide armor|chain shirt/.test(n))p.armour='medium';else if(/studded leather/.test(n))p.armour='studded';else if(/leather armor/.test(n))p.armour='light';}
+  else if(/armou?r/i.test(p.inventory[i].name))p.armour='unarmoured';
+  render();save();}if(rm){p.inventory.splice(num(rm.dataset.playerItemRemove),1);render();save();}if(inf){const it=p.inventory[num(inf.dataset.playerItemInfo)],item=(window.MAGIC_ITEMS||[]).find(x=>x.name===it.name);if(item)info(item.name,[item.rarity,item.type,item.attunement?'Requires attunement':''].join(' · '),item.description);else info(it.name,it.meta,'Custom inventory item.');}});
 $('addPlayerSpell').addEventListener('click',()=>{const name=$('playerSpellSearch').value.trim();if(name)addSpell(name);$('playerSpellSearch').value='';});
 $('playerSpellList').addEventListener('click',e=>{const p=active();if(!p)return;const inf=e.target.closest('[data-player-spell-info]'),prep=e.target.closest('[data-player-spell-prepared]'),rm=e.target.closest('[data-player-spell-remove]');if(inf){const sp=p.spells[num(inf.dataset.playerSpellInfo)],data=(window.SPELLS||[]).find(x=>x.name===sp.name);if(data)info(data.name,'Level '+data.level+' · '+data.school+' · '+(data.castingTime||'')+' · '+(data.range||''),data.description);else info(sp.name,sp.meta,'');}if(prep){const sp=p.spells[num(prep.dataset.playerSpellPrepared)];sp.prepared=!sp.prepared;render();save();}if(rm){p.spells.splice(num(rm.dataset.playerSpellRemove),1);render();save();}});
 $('deletePlayer').addEventListener('click',()=>{const p=active();if(!p||!confirm('Delete '+p.name+'? This cannot be undone.'))return;players=players.filter(x=>x.id!==p.id);activeId=players[0]?.id||null;render();save();});

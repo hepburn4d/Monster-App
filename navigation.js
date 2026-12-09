@@ -35,11 +35,11 @@
         case 'spells': window.openSpellScreen(); break;
         case 'items': window.openItemScreen(); break;
         case 'shops': window.openShopScreen(); break;
-        case 'npcs': window.openNpcScreen(); break;
+        case 'npcs': window.showAppScreen('npcScreen'); break;
         case 'loot': window.openLootScreen(); break;
         case 'quickref': window.openQuickReference(); break;
-        case 'campaign': window.openCampaignScreen(); break;
-        case 'players': window.openPlayer(); break;
+        case 'campaign': window.showAppScreen('campaignScreen'); break;
+        case 'players': window.showAppScreen('playersScreen'); break;
         default:
           document.getElementById('placeholderTitle').textContent =
             button.querySelector('strong')?.textContent || 'Coming soon';

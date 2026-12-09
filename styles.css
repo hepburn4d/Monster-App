@@ -1307,6 +1307,8 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #playersScreen .player-equipped-card.player-equipped-weapon .player-weapon-damage{border-color:rgba(190,104,96,.55);background:rgba(83,43,43,.72);color:#f1c3bd;}
 
 
-/* Home screen brand line and centred build stamp. */
-.home-tagline{margin:0 0 20px;text-align:center;color:#8793a2;font-size:11px;font-weight:500;letter-spacing:.16em;line-height:1.4;}
-.home-screen>.app-version{margin:24px auto 0;text-align:center;font-size:10px;letter-spacing:.08em;color:#8995a3;opacity:.72;}
+/* Home screen footer: tagline left, build version right. */
+.home-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 2px 0;padding-top:4px;}
+.home-footer .home-tagline{margin:0;text-align:left;color:#8793a2;font-size:11px;font-weight:500;letter-spacing:.12em;line-height:1.4;}
+.home-footer .app-version{width:auto;margin:5px 0 0 auto;text-align:right;font-size:10px;letter-spacing:.08em;color:#8995a3;opacity:.72;white-space:nowrap;}
+@media(max-width:420px){.home-footer{margin-top:24px;gap:8px}.home-footer .home-tagline{font-size:10px;letter-spacing:.08em}}

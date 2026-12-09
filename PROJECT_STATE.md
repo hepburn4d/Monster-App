@@ -200,6 +200,11 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
 - Awaiting owner testing on live app and mobile Safari.
 
+### Encounter AC horizontal alignment adjustment — 9 December 2026
+
+- Shifted the encounter AC shield and its label/value 8px left as a single unit so the shield is visually centred within its metric card. Existing vertical positioning and shield sizing are unchanged.
+- CSS-only; no data or behaviour changes. Awaiting owner verification on the live app.
+
 ### Encounter AC shield alignment adjustment — 9 December 2026
 
 - Shifted the AC label and number down by 7px within the existing shield to centre the text group more naturally. The shield size, card layout and Player shield styling remain otherwise unchanged.

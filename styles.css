@@ -1288,3 +1288,11 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  color:#f0f8f1;
  box-shadow:inset 0 -2px #a6d1ae;
 }
+
+
+/* Equipped weapon cards show damage as a compact right-aligned stat. */
+#playersScreen .player-equipped-card{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#playersScreen .player-equipped-main{display:grid;gap:5px;min-width:0}
+#playersScreen .player-equipped-main strong{overflow-wrap:anywhere}
+#playersScreen .player-weapon-damage{flex:0 0 auto;margin-left:auto;padding:6px 9px;border:1px solid #765c43;border-radius:7px;background:#342d27;color:#f0d3a9;font-size:12px;font-weight:700;white-space:nowrap;text-align:right}
+@media(max-width:420px){#playersScreen .player-equipped-card{gap:7px}#playersScreen .player-weapon-damage{padding:5px 6px;font-size:10px}}

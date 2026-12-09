@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="88" fill="#111923"/>
   <rect x="24" y="24" width="464" height="464" rx="68" fill="none" stroke="#e3ad43" stroke-width="18"/>
-  <g fill="none" stroke="#e3ad43" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M256 70 330 112 330 196 256 238 182 196 182 112Z"/>
-    <path d="M256 70V154L182 112M256 154 330 112M182 196 256 154 330 196M256 154V238"/>
-  </g>
-  <text x="256" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="166" font-weight="800" letter-spacing="-12" fill="#fff0d2">DM</text>
-  <text x="256" y="425" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" letter-spacing="5" fill="#e3ad43">5.5e</text>
+  <text x="256" y="310" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="220" font-weight="bold" letter-spacing="-14" fill="#fff0d2">DM</text>
+  <path d="M76 377 H166 M346 377 H436" stroke="#e3ad43" stroke-width="10" stroke-linecap="round"/>
+  <text x="256" y="399" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="2" fill="#e3ad43">5.5e</text>
 </svg>

@@ -18,7 +18,14 @@
       window.showAppScreen('placeholderScreen');
     }
   }));
-  document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',window.showHome));
+  // Delegate back navigation at the document level so it remains reliable even if a
+  // feature module rebuilds part of its screen after initial navigation setup.
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-back-home]');
+    if(!button)return;
+    event.preventDefault();
+    window.showHome();
+  },true);
 
   // Boot only after all feature modules have initialised their shared state.
   window.refreshHomeBadges();

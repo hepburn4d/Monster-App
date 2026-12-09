@@ -5,7 +5,7 @@ const skills=[['Acrobatics','DEX'],['Animal Handling','WIS'],['Arcana','INT'],['
 const classes=['Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
 let players=[],activeId=null,activeSection='overview';
 const $=id=>document.getElementById(id),num=v=>Number(v)||0,mod=v=>Math.floor((num(v)-10)/2),bonus=level=>Math.ceil(num(level)/4)+1,uid=()=>Math.random().toString(36).slice(2,10);
-const escp=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escp=window.DMUtils.escapeHtml;
 function fresh(name='New character'){return{id:uid(),name,owner:'',class:'',species:'',background:'',subclass:'',level:1,xp:0,abilities:{STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10},saves:[],skills:[],expertise:[],hp:8,maxHp:8,tempHp:0,speed:30,hitDice:'1d8',initiativeBonus:0,armour:'unarmoured',shield:false,itemAcBonus:0,inventory:[],spells:[],cp:0,sp:0,ep:0,gp:0,pp:0,weight:0,alignment:'',languages:'Common',size:'Medium',notes:''};}
 function save(){const saved=window.DMStorage?.write(STORE,{players,activeId})??false;$('playerSaveStatus').textContent=saved?'Saved locally':'Unable to save';}
 function load(){const d=window.DMStorage?.read(STORE,{})??{};players=Array.isArray(d.players)?d.players:[];activeId=d.activeId||players[0]?.id||null;}

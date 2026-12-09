@@ -2,15 +2,16 @@
 (function(){
   'use strict';
 
-  // Delegate navigation from the document so screen controls continue to work
-  // when feature modules update or replace parts of their own markup.
-  document.addEventListener('click',event=>{
+  // Capture navigation clicks before feature-level handlers or overlays can
+  // stop propagation. This also covers buttons inside dynamically rendered UI.
+  document.addEventListener('click',function(event){
     const target=event.target instanceof Element ? event.target : event.target?.parentElement;
     if(!target)return;
 
-    if(target.closest('#menuToggle') || target.closest('[data-back-home]')){
+    const back=target.closest('#menuToggle, [data-back-home]');
+    if(back){
       event.preventDefault();
-      showHome();
+      window.showHome();
       return;
     }
 
@@ -19,38 +20,41 @@
 
     event.preventDefault();
     const screen=button.dataset.screen;
-    if(screen==='monsters'){
-      showAppScreen('monsterScreen');
-      setSelectionVisible(true);
-    }else if(screen==='spells'){
-      openSpellScreen();
-    }else if(screen==='items'){
-      openItemScreen();
-    }else if(screen==='shops'){
-      openShopScreen();
-    }else if(screen==='npcs'){
-      openNpcScreen();
-    }else if(screen==='loot'){
-      openLootScreen();
-    }else if(screen==='quickref'){
-      openQuickReference();
-    }else if(screen==='campaign'){
-      openCampaignScreen();
-    }else if(screen==='players'){
-      openPlayer();
-    }else{
-      const title=button.querySelector('strong');
-      document.getElementById('placeholderTitle').textContent=title?.textContent||'Coming soon';
-      showAppScreen('placeholderScreen');
+    try{
+      switch(screen){
+        case 'monsters':
+          window.showAppScreen('monsterScreen');
+          window.setSelectionVisible(true);
+          break;
+        case 'spells': window.openSpellScreen(); break;
+        case 'items': window.openItemScreen(); break;
+        case 'shops': window.openShopScreen(); break;
+        case 'npcs': window.openNpcScreen(); break;
+        case 'loot': window.openLootScreen(); break;
+        case 'quickref': window.openQuickReference(); break;
+        case 'campaign': window.openCampaignScreen(); break;
+        case 'players': window.openPlayer(); break;
+        default: {
+          const title=button.querySelector('strong');
+          document.getElementById('placeholderTitle').textContent=title?.textContent||'Coming soon';
+          window.showAppScreen('placeholderScreen');
+        }
+      }
+    }catch(error){
+      console.error('Navigation failed for screen "'+screen+'":',error);
     }
-  });
+  },true);
 
-  // Expose the navigation entry points for other modules and browser tooling.
+  // Explicitly expose the navigation API for every feature module.
   window.showAppScreen=showAppScreen;
   window.showHome=showHome;
   window.refreshHomeBadges=refreshHomeBadges;
 
-  // Boot only after all feature modules have initialised their shared state.
-  refreshHomeBadges();
-  showAppScreen('homeScreen');
+  // Initialise the home screen after all feature modules have loaded.
+  try{
+    refreshHomeBadges();
+    showAppScreen('homeScreen');
+  }catch(error){
+    console.error('Application navigation initialisation failed:',error);
+  }
 })();

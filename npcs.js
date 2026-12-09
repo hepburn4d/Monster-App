@@ -1,7 +1,7 @@
 /* NPC creator and persistent campaign library */
 const npcStoreKey='dm-companion-npc-library-v1';
 let npcState={mode:'random',current:null,saved:[]};
-try{const stored=JSON.parse(localStorage.getItem(npcStoreKey)||'{}');npcState.saved=Array.isArray(stored.saved)?stored.saved:[];}catch{}
+const stored=DMStorage.read(npcStoreKey,{});npcState.saved=Array.isArray(stored.saved)?stored.saved:[];
 const npcNames={
  Human:['Alden','Mira','Corin','Elara','Bram','Tamsin','Garrick','Lysa','Edric','Nessa','Rowan','Sylvi','Tobias','Anwen','Dorian','Maren'],
  Elf:['Aelar','Lethariel','Thalanil','Faelyn','Sylvar','Nimue','Elaris','Vaelis','Ithilwen','Caelynn'],
@@ -34,7 +34,7 @@ function makeNpc(custom=false){
  const job=custom&&role?role:npcPick(npcJobs);
  return {id:'npc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,race:chosenRace,alignment:custom&&alignment?alignment:npcPick(['Lawful Good','Neutral Good','Chaotic Good','Lawful Neutral','True Neutral','Chaotic Neutral','Lawful Evil','Neutral Evil','Chaotic Evil']),occupation:job,disposition:custom&&disposition?disposition:npcPick(['Friendly','Helpful','Indifferent','Suspicious','Hostile','Fearful','Deceptive']),age:custom&&age?age:npcPick(['Young adult','Adult','Middle-aged','Older','Venerable']),gender:genderText,background:'Once '+npcPick(npcPlaces)+', this '+chosenRace.toLowerCase()+' '+job+' became known after '+npcPick(['a fire destroyed their home','a failed expedition changed everything','they refused an order from a powerful figure','a chance encounter altered their fortunes','they uncovered a secret best left buried','a personal tragedy forced them to start again'])+'. '+npcPick(['They now keep their past carefully hidden.','They are trying to build a new life.','They still carry the consequences of that choice.','They hope nobody asks too many questions.']),personality:npcPick(npcPersonalities),ideal:npcPick(npcIdeals),bond:npcPick(npcBonds),flaw:npcPick(npcFlaws),secret:npcPick(npcSecrets),goal:npcPick(npcGoals),appearance:npcPick(npcLooks),voice:npcPick(npcVoices),notes:''};
 }
-function saveNpcs(){try{localStorage.setItem(npcStoreKey,JSON.stringify({saved:npcState.saved}));}catch{alert('Unable to save NPCs in this browser. Check available storage.');}}
+function saveNpcs(){if(!DMStorage.write(npcStoreKey,{saved:npcState.saved}))alert('Unable to save NPCs in this browser. Check available storage.');}
 
 function npcTrait(label,value){return '<div class="npc-trait"><b>'+label+'</b><span>'+esc(value)+'</span></div>';}
 function renderNpc(){

@@ -36,7 +36,8 @@ function campaignMonsterSnapshot(){
  const counts={};tabs.forEach(tab=>{if(tab.monsterIndex!=null){const monster=monsters[Number(tab.monsterIndex)];if(monster){const key=monster.name+'|'+(monster.stats.Challenge||'—');counts[key]=(counts[key]||0)+1;}}});
  return Object.entries(counts).map(([key,count])=>{const [name,cr]=key.split('|');return count+' × '+name+' (CR '+cr+')';});
 }
-function openCampaignScreen(){renderCampaign();showAppScreen('campaignScreen');}
+function openCampaignScreen(){showAppScreen('campaignScreen');try{renderCampaign();}catch(error){console.error('Campaign screen failed to render:',error);throw error;}}
+window.openCampaignScreen=openCampaignScreen;
 function renderCampaign(){
  renderCampaignTabs();
  const deleteButton=document.getElementById('deleteCampaign');if(deleteButton)deleteButton.disabled=campaignLibrary.campaigns.length===1;

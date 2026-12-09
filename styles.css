@@ -724,8 +724,6 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #monsterScreen .workspace-controls>.encounter-cr.difficulty-high{border-color:#c77b3e;background:#422b1d;color:#ffc18a}
 #monsterScreen .workspace-controls>.encounter-cr.difficulty-beyond{border-color:#bd4c55;background:#481f27;color:#ffadb4;box-shadow:0 0 10px #bd4c5550}
 /* Show active conditions as a named status badge rather than an unexplained symbol. */
-#monsterScreen .tab-select.has-conditions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
-#monsterScreen .tab-monster-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #monsterScreen .tab-select.has-conditions{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:16px}
 #monsterScreen .tab-monster-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #monsterScreen .tab-condition-badge{

@@ -19,4 +19,8 @@
     }
   }));
   document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',window.showHome));
+
+  // Boot only after all feature modules have initialised their shared state.
+  window.refreshHomeBadges();
+  window.showAppScreen('homeScreen');
 })();

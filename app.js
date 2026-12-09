@@ -58,5 +58,3 @@ window.addEventListener('pageshow',()=>refreshHomeBadges());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHomeBadges();});
 window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-journal-v1')refreshHomeBadges();});
 
-refreshHomeBadges();
-showAppScreen('homeScreen');

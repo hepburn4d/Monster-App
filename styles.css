@@ -923,3 +923,16 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  border-color:#55765d;
  background:#191f28;
 }
+
+
+/* Encounters: add a little breathing room and carry the crimson frame around the monster picker. */
+#monsterScreen #selectionPanel{
+ margin-top:8px;
+ border-color:#874652;
+ background:linear-gradient(145deg,rgba(104,43,55,.10),var(--panel) 44%);
+}
+
+/* Keep the first combat detail cards clear of the section heading. */
+#monsterScreen #monster .combat-collapse>.details{
+ padding:10px 12px 12px;
+}

@@ -82,13 +82,35 @@ function resolveMonsterIntroDescription(monster){
  }
  return bestDescription;
 }
-function spellcastingContent(lines){
+function limitedUseTracker(key,maxUses,tab,label,lairMax){
+ const used=tab?.limitedUseUsed?.[key]||[];
+ const count=used.filter((value,index)=>index<maxUses&&value).length;
+ return '<span class="limited-use-tracker" data-limited-use-key="'+esc(key)+'" data-base-max="'+maxUses+'" data-lair-max="'+(lairMax||maxUses)+'"><span class="limited-use-dots" role="group" aria-label="'+esc(label)+' uses">'+Array.from({length:maxUses},(_,i)=>'<button type="button" class="limited-use-dot '+(used[i]?'used':'')+'" data-limited-use="'+i+'" aria-pressed="'+(!!used[i])+'" aria-label="'+esc(label)+' use '+(i+1)+' '+(used[i]?'used':'available')+'"></button>').join('')+'</span><span class="limited-use-count">'+count+'/'+maxUses+'</span>'+(lairMax&&lairMax>maxUses?'<button type="button" class="limited-use-lair '+(tab?.limitedUseInLair?.[key]?'active':'')+'" data-limited-lair aria-pressed="'+!!tab?.limitedUseInLair?.[key]+'">Lair</button>':'')+'</span>';
+}
+function dailyUseLine(line,tab,monsterIndex,sectionTitle){
+ const match=line.match(/^(\d+)\s*\/\s*day(\s+each)?\s*:\s*(.*)$/i);
+ if(!match)return null;
+ const maxUses=Number(match[1]),each=!!match[2],body=match[3];
+ const tokens=[],re=/\*([^*]+)\*(?:\s*\(([^)]*)\))?/g;let token;
+ while((token=re.exec(body))!==null)tokens.push({name:token[1].trim(),note:(token[2]||'').trim()});
+ if(!tokens.length)return null;
+ const groupKey=monsterIndex+':'+sectionTitle+':daily:'+body.replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase();
+ const entries=tokens.map(entry=>{
+  const spell=monsterSpellLookup.get(entry.name.toLowerCase()),label=spell?spell.name:entry.name;
+  const key=each?monsterIndex+':'+sectionTitle+':daily:'+entry.name.replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase():groupKey;
+  return '<div class="monster-spellcast-entry"><span class="limited-use-entry-name">'+(spell?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(spell.name)+'">'+esc(label)+'</button>':esc(label))+'</span>'+(entry.note?'<span class="monster-spellcast-note">'+esc(entry.note)+'</span>':'')+(each?limitedUseTracker(key,maxUses,tab,label):'')+'</div>';
+ });
+ return '<div class="monster-spellcast-group daily-use-group"><div class="monster-spellcast-frequency">'+esc(match[1]+'/day'+(each?' each':''))+'</div><div class="monster-spellcast-list">'+entries.join('')+'</div>'+(each?'':limitedUseTracker(groupKey,maxUses,tab,'Shared daily uses'))+'</div>';
+}
+function spellcastingContent(lines,tab,monsterIndex,sectionTitle){
  const intro=[];
  const groups=[];
  lines.forEach(line=>{
   const match=line.match(/^([^:]+):\\s*(.*)$/);
   if(!match){if(line.trim())intro.push(line);return;}
   const frequency=match[1].trim(),body=match[2];
+  const dailyMarkup=dailyUseLine(frequency+': '+body,tab,monsterIndex,sectionTitle);
+  if(dailyMarkup){groups.push(dailyMarkup);return;}
   const spells=[];
   const re=/\\*([^*]+)\\*(?:\\s*\\(([^)]*)\\))?/g;
   let token;
@@ -128,16 +150,21 @@ function features(items,tab,monsterIndex){
     if(heading&&heading[1].trim().toLowerCase()==='spellcasting'){
      const spellLines=[heading[2]];
      while(i+1<raw.length&&!/^\*{2,3}.+?\*{2,3}\.?/.test(raw[i+1]))spellLines.push(raw[++i]);
-     rendered.push('<div class="feature spellcasting-feature"><div class="feature-title-row"><strong>Spellcasting</strong></div>'+spellcastingContent(spellLines)+'</div>');
+     rendered.push('<div class="feature spellcasting-feature"><div class="feature-title-row"><strong>Spellcasting</strong></div>'+spellcastingContent(spellLines,tab,monsterIndex,item.title)+'</div>');
      continue;
     }
     if(heading){
      const recharge=/\brecharge\s+\d+(?:\s*[–-]\s*\d+)?/i.test(heading[1]);
-     const key=monsterIndex+":"+heading[1].replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();
+     const daily=heading[1].match(/\((\d+)\s*\/\s*day(?:,\s*or\s*(\d+)\s*\/\s*day\s+in\s+lair)?\)/i);
+     const title=daily?heading[1].replace(daily[0],'').trim():heading[1];
+     const key=monsterIndex+":"+item.title+":"+title.replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();
      const used=!!tab?.rechargeUsed?.[key];
-     rendered.push('<div class="feature"><div class="feature-title-row"><strong>'+inline(heading[1])+'</strong>'+(recharge?'<button type="button" class="recharge-toggle '+(used?'used':'')+'" data-recharge-key="'+esc(key)+'" aria-pressed="'+used+'" aria-label="'+esc(heading[1])+': '+(used?'used':'ready')+'">'+(used?'Used':'Ready')+'</button>':'')+'</div><p>'+inline(heading[2])+'</p></div>');
+     const dailyTracker=daily?limitedUseTracker(key,Number(daily[1]),tab,title,daily[2]?Number(daily[2]):null):'';
+     rendered.push('<div class="feature"><div class="feature-title-row"><strong>'+inline(title)+'</strong><span class="feature-title-controls">'+dailyTracker+(recharge?'<button type="button" class="recharge-toggle '+(used?'used':'')+'" data-recharge-key="'+esc(key)+'" aria-pressed="'+used+'" aria-label="'+esc(title)+': '+(used?'used':'ready')+'">'+(used?'Used':'Ready')+'</button>':'')+'</span></div><p>'+inline(heading[2])+'</p></div>');
      continue;
     }
+    const dailyMarkup=dailyUseLine(line,tab,monsterIndex,item.title);
+    if(dailyMarkup){rendered.push(dailyMarkup);continue;}
     if(line.startsWith('- ')){rendered.push('<div class="feature"><p>• '+inline(line.slice(2))+'</p></div>');continue;}
     rendered.push('<div class="feature"><p>'+inline(line)+'</p></div>');
    }
@@ -188,6 +215,31 @@ result.addEventListener('click',event=>{
  dot.setAttribute('aria-pressed',String(!!used[index]));
  dot.setAttribute('aria-label','Legendary action use '+(index+1)+' '+(used[index]?'used':'available'));
  count.textContent=used.filter((value,i)=>i<max&&value).length+' / '+max+' used';
+});
+result.addEventListener('click',event=>{
+ const dot=event.target.closest('[data-limited-use]'),lair=event.target.closest('[data-limited-lair]');
+ if(!dot&&!lair)return;
+ const tracker=event.target.closest('.limited-use-tracker');
+ const tab=tabs.find(t=>t.id===activeTabId);if(!tab||!tracker)return;
+ const key=tracker.dataset.limitedUseKey,baseMax=Number(tracker.dataset.baseMax||0),lairMax=Number(tracker.dataset.lairMax||baseMax);
+ if(!tab.limitedUseUsed)tab.limitedUseUsed={};
+ if(!tab.limitedUseInLair)tab.limitedUseInLair={};
+ const dots=tracker.querySelector('.limited-use-dots'),count=tracker.querySelector('.limited-use-count');
+ if(lair){
+  tab.limitedUseInLair[key]=!tab.limitedUseInLair[key];
+  const inLair=tab.limitedUseInLair[key],max=inLair?lairMax:baseMax,used=tab.limitedUseUsed[key]||[];
+  dots.innerHTML=Array.from({length:max},(_,i)=>'<button type="button" class="limited-use-dot '+(used[i]?'used':'')+'" data-limited-use="'+i+'" aria-pressed="'+(!!used[i])+'" aria-label="Use '+(i+1)+' '+(used[i]?'used':'available')+'"></button>').join('');
+  lair.classList.toggle('active',inLair);lair.setAttribute('aria-pressed',String(inLair));
+  count.textContent=used.filter((value,i)=>i<max&&value).length+'/'+max;
+  return;
+ }
+ const index=Number(dot.dataset.limitedUse),max=tab.limitedUseInLair[key]?lairMax:baseMax;
+ if(!Number.isInteger(index)||index<0||index>=max)return;
+ const used=tab.limitedUseUsed[key]||[];
+ used[index]=!used[index];tab.limitedUseUsed[key]=used;
+ dot.classList.toggle('used',used[index]);dot.setAttribute('aria-pressed',String(!!used[index]));
+ dot.setAttribute('aria-label','Use '+(index+1)+' '+(used[index]?'used':'available'));
+ count.textContent=used.filter((value,i)=>i<max&&value).length+'/'+max;
 });
 result.addEventListener('click',event=>{const recharge=event.target.closest('[data-recharge-key]');if(recharge){const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;if(!tab.rechargeUsed)tab.rechargeUsed={};const key=recharge.dataset.rechargeKey;tab.rechargeUsed[key]=!tab.rechargeUsed[key];const used=tab.rechargeUsed[key];recharge.classList.toggle('used',used);recharge.textContent=used?'Used':'Ready';recharge.setAttribute('aria-pressed',String(used));recharge.setAttribute('aria-label',recharge.getAttribute('aria-label').replace(/: (ready|used)$/i,used?': used':': ready'));return;}const chip=event.target.closest('[data-monster-condition]');if(!chip)return;const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;if(!Array.isArray(tab.conditions))tab.conditions=[];const name=chip.dataset.monsterCondition;const index=tab.conditions.indexOf(name);if(index>=0)tab.conditions.splice(index,1);else tab.conditions.push(name);const enabled=tab.conditions.includes(name);chip.setAttribute('aria-pressed',enabled?'true':'false');renderTabs();});
 function showMonster(index){

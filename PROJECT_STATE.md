@@ -459,3 +459,9 @@ Useful links:
 - Non-weapon equipment cards are unchanged. The card still opens the full item description when tapped.
 - Added responsive styling for narrow mobile screens. No player data or inventory storage formats changed. JavaScript parse check passed; awaiting owner testing in the live app, including mobile Safari.
 \n\n### Equipped item category colour coding — 9 December 2026\n\n- Added restrained category tints to equipped item cards in the Players Actions panel: weapons use muted red, armour uses light brown, magical items use subtle purple, and all other items use gentle grey.\n- Magical classification takes priority over physical type, so a magical weapon or armour piece uses purple. Category detection uses existing inventory metadata, magic flags and safe name/damage fallbacks; no saved data or inventory schema changes.\n- Existing weapon damage labels and item-detail click behaviour are preserved. CSS remains scoped to the Players screen.\n- Awaiting owner testing on the live app, including mobile Safari.\n
+### DM 5.5e app icon — 9 December 2026
+
+- Replaced the previous plain DM icon with a dark fantasy-style gold-framed icon featuring prominent **DM** lettering and a smaller **5.5e** subtitle.
+- Updated the SVG favicon, the web app manifest icon and the iOS home-screen `apple-touch-icon` reference. No app navigation, JavaScript or stored user data changed.
+- The icon is vector-based so it remains crisp at different display sizes. iOS home-screen icon rendering should be verified on the live site after deployment; if Safari does not accept the SVG touch icon, add a PNG touch-icon asset as a follow-up.
+- Awaiting owner verification on iPhone Safari and when adding the app to the Home Screen.

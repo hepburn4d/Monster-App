@@ -191,6 +191,13 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - CSS-only change in `styles.css`; no JavaScript, navigation, or storage behaviour changed.
 - Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
 
+### Player toolbar and build label refinement — 9 December 2026
+
+- Moved the build identifier from the bottom of the home screen to the top, immediately above the main menu, so it is visible after refresh.
+- Removed the enclosing green-tinted frame around the Players menu/back button and character tabs. Individual controls and tab styling remain intact.
+- CSS/HTML-only; no player data, storage, or JavaScript behaviour changed.
+- Awaiting owner verification on the live site and mobile Safari.
+
 ### Player workspace visual refinement — 9 December 2026
 
 - Reduced the pervasive green treatment in the Players section. Green is now reserved mainly for the outer toolbar, navigation bar, character identity and content-panel borders.

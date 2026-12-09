@@ -364,3 +364,12 @@ Useful links:
 - Fixed a stale `pCurrentHp` field binding in `players.js`. Current HP is controlled by the Overview combat-card controls and is not an editable input in the character form; the stale binding caused a null-element `addEventListener` exception during script initialisation.
 - Made `bindField()` safely skip and report any future missing optional field instead of aborting the entire Players script. This allows the remaining player event handlers to initialise.
 - No player records, storage keys, or saved data formats were changed. JavaScript syntax and combined-script checks performed; live browser and mobile Safari testing remain outstanding.
+
+
+### Shared section menu alignment and Locations toolbar — 9 December 2026
+
+- Standardised the Menu button's fixed height, inline-flex alignment, line-height and spacing across section headers so it sits consistently beside each section title and its neighbouring controls.
+- Normalised vertical alignment on the shared section header/toolbar wrappers without changing their section-specific colours or content layout.
+- Removed the enclosing background, border, shadow and padding from the Locations toolbar. Its Menu button and section-mode buttons now sit directly on the page, matching the unboxed header treatment used elsewhere.
+- CSS-only in `styles.css`; navigation handlers, section controls, stored data and storage formats are unchanged.
+- Awaiting owner verification on the live app, especially vertical alignment and the Locations toolbar on mobile Safari.

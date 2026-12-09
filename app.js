@@ -1053,21 +1053,6 @@ document.getElementById('npcSavedList').addEventListener('click',event=>{const o
 renderNpcSaved();
 
 
-document.getElementById('menuToggle').addEventListener('click',showHome);
-document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>{
- const screen=button.dataset.screen;
- if(screen==='monsters'){showAppScreen('monsterScreen');setSelectionVisible(true);}
- else if(screen==='spells'){openSpellScreen();}
- else if(screen==='items'){openItemScreen();}
- else if(screen==='shops'){openShopScreen();}
- else if(screen==='npcs'){openNpcScreen();}
- else if(screen==='loot'){openLootScreen();}
- else if(screen==='quickref'){openQuickReference();}
- else if(screen==='campaign'){openCampaignScreen();}
- else if(screen==='players'){openPlayer();}
- else{document.getElementById('placeholderTitle').textContent=button.querySelector('strong').textContent;showAppScreen('placeholderScreen');}
-}));
-document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));
 function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen','playersScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};

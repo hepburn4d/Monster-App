@@ -83,9 +83,10 @@ function resolveMonsterIntroDescription(monster){
  return bestDescription;
 }
 function limitedUseTracker(key,maxUses,tab,label,lairMax){
+ const activeMax=tab?.limitedUseInLair?.[key]&&lairMax?lairMax:maxUses;
  const used=tab?.limitedUseUsed?.[key]||[];
- const count=used.filter((value,index)=>index<maxUses&&value).length;
- return '<span class="limited-use-tracker" data-limited-use-key="'+esc(key)+'" data-base-max="'+maxUses+'" data-lair-max="'+(lairMax||maxUses)+'"><span class="limited-use-dots" role="group" aria-label="'+esc(label)+' uses">'+Array.from({length:maxUses},(_,i)=>'<button type="button" class="limited-use-dot '+(used[i]?'used':'')+'" data-limited-use="'+i+'" aria-pressed="'+(!!used[i])+'" aria-label="'+esc(label)+' use '+(i+1)+' '+(used[i]?'used':'available')+'"></button>').join('')+'</span><span class="limited-use-count">'+count+'/'+maxUses+'</span>'+(lairMax&&lairMax>maxUses?'<button type="button" class="limited-use-lair '+(tab?.limitedUseInLair?.[key]?'active':'')+'" data-limited-lair aria-pressed="'+!!tab?.limitedUseInLair?.[key]+'">Lair</button>':'')+'</span>';
+ const count=used.filter((value,index)=>index<activeMax&&value).length;
+ return '<span class="limited-use-tracker" data-limited-use-key="'+esc(key)+'" data-base-max="'+maxUses+'" data-lair-max="'+(lairMax||maxUses)+'"><span class="limited-use-dots" role="group" aria-label="'+esc(label)+' uses">'+Array.from({length:activeMax},(_,i)=>'<button type="button" class="limited-use-dot '+(used[i]?'used':'')+'" data-limited-use="'+i+'" aria-pressed="'+(!!used[i])+'" aria-label="'+esc(label)+' use '+(i+1)+' '+(used[i]?'used':'available')+'"></button>').join('')+'</span><span class="limited-use-count">'+count+'/'+activeMax+'</span>'+(lairMax&&lairMax>maxUses?'<button type="button" class="limited-use-lair '+(tab?.limitedUseInLair?.[key]?'active':'')+'" data-limited-lair aria-pressed="'+!!tab?.limitedUseInLair?.[key]+'">Lair</button>':'')+'</span>';
 }
 function dailyUseLine(line,tab,monsterIndex,sectionTitle){
  const match=line.match(/^(\d+)\s*\/\s*day(\s+each)?\s*:\s*(.*)$/i);

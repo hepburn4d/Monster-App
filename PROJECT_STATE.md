@@ -477,3 +477,9 @@ Useful links:
 - Removed the geometric D20/dice symbol entirely. The icon now contains only large cream **DM** lettering and smaller gold **5.5e** text, on the existing flat dark navy background with a gold rounded border and short divider lines.
 - The favicon, web app manifest and iOS touch-icon references continue to use `dm-icon.svg`. No application code, navigation or saved user data changed.
 - Awaiting owner verification on the live app and iPhone Home Screen.
+
+### Home screen tagline and build version placement — 9 December 2026
+
+- Moved the build version from the top of the home screen to a centred position beneath the home-screen content.
+- Added the subtle centred tagline **A D&D 5.5e toolkit** above the home menu cards, using muted text and restrained letter spacing.
+- HTML/CSS only. No navigation, JavaScript behaviour, storage keys or saved user data changed. Awaiting owner verification on desktop and mobile Safari.

@@ -489,3 +489,9 @@ Useful links:
 - Moved **A D&D 5.5e toolkit** from above the menu cards to the bottom footer, aligned left.
 - Kept the build version in the bottom footer and aligned it right, with a small additional downward offset.
 - Both labels now share a responsive footer row beneath the campaign backup controls. HTML/CSS only; no JavaScript, navigation or user data changed. Awaiting owner verification on mobile Safari.
+
+### Home footer spacing and menu typography — 9 December 2026
+
+- Restored the footer's earlier vertical spacing (24px above the footer) and removed the extra downward offset from the build label. The tagline remains left-aligned and the build version right-aligned.
+- Updated the main menu card titles to use the same clean system sans-serif font as the **A D&D 5.5e toolkit** tagline. Supporting descriptions and all other sections retain their existing typography.
+- CSS-only change; no JavaScript, navigation, storage keys or saved user data changed. Awaiting owner verification on mobile Safari.

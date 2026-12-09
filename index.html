@@ -16,7 +16,6 @@
 <body>
 <main>
 <section id="homeScreen" class="home-screen">
- <p class="home-tagline">A D&amp;D 5.5e toolkit</p>
  <div class="home-grid">
   <button class="home-card campaign-card" type="button" data-screen="campaign"><span class="home-card-icon" aria-hidden="true">✦</span><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small><span id="campaignHomeTitle" class="home-card-campaign-name" hidden></span></button>
   <button class="home-card quickref-card" type="button" data-screen="quickref"><span class="home-card-icon" aria-hidden="true">◈</span><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
@@ -39,7 +38,10 @@
    <p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>
   </div>
  </section>
- <footer class="app-version" aria-label="Application version">Build {{ site.github.build_revision | slice: 0, 7 }}</footer>
+ <div class="home-footer">
+  <p class="home-tagline">A D&amp;D 5.5e toolkit</p>
+  <footer class="app-version" aria-label="Application version">Build {{ site.github.build_revision | slice: 0, 7 }}</footer>
+ </div>
 </section>
 
 

@@ -352,6 +352,14 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Mobile-only CSS in `styles.css`; desktop layout, tab sizing/scrolling, condition badges, JavaScript and saved data remain unchanged.
 - Awaiting owner verification on the live app.
 
+
+### Player item category selector visibility — 9 December 2026
+
+- Added a visible **Filter by category** label above the Add Item category selector.
+- Increased the selector's touch target to 60px and its text to 17px, with stronger contrast, explicit left alignment and dark option styling so the current category is easier to identify on mobile Safari.
+- The existing native select, category values, filtering logic, inventory records and storage format are unchanged.
+- Awaiting owner visual testing on the live app, especially on iPhone Safari.
+
 ## 7. Outstanding verification / likely next steps
 
 1. Complete the live regression test above after GitHub Pages deploys the latest `main` commits.

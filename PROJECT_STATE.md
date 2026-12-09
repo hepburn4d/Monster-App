@@ -149,6 +149,7 @@ Recent work has included:
 - Encounter condition button styling and combat UI refinements.
 - Encounter condition counts redesigned as circular notification badges overlapping the top-left edge of each monster tab, clear of the close control and text. Badge visibility no longer changes the tab label's position.
 - Player loading validates the saved active-character ID and normalizes older or incomplete character records against safe defaults before rendering. Existing player fields and records are retained.
+- Player data is now reloaded from browser storage each time the Players section opens, rather than relying on an in-memory list created during initial page startup. This is a targeted fix for the reported refresh case where the backup export retained the character but the Players screen showed its empty state. The owner must verify this on the live site before it is considered resolved.
 
 ### Recent JavaScript initialisation repair — not yet owner-verified
 

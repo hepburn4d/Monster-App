@@ -1,6 +1,6 @@
 # Application architecture and modularisation plan
 
-## Current structure (refactor branch)
+## Current structure
 
 - `index.html`: application markup, navigation cards, screen containers and the embedded monster JSON data block.
 - `styles.css`: the application's original stylesheet, extracted without intentional style changes.
@@ -10,7 +10,7 @@
 - `navigation.js`: central navigation-card, menu-toggle and back-to-menu event wiring. It loads after the feature scripts so all entry points are available.
 - `spells-data.js`, `magic-items-data.js`, `shops-data.js`: existing data catalogues.
 
-The HTML loads the data catalogues first, then `app.js`, `encounters.js`, `players.js`, and `navigation.js`. Keep this order until the remaining legacy globals have been replaced with explicit module interfaces.
+The HTML loads the data catalogues first, then `app.js`, `quick-reference.js`, `encounters.js`, `players.js`, and `navigation.js`. Keep this order until the remaining legacy globals have been replaced with explicit module interfaces.
 
 ## Existing feature boundaries inside app.js
 
@@ -46,14 +46,15 @@ These are logical boundaries, not yet independent modules. Many currently depend
 2. Centralise navigation-card, menu-toggle and back-to-menu listeners in `navigation.js` (completed on this branch).
 3. Introduce shared storage helpers and migrate Players to them without changing its key or data format (completed on this branch).
 4. Extract the Encounters workspace as one cohesive feature module while retaining its existing shared helper contracts (completed in this change).
-5. Migrate lower-dependency libraries (Quick Reference, Spells, Items), then NPCs and Locations.
-6. Migrate Campaign only after shared campaign visibility and event contracts are explicit.
-7. Add a repeatable smoke-test checklist for desktop, mobile, navigation, save/reload and backup/restore.
-8. Only consider ES modules or a build system after the plain-file modular structure is stable.
+5. Extract Quick Reference as a standalone rules-content module (completed in this change).
+6. Migrate Spells and Items, then NPCs and Locations.
+7. Migrate Campaign only after shared campaign visibility and event contracts are explicit.
+8. Add a repeatable smoke-test checklist for desktop, mobile, navigation, save/reload and backup/restore.
+9. Only consider ES modules or a build system after the plain-file modular structure is stable.
 
 ## Safety rules
 
-- Work on `refactor/modular-foundation`; do not merge to `main` until the app has been manually tested.
+- Keep changes incremental and manually test each extracted feature in the browser before proceeding to the next one.
 - Make small commits with one purpose each.
 - Never rename or discard a localStorage key as part of a code-only extraction.
 - Keep backup export/restore working and test with a copy of real app data before any storage migration.

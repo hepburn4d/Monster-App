@@ -191,6 +191,14 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - CSS-only change in `styles.css`; no JavaScript, navigation, or storage behaviour changed.
 - Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
 
+### Player tab navigation refinement — 9 December 2026
+
+- Replaced the text-based New Player button with a compact plus control matching the Encounter add-tab button.
+- Added previous/next arrow controls beside it, matching the Encounter tab navigation style.
+- Arrows select the adjacent player, disable at the ends of the list, and keep the active character tab visible in the horizontal tab strip.
+- Character selection continues to use the existing activeId/render/save flow; player records and storage format are unchanged.
+- Awaiting owner testing on the live app, including mobile Safari.
+
 ### Player toolbar and build label refinement — 9 December 2026
 
 - Moved the build identifier from the bottom of the home screen to the top, immediately above the main menu, so it is visible after refresh.

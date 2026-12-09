@@ -1172,17 +1172,21 @@ function spellcastingContent(lines){
 function features(items,tab,monsterIndex){
  return items.map(item=>{
    const raw=item.content.split(/\\n/).map(x=>x.trim()).filter(Boolean);
-   const title=(item.title||'').toLowerCase();
-   if(title==='spellcasting'){
-    const first=raw.shift()||'';
-    return '<div class="feature spellcasting-feature"><div class="feature-title-row"><strong>Spellcasting</strong></div>'+spellcastingContent([first,...raw])+'</div>';
+   const rendered=[];
+   for(let i=0;i<raw.length;i++){
+    const line=raw[i];
+    const heading=line.match(/^\\*{2,3}(.+?)\\*{2,3}\\.?\\s*(.*)$/);
+    if(heading&&heading[1].trim().toLowerCase()==='spellcasting'){
+     const spellLines=[heading[2]];
+     while(i+1<raw.length&&!/^\\*{2,3}.+?\\*{2,3}\\.?/.test(raw[i+1]))spellLines.push(raw[++i]);
+     rendered.push('<div class="feature spellcasting-feature"><div class="feature-title-row"><strong>Spellcasting</strong></div>'+spellcastingContent(spellLines)+'</div>');
+     continue;
+    }
+    if(heading){const recharge=/\\brecharge\\s+\\d+(?:\\s*[–-]\\s*\\d+)?/i.test(heading[1]);const key=monsterIndex+":"+heading[1].replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();const used=!!tab?.rechargeUsed?.[key];rendered.push(`<div class="feature"><div class="feature-title-row"><strong>${inline(heading[1])}</strong>${recharge?`<button type="button" class="recharge-toggle ${used?"used":""}" data-recharge-key="${esc(key)}" aria-pressed="${used}" aria-label="${esc(heading[1])}: ${used?"used":"ready"}">${used?"Used":"Ready"}</button>`:""}</div><p>${inline(heading[2])}</p></div>`);continue;}
+    if(line.startsWith('- ')){rendered.push(`<div class="feature"><p>• ${inline(line.slice(2))}</p></div>`);continue;}
+    rendered.push(`<div class="feature"><p>${inline(line)}</p></div>`);
    }
-   return raw.map(line=>{
-     let m=line.match(/^\\*{2,3}(.+?)\\*{2,3}\\.?\\s*(.*)$/);
-     if(m){const recharge=/\\brecharge\\s+\\d+(?:\\s*[–-]\\s*\\d+)?/i.test(m[1]);const key=monsterIndex+":"+m[1].replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();const used=!!tab?.rechargeUsed?.[key];return `<div class="feature"><div class="feature-title-row"><strong>${inline(m[1])}</strong>${recharge?`<button type="button" class="recharge-toggle ${used?"used":""}" data-recharge-key="${esc(key)}" aria-pressed="${used}" aria-label="${esc(m[1])}: ${used?"used":"ready"}">${used?"Used":"Ready"}</button>`:""}</div><p>${inline(m[2])}</p></div>`;}
-     if(line.startsWith('- '))return `<div class="feature"><p>• ${inline(line.slice(2))}</p></div>`;
-     return `<div class="feature"><p>${inline(line)}</p></div>`;
-   }).join('');
+   return rendered.join('');
  }).join('');
 }
 function closeMonsterSpell(){const overlay=document.getElementById('monsterSpellOverlay');overlay.hidden=true;}

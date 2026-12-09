@@ -1346,13 +1346,18 @@ function rngEncounterGenerate(){
  const env=document.getElementById('rngEncounterEnvironment').value,style=document.getElementById('rngEncounterStyle').value,level=Number(document.getElementById('rngEncounterLevel').value),party=Number(document.getElementById('rngEncounterParty').value);
  const pool=env==='Any'?Object.values(rngEncounterPools).flat():rngEncounterPools[env]||rngEncounterAny;
  const item=rngPick(pool),kind=style==='Any'?rngPick(rngEncounterStyles):style;
- const details={
-  Combat:['A confrontation is likely, but give the opposition a motive and a way to retreat.','Use terrain, cover and a clear objective so the scene is more than a fight.','Consider whether the opposition wants to capture, delay, steal or escape rather than kill.'],
+ const scene={
+  Combat:['Opposition: a small patrol of scouts, a territorial predator, or rival treasure hunters.','Opposition: a creature defending its young, a pair of ambushers, or a desperate group of bandits.','Objective: protect a witness, hold a narrow passage, recover an object or drive the opposition away.'],
+  Social:['Characters: a nervous courier, a suspicious local official, or two rivals who need an impartial witness.','Characters: a travelling storyteller, a merchant with a secret, or a guard who has been ordered to look the other way.','Objective: win trust, uncover a contradiction, negotiate a favour or decide which side deserves help.'],
+  Exploration:['Challenge: a collapsing route, a hidden mechanism, or a trail that changes with the weather.','Challenge: strange tracks, an unstable crossing, or an unusual natural phenomenon.','Objective: find a safe route, interpret a clue, reach a landmark or recover something before conditions change.']
+ }[kind];
+ const prompts={
+  Combat:['Give the opposition a motive and a way to retreat.','Use terrain, cover and a clear objective so the scene is more than a fight.','Consider whether the opposition wants to capture, delay, steal or escape rather than kill.'],
   Social:['Give the NPCs competing needs and let the party decide whom to trust.','A successful conversation should change what the party knows or can do next.','Let the players discover what each side is afraid of losing.'],
   Exploration:['Reward observation and experimentation; make at least one clue visible before danger strikes.','Offer more than one route forward and let the environment communicate the risk.','Let careful play reveal a shortcut, resource or useful piece of information.']
  }[kind];
  const title=item[0],summary='Environment: '+(env==='Any'?'Varied':env)+' · '+kind+' · Party: '+party+' characters, level '+level;
- const body=item[1]+'\n\nWhat is really happening: '+item[2]+'\n\nComplication: '+item[3]+'\n\nDM prompt: '+rngPick(details)+'\n\nScaling note: Tune the number and strength of opponents, hazards and available resources to your group. This is a story prompt, not an encounter difficulty calculation.';
+ const body=item[1]+'\n\nScene element: '+rngPick(scene)+'\n\nWhat is really happening: '+item[2]+'\n\nComplication: '+item[3]+'\n\nDM prompt: '+rngPick(prompts)+'\n\nScaling note: Tune the number and strength of opponents, hazards and available resources to your group. This is a story prompt, not an encounter difficulty calculation.';
  rngGenerated.encounter={title,summary,details:body};
  document.getElementById('rngEncounterResult').innerHTML='<div class="loot-result-card rng-result-card"><h4>'+esc(title)+'</h4><div class="rng-result-meta">'+esc(summary)+'</div><div class="rng-result-copy">'+esc(body)+'</div><div class="loot-card-actions"><button type="button" class="loot-add-campaign" data-rng-save="encounter">＋ Add to current session</button></div></div>';
 }
@@ -1371,6 +1376,11 @@ const rngRumours=[
  ['Mystery','Every seventh night, one book in the archive changes its title.','True','The changing titles form a message when read in order.'],
  ['Local','A stray dog follows anyone carrying a silver coin.','Partly true','It is trained to find a particular mint mark used by a thieves’ guild.'],
  ['Quest','A lighthouse keeper has been sending signals inland during clear weather.','True','The signals warn a hidden community when patrols approach.'],
+ ['Quest','A sealed letter in the old courthouse names the next person who will disappear.','Partly true','The letter is genuine, but the name was added recently by someone trying to frighten a witness.'],
+ ['Quest','The abandoned watchtower contains a tunnel beneath its foundations.','False','The tower has no tunnel; the rumour was planted to lure treasure hunters away from a real smuggling route.'],
+ ['Faction','The quartermaster has been quietly supplying both sides of the border dispute.','True','They are prolonging the conflict to keep both factions dependent on their shipments.'],
+ ['Mystery','The statues in the square turn their heads to follow the moon.','Partly true','Only one statue moves, and only when the bell in the old chapel rings.'],
+ ['Mystery','A ghost appears every night at the same window, holding a red candle.','False','A neighbour uses a lantern and a mirror to make the apparition, hiding a secret meeting place.'],
  ['Faction','The masked dancers at the festival are all members of the same secret society.','False','The masks are a popular fashion; one organiser is using the event to recruit.']
 ];
 function rngGenerateRumour(){
@@ -1422,7 +1432,8 @@ const rngPuzzles=[
 function rngGeneratePuzzle(){
  const type=document.getElementById('rngPuzzleType').value,tone=document.getElementById('rngPuzzleTone').value;
  const pool=rngPuzzles.filter(x=>type==='Any'||x[0]===type),p=rngPick(pool);
- const body='Challenge: '+p[1]+'\n\nSolution / intended approach: '+p[2]+'\n\nClue to offer if needed: '+p[3]+'\n\nDM tip: Let players explain their reasoning. If they reach a plausible solution in a creative way, reward it rather than requiring the exact wording above.';
+ const tonePrompt={Any:'Let the table discover the tone through play.', 'Light-hearted':'Present the challenge with playful details and room for amusing experimentation.',Mysterious:'Use incomplete clues and unsettling details; let curiosity pull the party forward.',Dangerous:'Make the stakes and visible risks clear before the party commits.',Dark:'Connect the challenge to a troubling event, sacrifice or forgotten failure.'}[tone];
+ const body='Challenge: '+p[1]+'\n\nSolution / intended approach: '+p[2]+'\n\nClue to offer if needed: '+p[3]+'\n\nTone: '+tonePrompt+'\n\nDM tip: Let players explain their reasoning. If they reach a plausible solution in a creative way, reward it rather than requiring the exact wording above.';
  rngGenerated.puzzle={title:p[0]+': '+p[1],summary:p[0]+' · Tone: '+tone,details:body};
  document.getElementById('rngPuzzleResult').innerHTML='<div class="loot-result-card rng-result-card"><h4>'+esc(p[1])+'</h4><div class="rng-result-meta">'+esc(p[0])+' · '+esc(tone)+' tone</div><div class="rng-result-copy">'+esc(body)+'</div><div class="loot-card-actions"><button type="button" class="loot-add-campaign" data-rng-save="puzzle">＋ Add to current session</button></div></div>';
 }

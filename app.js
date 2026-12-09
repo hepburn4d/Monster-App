@@ -1,7 +1,7 @@
 const monsters=JSON.parse(document.getElementById('monster-data').textContent);
 const select=document.getElementById('monsterSelect'),search=document.getElementById('search'),count=document.getElementById('resultCount');
 const result=document.getElementById('monster'),empty=document.getElementById('empty');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=window.DMUtils.escapeHtml;
 const monsterSpellLookup=new Map((window.SPELLS||[]).map(sp=>[sp.name.toLowerCase(),sp]));
 function inline(s){
  return esc(s)

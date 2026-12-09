@@ -200,6 +200,15 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
 - Awaiting owner testing on live app and mobile Safari.
 
+### Player identity and HP control follow-up — 9 December 2026
+
+- Shifted the AC shield contents upward by approximately 15px to visually centre the number within the shield.
+- Added the player's real-life/player-owner name below the level, class and species line; hidden when no owner name is set.
+- Reordered character sheet navigation so Actions follows Overview.
+- Moved HP click handling to the persistent player workspace, with a guard that only accepts the generated HP controls. This avoids relying on the Overview section as the delegated event target and preserves damage/temp-HP/healing rules and save behaviour.
+- HP controls explicitly use button type=button to prevent accidental form submission.
+- Awaiting owner testing on live app and mobile Safari.
+
 ### Player Overview combat header and HP tracker — 9 December 2026
 
 - Removed the redundant CHARACTER eyebrow and separate level number from the identity header; level remains in the character subtitle.

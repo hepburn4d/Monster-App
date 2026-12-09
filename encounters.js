@@ -108,6 +108,7 @@ function features(items,tab,monsterIndex){
    const raw=item.content.split(/\n/).map(x=>x.trim()).filter(Boolean);
    const legendaryLine=raw.find(line=>/legendary action uses\s*:/i.test(line));
    const legendaryMatch=legendaryLine?.match(/legendary action uses\s*:\s*(\d+)(?:\s*\(\s*(\d+)\s+in\s+lair\s*\))?/i);
+   const legendaryDescription=legendaryLine?.replace(/^\*{0,3}\s*legendary action uses\s*:\s*\d+(?:\s*\(\s*\d+\s+in\s+lair\s*\))?\.?\s*/i,'').trim()||'';
    const legendaryBase=legendaryMatch?Number(legendaryMatch[1]):0;
    const legendaryLairMax=legendaryMatch?.[2]?Number(legendaryMatch[2]):legendaryBase;
    const legendaryKey=String(monsterIndex);
@@ -119,7 +120,10 @@ function features(items,tab,monsterIndex){
    if(legendaryTracker)rendered.push(legendaryTracker);
    for(let i=0;i<raw.length;i++){
     const line=raw[i];
-    if(/legendary action uses\s*:/i.test(line))continue;
+    if(/legendary action uses\s*:/i.test(line)){
+     if(legendaryDescription)rendered.push('<div class="feature"><p>'+inline(legendaryDescription)+'</p></div>');
+     continue;
+    }
     const heading=line.match(/^\*{2,3}(.+?)\*{2,3}\.?\s*(.*)$/);
     if(heading&&heading[1].trim().toLowerCase()==='spellcasting'){
      const spellLines=[heading[2]];

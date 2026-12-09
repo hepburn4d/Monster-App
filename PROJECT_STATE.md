@@ -183,6 +183,12 @@ These commits are code changes, **not proof of successful live behaviour**. The 
 
 If any script still fails, inspect the browser console for the **first** syntax/runtime error. Check the entire script list for other duplicate top-level `const`/`let` names before making another navigation-only workaround.
 
+### Player workspace visual refinement — 9 December 2026
+
+- Reduced the pervasive green treatment in the Players section. Green is now reserved mainly for the outer toolbar, navigation bar, character identity and content-panel borders.
+- Player tabs, the New Player button, stats, ability tiles, proficiency rows, inventory/spell rows and action cards use neutral charcoal surfaces and subdued borders, following the restrained outer-accent/inner-neutral treatment used in Encounters.
+- This is CSS-only; player records and storage formats are unchanged. Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
+
 ## 7. Outstanding verification / likely next steps
 
 1. Complete the live regression test above after GitHub Pages deploys the latest `main` commits.

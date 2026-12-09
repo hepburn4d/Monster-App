@@ -98,7 +98,7 @@ function createCampaignSession(){
  const calendar=campaignState.calendarStart;if(!calendar||!Number.isInteger(Number(calendar.month))||!Number.isInteger(Number(calendar.day))||Number(calendar.day)<1){alert('Choose the campaign start year, month and day from the D&D calendar before creating a session.');return;}
  const createdAt=new Date(),session={id:campaignId(),number:campaignState.sessions.length+1,title:'Session '+(campaignState.sessions.length+1),startMinute:campaignState.clockMinute,weather:'',dreams:'',nextTime:'',events:[],createdAt:createdAt.toISOString(),createdLabel:createdAt.toLocaleDateString()};
  campaignState.sessions.unshift(session);saveCampaign();renderCampaign();
- const card=document.querySelector('[data-campaign-session="'+CSS.escape(session.id)+'"]');if(card)card.scrollIntoView({behavior:'smooth',block:'start'});
+ const card=document.querySelector('[data-campaign-session="'+CSS.escape(session.id)+'"]');if(card){card.classList.add('campaign-session--entering');card.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function campaignAdvanceTime(hours,note,kind='time',sessionId=null){
  const minutes=Math.max(0,Math.round(Number(hours||0)*60));if(!minutes)return;

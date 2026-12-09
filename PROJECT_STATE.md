@@ -147,6 +147,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 - Rules are summarised from *Forgotten Realms: Heroes of Faerûn*, Chapter 5. No new screen, navigation item or storage change was introduced.
 - Awaiting owner testing on the live app, including mobile Safari.
 
+### Player feat browser — 9 December 2026
+
+- Replaced the inline feat dropdown and add control with a single **Browse feats** button.
+- The modal lists the available feats from the existing FAERUN_DATA.feats library, supports text search, and shows the selected feat's category, prerequisite and existing concise summary.
+- The **Add feat** action is available from the detail pane; feats already on the character are marked as already added. Existing feat chips, detail viewing, removal, character record shape and storage key are unchanged.
+- Responsive two-pane layout on wider screens and stacked layout on phones; modal backdrop/close controls included.
+- The available source data contains concise summaries rather than full rules text, so the picker displays those summaries and does not invent expanded feat mechanics. Awaiting owner testing on the live app, including mobile Safari.
+
 ### Forgotten Realms: Heroes of Faerûn integration — awaiting owner testing
 
 - Retained the supplemental Heroes of Faerûn data in `faerun-data.js` without a separate Faerûn Reference screen. The 19 new spells are merged into the main spell library; backgrounds, subclasses and feats are available in character editing. Remaining equipment and setting reference data is retained for future integration.

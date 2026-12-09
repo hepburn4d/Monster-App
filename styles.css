@@ -1007,5 +1007,5 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 
 
 /* Small finishing adjustments to the player identity and combat navigation. */
-.player-ac-shield{transform:translateY(-15px)}
+.player-ac-shield span,.player-ac-shield strong{transform:translateY(-15px)}
 .player-owner-name{display:block;margin-top:4px;color:#d5c49e;font-size:12px;font-weight:700;letter-spacing:.02em}

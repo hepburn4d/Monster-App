@@ -114,7 +114,7 @@ function features(items,tab,monsterIndex){
    const legendaryUsed=tab?.legendaryActionUsed?.[legendaryKey]||[];
    const legendaryInLair=!!tab?.legendaryInLair?.[legendaryKey];
    const legendaryMax=legendaryInLair?legendaryLairMax:legendaryBase;
-   const legendaryTracker=legendaryMatch?'<div class="legendary-use-tracker"><div class="legendary-use-heading"><span>Legendary actions</span><span class="legendary-use-count">'+legendaryUsed.filter((v,i)=>i<legendaryMax&&v).length+' / '+legendaryMax+' used</span></div><div class="legendary-use-controls"><div class="legendary-use-dots" role="group" aria-label="Legendary action uses">'+Array.from({length:legendaryMax},(_,i)=>'<button type="button" class="legendary-use-dot '+(legendaryUsed[i]?'used':'')+'" data-legendary-use="'+i+'" aria-pressed="'+(!!legendaryUsed[i])+'" aria-label="Legendary action use '+(i+1)+' '+(legendaryUsed[i]?'used':'available')+'"></button>').join('')+'</div>'+(legendaryLairMax>legendaryBase?'<button type="button" class="legendary-lair-toggle '+(legendaryInLair?'active':'')+'" data-legendary-lair aria-pressed="'+legendaryInLair+'">In lair</button>':'')+'</div></div>':'';
+   const legendaryTracker=legendaryMatch?'<div class="legendary-use-tracker" data-base-max="'+legendaryBase+'" data-lair-max="'+legendaryLairMax+'"><div class="legendary-use-heading"><span>Legendary actions</span><span class="legendary-use-count">'+legendaryUsed.filter((v,i)=>i<legendaryMax&&v).length+' / '+legendaryMax+' used</span></div><div class="legendary-use-controls"><div class="legendary-use-dots" role="group" aria-label="Legendary action uses">'+Array.from({length:legendaryMax},(_,i)=>'<button type="button" class="legendary-use-dot '+(legendaryUsed[i]?'used':'')+'" data-legendary-use="'+i+'" aria-pressed="'+(!!legendaryUsed[i])+'" aria-label="Legendary action use '+(i+1)+' '+(legendaryUsed[i]?'used':'available')+'"></button>').join('')+'</div>'+(legendaryLairMax>legendaryBase?'<button type="button" class="legendary-lair-toggle '+(legendaryInLair?'active':'')+'" data-legendary-lair aria-pressed="'+legendaryInLair+'">In lair</button>':'')+'</div></div>':'';
    const rendered=[];
    if(legendaryTracker)rendered.push(legendaryTracker);
    for(let i=0;i<raw.length;i++){
@@ -158,17 +158,32 @@ result.addEventListener('click',event=>{const link=event.target.closest('[data-m
 result.addEventListener('click',event=>{
  const dot=event.target.closest('[data-legendary-use]'),lair=event.target.closest('[data-legendary-lair]');
  if(!dot&&!lair)return;
- const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;
+ const tracker=event.target.closest('.legendary-use-tracker');
+ const tab=tabs.find(t=>t.id===activeTabId);if(!tab||!tracker)return;
  const monsterKey=String(tab.monsterIndex);
  if(!tab.legendaryActionUsed)tab.legendaryActionUsed={};
  if(!tab.legendaryInLair)tab.legendaryInLair={};
+ const baseMax=Number(tracker.dataset.baseMax||0),lairMax=Number(tracker.dataset.lairMax||baseMax);
+ const dots=tracker.querySelector('.legendary-use-dots');
+ const count=tracker.querySelector('.legendary-use-count');
  if(lair){
   tab.legendaryInLair[monsterKey]=!tab.legendaryInLair[monsterKey];
-  showMonster(tab.monsterIndex);return;
+  const inLair=tab.legendaryInLair[monsterKey],max=inLair?lairMax:baseMax;
+  const used=tab.legendaryActionUsed[monsterKey]||[];
+  dots.innerHTML=Array.from({length:max},(_,i)=>'<button type="button" class="legendary-use-dot '+(used[i]?'used':'')+'" data-legendary-use="'+i+'" aria-pressed="'+(!!used[i])+'" aria-label="Legendary action use '+(i+1)+' '+(used[i]?'used':'available')+'"></button>').join('');
+  lair.classList.toggle('active',inLair);
+  lair.setAttribute('aria-pressed',String(inLair));
+  count.textContent=used.filter((value,i)=>i<max&&value).length+' / '+max+' used';
+  return;
  }
- const index=Number(dot.dataset.legendaryUse),used=tab.legendaryActionUsed[monsterKey]||[];
+ const index=Number(dot.dataset.legendaryUse),max=tab.legendaryInLair[monsterKey]?lairMax:baseMax;
+ if(!Number.isInteger(index)||index<0||index>=max)return;
+ const used=tab.legendaryActionUsed[monsterKey]||[];
  used[index]=!used[index];tab.legendaryActionUsed[monsterKey]=used;
- showMonster(tab.monsterIndex);
+ dot.classList.toggle('used',used[index]);
+ dot.setAttribute('aria-pressed',String(!!used[index]));
+ dot.setAttribute('aria-label','Legendary action use '+(index+1)+' '+(used[index]?'used':'available'));
+ count.textContent=used.filter((value,i)=>i<max&&value).length+' / '+max+' used';
 });
 result.addEventListener('click',event=>{const recharge=event.target.closest('[data-recharge-key]');if(recharge){const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;if(!tab.rechargeUsed)tab.rechargeUsed={};const key=recharge.dataset.rechargeKey;tab.rechargeUsed[key]=!tab.rechargeUsed[key];const used=tab.rechargeUsed[key];recharge.classList.toggle('used',used);recharge.textContent=used?'Used':'Ready';recharge.setAttribute('aria-pressed',String(used));recharge.setAttribute('aria-label',recharge.getAttribute('aria-label').replace(/: (ready|used)$/i,used?': used':': ready'));return;}const chip=event.target.closest('[data-monster-condition]');if(!chip)return;const tab=tabs.find(t=>t.id===activeTabId);if(!tab)return;if(!Array.isArray(tab.conditions))tab.conditions=[];const name=chip.dataset.monsterCondition;const index=tab.conditions.indexOf(name);if(index>=0)tab.conditions.splice(index,1);else tab.conditions.push(name);const enabled=tab.conditions.includes(name);chip.setAttribute('aria-pressed',enabled?'true':'false');renderTabs();});
 function showMonster(index){

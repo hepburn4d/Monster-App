@@ -465,3 +465,9 @@ Useful links:
 - Updated the SVG favicon, the web app manifest icon and the iOS home-screen `apple-touch-icon` reference. No app navigation, JavaScript or stored user data changed.
 - The browser favicon and manifest use the crisp vector icon; the iOS home-screen link points to the same SVG icon. Verify the Home Screen result on iPhone Safari; if iOS ignores the SVG touch icon, add a standalone PNG asset in a later pass.
 - Awaiting owner verification on iPhone Safari and when adding the app to the Home Screen.
+
+### Simplified flat DM 5.5e app icon — 9 December 2026
+
+- Replaced the ornate textured icon with a flat vector design: solid dark navy background, simple gold rounded border and geometric D20, bold cream **DM**, and small gold **5.5e** lettering.
+- Kept the existing favicon, manifest and iOS touch-icon references pointing at `dm-icon.svg`; no app functionality or user data changed.
+- Awaiting owner verification on the live app and iPhone Home Screen. iOS support for SVG touch icons remains to be checked.

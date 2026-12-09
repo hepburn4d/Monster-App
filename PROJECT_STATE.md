@@ -210,6 +210,13 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Shifted the AC label and number down by 7px within the existing shield to centre the text group more naturally. The shield size, card layout and Player shield styling remain otherwise unchanged.
 - CSS-only; no data or behaviour changes. Awaiting owner confirmation on the live app.
 
+### Legendary action tracker preserves section and descriptions — 9 December 2026
+
+- The legendary-use tracker previously called `showMonster()` after each dot or lair click. This rebuilt the whole monster display and reset the open/closed state of the Legendary Actions details panel, making its description appear to vanish and the panel/tab collapse.
+- Dot clicks now update the used state, accessible labels and counter in place. The In Lair toggle updates the dot count and state in place using the tracker's stored base/lair limits.
+- The original descriptive text in the Legendary Actions section remains rendered from the monster data; only the mechanical “Legendary Action Uses” line is used to configure the tracker rather than displayed as prose.
+- No monster source data or saved encounter storage format changed. Awaiting owner verification on the live app, including mobile Safari.
+
 ### Campaign new-session tab layering and entrance animation — 9 December 2026
 
 - Changed the folder-style “＋ New session” tab to sit behind the session card edge rather than in front of it. The card stack now has the higher stacking order.

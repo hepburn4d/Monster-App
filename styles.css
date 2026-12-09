@@ -1305,3 +1305,8 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #playersScreen .player-equipped-card.player-equipped-magic{border-color:rgba(139,105,184,.66);background:linear-gradient(110deg,rgba(112,75,158,.25),rgba(44,38,57,.95));}
 #playersScreen .player-equipped-card.player-equipped-other{border-color:rgba(132,136,145,.48);background:linear-gradient(110deg,rgba(111,116,128,.15),rgba(42,44,51,.94));}
 #playersScreen .player-equipped-card.player-equipped-weapon .player-weapon-damage{border-color:rgba(190,104,96,.55);background:rgba(83,43,43,.72);color:#f1c3bd;}
+
+
+/* Home screen brand line and centred build stamp. */
+.home-tagline{margin:0 0 20px;text-align:center;color:#8793a2;font-size:11px;font-weight:500;letter-spacing:.16em;line-height:1.4;}
+.home-screen>.app-version{margin:24px auto 0;text-align:center;font-size:10px;letter-spacing:.08em;color:#8995a3;opacity:.72;}

@@ -148,7 +148,7 @@ Recent work has included:
 - Random Generator tools and collapsible generator panels.
 - Encounter condition button styling and combat UI refinements.
 - Encounter condition counts redesigned as circular notification badges overlapping the top-left edge of each monster tab, clear of the close control and text. Badge visibility no longer changes the tab label's position.
-- Player loading now validates the saved active-character ID and falls back to the first saved character if the selection is stale or invalid, preserving the existing character records.
+- Player loading validates the saved active-character ID and normalizes older or incomplete character records against safe defaults before rendering. Existing player fields and records are retained.
 
 ### Recent JavaScript initialisation repair — not yet owner-verified
 

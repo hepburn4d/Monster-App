@@ -373,3 +373,12 @@ Useful links:
 - Removed the enclosing background, border, shadow and padding from the Locations toolbar. Its Menu button and section-mode buttons now sit directly on the page, matching the unboxed header treatment used elsewhere.
 - CSS-only in `styles.css`; navigation handlers, section controls, stored data and storage formats are unchanged.
 - Awaiting owner verification on the live app, especially vertical alignment and the Locations toolbar on mobile Safari.
+
+
+### Player feat, item and spell add controls — 9 December 2026
+
+- Replaced the shared workspace click-delegation for the static Add Feat, Add Item, Add Custom Item and Add Spell buttons with direct click bindings on those controls. Feat remove/detail actions remain delegated from the stable feat-list container.
+- This isolates the add actions from workspace/list re-rendering and provides explicit status feedback when a character or selection is missing.
+- Changed the Feats editor row to a dedicated two-column layout. The Add Feat button now has a compact intrinsic width and fixed 42px control height instead of stretching to fill half the grid.
+- Existing character, feat, inventory and spell record shapes and browser storage keys are unchanged.
+- JavaScript syntax and classic-script compatibility checks are required before commit; awaiting owner live testing, including mobile Safari.

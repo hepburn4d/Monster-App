@@ -54,20 +54,37 @@ $('playerEditLevel').addEventListener('change',e=>{const p=active();if(!p)return
 [['pName','name'],['pClass','class'],['pSpecies','species'],['pBackground','background'],['pSubclass','subclass'],['pOwner','owner'],['pMaxHp','maxHp'],['pTempHp','tempHp'],['pSpeed','speed'],['pHitDice','hitDice'],['pInitiativeBonus','initiativeBonus'],['pArmour','armour'],['pShield','shield'],['pItemAcBonus','itemAcBonus'],['pCp','cp'],['pSp','sp'],['pEp','ep'],['pGp','gp'],['pPp','pp'],['pWeight','weight'],['pAlignment','alignment'],['pLanguages','languages'],['pSize','size'],['pXp','xp'],['pNotes','notes']].forEach(([id,key])=>bindField(id,key,v=>['shield'].includes(key)?!!v:['name','class','species','background','subclass','owner','hitDice','armour','alignment','languages','size','notes'].includes(key)?v:num(v)));
 $('playerAbilities').addEventListener('input',e=>{const p=active(),a=e.target.dataset.playerAbility;if(!p||!a)return;p.abilities[a]=Math.max(1,Math.min(30,num(e.target.value)));const tile=e.target.closest('.player-ability');if(tile)tile.querySelector('strong').textContent=signed(mod(p.abilities[a]));const ac=calculatePlayerAC(p);$('playerHeaderAc').textContent=ac;const acPill=$('playerDerivedStats').querySelector('.player-derived-pill');if(acPill)acPill.textContent='AC '+ac;});
 $('playerAbilities').addEventListener('change',e=>{const p=active();if(!p)return;const a=e.target.dataset.playerAbility,sv=e.target.dataset.playerSave,sk=e.target.dataset.playerSkill,ex=e.target.dataset.playerExpertise;if(a)p.abilities[a]=Math.max(1,Math.min(30,num(e.target.value)));if(sv)p.saves.includes(sv)?p.saves=p.saves.filter(x=>x!==sv):p.saves.push(sv);if(sk){p.skills.includes(sk)?p.skills=p.skills.filter(x=>x!==sk):p.skills.push(sk);if(!p.skills.includes(sk))p.expertise=p.expertise.filter(x=>x!==sk);}if(ex){p.expertise.includes(ex)?p.expertise=p.expertise.filter(x=>x!==ex):p.expertise.push(ex);}render();save();});
-$('playerWorkspace').addEventListener('click',e=>{
+// Bind the static add controls directly. This keeps them reliable even as the
+// character workspace re-renders its dynamic lists and panels.
+$('addPlayerFeat').addEventListener('click',()=>{
+ const p=active();if(!p){$('playerSaveStatus').textContent='Select a character first';return;}
+ const name=$('pFeatSelect').value;
+ if(!name){$('playerSaveStatus').textContent='Choose a feat first';return;}
+ if(!p.feats.includes(name))p.feats.push(name);
+ render();save();
+});
+$('playerFeatList').addEventListener('click',e=>{
  const p=active();if(!p)return;
- const addFeat=e.target.closest('#addPlayerFeat');
- if(addFeat){const name=$('pFeatSelect').value;if(!name){$('playerSaveStatus').textContent='Choose a feat first';return;}if(!p.feats.includes(name))p.feats.push(name);render();save();return;}
  const removeFeat=e.target.closest('[data-player-feat-remove]');
  if(removeFeat){p.feats.splice(num(removeFeat.dataset.playerFeatRemove),1);render();save();return;}
  const featInfo=e.target.closest('[data-player-feat-info]');
- if(featInfo){const name=p.feats[num(featInfo.dataset.playerFeatInfo)],feat=(window.FAERUN_DATA?.feats||[]).find(x=>x.name===name);if(feat)info(feat.name,feat.category+' feat · '+feat.prerequisite,feat.summary);return;}
- const addItem=e.target.closest('#addPlayerItem');
- if(addItem){const name=$('playerItemSelect').value;if(name)addMagicItem(name);else $('playerSaveStatus').textContent='Choose an item first';return;}
- const addCustom=e.target.closest('#addPlayerCustomItem');
- if(addCustom){const name=$('playerCustomItem').value.trim();if(!name){$('playerSaveStatus').textContent='Enter an item name first';return;}p.inventory.push({name,meta:'Custom equipment',quantity:1,equipped:false,magic:false});$('playerCustomItem').value='';render();save();return;}
- const addSpellButton=e.target.closest('#addPlayerSpell');
- if(addSpellButton){const name=$('playerSpellSearch').value.trim();if(name)addSpell(name);else $('playerSaveStatus').textContent='Choose a spell first';$('playerSpellSearch').value='';return;}
+ if(featInfo){const name=p.feats[num(featInfo.dataset.playerFeatInfo)],feat=(window.FAERUN_DATA?.feats||[]).find(x=>x.name===name);if(feat)info(feat.name,feat.category+' feat · '+feat.prerequisite,feat.summary);}
+});
+$('addPlayerItem').addEventListener('click',()=>{
+ const name=$('playerItemSelect').value;
+ if(name)addMagicItem(name);else $('playerSaveStatus').textContent='Choose an item first';
+});
+$('addPlayerCustomItem').addEventListener('click',()=>{
+ const p=active();if(!p){$('playerSaveStatus').textContent='Select a character first';return;}
+ const name=$('playerCustomItem').value.trim();
+ if(!name){$('playerSaveStatus').textContent='Enter an item name first';return;}
+ p.inventory.push({name,meta:'Custom equipment',quantity:1,equipped:false,magic:false});
+ $('playerCustomItem').value='';render();save();
+});
+$('addPlayerSpell').addEventListener('click',()=>{
+ const name=$('playerSpellSearch').value.trim();
+ if(name)addSpell(name);else $('playerSaveStatus').textContent='Choose a spell first';
+ $('playerSpellSearch').value='';
 });
 $('playerWorkspace').addEventListener('click',e=>{const btn=e.target.closest('[data-hp-change]');const p=active();if(!btn||!p||!$('playerCombatStats').contains(btn))return;const change=num(btn.dataset.hpChange);if(change<0){let damage=-change;const absorbed=Math.min(num(p.tempHp),damage);p.tempHp-=absorbed;damage-=absorbed;p.hp=Math.max(0,num(p.hp)-damage);}else p.hp=Math.min(num(p.maxHp),num(p.hp)+change);render();save();});
 $('playerActions').addEventListener('click',e=>{const card=e.target.closest('[data-player-action-title]');if(card)info(card.dataset.playerActionTitle,'Available character action',card.dataset.playerActionDesc);});

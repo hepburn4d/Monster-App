@@ -1105,3 +1105,25 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  box-shadow:none;
  padding:0;
 }
+
+
+/* Character feat picker: keep the add action compact beside its select. */
+#playersScreen .player-feat-row{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:end;
+ gap:10px;
+}
+#playersScreen .player-feat-row>label{min-width:0}
+#playersScreen .player-feat-add{display:flex;align-items:flex-end}
+#playersScreen .player-feat-add button{
+ width:auto;
+ min-width:118px;
+ min-height:42px;
+ padding:8px 12px;
+ white-space:nowrap;
+}
+@media(max-width:420px){
+ #playersScreen .player-feat-row{gap:7px}
+ #playersScreen .player-feat-add button{min-width:106px;padding:8px 9px;font-size:12px}
+}

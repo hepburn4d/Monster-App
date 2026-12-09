@@ -200,6 +200,13 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
 - Awaiting owner testing on live app and mobile Safari.
 
+### Encounter empty glance panel and description fallback — 9 December 2026
+
+- The At a glance details wrapper is now rendered only when Habitat or Treasure has a value, removing the empty outlined box when both fields are blank.
+- Added a description resolver for entries with no own intro description. It first checks duplicate entries with the same monster name, then finds the strongest shared creature-name match against entries that do have descriptions. Generic age/rank/role words are ignored so variants such as Beholder Zombie can inherit the relevant Zombie description, and Young/Adult/Ancient Black Dragon can use the Black Dragon Wyrmling description.
+- Source monster records are not modified; descriptions are resolved for display only. Entries without a reliable related description continue to show no Description section.
+- Awaiting owner testing on the live app, including mobile Safari.
+
 ### Player identity and HP control follow-up — 9 December 2026
 
 - Shifted the AC shield contents upward by approximately 15px to visually centre the number within the shield.

@@ -572,6 +572,116 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  background:linear-gradient(135deg,var(--section-glow),#202936);
 }
 
+
+/* Encounter workspace: crimson accents, restrained on charcoal. */
+#monsterScreen #monster .hero{
+ background:
+  radial-gradient(ellipse at 88% 18%,rgba(160,43,58,.22),transparent 48%),
+  linear-gradient(118deg,#30232b 0%,#202630 72%);
+ border:1px solid #873e4b;
+ border-bottom-color:#9c4b55;
+ box-shadow:inset 0 1px 0 rgba(255,174,163,.08);
+}
+#monsterScreen #monster .hero .eyebrow{color:#d98b91}
+#monsterScreen #monster .metrics{
+ border-color:#713b47;
+ background:linear-gradient(145deg,rgba(91,34,45,.16),var(--panel) 58%);
+}
+#monsterScreen #monster .metric{
+ border-color:#713b47;
+ box-shadow:inset 0 1px 0 rgba(255,180,170,.035);
+}
+#monsterScreen #monster .metric:not(.hp-metric){
+ background:linear-gradient(145deg,rgba(126,49,61,.13),var(--panel2) 62%);
+}
+#monsterScreen #monster .metric.hp-metric{
+ border-color:#a34752;
+ background:#35212a;
+ box-shadow:inset 0 0 0 1px rgba(220,91,99,.08);
+}
+#monsterScreen #monster .metric.hp-metric:before{
+ background:linear-gradient(90deg,rgba(139,35,49,.68),rgba(183,55,66,.38));
+}
+#monsterScreen #monster .hp-controls button{
+ background:#482832;
+ border-color:#98505a;
+}
+#monsterScreen #monster .hp-controls button:hover{
+ background:#63323d;
+ border-color:#c16a72;
+}
+#monsterScreen #monster .ac-shield .shield-outline{
+ stroke:#d18a83;
+ fill:#302631;
+}
+#monsterScreen #monster .ac-shield .shield-inner{stroke:#98636a}
+#monsterScreen #monster .panel{
+ border-color:#713b47;
+ background:linear-gradient(155deg,rgba(111,42,54,.11),var(--panel) 42%);
+ box-shadow:inset 0 1px 0 rgba(255,180,170,.035);
+}
+#monsterScreen #monster .panel h3{
+ color:#e0b982;
+}
+#monsterScreen #monster .ability{
+ background:linear-gradient(145deg,rgba(122,48,61,.19),var(--panel2) 76%);
+ border:1px solid rgba(155,72,83,.58);
+}
+#monsterScreen #monster .ability small{color:#e2b47d}
+#monsterScreen #monster .combat-collapse{
+ background:#202630;
+ border-color:#874652;
+ box-shadow:inset 0 1px 0 rgba(255,180,170,.04);
+}
+#monsterScreen #monster .combat-collapse>summary{
+ background:linear-gradient(100deg,rgba(133,49,63,.34),rgba(133,49,63,.06));
+ border-bottom:1px solid rgba(160,76,86,.38);
+ color:#e0b982;
+}
+#monsterScreen #monster .combat-collapse>summary:after{color:#d78b8e}
+#monsterScreen #monster .combat-collapse>.details .detail{
+ background:rgba(119,48,60,.12);
+ border:1px solid rgba(139,66,77,.34);
+}
+#monsterScreen #monster .monster-condition-box{
+ border-color:#824651;
+ background:rgba(111,42,54,.12);
+}
+#monsterScreen #monster .monster-condition-chip{
+ border-color:#80505a;
+}
+#monsterScreen #monster .monster-condition-chip[aria-pressed="true"]{
+ border-color:#cf7b80;
+ background:#50303a;
+}
+#monsterScreen #monster .content>section>details:not(.combat-collapse){
+ border-color:#75414b;
+}
+#monsterScreen #monster .content>section>details:not(.combat-collapse)>summary{
+ background:linear-gradient(100deg,rgba(123,48,61,.2),transparent);
+}
+#monsterScreen #monster .feature{border-top-color:rgba(151,72,83,.4)}
+#monsterScreen #monster .monster-spell-link{border-bottom-color:#bd777c}
+#monsterScreen .monster-tab{
+ border-color:#75414b;
+ background:#2b2028;
+}
+#monsterScreen .monster-tab[aria-selected="true"],
+#monsterScreen .monster-tab.active{
+ border-color:#c06b73;
+ box-shadow:0 0 0 1px rgba(192,107,115,.16),0 4px 16px rgba(111,35,48,.18);
+}
+#monsterScreen .workspace-controls>.encounter-cr{
+ border-color:#a6535e;
+ background:#38232b;
+ color:#f0c0b5;
+}
+@media(max-width:760px){
+ #monsterScreen #monster .hero{padding:18px 16px}
+ #monsterScreen #monster .metrics{gap:8px;padding:11px}
+ #monsterScreen #monster .panel{padding:13px}
+}
+
 </style>
 </head>
 <body>

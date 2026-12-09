@@ -1127,3 +1127,7 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  #playersScreen .player-feat-row{gap:7px}
  #playersScreen .player-feat-add button{min-width:106px;padding:8px 9px;font-size:12px}
 }
+
+/* Match the top breathing room used by the other section workspaces. */
+#playersScreen > .player-toolbar,
+#shopsScreen > .shop-toolbar{margin-top:12px}

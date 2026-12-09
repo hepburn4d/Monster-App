@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#141a23"/>
-<rect x="22" y="22" width="468" height="468" rx="78" fill="none" stroke="#d6ad62" stroke-width="14"/>
-<text x="256" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="190" font-weight="700" letter-spacing="-12" fill="#f1d9a8">DM</text>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".38" stop-color="#e7b95e"/><stop offset=".72" stop-color="#a86b20"/><stop offset="1" stop-color="#f6d98c"/></linearGradient>
+ <radialGradient id="bg"><stop stop-color="#5b1017"/><stop offset=".62" stop-color="#281016"/><stop offset="1" stop-color="#101720"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="512" height="512" rx="100" fill="#080d14"/>
+<rect x="18" y="18" width="476" height="476" rx="82" fill="url(#bg)" stroke="#26303a" stroke-width="12"/>
+<rect x="42" y="42" width="428" height="428" rx="62" fill="none" stroke="#6c481d" stroke-width="17"/>
+<path d="M72 145 Q72 72 145 72 H367 Q440 72 440 145 M72 367 Q72 440 145 440 H367 Q440 440 440 367" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+<path d="M256 34 L276 60 L256 86 L236 60 Z M256 426 L276 452 L256 478 L236 452 Z" fill="url(#gold)"/>
+<text x="256" y="305" text-anchor="middle" font-family="Georgia,serif" font-size="205" font-weight="bold" letter-spacing="-13" fill="#6e4518" opacity=".8" filter="url(#shadow)">DM</text>
+<text x="256" y="295" text-anchor="middle" font-family="Georgia,serif" font-size="205" font-weight="bold" letter-spacing="-13" fill="url(#gold)" stroke="#5a3612" stroke-width="2">DM</text>
+<path d="M112 356 H194 M318 356 H400" stroke="url(#gold)" stroke-width="5"/>
+<text x="256" y="380" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="bold" letter-spacing="3" fill="url(#gold)">5.5e</text>
 </svg>

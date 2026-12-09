@@ -1,7 +1,7 @@
 const spellStoreKey='dm-companion-spell-library-v1';
 let spellState={collection:'all',expanded:null,favourites:[],groups:[]};
-try{const saved=JSON.parse(localStorage.getItem(spellStoreKey)||'{}');spellState.favourites=Array.isArray(saved.favourites)?saved.favourites:[];spellState.groups=Array.isArray(saved.groups)?saved.groups:[];}catch{}
-function saveSpellState(){try{localStorage.setItem(spellStoreKey,JSON.stringify({favourites:spellState.favourites,groups:spellState.groups}));}catch{}}
+const saved=DMStorage.read(spellStoreKey,{});spellState.favourites=Array.isArray(saved.favourites)?saved.favourites:[];spellState.groups=Array.isArray(saved.groups)?saved.groups:[];
+function saveSpellState(){if(!DMStorage.write(spellStoreKey,{favourites:spellState.favourites,groups:spellState.groups}))console.warn('Unable to save spell preferences in browser storage.');}
 function spellInline(text){return esc(text).replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');}
 function spellDescription(text){return String(text||'').split(/\n\s*\n/).map(block=>{const lines=block.split('\n');if(lines.every(line=>/^\s*-\s+/.test(line)))return '<ul>'+lines.map(line=>'<li>'+spellInline(line.replace(/^\s*-\s+/,''))+'</li>').join('')+'</ul>';return '<p>'+lines.map(spellInline).join('<br>')+'</p>';}).join('');}
 function populateSpellFilters(){

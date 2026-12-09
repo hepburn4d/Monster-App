@@ -32,6 +32,7 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .home-card:hover{border-color:var(--card-accent);filter:brightness(1.13);transform:translateY(-2px);box-shadow:0 7px 22px rgba(0,0,0,.2)}
 .home-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:3px}
 .home-card strong{font:700 clamp(23px,2.5vw,27px)/1.15 "Open Sans",Arial,sans-serif;color:#f1d9a8}
+.home-card-title{display:block;max-width:calc(100% - 48px)}.home-card-badge{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:27px;padding:0 8px;border-radius:8px;background:color-mix(in srgb,var(--card-accent) 28%,#18212c);border:1px solid color-mix(in srgb,var(--card-accent) 78%,#ffffff 8%);color:#f5f7fb;font:750 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px #0004;letter-spacing:.01em}.home-card-badge:empty{display:none}
 .home-card small{font:400 14px/1.5 "Open Sans",Arial,sans-serif;color:var(--muted)}
 .quickref-card{--card-accent:#58b6ad;--card-glow:rgba(42,151,143,.18)}
 .monster-card{--card-accent:#c66b70;--card-glow:rgba(151,55,67,.2)}
@@ -369,14 +370,14 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 <main>
 <section id="homeScreen" class="home-screen">
  <div class="home-grid">
-  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong>Campaign</strong><small>Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
-  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong>Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
-  <button class="home-card monster-card" type="button" data-screen="monsters"><strong>Encounters</strong><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
-  <button class="home-card loot-card" type="button" data-screen="loot"><strong>Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
-  <button class="home-card shops-card" type="button" data-screen="shops"><strong>Locations</strong><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
-  <button class="home-card items-card" type="button" data-screen="items"><strong>Magical items</strong><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
-  <button class="home-card spells-card" type="button" data-screen="spells"><strong>Spells</strong><small>Search and explore spell details, levels, schools and casting information.</small></button>
-  <button class="home-card npcs-card" type="button" data-screen="npcs"><strong>NPCs</strong><small>Create random or custom characters, then save their details and campaign notes.</small></button>
+  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small>Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
+  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong class="home-card-title">Quick reference</strong><span class="home-card-badge" data-home-badge="quickref" aria-label="Quick reference status"></span><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
+  <button class="home-card monster-card" type="button" data-screen="monsters"><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
+  <button class="home-card loot-card" type="button" data-screen="loot"><strong class="home-card-title">Random generator</strong><span class="home-card-badge" data-home-badge="loot" aria-label="Random generator status"></span><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
+  <button class="home-card shops-card" type="button" data-screen="shops"><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
+  <button class="home-card items-card" type="button" data-screen="items"><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
+  <button class="home-card spells-card" type="button" data-screen="spells"><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
+  <button class="home-card npcs-card" type="button" data-screen="npcs"><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
  </div>
  <section class="data-tools" aria-labelledby="dataToolsTitle">
   <div class="data-tools-copy"><h2 id="dataToolsTitle">Campaign data backup</h2><p>Export your campaign journal, saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>
@@ -1297,7 +1298,19 @@ document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListen
 }));
 document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventListener('click',showHome));
 function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
-function showHome(){showAppScreen('homeScreen');}
+function refreshHomeBadges(){
+ const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
+ const latestSession=campaignState?.sessions?.[0];
+ set('campaign',latestSession?(latestSession.number||campaignState.sessions.length):'—','Latest session');
+ set('quickref','6','Quick reference sections');
+ set('encounters',document.getElementById('encounterCr')?.textContent?.replace(/^CR\\s*/,'').split(' · ')[0]||'—','Current encounter challenge rating');
+ set('loot','', 'Random generator');
+ set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
+ set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
+ set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');
+ set('npcs',typeof npcState!=='undefined'?npcState.saved.filter(isVisibleInActiveCampaign).length:0,'Saved NPCs');
+}
+function showHome(){refreshHomeBadges();showAppScreen('homeScreen');}
 document.getElementById('tabsPrev').addEventListener('click',()=>{
  const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>0)activateTab(tabs[index-1].id);
 });

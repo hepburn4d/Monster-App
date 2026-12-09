@@ -544,6 +544,34 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  .home-card small{font-size:11px}
  .home-card-icon{right:5px;bottom:7px;font-size:42px}
 }
+
+/* Section themes: carry each main-menu card's colour into its workspace. */
+#campaignScreen{--section-accent:#9a9a9a;--section-glow:rgba(154,154,154,.13)}
+#quickReferenceScreen{--section-accent:#58b6ad;--section-glow:rgba(42,151,143,.16)}
+#monsterScreen{--section-accent:#c66b70;--section-glow:rgba(151,55,67,.18)}
+#lootScreen{--section-accent:#d2aa62;--section-glow:rgba(172,126,48,.17)}
+#spellScreen{--section-accent:#7198d3;--section-glow:rgba(66,105,166,.17)}
+#itemsScreen{--section-accent:#a98bd2;--section-glow:rgba(116,77,160,.17)}
+#npcScreen{--section-accent:#79ad87;--section-glow:rgba(70,127,83,.16)}
+#shopsScreen{--section-accent:#c58c64;--section-glow:rgba(153,91,49,.16)}
+:is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen){
+ background:radial-gradient(ellipse at 50% 0,var(--section-glow),transparent 62%);
+ border-radius:16px;
+}
+:is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen) :is(button,input,select,textarea):focus-visible{
+ outline-color:var(--section-accent);
+}
+:is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen) :is(.back-home,.toolbar,.quickref-toolbar,.saved-encounters,.data-tools,.campaign-overview,.campaign-session,.npc-panel,.item-panel,.spell-panel,.shop-panel,.loot-panel,.monster-panel){
+ border-color:color-mix(in srgb,var(--section-accent) 42%,#344152);
+}
+:is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen) :is(.back-home,.campaign-tab-add,.quickref-entry,.saved-encounter-row,.npc-card,.item-card,.spell-card,.shop-card,.loot-card-row){
+ box-shadow:inset 2px 0 0 color-mix(in srgb,var(--section-accent) 58%,transparent);
+}
+:is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen) :is(button.primary,button.add-button,.primary-button,.campaign-tab.active,.tab-page-button.active){
+ border-color:var(--section-accent);
+ background:linear-gradient(135deg,var(--section-glow),#202936);
+}
+
 </style>
 </head>
 <body>

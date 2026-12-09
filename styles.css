@@ -1308,7 +1308,10 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 
 
 /* Home screen footer: tagline left, build version right. */
-.home-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 2px 0;padding-top:4px;}
+.home-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 2px 0;padding-top:0;}
 .home-footer .home-tagline{margin:0;text-align:left;color:#8793a2;font-size:11px;font-weight:500;letter-spacing:.12em;line-height:1.4;}
-.home-footer .app-version{width:auto;margin:5px 0 0 auto;text-align:right;font-size:10px;letter-spacing:.08em;color:#8995a3;opacity:.72;white-space:nowrap;}
+.home-footer .app-version{width:auto;margin:0 0 0 auto;text-align:right;font-size:10px;letter-spacing:.08em;color:#8995a3;opacity:.72;white-space:nowrap;}
 @media(max-width:420px){.home-footer{margin-top:24px;gap:8px}.home-footer .home-tagline{font-size:10px;letter-spacing:.08em}}
+
+/* Match the home menu titles to the clean sans-serif used by the footer tagline. */
+.home-card strong{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}

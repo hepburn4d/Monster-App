@@ -567,6 +567,8 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 :is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen) :is(.back-home,.campaign-tab-add,.quickref-entry,.saved-encounter-row,.npc-card,.item-card,.spell-card,.shop-card,.loot-card-row){
  box-shadow:inset 2px 0 0 color-mix(in srgb,var(--section-accent) 58%,transparent);
 }
+/* Quick-reference entries are plain text rows, not accent cards. */
+#quickReferenceScreen .quickref-entry{box-shadow:none}
 :is(#campaignScreen,#quickReferenceScreen,#monsterScreen,#lootScreen,#spellScreen,#itemsScreen,#npcScreen,#shopsScreen) :is(button.primary,button.add-button,.primary-button,.campaign-tab.active,.tab-page-button.active){
  border-color:var(--section-accent);
  background:linear-gradient(135deg,var(--section-glow),#202936);

@@ -1071,3 +1071,11 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 .faerun-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.faerun-entry{min-width:0;background:linear-gradient(145deg,#202936,#171e28);border:1px solid #3b4657;border-left:2px solid #8172a9;border-radius:11px;padding:13px 14px}.faerun-entry h3{margin:0;color:#f0d9b0;font:700 16px Georgia,serif}.faerun-entry-head{display:flex;flex-direction:column;gap:3px}.faerun-entry-head span{color:#aab6c5;font-size:11px}.faerun-entry p{margin:8px 0 0;color:#d4dce6;font-size:13px;line-height:1.5}.faerun-entry p+p{margin-top:5px}.faerun-entry b{color:#e6c98f}.faerun-empty{grid-column:1/-1;color:var(--muted);padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}.faerun-source-note{margin:16px 2px 0;line-height:1.5}
 .player-feat-add{display:flex;align-items:end}.player-feat-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.player-feat-chip{display:flex;align-items:center;gap:7px;padding:5px 8px 5px 11px;background:#28243a;border:1px solid #625783;border-radius:999px;color:#e8ddff;font-size:12px}.player-feat-chip button{width:25px;min-height:25px;height:25px;padding:0;border-radius:50%;background:#403754;border-color:#796b9a;font-size:15px;line-height:1}
 @media(max-width:650px){.faerun-results{grid-template-columns:1fr}.faerun-heading h2{font-size:23px}.faerun-search-row{grid-template-columns:1fr}.faerun-search-row span{padding:0}.faerun-toolbar{margin:0 -14px;padding:12px 14px 14px}.player-feat-add{align-items:stretch}}
+
+/* Character options: compact feat chips with a clear detail/remove affordance. */
+.player-feat-add{display:flex;align-items:end}
+.player-feat-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.player-feat-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 8px 5px 11px;background:#28243a;border:1px solid #625783;border-radius:999px;color:#e8ddff;font-size:12px;cursor:pointer}
+.player-feat-chip small{color:#b9adc9;font-size:10px}
+.player-feat-chip .player-feat-remove{width:25px;min-width:25px;min-height:25px;height:25px;padding:0;border-radius:50%;background:#403754;border-color:#796b9a;font-size:15px;line-height:1;cursor:pointer}
+@media(max-width:700px){.player-feat-add{align-items:stretch}}

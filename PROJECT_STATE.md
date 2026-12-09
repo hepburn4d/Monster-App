@@ -32,7 +32,6 @@ The app is hosted using GitHub Pages. The owner primarily tests using the live s
 
 - **Campaign** — campaign journal, multiple campaigns, sessions, quests/goals, session events and in-world clock/calendar.
 - **Quick Reference** — grouped rules reference.
-- **Faerûn Reference** — searchable Heroes of Faerûn spells, character options, equipment, Circle Magic and setting lore.
 - **Encounters** — monster selection, encounter difficulty/XP budgeting, combat tracking, hit points, conditions, and saved encounters.
 - **Random Generator** — random generation tools, including treasure/loot and other DM prompts.
 - **Magical Items** — searchable item library, rarity/type/attunement filters, favourites and random selection.
@@ -56,7 +55,6 @@ Current script order in `index.html` (keep dependencies in mind):
 7. `quick-reference.js`
 8. `encounters.js`
 9. `players.js`
-10. `faerun.js` (Faerûn reference browser)
 11. `shops.js`
 12. `loot.js`
 13. `random-generator.js`
@@ -87,7 +85,6 @@ Key files:
 | `random-generator.js` | Other random generation tools |
 | `quick-reference.js` | Quick rules reference |
 | `faerun-data.js` | Forgotten Realms supplemental data |
-| `faerun.js` | Searchable Faerûn reference browser |
 | `backup.js` | Backup and restore functionality |
 
 The app uses classic script tags rather than JavaScript modules. **Important:** top-level `const` and `let` declarations in these files share the same global lexical environment. Use distinctive names for top-level declarations; do not reuse generic names such as `saved`, `stored`, `types`, `list`, or `result` without checking every other loaded script. Function-local declarations are safe to reuse.
@@ -145,12 +142,12 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ### Forgotten Realms: Heroes of Faerûn integration — awaiting owner testing
 
-- Added a dedicated Faerûn Reference browser with searchable categories for 19 new spells, 8 subclasses, 18 backgrounds, 34 feats, 22 equipment/mount/vehicle/service entries, Circle Magic eligibility and casting procedure plus all six casting options, ten regions, eight factions, 42 deities, Harptos calendar details and Waterdeep coin names.
+- Retained the supplemental Heroes of Faerûn data in `faerun-data.js` without a separate Faerûn Reference screen. The 19 new spells are merged into the main spell library; backgrounds, subclasses and feats are available in character editing. Remaining equipment and setting reference data is retained for future integration.
 - Added the 19 new spells to the shared Spells library using concise descriptions and casting metadata.
-- Player character editing now offers the new backgrounds and subclasses and supports a backwards-compatible `feats` array with add/remove controls. Existing records and values are retained.
-- No Locations/shops content or behaviour has been changed; equipment is currently browsable in Faerûn Reference, with integration into Locations deferred as requested.
+- Player character editing now offers the new backgrounds and subclasses and supports a backwards-compatible `feats` array with add/remove/detail controls. Existing records and values are retained.
+- Locations/shops remains unchanged; equipment integration into Locations is deferred.
 - Full rules text is not duplicated; entries are concise table summaries. The book does not provide a new dedicated magic-item catalogue.
-- Awaiting owner testing on live GitHub Pages, including player edit/save/reload, spell search and details, reference category/search controls and mobile Safari.
+- Player-section reliability work now delegates add-feat/item/spell/custom-item actions from the persistent workspace, updates ability modifiers and AC as ability scores are edited, and preserves the existing player storage format. Awaiting owner testing on live GitHub Pages, especially character add/edit/save/reload, derived values and spell/item additions.
 
 Recent work has included:
 - Main menu and section navigation repairs.

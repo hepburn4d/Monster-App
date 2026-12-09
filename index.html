@@ -20,8 +20,7 @@
  <div class="home-grid">
   <button class="home-card campaign-card" type="button" data-screen="campaign"><span class="home-card-icon" aria-hidden="true">✦</span><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small><span id="campaignHomeTitle" class="home-card-campaign-name" hidden></span></button>
   <button class="home-card quickref-card" type="button" data-screen="quickref"><span class="home-card-icon" aria-hidden="true">◈</span><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
-  <button class="home-card faerun-card-home" type="button" data-screen="faerun"><span class="home-card-icon" aria-hidden="true">✧</span><strong class="home-card-title">Faerûn reference</strong><small>Character options, spells, Circle Magic, equipment, gods, factions and calendar.</small></button>
-  <button class="home-card monster-card" type="button" data-screen="monsters"><span class="home-card-icon" aria-hidden="true">⚔</span><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
+<button class="home-card monster-card" type="button" data-screen="monsters"><span class="home-card-icon" aria-hidden="true">⚔</span><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
   <button class="home-card loot-card" type="button" data-screen="loot"><span class="home-card-icon" aria-hidden="true">🎲</span><strong class="home-card-title">Random generator</strong><small>Generate random loot and treasure for encounters or by challenge rating.</small></button>
 
   <button class="home-card items-card" type="button" data-screen="items"><span class="home-card-icon" aria-hidden="true">✧</span><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
@@ -44,7 +43,6 @@
 
 
 
-<section id="faerunScreen" class="faerun-screen" hidden><div class="faerun-toolbar"><div class="faerun-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Faerûn reference</h2><p>Forgotten Realms: Heroes of Faerûn</p></div></div><nav class="faerun-category-nav" aria-label="Faerûn reference categories"><button class="active" data-faerun-category="spells">Spells</button><button data-faerun-category="subclasses">Subclasses</button><button data-faerun-category="backgrounds">Backgrounds</button><button data-faerun-category="feats">Feats</button><button data-faerun-category="equipment">Equipment</button><button data-faerun-category="circleMagic">Circle Magic</button><button data-faerun-category="regions">Regions</button><button data-faerun-category="factions">Factions</button><button data-faerun-category="deities">Deities</button><button data-faerun-category="calendar">Calendar</button><button data-faerun-category="currencies">Currency</button></nav><div class="faerun-search-row"><div><label for="faerunSearch">Search this reference</label><input id="faerunSearch" type="search" placeholder="Search names, descriptions, classes or origins…"></div><span id="faerunCount" aria-live="polite"></span></div></div><div class="faerun-results-heading"><h3 id="faerunCategoryTitle">Spells</h3><span>Heroes of Faerûn</span></div><div id="faerunResults" class="faerun-results" aria-live="polite"></div><p class="faerun-source-note">Concise table summaries only. Consult the source book for complete rules wording and adjudication. New spells are also available in the main Spells library.</p></section>
 <section id="quickReferenceScreen" class="quickref-screen" hidden>
  <div class="quickref-heading"><button class="back-home" type="button" data-back-home>← Menu</button></div>
  <div class="quickref-toolbar"><input id="quickRefSearch" type="search" placeholder="Search actions, conditions, movement…" aria-label="Search quick reference"><span id="quickRefCount" class="quickref-count"></span></div>
@@ -325,7 +323,6 @@
 <script src="quick-reference.js"></script>
 <script src="encounters.js"></script>
 <script src="players.js"></script>
-<script src="faerun.js"></script>
 <script src="shops.js"></script>
 <script src="loot.js"></script>
 <script src="random-generator.js"></script>

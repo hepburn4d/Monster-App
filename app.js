@@ -31,7 +31,7 @@ function populateCampaignVisibilitySelects(){
 }
 function activeCampaignIdForLibrary(){const x=DMStorage.read('dm-companion-campaign-journal-v1',null);return x?.activeCampaignId||x?.id||null;}
 function isVisibleInActiveCampaign(item){const scope=item?.campaignId||'all',active=activeCampaignIdForLibrary();return scope==='all'||!scope||scope===active;}
-function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen','playersScreen','faerunScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
+function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen','playersScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
  /* Read the active campaign directly from storage as well as the in-memory state.

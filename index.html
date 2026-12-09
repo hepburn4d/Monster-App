@@ -828,7 +828,17 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #monsterScreen .tab-condition-badge:before{display:none}
 #monsterScreen .tab-condition-badge{justify-content:center;min-width:18px;padding:2px 5px}
 
-.legendary-use-tracker{margin:2px 0 12px;padding:11px 12px;background:linear-gradient(110deg,rgba(168,76,76,.13),rgba(32,41,54,.55));border:1px solid #684447;border-radius:10px}.legendary-use-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#f0d6a2;font-size:12px;font-weight:750;letter-spacing:.03em}.legendary-use-count{color:#b9c4d0;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}.legendary-use-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}.legendary-use-dots{display:flex;align-items:center;gap:9px}.legendary-use-dot{width:23px;min-width:23px;height:23px;min-height:23px;padding:0;border:2px solid #bd8d83;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 3px rgba(16,19,24,.8);transition:background .15s,border-color .15s,transform .15s}.legendary-use-dot:hover{border-color:#f0c1a5;transform:scale(1.08)}.legendary-use-dot.used{background:#d18a78;border-color:#f0b5a3;box-shadow:inset 0 0 0 4px #d18a78,0 0 8px rgba(209,138,120,.25)}.legendary-use-dot:focus-visible,.legendary-lair-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.legendary-lair-toggle{width:auto;min-height:29px;padding:4px 10px;border:1px solid #596879;border-radius:16px;background:#202936;color:#aab6c5;font-size:11px;font-weight:700}.legendary-lair-toggle.active{border-color:#a98750;background:#49391f;color:#f4d99e}@media(max-width:430px){.legendary-use-dot{width:25px;min-width:25px;height:25px;min-height:25px}}</style>
+.legendary-use-tracker{margin:2px 0 12px;padding:11px 12px;background:linear-gradient(110deg,rgba(168,76,76,.13),rgba(32,41,54,.55));border:1px solid #684447;border-radius:10px}.legendary-use-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#f0d6a2;font-size:12px;font-weight:750;letter-spacing:.03em}.legendary-use-count{color:#b9c4d0;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}.legendary-use-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}.legendary-use-dots{display:flex;align-items:center;gap:9px}.legendary-use-dot{width:23px;min-width:23px;height:23px;min-height:23px;padding:0;border:2px solid #bd8d83;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 3px rgba(16,19,24,.8);transition:background .15s,border-color .15s,transform .15s}.legendary-use-dot:hover{border-color:#f0c1a5;transform:scale(1.08)}.legendary-use-dot.used{background:#d18a78;border-color:#f0b5a3;box-shadow:inset 0 0 0 4px #d18a78,0 0 8px rgba(209,138,120,.25)}.legendary-use-dot:focus-visible,.legendary-lair-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.legendary-lair-toggle{width:auto;min-height:29px;padding:4px 10px;border:1px solid #596879;border-radius:16px;background:#202936;color:#aab6c5;font-size:11px;font-weight:700}.legendary-lair-toggle.active{border-color:#a98750;background:#49391f;color:#f4d99e}@media(max-width:430px){.legendary-use-dot{width:25px;min-width:25px;height:25px;min-height:25px}}/* Spellcasting: consistent, clearly clickable spell pills with tidy inline notes. */
+#monsterScreen #monster .monster-spellcast-list{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0}
+#monsterScreen #monster .monster-spellcast-entry{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+#monsterScreen #monster .monster-spellcast-entry .monster-spell-link{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;width:auto!important;min-height:38px!important;padding:8px 13px!important;border:1px solid rgba(205,145,151,.48)!important;border-radius:9px!important;background:linear-gradient(180deg,#3a2b35,#302630)!important;color:#f2d79d!important;text-align:center;font-size:.94em;font-style:italic;font-weight:600;line-height:1.2;box-shadow:0 2px 5px rgba(0,0,0,.18);cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+#monsterScreen #monster .monster-spellcast-entry .monster-spell-link:hover{background:#493441!important;border-color:#d39a9e!important;transform:translateY(-1px)}
+#monsterScreen #monster .monster-spellcast-entry .monster-spell-link:focus-visible{outline:2px solid #e4bd7b;outline-offset:2px}
+#monsterScreen #monster .monster-spellcast-entry .monster-spell-link:disabled{opacity:.9;cursor:default}
+#monsterScreen #monster .monster-spellcast-note{display:inline-flex;align-items:center;min-height:34px;padding:3px 2px;color:#cbd2dc;font-size:.86em;font-style:normal;line-height:1.35}
+#monsterScreen #monster .monster-spellcast-plain{display:inline-flex;align-items:center;min-height:34px;padding:3px 2px;color:#f0cd86;font-style:italic}
+@media(max-width:520px){#monsterScreen #monster .monster-spellcast-entry{gap:6px}#monsterScreen #monster .monster-spellcast-entry .monster-spell-link{min-height:42px!important;padding:9px 13px!important}#monsterScreen #monster .monster-spellcast-note{font-size:.84em}}
+</style>
 </head>
 <body>
 <main>
@@ -1257,18 +1267,17 @@ function spellcastingContent(lines){
  const intro=[];
  const groups=[];
  lines.forEach(line=>{
-  const match=line.match(/^([^:]+):\s*(.*)$/);
+  const match=line.match(/^([^:]+):\\s*(.*)$/);
   if(!match){if(line.trim())intro.push(line);return;}
   const frequency=match[1].trim(),body=match[2];
   const spells=[];
-  const re=/\*([^*]+)\*(?:\s*\(([^)]*)\))?/g;
+  const re=/\\*([^*]+)\\*(?:\\s*\\(([^)]*)\\))?/g;
   let token;
   while((token=re.exec(body))!==null){
-   const name=token[1].trim(),note=token[2]||'';
+   const name=token[1].trim(),note=(token[2]||'').trim();
    const spell=monsterSpellLookup.get(name.toLowerCase());
-   spells.push(spell
-    ?'<div class="monster-spellcast-entry"><button type="button" class="monster-spell-link" data-monster-spell="'+esc(spell.name)+'">'+esc(name)+'</button>'+(note?'<span class="monster-spellcast-note">'+esc(note)+'</span>':'')+'</div>'
-    :'<div class="monster-spellcast-entry"><span class="monster-spellcast-plain">'+esc(name)+'</span>'+(note?'<span class="monster-spellcast-note">'+esc(note)+'</span>':'')+'</div>');
+   const label=spell?spell.name:name;
+   spells.push('<div class="monster-spellcast-entry"><button type="button" class="monster-spell-link"'+(spell?' data-monster-spell="'+esc(spell.name)+'"':' disabled aria-disabled="true"')+'>'+esc(label)+'</button>'+(note?'<span class="monster-spellcast-note">'+esc(note)+'</span>':'')+'</div>');
   }
   if(spells.length)groups.push('<div class="monster-spellcast-group"><div class="monster-spellcast-frequency">'+esc(frequency)+'</div><div class="monster-spellcast-list">'+spells.join('')+'</div></div>');
   else intro.push(line);

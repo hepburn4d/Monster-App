@@ -6,6 +6,8 @@
 - `styles.css`: the application's original stylesheet, extracted without intentional style changes.
 - `app.js`: the existing main application script. It still owns most feature logic and shared functions.
 - `players.js`: the Players workspace, wrapped in a private scope. It exposes only `window.openPlayer` as its navigation entry point.
+- `core/storage.js`: shared JSON localStorage read/write/remove helpers exposed as the frozen `window.DMStorage` API. The Players workspace now uses this helper while retaining its original storage key and record format.
+- `navigation.js`: central navigation-card, menu-toggle and back-to-menu event wiring. It loads after the feature scripts so all entry points are available.
 - `spells-data.js`, `magic-items-data.js`, `shops-data.js`: existing data catalogues.
 
 The HTML loads the data catalogues first, then `app.js`, then `players.js`. Keep this order until the remaining legacy globals have been replaced with explicit module interfaces.
@@ -41,9 +43,9 @@ These are logical boundaries, not yet independent modules. Many currently depend
 ## Migration sequence
 
 1. Extract CSS and the Players workspace (completed on this branch).
-2. Stabilise the navigation contract and verify section entry points.
-3. Introduce shared storage and utility interfaces without changing persisted data formats.
-4. Migrate one self-contained feature at a time, starting with Players and then Quick Reference.
+2. Centralise navigation-card, menu-toggle and back-to-menu listeners in `navigation.js` (completed on this branch).
+3. Introduce shared storage helpers and migrate Players to them without changing its key or data format (completed on this branch).
+4. Migrate one self-contained feature at a time, starting with Quick Reference and then other low-dependency libraries.
 5. Migrate larger interconnected features (Spells, Items, NPCs, Locations, Encounters, Campaign) only after their shared dependencies are explicit.
 6. Add a repeatable smoke-test checklist for desktop, mobile, navigation, save/reload and backup/restore.
 7. Only consider ES modules or a build system after the plain-file modular structure is stable.

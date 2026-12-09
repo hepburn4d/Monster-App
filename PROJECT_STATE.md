@@ -451,3 +451,10 @@ Useful links:
 - Existing inventory records that contain the old generic placeholder now resolve their description from the reference data when viewed; custom descriptions remain unchanged.
 - Equipped item cards in Actions now show a short Tap for details prompt and open the item's actual description in the existing details modal, rather than a generic instruction.
 - No inventory data shape, player storage key, equip logic or character records changed. JavaScript parse check passed; awaiting owner testing on live GitHub Pages, including mobile Safari.
+
+### Equipped weapon damage display — 9 December 2026
+
+- Equipped weapon cards now show the weapon's base damage and damage type in a compact right-aligned label (for example, Damage 1d6 slashing).
+- The display reads the weapon damage from the equipment reference and applies a recognised +1, +2 or +3 weapon bonus found in the item name, metadata or description to the damage expression (for example, 1d8+1 slashing).
+- Non-weapon equipment cards are unchanged. The card still opens the full item description when tapped.
+- Added responsive styling for narrow mobile screens. No player data or inventory storage formats changed. JavaScript parse check passed; awaiting owner testing in the live app, including mobile Safari.

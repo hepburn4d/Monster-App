@@ -1694,7 +1694,7 @@ function renderCampaign(){
  renderCampaignTabs();
  const deleteButton=document.getElementById('deleteCampaign');if(deleteButton)deleteButton.disabled=campaignLibrary.campaigns.length===1;
  const nameInput=document.getElementById('campaignName');if(document.activeElement!==nameInput)nameInput.value=campaignState.name||'My Campaign';
- const currentCampaignTime=campaignTime(campaignState.clockMinute);document.getElementById('campaignClock').textContent=currentCampaignTime.label;
+ const currentCampaignTime=campaignTime(campaignState.clockMinute);
  document.getElementById('campaignOverviewTitle').textContent=campaignState.name||'Untitled Campaign';document.getElementById('campaignOverviewDate').textContent=currentCampaignTime.label;
  const cal=campaignState.calendarStart||{year:1492,month:0,day:1},monthNames=['Hammer','Midwinter','Alturiak','Ches','Tarsakh','Greengrass','Mirtul','Kythorn','Flamerule','Midsummer','Shieldmeet','Eleasis','Eleint','Highharvestide','Marpenoth','Uktar','Feast of the Moon','Nightal'];document.getElementById('campaignYear').value=cal.year||1492;document.getElementById('campaignMonth').value=Number.isInteger(Number(cal.month))?monthNames[cal.month]:'';document.getElementById('campaignDay').value=Number(cal.day)>=1?cal.day:'';
  const sessions=campaignState.sessions||[];

@@ -401,3 +401,12 @@ Useful links:
 
 - Follow-up validation: corrected an item-library array syntax issue before considering the change ready for owner testing. The updated player script now passes a JavaScript parse check. Warlock Pact Magic explicitly offers a Short Rest reset; other spell-slot trackers offer a Long Rest reset.
 - Non-spellcasting classes do not show the slot-reset control; it appears only when the character has a spell-slot tracker.
+
+
+### Encounter toolbar edge alignment — 9 December 2026
+
+- Removed the extra inset frame, horizontal padding and shadow from the Encounters top workspace bar, while retaining its existing control layout and sticky positioning.
+- The Menu, CR, tab navigation and monster tabs now use the same outer content edges as the Players toolbar, which has no enclosing padded frame.
+- Added a matching top margin so the toolbar retains breathing room below the page edge.
+- CSS-only change in `styles.css`; no JavaScript, navigation, monster data or saved encounter data changed.
+- Awaiting owner verification on the live GitHub Pages app, especially the toolbar alignment on mobile Safari.

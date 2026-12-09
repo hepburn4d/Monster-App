@@ -54,7 +54,7 @@ function resolveMonsterIntroDescription(monster){
  const targetName=String(monster?.name||'').toLowerCase();
  const exactMatch=monsters.find(candidate=>candidate!==monster&&String(candidate.name||'').toLowerCase()===targetName&&candidate.intro?.description);
  if(exactMatch)return exactMatch.intro.description;
- const genericWords=new Set(['young','adult','ancient','juvenile','wyrmling','youth','warrior','skirmisher','sentinel','captain','deceiver','crime','lord','pup','trooper','regent','swarm','of','fanatic','hierophant','aspirant','iota','commander','sentry','oracle','knight','pack','necโรhulk']);
+ const genericWords=new Set(['young','adult','ancient','juvenile','wyrmling','youth','warrior','skirmisher','sentinel','captain','deceiver','crime','lord','pup','trooper','regent','swarm','of','fanatic','hierophant','aspirant','iota','commander','sentry','oracle','knight','pack','necrohulk']);
  const tokens=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(/\s+/).filter(word=>word&&!genericWords.has(word)).map(word=>word.length>4&&word.endsWith('s')?word.slice(0,-1):word);
  const target=tokens(monster?.name);
  if(!target.length)return '';

@@ -360,6 +360,14 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - The existing native select, category values, filtering logic, inventory records and storage format are unchanged.
 - Awaiting owner visual testing on the live app, especially on iPhone Safari.
 
+
+### Separate temporary hit point tracker — 9 December 2026
+
+- Split Temporary HP out of the Hit Points card into its own card immediately to the right of the normal HP tracker in the combat stats grid.
+- Temporary HP now has its own four controls (−10, −1, +1, +10), starts at zero for new characters, and cannot be reduced below zero. The card has no proportional fill; it gains a subtle gold tint only when the value is above zero.
+- Normal HP damage continues to consume temporary HP first before reducing ordinary HP. Healing and the existing HP cap remain unchanged. The value continues to use the existing tempHp character property and player-library storage; no migration or new storage key is required.
+- JavaScript syntax checked; awaiting owner testing on the live app, including narrow iPhone layout and persistence after switching characters/reloading.
+
 ## 7. Outstanding verification / likely next steps
 
 1. Complete the live regression test above after GitHub Pages deploys the latest `main` commits.

@@ -329,6 +329,12 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Removed the extra left inset from the monster tab strip so the first monster tab aligns with the Menu button and the inner content edge of the Find a Monster panel on mobile. The right-side breathing room, horizontal scrolling, tab sizing, condition badges and tab navigation are unchanged.
 - CSS-only in `styles.css`; no JavaScript, monster/encounter data or saved storage changed. Awaiting owner verification on mobile Safari.
 
+### Encounter toolbar and tab-strip edge alignment — 9 December 2026
+
+- Follow-up mobile inspection found the previous left-padding override was being superseded by later, more-specific tab-strip rules. Applied a final mobile override to remove the tab strip's horizontal inset and align the workspace toolbar's Menu, navigation and add controls with the outer edges of the Find a Monster panel.
+- Mobile-only CSS in `styles.css`; desktop layout, tab sizing/scrolling, condition badges, JavaScript and saved data remain unchanged.
+- Awaiting owner verification on the live app.
+
 ## 7. Outstanding verification / likely next steps
 
 1. Complete the live regression test above after GitHub Pages deploys the latest `main` commits.

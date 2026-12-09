@@ -1072,3 +1072,10 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 
 /* Align the encounter monster tabs with the toolbar controls and picker content. */
 #monsterScreen .monster-tabs{padding-left:0}
+
+
+/* Match the Encounter toolbar and tab strip to the picker panel's outer edges on phones. */
+@media(max-width:760px){
+ #monsterScreen .workspace-bar{padding-left:7px;padding-right:7px}
+ #monsterScreen .monster-tabs{padding:10px 0 5px}
+}

@@ -49,7 +49,7 @@ function refreshHomeBadges(){
  set('encounters','CR '+(document.getElementById('encounterCr')?.textContent?.replace(/^CR\s*/,'').split(' · ')[0]||'—'),'Current encounter challenge rating');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
- set('players',(DMStorage.read('dm-companion-player-library-v1',{players:[]}).players?.length||0),'Player characters');
+ set('players',(DMStorage.read('dm-companion-player-library-v1',{players:[]})?.players?.length||0),'Player characters');
  set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');
  set('npcs',typeof npcState!=='undefined'?npcState.saved.filter(isVisibleInActiveCampaign).length:0,'Saved NPCs');
 }

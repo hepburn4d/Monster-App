@@ -1,6 +1,6 @@
 const itemStoreKey='dm-companion-magic-item-library-v1';
 let itemState={collection:'all',expanded:null,favourites:[]};
-const saved=DMStorage.read(itemStoreKey,{});itemState.favourites=Array.isArray(saved.favourites)?saved.favourites:[];
+const itemSavedState=DMStorage.read(itemStoreKey,{});itemState.favourites=Array.isArray(itemSavedState.favourites)?itemSavedState.favourites:[];
 itemState.favourites=itemState.favourites.filter(name=>(window.MAGIC_ITEMS||[]).some(item=>item.name===name));
 function saveItemState(){if(!DMStorage.write(itemStoreKey,{favourites:itemState.favourites}))console.warn('Unable to save magical-item preferences in browser storage.');}
 function populateItemFilters(){

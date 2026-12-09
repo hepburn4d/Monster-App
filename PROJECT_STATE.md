@@ -145,7 +145,7 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ### Forgotten Realms: Heroes of Faerûn integration — awaiting owner testing
 
-- Added a dedicated Faerûn Reference browser with searchable categories for 19 new spells, 8 subclasses, 18 backgrounds, 34 feats, 22 equipment/mount/vehicle/service entries, six Circle Magic options, ten regions, eight factions, 42 deities, Harptos calendar details and Waterdeep coin names.
+- Added a dedicated Faerûn Reference browser with searchable categories for 19 new spells, 8 subclasses, 18 backgrounds, 34 feats, 22 equipment/mount/vehicle/service entries, Circle Magic eligibility and casting procedure plus all six casting options, ten regions, eight factions, 42 deities, Harptos calendar details and Waterdeep coin names.
 - Added the 19 new spells to the shared Spells library using concise descriptions and casting metadata.
 - Player character editing now offers the new backgrounds and subclasses and supports a backwards-compatible `feats` array with add/remove controls. Existing records and values are retained.
 - No Locations/shops content or behaviour has been changed; equipment is currently browsable in Faerûn Reference, with integration into Locations deferred as requested.

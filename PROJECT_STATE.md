@@ -183,6 +183,14 @@ These commits are code changes, **not proof of successful live behaviour**. The 
 
 If any script still fails, inspect the browser console for the **first** syntax/runtime error. Check the entire script list for other duplicate top-level `const`/`let` names before making another navigation-only workaround.
 
+### Encounter picker and combat spacing refinement — 9 December 2026
+
+- Added a small top gap above the initial Find a Monster picker.
+- Applied the existing restrained crimson encounter treatment to the picker’s outer frame only; its inner controls and nested surfaces retain their existing colours.
+- Added top padding inside the Combat Details content area so its first detail cards no longer sit directly against the heading.
+- CSS-only change in `styles.css`; no JavaScript, navigation, or storage behaviour changed.
+- Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
+
 ### Player workspace visual refinement — 9 December 2026
 
 - Reduced the pervasive green treatment in the Players section. Green is now reserved mainly for the outer toolbar, navigation bar, character identity and content-panel borders.

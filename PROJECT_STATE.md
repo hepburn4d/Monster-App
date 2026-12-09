@@ -357,3 +357,10 @@ Useful links:
 - Live app: https://hepburn4d.github.io/Monster-App/
 - Repository: https://github.com/hepburn4d/Monster-App
 - Main branch: https://github.com/hepburn4d/Monster-App/tree/main
+
+
+### Players initialisation error fix — 9 December 2026
+
+- Fixed a stale `pCurrentHp` field binding in `players.js`. Current HP is controlled by the Overview combat-card controls and is not an editable input in the character form; the stale binding caused a null-element `addEventListener` exception during script initialisation.
+- Made `bindField()` safely skip and report any future missing optional field instead of aborting the entire Players script. This allows the remaining player event handlers to initialise.
+- No player records, storage keys, or saved data formats were changed. JavaScript syntax and combined-script checks performed; live browser and mobile Safari testing remain outstanding.

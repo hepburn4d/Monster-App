@@ -42,6 +42,14 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .npcs-card{--card-accent:#79ad87;--card-glow:rgba(70,127,83,.2)}
 .shops-card{--card-accent:#c58c64;--card-glow:rgba(153,91,49,.2)}
 .data-tools{margin:24px 0 0;padding:18px;background:linear-gradient(145deg,#202c39,#171e28);border:1px solid #46566b;border-radius:13px}
+.data-tools-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:36px;padding:4px 2px;background:transparent;border:0;color:#9eacbc;text-align:left;font:600 12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif}
+.data-tools-toggle:hover{background:transparent;color:#d7c39e}
+.data-tools-toggle:focus-visible{outline:2px solid #a88750;outline-offset:3px}
+.data-tools-toggle-hint{display:flex;align-items:center;gap:8px;color:#78899c;font-size:11px;font-weight:500}
+.data-tools-toggle-hint span{font-size:16px;line-height:1}
+.data-tools-panel[hidden]{display:none}
+.data-tools-panel{padding-top:10px;border-top:1px solid #344152;margin-top:8px}
+.data-tools-panel .data-tools-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
 .data-tools-copy h2{margin:0 0 5px;color:#f1d9a8;font:700 19px Georgia,serif}
 .data-tools-copy p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
 .data-tools-actions{display:flex;gap:9px;margin-top:14px}
@@ -475,9 +483,14 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
   <button class="home-card npcs-card" type="button" data-screen="npcs"><span class="home-card-icon" aria-hidden="true">♟︎</span><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
  </div>
  <section class="data-tools" aria-labelledby="dataToolsTitle">
-  <div class="data-tools-copy"><h2 id="dataToolsTitle">Campaign data backup</h2><p>Export your campaign journal, saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>
-  <div class="data-tools-actions"><button type="button" class="data-export-button" id="exportAppData">↓ Export data</button><button type="button" id="importAppData">↑ Import data</button><input type="file" id="importAppDataFile" accept=".json,application/json" hidden></div>
-  <p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>
+  <button type="button" class="data-tools-toggle" id="dataToolsToggle" aria-expanded="false" aria-controls="dataToolsPanel">
+   <span id="dataToolsTitle">Campaign data backup</span><span class="data-tools-toggle-hint">Backup and restore <span aria-hidden="true">＋</span></span>
+  </button>
+  <div class="data-tools-panel" id="dataToolsPanel" hidden>
+   <div class="data-tools-copy"><p>Export your campaign journal, saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>
+   <div class="data-tools-actions"><button type="button" class="data-export-button" id="exportAppData">↓ Export data</button><button type="button" id="importAppData">↑ Import data</button><input type="file" id="importAppDataFile" accept=".json,application/json" hidden></div>
+   <p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>
+  </div>
  </section>
 </section>
 
@@ -1805,6 +1818,14 @@ function restoreAppData(file){
  reader.onerror=()=>{alert('Unable to read that file. Please try again.');document.getElementById('importAppDataFile').value='';};
  reader.readAsText(file);
 }
+document.getElementById('dataToolsToggle').addEventListener('click',()=>{
+ const toggle=document.getElementById('dataToolsToggle');
+ const panel=document.getElementById('dataToolsPanel');
+ const expanded=toggle.getAttribute('aria-expanded')==='true';
+ toggle.setAttribute('aria-expanded',String(!expanded));
+ panel.hidden=expanded;
+ toggle.querySelector('.data-tools-toggle-hint').innerHTML=expanded?'Backup and restore <span aria-hidden="true">＋</span>':'Backup and restore <span aria-hidden="true">−</span>';
+});
 document.getElementById('exportAppData').addEventListener('click',exportAppData);
 document.getElementById('importAppData').addEventListener('click',()=>document.getElementById('importAppDataFile').click());
 document.getElementById('importAppDataFile').addEventListener('change',event=>restoreAppData(event.target.files&&event.target.files[0]));

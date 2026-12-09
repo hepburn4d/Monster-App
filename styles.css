@@ -946,3 +946,12 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  box-shadow:none;
  padding:0;
 }
+
+
+/* Player tab navigation mirrors the compact encounter controls. */
+.player-tab-navigation{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#playersScreen .player-tab-navigation .tab-page-button{background:#28384a;border-color:#53677f;color:#d7e0eb}
+#playersScreen .player-tab-navigation .tab-page-button:not(:disabled){border-color:#79ad87;color:#e4f0e6}
+#playersScreen .player-tab-navigation .tab-page-button:disabled{opacity:.28}
+#playersScreen .player-tab-navigation .player-add{width:40px;min-width:40px;min-height:40px;padding:4px;font-size:22px}
+@media(max-width:420px){.player-tab-navigation{gap:5px}}

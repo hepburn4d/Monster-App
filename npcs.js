@@ -53,7 +53,8 @@ function renderNpcSaved(){
  el.innerHTML=visible.map(n=>{const preview=(n.notes||'').trim()?('Notes: '+n.notes.trim()):((n.goal||'').trim()?('Goal: '+n.goal.trim()):(n.background||''));return '<div class="npc-saved-item"><button type="button" class="npc-open" data-open-npc="'+esc(n.id)+'"><strong>'+esc(n.name)+'</strong><span class="npc-muted">'+esc(n.race)+' · '+esc(n.occupation)+' · '+esc(n.alignment)+'</span><span class="npc-preview">'+esc(preview)+'</span></button><div class="npc-saved-manage">'+campaignChoicesHtml(n.campaignId||'all','npcScope-'+esc(n.id))+'<button type="button" data-delete-npc="'+esc(n.id)+'" aria-label="Delete '+esc(n.name)+'">×</button></div></div>';}).join('');
 }
 function setNpcSection(section){const saved=section==='saved';document.getElementById('npcGeneratorTabPanel').hidden=saved;document.getElementById('npcSavedTabPanel').hidden=!saved;document.querySelectorAll('[data-npc-section]').forEach(b=>b.classList.toggle('active',b.dataset.npcSection===section));if(saved)renderNpcSaved();}
-function openNpcScreen(){renderNpcSaved();document.getElementById('npcGenerated').innerHTML='';showAppScreen('npcScreen');setNpcSection('generator');}
+function openNpcScreen(){showAppScreen('npcScreen');try{renderNpcSaved();document.getElementById('npcGenerated').innerHTML='';setNpcSection('generator');}catch(error){console.error('NPC screen failed to render:',error);throw error;}}
+window.openNpcScreen=openNpcScreen;
 function openSavedNpcById(id){
  const npc=npcState.saved.find(x=>x.id===id);if(!npc){alert('This saved NPC could not be found. It may have been deleted.');return;}
  openNpcScreen();npcState.current={...npc};setNpcSection('generator');renderNpc();

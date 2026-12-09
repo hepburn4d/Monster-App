@@ -454,27 +454,32 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* Phase 1 home-screen preference: retain the original clean, button-only menu */
+.home-screen{padding:clamp(28px,7vh,76px) 18px 60px}
+.home-grid{margin-top:0}
+.home-card{padding:22px;min-height:142px}
+.home-card-icon{display:none}
+@media(max-width:520px){
+ .home-screen{padding:32px 14px 42px}
+ .home-card{min-height:112px;padding:19px;justify-content:center}
+ .home-card-icon{display:none}
+}
+
 </style>
 </head>
 <body>
 <main>
 <section id="homeScreen" class="home-screen">
- <div class="home-heading">
-  <span class="home-eyebrow">THE DUNGEON MASTER'S WORKSPACE</span>
-  <h1>Dungeon Master's Companion</h1>
-  <p>Prepare your world. Run your adventure. Remember every detail.</p>
- </div>
- <div class="home-section-label"><span>Your toolkit</span><span>Choose where to begin</span></div>
  <div class="home-grid">
-  <button class="home-card campaign-card" type="button" data-screen="campaign"><span class="home-card-icon" aria-hidden="true">✦</span><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
-  <button class="home-card quickref-card" type="button" data-screen="quickref"><span class="home-card-icon" aria-hidden="true">◈</span><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
-  <button class="home-card monster-card" type="button" data-screen="monsters"><span class="home-card-icon" aria-hidden="true">⚔</span><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
-  <button class="home-card loot-card" type="button" data-screen="loot"><span class="home-card-icon" aria-hidden="true">◇</span><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
+  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
+  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
+  <button class="home-card monster-card" type="button" data-screen="monsters"><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
+  <button class="home-card loot-card" type="button" data-screen="loot"><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
 
-  <button class="home-card items-card" type="button" data-screen="items"><span class="home-card-icon" aria-hidden="true">✧</span><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
-  <button class="home-card spells-card" type="button" data-screen="spells"><span class="home-card-icon" aria-hidden="true">✳</span><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
-  <button class="home-card shops-card" type="button" data-screen="shops"><span class="home-card-icon" aria-hidden="true">⌖</span><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
-  <button class="home-card npcs-card" type="button" data-screen="npcs"><span class="home-card-icon" aria-hidden="true">♙</span><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
+  <button class="home-card items-card" type="button" data-screen="items"><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
+  <button class="home-card spells-card" type="button" data-screen="spells"><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
+  <button class="home-card shops-card" type="button" data-screen="shops"><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
+  <button class="home-card npcs-card" type="button" data-screen="npcs"><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
  </div>
  <section class="data-tools" aria-labelledby="dataToolsTitle">
   <div class="data-tools-copy"><h2 id="dataToolsTitle">Campaign data backup</h2><p>Export your campaign journal, saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>

@@ -471,3 +471,9 @@ Useful links:
 - Replaced the ornate textured icon with a flat vector design: solid dark navy background, simple gold rounded border and geometric D20, bold cream **DM**, and small gold **5.5e** lettering.
 - Kept the existing favicon, manifest and iOS touch-icon references pointing at `dm-icon.svg`; no app functionality or user data changed.
 - Awaiting owner verification on the live app and iPhone Home Screen. iOS support for SVG touch icons remains to be checked.
+
+### DM-only flat app icon — 9 December 2026
+
+- Removed the geometric D20/dice symbol entirely. The icon now contains only large cream **DM** lettering and smaller gold **5.5e** text, on the existing flat dark navy background with a gold rounded border and short divider lines.
+- The favicon, web app manifest and iOS touch-icon references continue to use `dm-icon.svg`. No application code, navigation or saved user data changed.
+- Awaiting owner verification on the live app and iPhone Home Screen.

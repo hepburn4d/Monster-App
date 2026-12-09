@@ -400,3 +400,4 @@ Useful links:
 - Awaiting owner testing on the live GitHub Pages app, especially the picker, spell-slot behaviour and mobile Safari layout.
 
 - Follow-up validation: corrected an item-library array syntax issue before considering the change ready for owner testing. The updated player script now passes a JavaScript parse check. Warlock Pact Magic explicitly offers a Short Rest reset; other spell-slot trackers offer a Long Rest reset.
+- Non-spellcasting classes do not show the slot-reset control; it appears only when the character has a spell-slot tracker.

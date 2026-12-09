@@ -11,7 +11,8 @@
     const back=target.closest('#menuToggle, [data-back-home]');
     if(back){
       event.preventDefault();
-      window.showHome();
+      window.showAppScreen('homeScreen');
+      try{window.refreshHomeBadges();}catch(error){console.error('Home badge refresh failed:',error);}
       return;
     }
 

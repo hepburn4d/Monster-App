@@ -1,7 +1,7 @@
 /* NPC creator and persistent campaign library */
 const npcStoreKey='dm-companion-npc-library-v1';
 let npcState={mode:'random',current:null,saved:[]};
-const stored=DMStorage.read(npcStoreKey,{});npcState.saved=Array.isArray(stored.saved)?stored.saved:[];
+const npcStoredState=DMStorage.read(npcStoreKey,{});npcState.saved=Array.isArray(npcStoredState.saved)?npcStoredState.saved:[];
 const npcNames={
  Human:['Alden','Mira','Corin','Elara','Bram','Tamsin','Garrick','Lysa','Edric','Nessa','Rowan','Sylvi','Tobias','Anwen','Dorian','Maren'],
  Elf:['Aelar','Lethariel','Thalanil','Faelyn','Sylvar','Nimue','Elaris','Vaelis','Ithilwen','Caelynn'],

@@ -1296,3 +1296,12 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #playersScreen .player-equipped-main strong{overflow-wrap:anywhere}
 #playersScreen .player-weapon-damage{flex:0 0 auto;margin-left:auto;padding:6px 9px;border:1px solid #765c43;border-radius:7px;background:#342d27;color:#f0d3a9;font-size:12px;font-weight:700;white-space:nowrap;text-align:right}
 @media(max-width:420px){#playersScreen .player-equipped-card{gap:7px}#playersScreen .player-weapon-damage{padding:5px 6px;font-size:10px}}
+
+
+/* Subtle category tints for equipped items in the Player Actions panel. */
+#playersScreen .player-equipped-card{border-color:#65616a;background:linear-gradient(110deg,rgba(112,112,122,.16),rgba(42,43,51,.92));}
+#playersScreen .player-equipped-card.player-equipped-weapon{border-color:rgba(166,82,77,.62);background:linear-gradient(110deg,rgba(139,57,54,.24),rgba(48,38,43,.94));}
+#playersScreen .player-equipped-card.player-equipped-armour{border-color:rgba(166,132,91,.62);background:linear-gradient(110deg,rgba(145,112,69,.23),rgba(49,43,37,.94));}
+#playersScreen .player-equipped-card.player-equipped-magic{border-color:rgba(139,105,184,.66);background:linear-gradient(110deg,rgba(112,75,158,.25),rgba(44,38,57,.95));}
+#playersScreen .player-equipped-card.player-equipped-other{border-color:rgba(132,136,145,.48);background:linear-gradient(110deg,rgba(111,116,128,.15),rgba(42,44,51,.94));}
+#playersScreen .player-equipped-card.player-equipped-weapon .player-weapon-damage{border-color:rgba(190,104,96,.55);background:rgba(83,43,43,.72);color:#f1c3bd;}

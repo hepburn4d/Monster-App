@@ -430,3 +430,9 @@ Useful links:
 - Updated the HP control buttons and card border to complementary muted crimson tones while preserving their existing sizing and click behaviour.
 - Changed character tabs from green health fills to the same crimson/burgundy palette. Both active and inactive tabs continue to show the proportional health fill based on each character's HP.
 - CSS-only; no JavaScript, player records, storage keys or saved data changed. Awaiting owner visual verification on the live app, including mobile Safari.
+
+### Player Actions panel order and stray text cleanup — 9 December 2026
+
+- Moved the **Available actions** panel to the bottom of the Actions section, below Equipped Items, Spell Slots and Spells.
+- Removed a literal escaped newline (\n) between the item-picker and player-info modal markup that was being rendered as visible text at the bottom of the app.
+- HTML-only; all existing panel IDs, JavaScript handlers, player data and storage formats are unchanged. Awaiting owner verification on the live app, including mobile Safari.

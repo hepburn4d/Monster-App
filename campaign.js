@@ -47,7 +47,6 @@ function renderCampaign(){
  const moon=campaignSelunePhase();document.getElementById('campaignMoonPhase').textContent=moon?moon.symbol+' Selûne · '+moon.name+' · '+moon.illumination+'%':'🌙 Selûne · Set a campaign date';
  const cal=campaignState.calendarStart||{year:1492,month:0,day:1},monthNames=['Hammer','Midwinter','Alturiak','Ches','Tarsakh','Greengrass','Mirtul','Kythorn','Flamerule','Midsummer','Shieldmeet','Eleasis','Eleint','Highharvestide','Marpenoth','Uktar','Feast of the Moon','Nightal'];document.getElementById('campaignYear').value=cal.year||1492;const shieldmeetOption=Array.from(document.getElementById('campaignMonth').options).find(option=>option.value==='Shieldmeet');if(shieldmeetOption)shieldmeetOption.disabled=!campaignIsLeapYear(cal.year||1492);document.getElementById('campaignMonth').value=Number.isInteger(Number(cal.month))?monthNames[cal.month]:'';document.getElementById('campaignDay').value=Number(cal.day)>=1?cal.day:'';
  const sessions=campaignState.sessions||[];
- document.getElementById('campaignSessionCount').textContent=sessions.length+' session'+(sessions.length===1?'':'s');
  renderCampaignQuests();
  const list=document.getElementById('campaignSessions');
  list.innerHTML=sessions.length?sessions.map(session=>{

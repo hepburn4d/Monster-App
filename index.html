@@ -366,21 +366,115 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .saved-encounter-empty{padding:10px;color:var(--muted);font-size:13px;border:1px dashed #586779;border-radius:8px}
 @media(max-width:420px){.saved-encounter-actions{grid-template-columns:1fr}.saved-encounter-row{gap:5px}.saved-encounter-row button{padding:5px 7px}}
 .campaign-visibility-field{margin:9px 0 12px}.campaign-visibility-field label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}.campaign-visibility-field select{width:100%;min-width:0}.npc-saved-manage{display:flex;align-items:center;gap:6px;min-width:115px}.npc-saved-manage .campaign-visibility-field{flex:1;min-width:0;margin:4px 0}.npc-saved-manage button{width:36px;min-width:36px}.shop-saved-card .campaign-visibility-field{margin-top:10px}
+
+/* Phase 1 visual system: refined, mobile-first fantasy workspace */
+:root{
+ --bg:#0e131a;--panel:#171f2a;--panel2:#202b39;--line:#39495c;
+ --text:#edf1f5;--muted:#a8b4c2;--gold:#c9a76b;--gold-bright:#ead3a5;
+ --green:#79b69a;--red:#b96569;--surface-raised:#202b39;
+ --focus-ring:rgba(220,184,117,.72);
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -12%,rgba(92,112,137,.22),transparent 48%),
+  radial-gradient(ellipse at 100% 55%,rgba(125,91,48,.07),transparent 42%),
+  var(--bg);
+ letter-spacing:.005em;
+}
+button,input,select,textarea{border-radius:10px;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button{min-height:44px}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+input,select,textarea{border-color:#43536a;background:#111821}
+input:hover,select:hover,textarea:hover{border-color:#65758a}
+.home-screen{max-width:980px;padding:clamp(24px,5vh,54px) 18px 56px}
+.home-heading{text-align:center;margin:0 auto 30px}
+.home-eyebrow{display:inline-block;color:var(--gold);font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.2em;margin-bottom:10px}
+.home-heading h1{margin:0;color:#f0dfbf;font:700 clamp(27px,5vw,43px)/1.12 Georgia,serif;letter-spacing:.005em;white-space:normal;text-wrap:balance}
+.home-heading p{margin:10px 0 0;color:#aeb9c7;font-size:14px;letter-spacing:.015em}
+.home-section-label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 12px;color:#d5c09a}
+.home-section-label span:first-child{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.home-section-label span:last-child{font-size:11px;color:#8794a4}
+.home-grid{gap:13px}
+.home-card{
+ min-height:142px;padding:20px 20px 20px 78px;border-radius:16px;
+ border:1px solid color-mix(in srgb,var(--card-accent) 34%,#344254);
+ border-left:2px solid var(--card-accent);
+ background:
+  linear-gradient(115deg,var(--card-glow),transparent 70%),
+  linear-gradient(145deg,#222e3d,#171f2a 78%);
+ box-shadow:0 5px 16px rgba(0,0,0,.13);
+ transition:transform .18s ease,border-color .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.home-card:hover{border-color:color-mix(in srgb,var(--card-accent) 78%,#fff 5%);filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 9px 24px rgba(0,0,0,.25)}
+.home-card:active{transform:translateY(0) scale(.992)}
+.home-card strong{font:700 clamp(19px,2.2vw,23px)/1.2 Georgia,serif;color:#f0dfbf}
+.home-card small{font:400 13px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:#aab6c4}
+.home-card-title{max-width:100%}
+.home-card-icon{
+ position:absolute;left:19px;top:50%;transform:translateY(-50%);
+ width:42px;height:42px;display:grid;place-items:center;border-radius:13px;
+ color:var(--card-accent);font:700 21px/1 Georgia,serif;
+ background:color-mix(in srgb,var(--card-accent) 13%,#111821);
+ border:1px solid color-mix(in srgb,var(--card-accent) 36%,#344254);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.campaign-card{--card-accent:#d2ad70;--card-glow:rgba(190,145,76,.19)}
+.quickref-card{--card-accent:#69b9b0;--card-glow:rgba(42,151,143,.16)}
+.monster-card{--card-accent:#cf777b;--card-glow:rgba(151,55,67,.17)}
+.loot-card{--card-accent:#d2aa62;--card-glow:rgba(172,126,48,.17)}
+.spells-card{--card-accent:#83a9df;--card-glow:rgba(66,105,166,.17)}
+.items-card{--card-accent:#b49add;--card-glow:rgba(116,77,160,.17)}
+.npcs-card{--card-accent:#85bd91;--card-glow:rgba(70,127,83,.16)}
+.shops-card{--card-accent:#d09b72;--card-glow:rgba(153,91,49,.16)}
+.home-card-badge{top:13px;right:13px}
+.data-tools{margin-top:22px;border-radius:15px;background:linear-gradient(145deg,#1d2835,#151d27);border-color:#3b4a5d}
+.data-tools-copy h2{color:#e6d0a7}
+.data-tools-actions button{min-height:44px}
+@media(max-width:520px){
+ .home-screen{padding:22px 14px 42px}
+ .home-heading{margin-bottom:22px}
+ .home-heading p{max-width:290px;margin:9px auto 0;font-size:13px}
+ .home-section-label{margin-bottom:10px}
+ .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .home-card{min-height:116px;padding:57px 12px 13px;border-radius:14px;justify-content:flex-end;gap:5px}
+ .home-card-icon{top:11px;left:12px;transform:none;width:35px;height:35px;border-radius:11px;font-size:18px}
+ .home-card strong{font:700 17px/1.2 Georgia,serif;letter-spacing:0}
+ .home-card small{display:none}
+ .home-card-badge{top:12px;right:10px;min-width:26px;height:24px;font-size:11px}
+ .home-card-title{max-width:100%}
+ .data-tools{margin-top:17px}
+}
+@media(max-width:360px){
+ .home-card{padding-left:10px;padding-right:10px}
+ .home-card strong{font-size:16px}
+ .home-card-icon{left:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
 <main>
 <section id="homeScreen" class="home-screen">
+ <div class="home-heading">
+  <span class="home-eyebrow">THE DUNGEON MASTER'S WORKSPACE</span>
+  <h1>Dungeon Master's Companion</h1>
+  <p>Prepare your world. Run your adventure. Remember every detail.</p>
+ </div>
+ <div class="home-section-label"><span>Your toolkit</span><span>Choose where to begin</span></div>
  <div class="home-grid">
-  <button class="home-card campaign-card" type="button" data-screen="campaign"><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
-  <button class="home-card quickref-card" type="button" data-screen="quickref"><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
-  <button class="home-card monster-card" type="button" data-screen="monsters"><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
-  <button class="home-card loot-card" type="button" data-screen="loot"><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
+  <button class="home-card campaign-card" type="button" data-screen="campaign"><span class="home-card-icon" aria-hidden="true">✦</span><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
+  <button class="home-card quickref-card" type="button" data-screen="quickref"><span class="home-card-icon" aria-hidden="true">◈</span><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
+  <button class="home-card monster-card" type="button" data-screen="monsters"><span class="home-card-icon" aria-hidden="true">⚔</span><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
+  <button class="home-card loot-card" type="button" data-screen="loot"><span class="home-card-icon" aria-hidden="true">◇</span><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
 
-  <button class="home-card items-card" type="button" data-screen="items"><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
-  <button class="home-card spells-card" type="button" data-screen="spells"><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
-  <button class="home-card shops-card" type="button" data-screen="shops"><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
-  <button class="home-card npcs-card" type="button" data-screen="npcs"><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
+  <button class="home-card items-card" type="button" data-screen="items"><span class="home-card-icon" aria-hidden="true">✧</span><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
+  <button class="home-card spells-card" type="button" data-screen="spells"><span class="home-card-icon" aria-hidden="true">✳</span><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
+  <button class="home-card shops-card" type="button" data-screen="shops"><span class="home-card-icon" aria-hidden="true">⌖</span><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
+  <button class="home-card npcs-card" type="button" data-screen="npcs"><span class="home-card-icon" aria-hidden="true">♙</span><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
  </div>
  <section class="data-tools" aria-labelledby="dataToolsTitle">
   <div class="data-tools-copy"><h2 id="dataToolsTitle">Campaign data backup</h2><p>Export your campaign journal, saved NPCs, shops, spell collections, magical item favourites and recent monsters to a JSON file. Import a backup later to restore your data or move it to another device.</p></div>

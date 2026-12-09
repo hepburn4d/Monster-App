@@ -1045,3 +1045,18 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  .campaign-session-stack-tab{padding-right:12px}
  .campaign-session-stack-tab button{min-height:38px;padding:7px 14px}
 }
+
+
+
+/* Limited-use monster abilities: compact radio-style dots matching Legendary Actions. */
+.feature-title-controls{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.limited-use-tracker{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;white-space:nowrap}
+.limited-use-dots{display:inline-flex;align-items:center;gap:5px}
+.limited-use-dot{width:18px;min-width:18px;height:18px;min-height:18px;padding:0;border:2px solid #bd8d83;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px rgba(16,19,24,.8);transition:background .15s,border-color .15s}
+.limited-use-dot.used{background:#d18a78;border-color:#f0b5a3;box-shadow:inset 0 0 0 3px #d18a78}
+.limited-use-dot:focus-visible,.limited-use-lair:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.limited-use-count{color:#b9c4d0;font-size:10px;font-weight:650;font-variant-numeric:tabular-nums}
+.limited-use-lair{width:auto;min-height:23px;padding:2px 7px;border:1px solid #596879;border-radius:13px;background:#202936;color:#aab6c5;font-size:10px;font-weight:700}
+.limited-use-lair.active{border-color:#a98750;background:#49391f;color:#f4d99e}
+.daily-use-group .monster-spellcast-entry{gap:7px;flex-wrap:wrap}
+@media(max-width:430px){.limited-use-dot{width:20px;min-width:20px;height:20px;min-height:20px}.limited-use-dots{gap:4px}}

@@ -44,6 +44,11 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .data-tools-actions button{flex:1;min-width:0}
 .data-tools-actions .data-export-button{background:#514329;border-color:#a88750;color:#fff1d2}
 .data-tools-status{margin:10px 0 0;color:#aeb9c7;font-size:11px;line-height:1.4}
+
+.data-clear-button{width:100%;min-height:44px;margin-top:12px;padding:9px 12px;border:1px solid #965c61;border-radius:8px;background:#392328;color:#f0c7c7;font-size:12px;font-weight:750}
+.data-clear-button:hover{background:#4a2a30;border-color:#b8797e}
+.data-clear-button:focus-visible{outline:2px solid #d18b8b;outline-offset:3px}
+
 @media(max-width:420px){.data-tools{padding:14px}.data-tools-actions{flex-direction:column}}
 @media(max-width:520px){.home-card{min-height:126px;padding:19px}.home-card strong{font-size:24px}.home-card small{font-size:13px}}
 .loot-screen{max-width:980px;margin:0 auto;padding:18px 14px 60px;color:var(--text)}

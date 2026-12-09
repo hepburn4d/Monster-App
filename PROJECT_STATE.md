@@ -138,6 +138,15 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Settings and clear app data — 9 December 2026
+
+- Renamed the home-screen **Campaign data backup** panel to **Settings**, retaining the existing export and import backup controls.
+- Added a clearly separated **Clear all app data** action with a native confirmation warning explaining that deletion is permanent and recommending an export first.
+- Clearing removes only the toolkit's known browser-storage keys: campaign journal, player library, saved locations, NPC library, spell collections, magical-item favourites, recent monsters, saved encounters and party configuration. It does not clear unrelated browser storage or site data.
+- On successful deletion the app reloads, allowing the normal startup flow to initialise a fresh empty campaign. No storage formats or existing backup/import behaviour changed.
+- Awaiting owner testing on the live app, including confirmation cancel/success paths and mobile Safari.
+
+
 ### Latest changes on `main` — 9 December 2026
 
 ### Circle Magic Quick Reference — 9 December 2026

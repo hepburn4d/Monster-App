@@ -423,3 +423,10 @@ Useful links:
 - Scoped compact checkbox sizing to the Players proficiency rows, overriding the app-wide full-width, 44px form-control defaults that had made saving-throw and skill checkboxes oversized.
 - Reset inherited uppercase label styling and margins inside these rows, allow the ability/skill names to fit within their cards, and align the Expertise control and modifier without overlap.
 - CSS-only; no JavaScript, player records, storage keys or saved data changed. Awaiting owner verification on mobile Safari and desktop.
+
+### Player crimson HP card and matching character tabs — 9 December 2026
+
+- Restyled the Overview Hit Points card with a stronger crimson health fill proportional to current/max HP and a dark burgundy remainder, matching the supplied visual reference.
+- Updated the HP control buttons and card border to complementary muted crimson tones while preserving their existing sizing and click behaviour.
+- Changed character tabs from green health fills to the same crimson/burgundy palette. Both active and inactive tabs continue to show the proportional health fill based on each character's HP.
+- CSS-only; no JavaScript, player records, storage keys or saved data changed. Awaiting owner visual verification on the live app, including mobile Safari.

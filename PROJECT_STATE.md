@@ -215,6 +215,7 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Added radio-style per-use dots for monster features whose titles include a daily limit, such as Dominate Mind (2/Day) and Legendary Resistance (3/Day).
 - Added independent trackers to “N/day each” spell-list entries, and a shared tracker for daily spell-list lines without “each”.
 - Trackers start unused, update in place without rebuilding the monster stat block, and retain state on the active monster tab. Lair-specific alternate limits (for example 3/Day or 4/Day in Lair) include a small Lair toggle.
+- Initial rendering now also honours an already-selected Lair limit when the monster panel is reopened, keeping the displayed number of dots and counter in sync with the saved in-tab toggle.
 - Tracker keys include monster, section and feature/spell identity to avoid collisions between repeated monster tabs or similarly named features.
 - Existing Recharge controls and Legendary Action trackers remain separate and unchanged. No source monster data or saved encounter record schema changed.
 - Awaiting owner testing on live GitHub Pages, including mobile Safari.

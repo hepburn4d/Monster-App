@@ -749,6 +749,59 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #monsterScreen .monster-tab.active .tab-condition-badge{border-color:#e19a9a;background:#693541;color:#fff0e9}
 @media(max-width:760px){#monsterScreen .tab-condition-badge{font-size:8px;padding:2px 5px}}
 
+
+/* Combat details and At a glance: crimson outer frame, cool slate inner cards. */
+#monsterScreen #monster .combat-collapse{
+ border-color:#874652;
+ background:linear-gradient(145deg,rgba(104,43,55,.10),#202630 44%);
+}
+#monsterScreen #monster .combat-collapse>summary{
+ background:linear-gradient(100deg,rgba(133,49,63,.22),rgba(133,49,63,.035));
+ border-bottom-color:rgba(160,76,86,.32);
+}
+#monsterScreen #monster .combat-collapse>.details{
+ background:rgba(29,39,50,.72);
+}
+#monsterScreen #monster .combat-collapse>.details .detail,
+#monsterScreen #monster .content>section:nth-of-type(2)>.details .detail{
+ background:linear-gradient(145deg,rgba(76,94,112,.16),#202b36 82%);
+ border:1px solid #405064;
+ box-shadow:inset 0 1px 0 rgba(190,207,222,.035);
+}
+#monsterScreen #monster .content>section:nth-of-type(2)>.details{
+ padding:10px;
+ border:1px solid rgba(135,70,82,.42);
+ border-radius:10px;
+ background:rgba(29,39,50,.58);
+}
+#monsterScreen #monster .monster-condition-box{
+ border-color:#874652;
+ background:linear-gradient(145deg,rgba(104,43,55,.09),rgba(29,39,50,.72) 60%);
+}
+#monsterScreen #monster .monster-condition-chip{
+ border-width:1px;
+ transition:background .15s ease,border-color .15s ease,filter .15s ease;
+}
+/* A quiet colour cue for each condition makes the list easier to scan. */
+#monsterScreen #monster .monster-condition-chip:nth-child(1){background:rgba(76,130,174,.16);border-color:#527da0;color:#c6e0f5}
+#monsterScreen #monster .monster-condition-chip:nth-child(2){background:rgba(166,119,178,.15);border-color:#8c6597;color:#e1c9ec}
+#monsterScreen #monster .monster-condition-chip:nth-child(3){background:rgba(76,151,157,.15);border-color:#528c91;color:#c2e5e5}
+#monsterScreen #monster .monster-condition-chip:nth-child(4){background:rgba(180,132,76,.16);border-color:#987345;color:#ecd5ad}
+#monsterScreen #monster .monster-condition-chip:nth-child(5){background:rgba(177,91,91,.16);border-color:#9a5b60;color:#f0c2c2}
+#monsterScreen #monster .monster-condition-chip:nth-child(6){background:rgba(139,119,174,.16);border-color:#776995;color:#d6c9ee}
+#monsterScreen #monster .monster-condition-chip:nth-child(7){background:rgba(103,125,147,.17);border-color:#647b91;color:#d0dce8}
+#monsterScreen #monster .monster-condition-chip:nth-child(8){background:rgba(70,145,126,.16);border-color:#4f907e;color:#c0e8d8}
+#monsterScreen #monster .monster-condition-chip:nth-child(9){background:rgba(174,89,119,.16);border-color:#98566f;color:#f0c4d5}
+#monsterScreen #monster .monster-condition-chip:nth-child(10){background:rgba(131,139,151,.17);border-color:#788493;color:#dce1e8}
+#monsterScreen #monster .monster-condition-chip:nth-child(11){background:rgba(170,132,65,.16);border-color:#94753e;color:#ead7a5}
+#monsterScreen #monster .monster-condition-chip:nth-child(12){background:rgba(91,139,176,.16);border-color:#5e87a6;color:#c9e0f2}
+#monsterScreen #monster .monster-condition-chip:nth-child(13){background:rgba(92,145,105,.16);border-color:#5d8d68;color:#c9e5cb}
+#monsterScreen #monster .monster-condition-chip:nth-child(14){background:rgba(150,106,171,.16);border-color:#846296;color:#e0c8ed}
+#monsterScreen #monster .monster-condition-chip:nth-child(15){background:rgba(173,91,82,.17);border-color:#985c55;color:#f0c7bf}
+#monsterScreen #monster .monster-condition-chip[aria-pressed="true"]{
+ filter:saturate(1.45) brightness(1.08);
+ box-shadow:inset 0 0 0 1px currentColor,0 0 0 1px rgba(220,207,190,.12);
+}
 </style>
 </head>
 <body>

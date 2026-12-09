@@ -200,6 +200,11 @@ If any script still fails, inspect the browser console for the **first** syntax/
 - Player tabs now show a proportional green health fill based on each character's current/max HP; no stored data shape changes.
 - Awaiting owner testing on live app and mobile Safari.
 
+### Encounter AC shield alignment adjustment — 9 December 2026
+
+- Shifted the AC label and number down by 7px within the existing shield to centre the text group more naturally. The shield size, card layout and Player shield styling remain otherwise unchanged.
+- CSS-only; no data or behaviour changes. Awaiting owner confirmation on the live app.
+
 ### Campaign session journal tab refinement — 9 December 2026
 
 - Removed the redundant “Sessions” heading and “X sessions” count; session cards already identify their own session.

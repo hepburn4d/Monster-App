@@ -1157,3 +1157,6 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 .player-prof-row>label input{flex:none}
 .player-hp-stat{background:linear-gradient(90deg,rgba(177,57,62,.42) 0 var(--player-hp-percent,100%),#1e2d23 var(--player-hp-percent,100%) 100%)}
 @media(max-width:520px){.player-picker-backdrop{padding:8px}.player-picker-dialog{max-height:90dvh;padding:12px}.player-picker-result{min-height:58px}.player-slot-row{gap:6px}}
+
+/* Keep the item picker height reliable on older iOS Safari as well as dynamic viewport browsers. */
+.player-picker-dialog{max-height:90vh;max-height:90dvh}

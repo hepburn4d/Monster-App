@@ -398,3 +398,5 @@ Useful links:
 - Changed the Player HP card's proportional fill from green to crimson; the fill width continues to reflect current HP and decreases as damage is taken.
 - Existing browser storage keys and inventory/spell record formats remain compatible; new spell-slot usage is an optional character property.
 - Awaiting owner testing on the live GitHub Pages app, especially the picker, spell-slot behaviour and mobile Safari layout.
+
+- Follow-up validation: corrected an item-library array syntax issue before considering the change ready for owner testing. The updated player script now passes a JavaScript parse check. Warlock Pact Magic explicitly offers a Short Rest reset; other spell-slot trackers offer a Long Rest reset.

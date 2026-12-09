@@ -11,7 +11,7 @@ function populateItemFilters(){
 }
 function openItemScreen(){populateItemFilters();renderMagicItems();showAppScreen('itemsScreen');}
 function formatMagicItemDescription(value){
- const escapeHtml=value=>String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ const escapeHtml=window.DMUtils.escapeHtml;
  const inline=value=>escapeHtml(value)
   .replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>')
   .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')

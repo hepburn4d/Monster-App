@@ -473,6 +473,7 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
  .home-card{min-height:82px;padding:12px 58px 12px 16px;justify-content:center;gap:4px;border-radius:12px}
  .home-card strong{font:700 18px/1.2 Georgia,serif}
  .home-card small{display:block;max-width:100%;font:400 12px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .home-card .home-card-campaign-name{display:block;max-width:100%;font:700 12px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.025em;color:#dfbd82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .home-card-icon{right:7px;bottom:8px;font-size:46px;opacity:.11}
  .home-card-badge{top:7px;right:7px;min-width:24px;height:21px;font-size:10px}
 }
@@ -488,7 +489,7 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 <main>
 <section id="homeScreen" class="home-screen">
  <div class="home-grid">
-  <button class="home-card campaign-card" type="button" data-screen="campaign"><span class="home-card-icon" aria-hidden="true">✦</span><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small></button>
+  <button class="home-card campaign-card" type="button" data-screen="campaign"><span class="home-card-icon" aria-hidden="true">✦</span><strong class="home-card-title">Campaign</strong><span class="home-card-badge" data-home-badge="campaign" aria-label="Campaign status"></span><small id="campaignHomeDescription">Keep session notes, encounters, NPCs, locations and the campaign clock together.</small><span id="campaignHomeTitle" class="home-card-campaign-name" hidden></span></button>
   <button class="home-card quickref-card" type="button" data-screen="quickref"><span class="home-card-icon" aria-hidden="true">◈</span><strong class="home-card-title">Quick reference</strong><small>Fast rules reference for movement, actions, reactions, conditions and hazards.</small></button>
   <button class="home-card monster-card" type="button" data-screen="monsters"><span class="home-card-icon" aria-hidden="true">⚔</span><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
   <button class="home-card loot-card" type="button" data-screen="loot"><span class="home-card-icon" aria-hidden="true">◇</span><strong class="home-card-title">Random generator</strong><small>Generate treasure from your encounter monsters or create rewards by challenge rating.</small></button>
@@ -1424,10 +1425,18 @@ document.querySelectorAll('[data-back-home]').forEach(button=>button.addEventLis
 function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
 function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
+ /* Read the active campaign directly from storage as well as the in-memory state.
+    This keeps the home card correct after mobile Safari/PWA page restores. */
+ let homeCampaign=campaignState;
+ try{const stored=JSON.parse(localStorage.getItem('dm-companion-campaign-journal-v1')||'null');if(stored&&Array.isArray(stored.campaigns)){const activeId=stored.activeCampaignId||campaignState?.id;homeCampaign=stored.campaigns.find(c=>c.id===activeId)||homeCampaign;}else if(stored&&stored.id){homeCampaign=stored;}}catch{}
  const campaignDescription=document.getElementById('campaignHomeDescription');
- if(campaignDescription){const campaignName=(campaignState?.name||'').trim();campaignDescription.textContent=campaignName&&campaignName!=='My Campaign'?campaignName:'Keep session notes, encounters, NPCs, locations and the campaign clock together.';campaignDescription.title=campaignName&&campaignName!=='My Campaign'?campaignName:'';}
- const latestSession=campaignState?.sessions?.[0];
- set('campaign',latestSession?'Session '+(latestSession.number||campaignState.sessions.length):'Session —','Latest session');
+ const campaignTitle=document.getElementById('campaignHomeTitle');
+ const campaignName=(homeCampaign?.name||'').trim();
+ const hasNamedCampaign=!!campaignName&&campaignName!=='My Campaign';
+ if(campaignDescription){campaignDescription.hidden=hasNamedCampaign;campaignDescription.textContent='Keep session notes, encounters, NPCs, locations and the campaign clock together.';}
+ if(campaignTitle){campaignTitle.hidden=!hasNamedCampaign;campaignTitle.textContent=hasNamedCampaign?campaignName:'';campaignTitle.title=hasNamedCampaign?campaignName:'';}
+ const latestSession=homeCampaign?.sessions?.[0];
+ set('campaign',latestSession?'Session '+(latestSession.number||(homeCampaign?.sessions?.length||0)):'Session —','Latest session');
  set('encounters','CR '+(document.getElementById('encounterCr')?.textContent?.replace(/^CR\s*/,'').split(' · ')[0]||'—'),'Current encounter challenge rating');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  set('items',typeof MAGIC_ITEMS!=='undefined'?MAGIC_ITEMS.length:0,'Magical items');
@@ -1435,6 +1444,9 @@ function refreshHomeBadges(){
  set('npcs',typeof npcState!=='undefined'?npcState.saved.filter(isVisibleInActiveCampaign).length:0,'Saved NPCs');
 }
 function showHome(){refreshHomeBadges();showAppScreen('homeScreen');}
+window.addEventListener('pageshow',()=>refreshHomeBadges());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHomeBadges();});
+window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-journal-v1')refreshHomeBadges();});
 document.getElementById('tabsPrev').addEventListener('click',()=>{
  const index=tabs.findIndex(tab=>tab.id===activeTabId);if(index>0)activateTab(tabs[index-1].id);
 });

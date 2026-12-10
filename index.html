@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=quickref-header-align-20261210">
+<link rel="stylesheet" href="styles.css?v=dice-roller-20261210">
 </head>
 <body>
 <main>
@@ -78,6 +78,23 @@
 
 <section id="lootScreen" class="loot-screen" hidden>
  <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Roll for ...</h2></div></div>
+ <details class="loot-panel rng-panel loot-collapsible dice-panel">
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Dice values</strong><small>Choose your dice, set quantities and roll.</small></span><span class="rng-chevron">＋</span></summary>
+  <div class="loot-panel-body">
+   <p class="loot-muted">Add as many of each die as you need. Your total appears after the roll.</p>
+   <div class="dice-picker" id="dicePicker">
+    <div class="dice-picker-row" data-dice-row="d4"><span class="dice-type">D4</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d4" aria-label="Remove one D4" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d4" aria-label="Add one D4">＋</button></div>
+    <div class="dice-picker-row" data-dice-row="d6"><span class="dice-type">D6</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d6" aria-label="Remove one D6" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d6" aria-label="Add one D6">＋</button></div>
+    <div class="dice-picker-row" data-dice-row="d8"><span class="dice-type">D8</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d8" aria-label="Remove one D8" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d8" aria-label="Add one D8">＋</button></div>
+    <div class="dice-picker-row" data-dice-row="d10"><span class="dice-type">D10</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d10" aria-label="Remove one D10" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d10" aria-label="Add one D10">＋</button></div>
+    <div class="dice-picker-row" data-dice-row="d12"><span class="dice-type">D12</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d12" aria-label="Remove one D12" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d12" aria-label="Add one D12">＋</button></div>
+    <div class="dice-picker-row" data-dice-row="d20"><span class="dice-type">D20</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d20" aria-label="Remove one D20" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d20" aria-label="Add one D20">＋</button></div>
+    <div class="dice-picker-row" data-dice-row="d100"><span class="dice-type">D100</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d100" aria-label="Remove one D100" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d100" aria-label="Add one D100">＋</button></div>
+   </div>
+   <div class="loot-actions dice-actions"><button type="button" class="loot-primary" id="rollDice" disabled>🎲 Roll dice</button><button type="button" id="clearDice" disabled>Clear dice</button></div>
+   <div id="diceResults" class="dice-results" aria-live="polite"></div>
+  </div>
+ </details>
  <details class="loot-panel rng-panel loot-collapsible">
   <summary class="rng-summary dm-expand-trigger"><span><strong>Encounter loot</strong><small>Treasure for the currently selected encounter.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">

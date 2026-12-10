@@ -921,3 +921,11 @@ Useful links:
 - Added a **Dice colour** selector beside the D100 quantity control, with Ruby red, Sapphire blue, Emerald green, Amethyst purple, Ancient gold, Obsidian and Ivory themes. The chosen theme is applied consistently to every die in the next roll.
 - Kept the dice picker, quantity limits, roll totals, animation, reduced-motion support and existing Roll Engine features intact. The colour choice is a presentation setting for the current page session and does not alter saved campaign or encounter data.
 - Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner visual and interaction testing on the live GitHub Pages app, especially narrow mobile Safari layouts and all colour choices.
+
+
+### Natural D20 critical result callouts — 10 December 2026
+
+- Added a **Critical Hit!** callout whenever any selected D20 rolls a natural 20, and a **Critical Miss!** callout whenever any selected D20 rolls a natural 1. These are based on the individual D20 result, not the combined total or results from other die types.
+- Critical D20 tiles receive a subtle matching highlight, and the callout appears with the final results after the normal dice animation. If a roll contains multiple D20s and includes both outcomes, both callouts are shown.
+- The callouts use the existing results live region for assistive announcements. Reduced-motion preferences remain respected; no browser-storage keys or saved data are changed.
+- Updated `loot.js`, `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Awaiting owner testing on the live GitHub Pages app, including multiple D20s and mobile Safari.

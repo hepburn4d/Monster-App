@@ -1108,3 +1108,12 @@ Useful links:
 - Retained the existing D20 silhouette, number/label, quick-roll action, roll animation and critical effects. Hover, active and focus states preserve the ruby finish.
 - CSS-only change plus stylesheet cache refresh; no JavaScript, navigation, dice outcomes, storage keys or saved user data changed.
 - Awaiting owner visual testing on the live app, including desktop and mobile Safari.
+
+
+### Fix quick D20 wrapper height and menu overlap — 10 December 2026
+
+- Corrected the Roll Engine wrapper after the previous auto-height override collapsed its layout footprint while its card and D20 children were absolutely positioned.
+- Restored an explicit 142px desktop row height and 112px mobile row height to match the home-card sizing rules, keeping the D20 vertically centred within the Roll Engine card.
+- Raised the wrapper stacking context above the following grid item so the floating die cannot be covered by the Characters card. The die remains a separate interactive button; its faceted ruby finish and roll behaviour are retained.
+- Updated CSS, stylesheet cache token and project state only. No JavaScript, navigation, dice logic, storage keys or saved user data changed.
+- Awaiting owner verification on the live app, especially the home-menu order and quick D20 click behaviour on mobile Safari.

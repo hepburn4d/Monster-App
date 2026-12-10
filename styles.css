@@ -2138,3 +2138,39 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 /* Red dragon artwork: preserve the ember-red palette without colour-shifting the image. */
 .monster-card .monster-card-art{filter:none;opacity:.94;object-position:center 50%}
 @media(max-width:520px){.monster-card .monster-card-art{opacity:.9;object-position:center 50%}}
+
+
+/* Quick Reference: a forest-green cartographer's study, with parchment and brass details. */
+.quickref-screen{
+ max-width:none;
+ width:100%;
+ box-sizing:border-box;
+ padding:18px max(14px,calc((100vw - 1080px)/2)) 60px;
+ min-height:100vh;
+ background-color:#0b1d14;
+ background-image:
+  linear-gradient(180deg,rgba(7,23,15,.62) 0%,rgba(7,22,15,.76) 34%,rgba(7,19,14,.9) 100%),
+  url("/Monster-App/quickref-cartographer.webp");
+ background-size:cover;
+ background-position:center top;
+ background-attachment:fixed;
+}
+.quickref-heading{
+ background:linear-gradient(180deg,rgba(8,27,18,.97) 0%,rgba(8,27,18,.9) 72%,rgba(8,27,18,0) 100%);
+}
+.quickref-group{
+ background:rgba(10,28,20,.88);
+ border-color:rgba(112,157,119,.42);
+ box-shadow:0 8px 24px rgba(0,0,0,.2);
+ -webkit-backdrop-filter:blur(5px);
+ backdrop-filter:blur(5px);
+}
+.quickref-group>summary{
+ background:linear-gradient(105deg,var(--qr-wash),rgba(15,43,29,.96) 72%);
+}
+.quickref-entry{border-bottom-color:rgba(119,151,126,.28)}
+.quickref-entry p{color:#dce5dc}
+.quickref-empty{background:rgba(10,28,20,.9);border-color:rgba(112,157,119,.45)}
+@media(max-width:700px){
+ .quickref-screen{background-attachment:scroll;background-position:center top;padding-left:14px;padding-right:14px}
+}

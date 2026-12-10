@@ -698,3 +698,11 @@ Useful links:
 - Applied the artwork only to the Campaign home-menu card. It is tinted with a restrained warm bronze/gold treatment to complement the Campaign card accent, with a left-to-right transparency mask so the image is strongest on the right and fades away behind the title and description on the left.
 - Kept the existing Campaign button, text, badge, navigation, responsive layout and saved campaign data unchanged. The effect is CSS-only and uses a local SVG asset; no external image service or runtime JavaScript is required.
 - Awaiting owner visual verification on the live GitHub Pages app, especially the text contrast and crop on mobile Safari. This is an initial small-scale test before considering artwork on other menu cards.
+
+
+### Campaign home-card cinematic artwork — 10 December 2026
+
+- Replaced the initial simple vector landscape with the generated, cinematic fantasy panorama: an adventuring party overlooking a river valley, ancient ruins and a distant fortified city.
+- Kept the approved Campaign card visual treatment: muted warm bronze/gold tint, dark overlay and left-to-right transparency fade so the artwork is strongest on the right and recedes behind the title and description on the left.
+- Added the image as an optimised local JPEG asset (720 × 320, approximately 34 KB). No external image hosting or runtime JavaScript is required.
+- Existing navigation, card text, badges, responsive layout, campaign records and browser-storage formats remain unchanged. Awaiting owner visual verification on live GitHub Pages, including mobile Safari.

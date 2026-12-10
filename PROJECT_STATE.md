@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Compact NPC and Encounter session previews — 10 December 2026
+
+- Simplified collapsed NPC previews to show the interaction note when present, otherwise only the first two concise profile descriptors (typically ancestry and occupation). Background and secret details remain in the expanded editor.
+- Simplified collapsed Encounter previews to show the outcome note when present, otherwise a compact monster roster with challenge ratings removed and additional monster types represented by a short “+N more” suffix. The collapsed title is now simply “Encounter”; the full roster remains in the expanded details.
+- Limited event preview text to two lines so long notes cannot dominate the session card. Existing saved event data and expanded editing remain intact.
+- Awaiting owner testing on the live app, including mobile Safari.
+
+
 ### Campaign entry live title and summary previews — 10 December 2026
 
 - Updated the session-entry editor so its collapsed title and summary preview refresh immediately while the user types, rather than waiting for the Campaign section to be reopened or rerendered.

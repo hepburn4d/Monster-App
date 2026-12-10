@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Quick D20 final rotation alignment — 10 December 2026
+
+- Corrected the spin-angle calculation in `loot.js`: the animation now uses an integer number of full turns (four, five or six) plus the existing 7-degree resting angle.
+- This ensures the final keyframe angle exactly matches the static resting transform, preventing the anti-clockwise snap-back caused by ending at a fractional rotation.
+- The prior animation-end event timing fix remains in place. Spin direction, deceleration, bounce, and overall duration are otherwise unchanged.
+- Awaiting owner testing on the live app, especially on mobile Safari.
+
+
 ### Quick D20 animation finish alignment — 10 December 2026
 
 - Changed the home-screen D20 roll completion from a fixed 1,080 ms timeout to the actual `animationend` event for `quick-d20-spin-bounce`.

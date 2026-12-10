@@ -952,3 +952,10 @@ Useful links:
 - Updated `loot.js`, `styles.css`, the stylesheet cache version in `index.html`, and this project state file. No storage or saved data is changed. Awaiting owner visual testing, particularly narrow mobile Safari layouts.
 
 - Follow-up geometry check: refined the D10 silhouette to use ten distinct vertices, matching its ten-sided form. The change is CSS-only.
+
+
+### Dice silhouette symmetry and result-label positioning — 10 December 2026
+
+- Moved each die label (D4, D6, etc.) below its result number and raised the result number slightly to improve visual balance inside the shape.
+- Refined the shapes to use symmetric silhouettes: D4 triangle, D6 square, D8 pointed diamond-like octagon, D10 regular octagon, and matching regular decagon silhouettes for D12 and D20. D100 remains circular.
+- Updated `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Dice generation, colours, critical results, animation and saved data are unchanged. Awaiting owner visual testing on desktop and mobile Safari.

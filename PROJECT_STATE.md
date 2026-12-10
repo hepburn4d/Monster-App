@@ -1426,3 +1426,11 @@ Useful links:
 - Implemented the creases as CSS-only gradient layers, with no external image asset or added dependency. The pseudo-element texture layers remain pointer-transparent and behind session content.
 - Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented this change. No JavaScript, event handlers, session records, storage keys or saved campaign data changed.
 - Awaiting owner visual testing on desktop and mobile Safari to judge the crease intensity, torn silhouette and content readability.
+
+### Revert sharp torn session edges — 10 December 2026
+
+- Removed the latest heavily distressed parchment override after owner feedback that the repeated sharp zig-zag edges looked too angular.
+- Restored the previous softer, lightly irregular session-card silhouette and its original parchment texture treatment. Retained the earlier paper-toned controls, weather/event panels, entry forms and New session tab.
+- This is a CSS-only rollback of the latest distress layer; no JavaScript, campaign/session data, event content, controls or browser storage changed.
+- Refreshed the stylesheet cache token in `index.html` and documented the visual rollback here.
+- Awaiting owner confirmation that the gentler edges are preferable on the live app.

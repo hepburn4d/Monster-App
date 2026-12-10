@@ -88,7 +88,7 @@ function renderQuickReference(){
   const items=group.items.filter(([title,description])=>!query||(group.title+' '+title+' '+description).toLowerCase().includes(query));
   if(!items.length)return '';
   count+=items.length;
-  return '<details class="quickref-group"'+(query?' open':'')+'><summary class="dm-expand-trigger">'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
+  return '<details class="quickref-group'+(group.title==='Circle Magic'?' quickref-circle-magic':'')+'"'+(query?' open':'')+'><summary class="dm-expand-trigger">'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
  }).join('');
  document.getElementById('quickRefGroups').innerHTML=html||'<div class="quickref-empty">No quick-reference entries match that search.</div>';
  document.getElementById('quickRefCount').textContent=count+' '+(count===1?'entry':'entries');

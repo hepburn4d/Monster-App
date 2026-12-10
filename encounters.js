@@ -521,6 +521,7 @@ select.addEventListener('change',()=>{
    return rank.get(a.monsterIndex)-rank.get(b.monsterIndex);
  });
  showMonster(tab.monsterIndex);renderTabs();setSelectionVisible(false);
+ requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'smooth'}));
 });
 search.addEventListener('input',renderMonsterResults);
 crFilter.addEventListener('change',renderMonsterResults);

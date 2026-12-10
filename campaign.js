@@ -117,7 +117,9 @@ function campaignComposerMarkup(kind,sessionId,preset={}){
 function placeCampaignComposer(sessionId){const composer=document.getElementById('campaignComposer'),slot=document.getElementById('campaignComposerSlot-'+CSS.escape(sessionId));if(slot)slot.appendChild(composer);return composer;}
 function resetCampaignComposer(){const composer=document.getElementById('campaignComposer'),board=document.querySelector('.campaign-quest-board');if(board)board.parentNode.insertBefore(composer,board);composer.hidden=true;composer.innerHTML='';composer.removeAttribute('data-time-session-id');}
 function openCampaignComposer(kind,sessionId,preset={}){
- const composer=placeCampaignComposer(sessionId);composer.innerHTML=campaignComposerMarkup(kind,sessionId,preset);composer.hidden=false;composer.dataset.kind=kind;composer.dataset.sessionId=sessionId;composer.scrollIntoView({behavior:'smooth',block:'nearest'});
+ const composer=placeCampaignComposer(sessionId);composer.innerHTML=campaignComposerMarkup(kind,sessionId,preset);composer.hidden=false;composer.dataset.kind=kind;composer.dataset.sessionId=sessionId;
+ composer.querySelectorAll('textarea.campaign-note-summary,textarea.campaign-note-details').forEach(campaignResizeJournalTextarea);
+ composer.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function addCampaignEvent(kind,sessionId,data={}){
  const session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return;
@@ -175,6 +177,9 @@ document.getElementById('campaignComposer').addEventListener('click',event=>{
  addCampaignEvent(kind,sessionId,{title,summary,details,hours,linkedId,linkedType,linkedQuestId:kind==='quest'&&linkedType==='campaignQuest'?linkedId:null});const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';
 });
 
+document.getElementById('campaignComposer').addEventListener('input',event=>{
+ if(event.target.matches('textarea.campaign-note-summary,textarea.campaign-note-details'))campaignResizeJournalTextarea(event.target);
+});
 document.getElementById('campaignSessions').addEventListener('toggle',event=>{
  if(event.target.matches('.campaign-event')&&event.target.open)event.target.querySelectorAll('.campaign-event-edit textarea').forEach(campaignResizeJournalTextarea);
 },true);

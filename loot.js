@@ -1,9 +1,14 @@
 /* Loot generator */
-const lootCrSelect=document.getElementById('lootCr');
 function lootRoll(sides){return 1+Math.floor(Math.random()*sides);}
 function lootPick(list){return list[Math.floor(Math.random()*list.length)];}
 function lootCrNumber(value){const v=String(value).replace(/\s/g,'');return v.includes('/')?(()=>{const [a,b]=v.split('/').map(Number);return a/b;})():Number(v)||0;}
 function lootTier(cr){return cr<1?0:cr<5?1:cr<11?2:cr<17?3:4;}
+function lootDerivedCr(amount,style){
+ const amountTier={low:0,standard:1,generous:2}[amount]??1;
+ const focusBonus={magicalWeapons:1,scrolls:1,potions:1,magicItems:1,artifacts:2,legend:2}[style]||0;
+ const tier=Math.max(0,Math.min(4,amountTier+focusBonus));
+ return [0.5,3,8,14,22][tier];
+}
 function lootCoinPurse(cr,amount,style){
  const tier=lootTier(cr),mult=amount==='low'?.55:amount==='generous'?1.8:1;
  const base=[{cp:[2,20],sp:[1,8],gp:[0,2]},{cp:[0,10],sp:[2,20],gp:[1,12]},{sp:[0,20],gp:[8,80],pp:[0,3]},{gp:[20,180],pp:[1,12]},{gp:[100,600],pp:[5,40]}][tier];
@@ -170,11 +175,12 @@ function lootBuildCrReward(cr,amount,style){
  return {coins,finds,magic};
 }
 document.getElementById('generateCrLoot').addEventListener('click',()=>{
- const cr=lootCrNumber(lootCrSelect.value),amount=document.getElementById('lootAmount').value,style=document.getElementById('lootStyle').value;
- const {coins,finds,magic}=lootBuildCrReward(cr,amount,style);
- lootGenerated.cr=[];const title='CR '+lootCrSelect.value+' treasure',index=lootGenerated.cr.push({title,details:lootDetailsText(coins,finds,magic)})-1;
+ const amount=document.getElementById('lootAmount').value,style=document.getElementById('lootStyle').value;
+ const cr=lootDerivedCr(amount,style),{coins,finds,magic}=lootBuildCrReward(cr,amount,style);
  const labels={gems:'Gems',magicalWeapons:'Magical weapons',mundaneWeapons:'Mundane weapons',coins:'Coins',scrolls:'Scrolls',mixed:'Variety',potions:'Potions',artifacts:'Artifacts',magicItems:'Magical items',legend:'Item of legend',traps:'Trap'};
- document.getElementById('crLootResults').innerHTML=renderLootCard(title,amount.charAt(0).toUpperCase()+amount.slice(1)+' · '+labels[style]+' focus',coins,finds,magic,'cr',index);
+ const amountLabel={low:'Modest',standard:'Standard',generous:'Generous'}[amount]||'Standard';
+ const title=labels[style]+' treasure',index=(lootGenerated.cr=[]).push({title,details:lootDetailsText(coins,finds,magic)})-1;
+ document.getElementById('crLootResults').innerHTML=renderLootCard(title,amountLabel+' · '+labels[style]+' focus',coins,finds,magic,'cr',index);
 });
 
 document.getElementById('clearMonsterLoot').addEventListener('click',()=>{lootGenerated.monster=[];document.getElementById('monsterLootResults').innerHTML='';});

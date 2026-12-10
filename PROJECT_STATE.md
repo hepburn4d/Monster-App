@@ -138,6 +138,17 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Campaign character journal entries — 10 December 2026
+
+- Replaced the **Magical item** choice in each session's **Add entry** menu with **Character**.
+- The Character composer lists saved player characters visible in the active campaign and requires one to be selected, then records a free-text character note in the session journal.
+- Entries retain the selected character ID and name, show the note in the session preview, and provide a link back to the character sheet when expanded.
+- Added a small read-only bridge from `players.js` to `campaign.js`; it reads the existing player library and respects the existing multi-campaign visibility rules. No character storage key or character record format changed.
+- Existing Magical item entries remain readable; no existing campaign entries or user data are deleted. Updated script cache tokens in `index.html`.
+- Awaiting owner testing on the live app, including mobile Safari and switching between campaigns.
+
+
+
 ### Loot Generator add-to-campaign action — 10 December 2026
 
 - Changed the **Add to campaign** buttons on generated monster loot and CR-based loot to add the selected result directly to the latest session of the active campaign.

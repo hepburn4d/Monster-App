@@ -592,3 +592,11 @@ Useful links:
 - In Campaign > Sessions, the weather/atmosphere strip is now omitted entirely until the session has a recorded weather entry. This removes the “Weather not recorded” placeholder and avoids showing an empty weather panel.
 - Once weather is recorded, the existing weather icon, condition, in-game period and time display as before. Session creation, weather entry editing, event history, styling and stored data are unchanged.
 - Updated `campaign.js` only; awaiting owner testing on the live GitHub Pages app, including a session with no weather and one with recorded weather.
+
+
+### Magical Items controls aligned with Spells — 10 December 2026
+
+- Repositioned the Magical Items favourite star to the far-right side of each item header, matching the Spells card layout.
+- Moved the Magical Items expand/collapse plus into the slot immediately to the left of the star, with matching reserved header space and vertical centring. The existing 42px star touch target, favourite states, plus rotation and expand/collapse behaviour are retained.
+- CSS-only in `styles.css`; no JavaScript, browser-storage keys, favourite records, item data or other saved user data changed.
+- CSS brace-balance check passed. Awaiting owner visual and interaction testing on the live GitHub Pages app, especially mobile Safari.

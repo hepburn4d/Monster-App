@@ -61,7 +61,7 @@ window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-
 /* Home-screen mode preference: hide DM-only entry points in Player mode without touching saved data. */
 (function(){
  const modeKey='dm-toolkit-interface-mode-v1';
- const dmOnlyScreens=['monsters','loot','shops','npcs'];
+ const dmOnlyScreens=['monsters','shops','npcs'];
  const modeButtons=Array.from(document.querySelectorAll('[data-app-mode]'));
  function applyHomeMode(mode,save){
   const selected=mode==='player'?'player':'dm';

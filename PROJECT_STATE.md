@@ -1258,3 +1258,11 @@ Useful links:
 - The gradient is intentionally strongest behind the text (94% dark tint at the left, easing through 82% and 42% to 12% at the right) so headings remain crisp while artwork remains visible.
 - Removed the previous CSS masks that were fading the artwork itself out at the left. Each card retains its own subtle section-colour tint and existing image treatment.
 - Kept all original card sizes, live text, badges, art positioning, navigation and mobile layout. Updated the stylesheet cache token. No JavaScript or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Revert unified menu card fades — 10 December 2026
+
+- At the user's request, reverted the latest change that applied a stronger dark-left gradient to all illustrated home cards.
+- Restored `styles.css` to the exact version immediately before that change (commit `13059bc982a658f32f675e8da176df5cc2757cd1`). This returns Campaign, Encounters, Roll Engine, Characters and Locations to their prior individual image fades, and restores the previous Quick Reference masked fade.
+- Updated the stylesheet cache token in `index.html` so browsers load the reverted styling.
+- No JavaScript, navigation, card content, artwork assets, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

@@ -600,3 +600,11 @@ Useful links:
 - Moved the Magical Items expand/collapse plus into the slot immediately to the left of the star, with matching reserved header space and vertical centring. The existing 42px star touch target, favourite states, plus rotation and expand/collapse behaviour are retained.
 - CSS-only in `styles.css`; no JavaScript, browser-storage keys, favourite records, item data or other saved user data changed.
 - CSS brace-balance check passed. Awaiting owner visual and interaction testing on the live GitHub Pages app, especially mobile Safari.
+
+
+### Magical Items favourite visibility and card alignment correction — 10 December 2026
+
+- Corrected the previous Magical Items control-positioning change after live visual feedback: the favourite button was inside the native `details` element but outside its `summary`, so browsers hid it whenever the item was collapsed. Its vertical centring was also relative to the full expanded card rather than the header.
+- Wrapped each item card in a lightweight positioned shell and moved the favourite button outside the `details` element. The star is now visible in both collapsed and expanded states, anchored at the top-right of the item header. The plus remains immediately to its left.
+- The shell retains the two-column item grid when collapsed and spans the full row when expanded. Existing favourite click handling, storage, item content, filters and expansion behaviour are preserved.
+- Updated `magic-items.js` and `styles.css`; no storage keys, saved favourites or item data changed. CSS brace-balance check passed. Awaiting owner testing on live GitHub Pages, including mobile Safari.

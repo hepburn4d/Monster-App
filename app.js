@@ -76,7 +76,17 @@ window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-
  const toggle=document.getElementById('homeModeToggle');
  if(toggle)toggle.addEventListener('click',event=>{
   const button=event.target.closest('[data-app-mode]');
-  if(button&&toggle.contains(button))applyHomeMode(button.dataset.appMode,true);
+  if(button&&toggle.contains(button)){
+   applyHomeMode(button.dataset.appMode,true);
+   const settingsToggle=document.getElementById('dataToolsToggle');
+   const settingsPanel=document.getElementById('dataToolsPanel');
+   if(settingsToggle&&settingsPanel){
+    settingsToggle.setAttribute('aria-expanded','false');
+    settingsPanel.hidden=true;
+    const hint=settingsToggle.querySelector('.data-tools-toggle-hint');
+    if(hint)hint.innerHTML='Backup and restore <span aria-hidden="true">＋</span>';
+   }
+  }
  });
  applyHomeMode(DMStorage.read(modeKey,'dm'),false);
  window.addEventListener('storage',event=>{

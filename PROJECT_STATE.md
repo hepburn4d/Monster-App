@@ -1555,3 +1555,11 @@ Useful links:
 - Kept the back-to-menu control on the left, with the campaign arrows and Edit grouped at the right. The campaign tabs remain on their own row below.
 - CSS-only layout adjustment; existing arrow IDs, scroll handlers, disabled states, Edit control and campaign data are unchanged. No JavaScript or browser-storage changes.
 - Refreshed the stylesheet cache token. Awaiting owner visual testing on desktop and mobile Safari.
+
+### Campaign journal split-panel entry styling — 10 December 2026
+
+- Restyled each session entry to follow the supplied mock-up: a solid, full-height category-colour panel on the left and a light parchment reading surface on the right.
+- Kept the right-hand corners rounded while making the join to the left category panel square. Increased the desktop icon panel width and retained a narrower touch-friendly panel on mobile.
+- Applied readable dark text to entry titles, descriptions and timestamps. Each existing entry category keeps its own distinct panel colour.
+- CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, entry markup, event handlers, campaign/session data or browser storage changed.
+- Awaiting owner visual testing on desktop and mobile Safari.

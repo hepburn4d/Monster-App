@@ -785,3 +785,12 @@ Useful links:
 - Changed the section heading from **Generator** to **Roll for ...** to give the Roll Engine a more inviting prompt-style title.
 - Updated `index.html` only; all generator panels, controls, logic, navigation and saved data remain unchanged.
 - Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.
+
+
+### Settings compact toggle and expand animation — 10 December 2026
+
+- Removed the “Backup, restore and data controls” helper text from the collapsed Settings row; the row now displays only **Settings** and its expand icon.
+- Reduced the Settings container padding and collapsed toggle height to make the home-screen panel more compact, including a tighter mobile treatment.
+- Reused the shared expandable-panel plus-to-cross animation, driven by the existing `aria-expanded` state. The Settings panel still opens/closes through the same control and its backup, restore, clear-data and toolkit-mode actions are unchanged.
+- Updated `index.html`, `styles.css`, `backup.js` and this project state file. No browser-storage keys, backup formats or saved user data changed.
+- Awaiting owner visual and interaction testing on the live GitHub Pages app, especially mobile Safari.

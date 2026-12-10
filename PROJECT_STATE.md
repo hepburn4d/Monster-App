@@ -802,3 +802,11 @@ Useful links:
 - Changed the image URL to the explicit GitHub Pages project-site path (`/Monster-App/encounters-dragon.jpg`) and moved the artwork pseudo-element into the card's normal foreground stacking layer, below the card's text and controls.
 - Kept the existing image, crimson tint, fade, crop and responsive treatment. Updated the stylesheet cache-busting query in `index.html` so browsers request the revised CSS.
 - No JavaScript, navigation, encounter data, browser-storage keys or saved user data changed. Awaiting owner verification on live desktop and mobile Safari.
+
+
+### Home menu subtitle cleanup — 10 December 2026
+
+- Shortened all nine home-menu card descriptions to a maximum of six words while keeping each section's purpose clear.
+- Updated the Campaign description in both the initial home markup and its dynamic refresh logic, so the concise wording remains consistent when a campaign name is not displayed.
+- No navigation, section functionality, badge logic, browser-storage keys, saved records or responsive styling changed.
+- Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.

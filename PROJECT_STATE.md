@@ -1386,3 +1386,11 @@ Useful links:
 - Kept the session structure, weather/time-of-day data attributes, event colours, controls, responsive layout, JavaScript, browser-storage format and saved campaign data unchanged.
 - Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
 - Awaiting owner visual testing on the live app, especially the parchment contrast and readability on mobile Safari.
+
+### Warm antique-bronze home D20 finish — 10 December 2026
+
+- Recoloured the independent home-menu D20 from bright ivory to a muted aged-bronze / weathered parchment palette so it sits more naturally against the warm brown dice artwork on the Roll Engine card.
+- Reworked the individual facet fills, dark bronze seam lines, soft highlights and surface grain; retained the dark engraved result numeral and existing small dried-blood flecks.
+- Preserved the die's size, position, enlarged invisible touch target, click handling, random result, clockwise spin/landing animation, critical effects and reduced-motion behaviour.
+- CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, navigation, browser-storage keys or saved user data changed.
+- Awaiting owner visual testing on the live app, especially whether the warmer finish blends with the background while keeping the result easy to read.

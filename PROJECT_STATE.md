@@ -1353,3 +1353,9 @@ Useful links:
 - Shifted the D20 slightly right and upwards. Updated the hover, active, critical-result and spin-bounce transforms together so the animation lands at the new resting position without a snap.
 - Kept the larger target confined to the D20 button; it does not change the Roll Engine card or other menu buttons. Refreshed the stylesheet cache token.
 - No JavaScript, navigation, dice logic, browser-storage keys or saved user data changed. Awaiting owner testing on desktop and mobile Safari, especially taps around the visible die edges and adjacent menu card.
+
+### Home D20 invisible touch target refinement — 10 December 2026
+
+- Removed the browser's visible button/focus/tap-highlight treatment from the expanded D20 hit area in default, hover, active and focused states. The die artwork remains on its clipped pseudo-elements, while the larger surrounding hit area stays transparent.
+- Refreshed the stylesheet cache token. No JavaScript, dice behaviour, navigation, storage keys or saved user data changed.
+- Awaiting owner verification on iPhone Safari that the white rectangle is gone and the larger hit area still works.

@@ -2364,3 +2364,22 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(prefers-reduced-motion:reduce){
  .quick-d20-button.dice-result.die-rolling{animation:none}
 }
+
+
+/* Keep the expanded D20 touch target invisible in every interaction state. */
+.quick-d20-button.dice-result,
+.quick-d20-button.dice-result:hover,
+.quick-d20-button.dice-result:active,
+.quick-d20-button.dice-result:focus,
+.quick-d20-button.dice-result:focus-visible{
+ -webkit-appearance:none;
+ appearance:none;
+ background:transparent !important;
+ border:0 !important;
+ outline:none !important;
+ box-shadow:none !important;
+ -webkit-tap-highlight-color:transparent;
+}
+.quick-d20-button.dice-result:focus:not(:focus-visible){
+ outline:none !important;
+}

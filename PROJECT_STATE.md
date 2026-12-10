@@ -684,3 +684,9 @@ Useful links:
 - Placed the live entry count directly beneath the search field, right-aligned and reduced in size. The search input remains full-width within the space available beside Menu.
 - Kept the combined header sticky so search remains accessible while browsing long reference groups; responsive spacing is tightened for mobile Safari.
 - Updated `index.html` and `styles.css` only. Search filtering, entry counts, reference content, navigation, browser-storage keys and saved user data are unchanged. Awaiting owner visual and interaction testing on the live app, especially narrow mobile layouts.
+
+
+### Random Generator expand icon rotation alignment — 10 December 2026
+
+- Corrected the open-state transform on Random Generator plus icons so it retains its original `translateY(-50%)` vertical centring while adding the 45-degree rotation. The symbol now rotates in place rather than shifting downward as the panel opens.
+- Updated `styles.css` only. Expand/collapse behaviour, panel content, search/generation logic, browser-storage keys and saved user data are unchanged. Awaiting owner visual verification on the live app, including mobile Safari.

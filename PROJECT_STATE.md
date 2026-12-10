@@ -1332,3 +1332,10 @@ Useful links:
 - Applied the same soft masked artwork fade used by the illustrated menu cards, with a restrained cool blue/cyan treatment that complements the existing Spells accent colour. The live title, subtitle, spell-count badge, card dimensions and navigation remain unchanged.
 - Added the optimised `spells-home-card.webp` asset, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
 - No JavaScript, spell content, navigation handlers, browser-storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.
+
+### Magical Items home-card enchanted relic artwork — 10 December 2026
+
+- Added a dedicated wide-format illustration inspired by the supplied reference: a jewel-set enchanted ring, a glowing spectral lantern and an ornate serpent-headed staff, arranged as a fantasy still life.
+- Applied a soft masked fade consistent with the other illustrated home-menu cards, retaining the Magical Items card's established violet/gold accent palette and keeping its title, subtitle, badge, dimensions and navigation clear.
+- Added the optimised `magical-items-home-card.webp` asset, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
+- No JavaScript, magical-item content, navigation handlers, browser-storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.

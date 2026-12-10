@@ -1141,3 +1141,11 @@ Useful links:
 - Kept the D20 silhouette, dimensions, quick-roll interaction, animation, hover colour retention, overlay stacking and home-card sizing unchanged.
 - CSS-only visual update plus stylesheet cache refresh. No JavaScript, navigation, dice outcomes, storage keys or saved user data changed.
 - Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Replace section menu glyphs with a home icon — 10 December 2026
+
+- Replaced the three-line hamburger glyph on all shared `.back-home.back-home--icon` controls with a gold outlined house icon, clearly communicating return to the main dashboard rather than opening a navigation drawer.
+- All section return controls use the shared class, including Encounters, Campaign, Quick Reference, Roll Engine, Characters, NPCs, Magical Items, Spells, Locations and placeholder screens. Button size, placement, background, accessibility labels and navigation handlers remain unchanged.
+- CSS-only icon update plus stylesheet cache refresh. No JavaScript, navigation logic, saved data or storage keys changed.
+- Awaiting owner visual verification on desktop and mobile Safari.

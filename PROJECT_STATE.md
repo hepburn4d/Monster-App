@@ -1133,3 +1133,11 @@ Useful links:
 - Corrected the geometric facet seam paths to match the supplied reference: top triangular face, straight upper crossbar, two long diagonals meeting at the lower centre, side facets and the split lower facets.
 - Kept the existing ruby red shading, D20 silhouette, roll action, animation, overlay stacking and saved data unchanged. CSS and stylesheet cache token only.
 - Awaiting owner visual testing on live app, particularly mobile menu height and the facet line positions.
+
+
+### Match ruby shading to individual D20 facets — 10 December 2026
+
+- Replaced the broad conic shading overlay with an SVG facet map whose individual polygon fills follow the corrected internal seam geometry. Each triangular/central face now has its own red gradient and brightness, with dark red borders aligned to the facet boundaries.
+- Kept the D20 silhouette, dimensions, quick-roll interaction, animation, hover colour retention, overlay stacking and home-card sizing unchanged.
+- CSS-only visual update plus stylesheet cache refresh. No JavaScript, navigation, dice outcomes, storage keys or saved user data changed.
+- Awaiting owner visual verification on desktop and mobile Safari.

@@ -608,3 +608,10 @@ Useful links:
 - Wrapped each item card in a lightweight positioned shell and moved the favourite button outside the `details` element. The star is now visible in both collapsed and expanded states, anchored at the top-right of the item header. The plus remains immediately to its left.
 - The shell retains the two-column item grid when collapsed and spans the full row when expanded. Existing favourite click handling, storage, item content, filters and expansion behaviour are preserved.
 - Updated `magic-items.js` and `styles.css`; no storage keys, saved favourites or item data changed. CSS brace-balance check passed. Awaiting owner testing on live GitHub Pages, including mobile Safari.
+
+
+### Magical Items expand icon vertical alignment — 10 December 2026
+
+- Raised the Magical Items plus/expand icon from the vertical centre of the full multi-row summary to a fixed 31px top position, aligning it with the favourite star's centre and the compact header-control placement used by Spells.
+- The plus remains immediately left of the always-visible favourite star; open-state rotation, item layout, click handling, favourites and saved data are unchanged.
+- CSS-only in `styles.css`; CSS brace-balance check passed. Awaiting owner visual verification on live GitHub Pages, including mobile Safari.

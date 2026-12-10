@@ -1514,12 +1514,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  inset:0;
  border-radius:inherit;
  background-image:
-  linear-gradient(90deg,rgba(23,31,43,.94) 0%,rgba(23,31,43,.82) 34%,rgba(23,31,43,.42) 65%,rgba(23,31,43,.12) 100%),
+  linear-gradient(90deg,rgba(34,46,61,.04) 0%,rgba(34,46,61,.12) 34%,rgba(34,46,61,.34) 100%),
   url("campaign-landscape.jpg");
  background-size:cover;
  background-position:center 54%;
  opacity:.88;
  filter:sepia(.48) saturate(.76) hue-rotate(350deg) brightness(.82);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
  pointer-events:none;
 }
 .campaign-card .home-card-icon{opacity:.04}
@@ -1535,12 +1537,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  inset:0;
  border-radius:inherit;
  background-image:
-  linear-gradient(90deg,rgba(17,31,25,.94) 0%,rgba(17,31,25,.82) 34%,rgba(17,31,25,.42) 65%,rgba(17,31,25,.12) 100%),
+  linear-gradient(90deg,rgba(29,43,36,.04) 0%,rgba(29,43,36,.12) 34%,rgba(29,43,36,.34) 100%),
   url("characters-lineup.webp");
  background-size:cover;
  background-position:center 48%;
  opacity:.88;
  filter:sepia(.18) saturate(.78) hue-rotate(5deg) brightness(.82);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
  pointer-events:none;
 }
 .players-card .home-card-icon{opacity:.04}
@@ -1557,12 +1561,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  inset:0;
  border-radius:inherit;
  background-image:
-  linear-gradient(90deg,rgba(31,25,17,.94) 0%,rgba(31,25,17,.82) 34%,rgba(31,25,17,.42) 65%,rgba(31,25,17,.12) 100%),
+  linear-gradient(90deg,rgba(36,29,20,.04) 0%,rgba(36,29,20,.12) 34%,rgba(36,29,20,.34) 100%),
   url("locations-map.webp");
  background-size:cover;
  background-position:center 52%;
  opacity:.9;
  filter:sepia(.24) saturate(.78) contrast(.96) brightness(.88);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
  pointer-events:none;
 }
 .shops-card>*{z-index:1}
@@ -1592,7 +1598,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  z-index:1;
  inset:0;
  border-radius:inherit;
- background:linear-gradient(90deg,rgba(24,34,49,.94) 0%,rgba(24,34,49,.82) 34%,rgba(40,29,35,.42) 65%,rgba(52,25,30,.12) 100%);
+ background:linear-gradient(90deg,rgba(34,46,61,1) 0%,rgba(34,46,61,.94) 27%,rgba(43,25,29,.42) 100%);
  pointer-events:none;
 }
 .monster-card>*{z-index:2}
@@ -1611,12 +1617,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  inset:0;
  border-radius:inherit;
  background-image:
-  linear-gradient(90deg,rgba(28,20,13,.94) 0%,rgba(28,20,13,.82) 34%,rgba(28,20,13,.42) 65%,rgba(28,20,13,.12) 100%),
+  linear-gradient(90deg,rgba(30,20,12,.02) 0%,rgba(30,20,12,.12) 34%,rgba(30,20,12,.52) 100%),
   url("./roll-generator.webp");
  background-size:cover;
  background-position:center 52%;
  opacity:.94;
  filter:sepia(.08) saturate(.9) brightness(.76) contrast(1.06);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.06) 22%,rgba(0,0,0,.76) 60%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.06) 22%,rgba(0,0,0,.76) 60%,#000 100%);
  pointer-events:none;
 }
 .loot-card>*{z-index:1}
@@ -2185,12 +2193,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  inset:0;
  border-radius:inherit;
  background-image:
-  linear-gradient(90deg,rgba(12,28,19,.94) 0%,rgba(12,28,19,.82) 34%,rgba(12,28,19,.42) 65%,rgba(12,28,19,.12) 100%),
+  linear-gradient(90deg,rgba(24,39,31,.04) 0%,rgba(24,39,31,.12) 34%,rgba(24,39,31,.38) 100%),
   url("/Monster-App/quickref-home-card-clean.webp");
  background-size:cover;
  background-position:center 53%;
  opacity:.9;
  filter:sepia(.18) saturate(.78) hue-rotate(8deg) brightness(.84) contrast(.98);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
  pointer-events:none;
 }
 .quickref-card .home-card-icon{opacity:.04}

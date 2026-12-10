@@ -1598,7 +1598,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  z-index:1;
  inset:0;
  border-radius:inherit;
- background:linear-gradient(90deg,rgba(34,46,61,1) 0%,rgba(34,46,61,.94) 27%,rgba(43,25,29,.42) 100%);
+ background:linear-gradient(90deg,rgba(24,34,49,.94) 0%,rgba(24,34,49,.82) 34%,rgba(40,29,35,.42) 65%,rgba(52,25,30,.12) 100%);
  pointer-events:none;
 }
 .monster-card>*{z-index:2}

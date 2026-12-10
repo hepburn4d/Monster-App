@@ -1491,3 +1491,11 @@ Useful links:
 - Adjusted the New session tab overlap and stacking so it sits above the first sheet edge, and softened the top border where the tab meets the paper to remove the visible dark seam.
 - CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No campaign JavaScript, event data, handlers or browser storage changed.
 - Awaiting owner testing on mobile Safari, especially the session tab join, numeric input controls and ribbon height/spacing.
+
+### Campaign banner selector and tab navigation — 10 December 2026
+
+- Added left/right campaign tab navigation arrows using the same compact arrow-button pattern as the Players section. Arrows scroll the horizontal campaign strip by a viewport-sized step and disable at either end; the active campaign is automatically brought into view when tabs are rendered.
+- Reworked campaign names into small heraldic banner tabs with dark timber styling for inactive campaigns and a prominent warm parchment/gold banner for the active campaign.
+- Added an explicit CURRENT marker to the selected campaign and stronger contrast, border and inset highlights so it is immediately clear which campaign is open.
+- Preserved campaign switching, creation, rename and activeCampaignId persistence. Updated `campaign.js`, `index.html` and `styles.css`; refreshed the stylesheet cache token. No campaign records or storage keys changed.
+- Awaiting owner testing on desktop and mobile Safari, particularly arrow scrolling, long campaign names and current-campaign visibility.

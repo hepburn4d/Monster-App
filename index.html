@@ -22,24 +22,26 @@
 <button class="home-card monster-card" type="button" data-screen="monsters"><span class="home-card-icon" aria-hidden="true">⚔</span><strong class="home-card-title">Encounters</strong><span class="home-card-badge" data-home-badge="encounters" aria-label="Encounters status"></span><small>Browse monsters, assess encounter difficulty, track initiative and manage hit points.</small></button>
   <button class="home-card loot-card" type="button" data-screen="loot"><span class="home-card-icon" aria-hidden="true">🎲</span><strong class="home-card-title">Random generator</strong><small>Generate random loot and treasure for encounters or by challenge rating.</small></button>
 
+  <button class="home-card players-card" type="button" data-screen="players"><span class="home-card-icon" aria-hidden="true">♙</span><strong class="home-card-title">Characters</strong><span class="home-card-badge" data-home-badge="players" aria-label="Player characters"></span><small>Create characters, manage their abilities, equipment, inventory and spells.</small></button>
   <button class="home-card items-card" type="button" data-screen="items"><span class="home-card-icon" aria-hidden="true">✧</span><strong class="home-card-title">Magical items</strong><span class="home-card-badge" data-home-badge="items" aria-label="Magical items status"></span><small>Browse magical treasures, check their properties and discover useful rewards.</small></button>
   <button class="home-card spells-card" type="button" data-screen="spells"><span class="home-card-icon" aria-hidden="true">✦︎</span><strong class="home-card-title">Spells</strong><span class="home-card-badge" data-home-badge="spells" aria-label="Spells status"></span><small>Search and explore spell details, levels, schools and casting information.</small></button>
-  <button class="home-card players-card" type="button" data-screen="players"><span class="home-card-icon" aria-hidden="true">♙</span><strong class="home-card-title">Players</strong><span class="home-card-badge" data-home-badge="players" aria-label="Player characters"></span><small>Create characters, manage their abilities, equipment, inventory and spells.</small></button>
+
   <button class="home-card shops-card" type="button" data-screen="shops"><span class="home-card-icon" aria-hidden="true">⌖</span><strong class="home-card-title">Locations</strong><span class="home-card-badge" data-home-badge="locations" aria-label="Locations status"></span><small>Explore and create shops for your campaign, with room to add other location types in their own tabs.</small></button>
   <button class="home-card npcs-card" type="button" data-screen="npcs"><span class="home-card-icon" aria-hidden="true">♟︎</span><strong class="home-card-title">NPCs</strong><span class="home-card-badge" data-home-badge="npcs" aria-label="NPCs status"></span><small>Create random or custom characters, then save their details and campaign notes.</small></button>
  </div>
- <section class="home-mode-panel" aria-labelledby="homeModeTitle">
-  <div class="home-mode-copy"><h2 id="homeModeTitle">Toolkit mode</h2><p>Choose which tools appear on the home screen.</p></div>
-  <div class="home-mode-toggle" id="homeModeToggle" role="group" aria-label="Choose toolkit mode">
-   <button type="button" data-app-mode="dm" aria-pressed="true">Dungeon master mode</button>
-   <button type="button" data-app-mode="player" aria-pressed="false">Player mode</button>
-  </div>
- </section>
  <section class="data-tools" aria-labelledby="dataToolsTitle">
   <button type="button" class="data-tools-toggle" id="dataToolsToggle" aria-expanded="false" aria-controls="dataToolsPanel">
    <span id="dataToolsTitle">Settings</span><span class="data-tools-toggle-hint">Backup, restore and data controls <span aria-hidden="true">＋</span></span>
   </button>
   <div class="data-tools-panel" id="dataToolsPanel" hidden>
+   <section class="settings-mode-section" aria-labelledby="homeModeTitle">
+    <div class="home-mode-copy"><h2 id="homeModeTitle">Toolkit mode</h2><p>Choose which tools appear on the home screen.</p></div>
+    <div class="home-mode-toggle" id="homeModeToggle" role="group" aria-label="Choose toolkit mode">
+     <button type="button" data-app-mode="dm" aria-pressed="true">Dungeon master mode</button>
+     <button type="button" data-app-mode="player" aria-pressed="false">Player mode</button>
+    </div>
+   </section>
+   <div class="settings-divider" aria-hidden="true"></div>
    <div class="data-tools-copy"><p>Manage your toolkit data. Export a backup to keep a copy or import one to restore your saved campaigns, characters, encounters and other records on this device.</p></div>
    <div class="data-tools-actions"><button type="button" class="data-export-button" id="exportAppData">↓ Export data</button><button type="button" id="importAppData">↑ Import data</button><input type="file" id="importAppDataFile" accept=".json,application/json" hidden></div>
    <button type="button" id="clearAppData" class="data-clear-button">Clear all app data</button><p class="data-tools-status" id="dataToolsStatus" role="status" aria-live="polite">Your data stays in this browser unless you export a backup.</p>

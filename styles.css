@@ -2974,3 +2974,33 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-quest-card:before{scroll-behavior:auto}
 }
 
+/* Keep quest totals on the left, clear of the accordion expand control. */
+.campaign-quest-board>.campaign-collapsible-summary{
+  padding-left:62px;
+  padding-right:62px;
+}
+.campaign-quest-board>.campaign-collapsible-summary>span{
+  left:10px;
+  right:auto;
+  max-width:calc(50% - 42px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  text-align:left;
+}
+.campaign-quest-board>.campaign-collapsible-summary:after{
+  right:10px;
+  left:auto;
+}
+@media(max-width:600px){
+  .campaign-quest-board>.campaign-collapsible-summary{
+    padding-left:58px;
+    padding-right:38px;
+  }
+  .campaign-quest-board>.campaign-collapsible-summary>span{
+    left:8px;
+    max-width:calc(50% - 34px);
+  }
+  .campaign-quest-board>.campaign-collapsible-summary:after{right:8px}
+}
+

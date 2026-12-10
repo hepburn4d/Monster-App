@@ -1758,3 +1758,27 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 .back-home.back-home--icon:hover{background:#354a61;border-color:#8192a7}
 .back-home.back-home--icon:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+
+/* Spell-school colours: restrained accents keep the list readable while making schools easy to scan. */
+.spell-heading h2{font-size:clamp(19px,2.8vw,30px);line-height:1.18;overflow-wrap:anywhere}
+.spell-heading>div{min-width:0}
+.spell-card[class*="school-"]{border-left-width:3px}
+.spell-school-tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;border-radius:5px;font-size:10px;font-weight:700;line-height:1.45;vertical-align:1px}
+.spell-card.school-abjuration{border-left-color:#68a9dc;background:linear-gradient(110deg,rgba(65,125,177,.10),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-abjuration{color:#91c8f0;background:#24384a}
+.spell-card.school-conjuration{border-left-color:#b18add;background:linear-gradient(110deg,rgba(142,96,181,.11),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-conjuration{color:#d0b0f2;background:#342941}
+.spell-card.school-divination{border-left-color:#65b9b2;background:linear-gradient(110deg,rgba(69,151,145,.11),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-divination{color:#9bded7;background:#203a3a}
+.spell-card.school-enchantment{border-left-color:#d987ae;background:linear-gradient(110deg,rgba(178,91,132,.11),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-enchantment{color:#f0b0ce;background:#3d2936}
+.spell-card.school-evocation{border-left-color:#df8b69;background:linear-gradient(110deg,rgba(181,92,57,.12),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-evocation{color:#f3b092;background:#402c27}
+.spell-card.school-illusion{border-left-color:#a69be6;background:linear-gradient(110deg,rgba(115,101,178,.11),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-illusion{color:#c7bef7;background:#302c45}
+.spell-card.school-necromancy{border-left-color:#8eb77c;background:linear-gradient(110deg,rgba(89,137,71,.12),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-necromancy{color:#b9dba9;background:#2a3928}
+.spell-card.school-transmutation{border-left-color:#d0b16c;background:linear-gradient(110deg,rgba(163,129,60,.12),transparent 55%),linear-gradient(145deg,#1b2430,#151b23)}
+.spell-school-tag.school-transmutation{color:#f0d28d;background:#3c3526}
+@media(max-width:390px){.spell-heading h2{font-size:clamp(17px,5vw,21px)}}

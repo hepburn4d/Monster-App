@@ -1578,3 +1578,10 @@ Useful links:
 - Returned category panels to the earlier, softer mid-tone palette rather than the latest overly saturated flat colours; category distinctions and light parchment content surface remain.
 - CSS-only refinement in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, event markup, handlers, campaign/session data or browser storage changed.
 - Awaiting owner visual testing on desktop and mobile Safari.
+
+### Spell school labels without outlines — 10 December 2026
+
+- Removed the border around spell school labels, leaving their existing school-specific coloured text and background treatment as the visual identifier.
+- Kept the label sizing, padding, rounded shape and all school colours unchanged. Spell cards and spell behaviour are unaffected.
+- CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, spell data or browser storage changed.
+- Awaiting owner visual testing on desktop and mobile Safari.

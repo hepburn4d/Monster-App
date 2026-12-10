@@ -753,3 +753,12 @@ Useful links:
 - Added a build-specific query string to the main stylesheet URL in index.html after the Encounters artwork appeared on mobile but not in the desktop browser despite a hard refresh.
 - This forces browsers/CDN layers holding an older stylesheet URL to request the current CSS, including the embedded Encounters dragon image.
 - No styling, JavaScript, navigation, encounter data or saved data changed. Awaiting desktop browser verification.
+
+
+### Roll Generator home-card artwork and rename — 10 December 2026
+
+- Renamed the home-menu section from “Random generator” to “Roll generator” and refreshed its description to cover the wider set of random-generation tools.
+- Created an original cinematic tabletop image inspired by the user's dice reference: weathered marbled polyhedral dice spilling from a black velvet pouch onto a warm wooden table, with candlelight and parchment details.
+- Added the optimised WebP image as a local repository asset and applied it only to the Roll Generator card (.loot-card), using the existing antique-gold accent, darker warm toning and right-weighted artwork fade to keep text readable on the left.
+- Kept the card's navigation, underlying section ID, generator controls, JavaScript and saved data unchanged. Added a cache-busting stylesheet URL so browsers request the updated card styling.
+- Awaiting owner visual verification on desktop and mobile Safari.

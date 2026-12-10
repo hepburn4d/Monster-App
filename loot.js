@@ -274,15 +274,20 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
 (function initQuickD20Roll(){
  const button=document.getElementById('quickD20Roll');
  const feedback=document.getElementById('quickD20Feedback');
- if(!button||!feedback)return;
+ const effect=document.getElementById('quickD20Effect');
+ if(!button||!feedback||!effect)return;
  let rolling=false;
  button.addEventListener('click',event=>{
   event.preventDefault();
   event.stopPropagation();
   if(rolling)return;
   rolling=true;
-  feedback.hidden=true;
   feedback.textContent='';
+  feedback.className='quick-d20-feedback';
+  feedback.hidden=true;
+  effect.className='quick-d20-effect';
+  effect.textContent='';
+  effect.hidden=true;
   button.classList.remove('dice-critical-hit','dice-critical-miss');
   button.classList.add('die-rolling');
   button.querySelector('strong').textContent='…';
@@ -295,15 +300,21 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
    if(value===20){
     button.classList.add('dice-critical-hit');
     feedback.textContent='Critical Success!';
-    feedback.className='quick-d20-feedback critical-hit';
-    feedback.hidden=false;
+    effect.className='quick-d20-effect quick-d20-sparkles';
+    effect.innerHTML='<span>✦</span><span>✦</span><span>✦</span><span>✦</span>';
+    effect.hidden=false;
    }else if(value===1){
     button.classList.add('dice-critical-miss');
     feedback.textContent='Critical Fail!';
-    feedback.className='quick-d20-feedback critical-miss';
-    feedback.hidden=false;
+    effect.className='quick-d20-effect';
+    effect.textContent='☠';
+    effect.classList.add('quick-d20-skull');
+    effect.hidden=false;
    }
    button.setAttribute('aria-label','D20 result '+value+'. Roll again');
+   if(!reducedMotion&&value===1)window.setTimeout(()=>{effect.hidden=true;},1200);
+   if(!reducedMotion&&value===20)window.setTimeout(()=>{effect.hidden=true;},1050);
+   if(value===1||value===20)feedback.hidden=false;
   };
   if(reducedMotion)finish();
   else window.setTimeout(finish,900);

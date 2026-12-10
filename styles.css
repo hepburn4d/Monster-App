@@ -2762,4 +2762,51 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(prefers-reduced-motion:reduce){
   .campaign-session-stack-tab button{transition:none}
 }
+/* Heavily weathered adventurer-journal parchment: folds, creases and torn edges. */
+.campaign-session{
+  border:0;border-radius:0;
+  clip-path:polygon(1.8% 1%,5% .3%,8% .9%,12% .2%,16% 1%,20% .4%,24% .9%,28% .2%,32% .8%,36% .3%,40% .9%,44% .2%,48% .8%,52% .3%,56% .9%,60% .2%,64% .8%,68% .3%,72% .9%,76% .2%,80% .8%,84% .3%,88% .9%,92% .2%,96% 1%,99% 4%,98.5% 9%,99.6% 14%,98.8% 19%,99.5% 24%,98.7% 29%,99.6% 34%,98.8% 39%,99.5% 44%,98.7% 49%,99.6% 54%,98.8% 59%,99.5% 64%,98.7% 69%,99.6% 74%,98.8% 79%,99.5% 84%,98.7% 89%,99.2% 96%,96% 99%,92% 98.5%,88% 99.6%,84% 98.8%,80% 99.5%,76% 98.7%,72% 99.6%,68% 98.8%,64% 99.5%,60% 98.7%,56% 99.6%,52% 98.8%,48% 99.5%,44% 98.7%,40% 99.6%,36% 98.8%,32% 99.5%,28% 98.7%,24% 99.6%,20% 98.8%,16% 99.5%,12% 98.7%,8% 99.6%,4% 98.8%,1% 96%,.5% 91%,1.2% 86%,.4% 81%,1.1% 76%,.4% 71%,1.2% 66%,.5% 61%,1.1% 56%,.4% 51%,1.2% 46%,.5% 41%,1.1% 36%,.4% 31%,1.2% 26%,.5% 21%,1.1% 16%,.4% 11%,1.2% 6%);
+  background-color:#cdb487;
+  background-image:
+    radial-gradient(ellipse at 50% 48%,rgba(255,244,214,.2),transparent 54%),
+    radial-gradient(ellipse at 0% 50%,rgba(91,53,25,.34),transparent 20%),
+    radial-gradient(ellipse at 100% 45%,rgba(91,53,25,.32),transparent 21%),
+    radial-gradient(ellipse at 50% 0%,rgba(91,53,25,.32),transparent 17%),
+    radial-gradient(ellipse at 50% 100%,rgba(91,53,25,.35),transparent 19%),
+    radial-gradient(ellipse at 12% 13%,rgba(151,93,39,.22) 0 1.5%,transparent 10%),
+    radial-gradient(ellipse at 83% 22%,rgba(151,93,39,.18) 0 1%,transparent 9%),
+    radial-gradient(ellipse at 24% 77%,rgba(117,75,39,.16) 0 1.5%,transparent 11%),
+    radial-gradient(ellipse at 89% 86%,rgba(117,75,39,.2) 0 1.5%,transparent 10%),
+    repeating-linear-gradient(174deg,transparent 0 42px,rgba(112,79,43,.06) 43px,rgba(255,250,230,.2) 45px,transparent 49px 86px),
+    linear-gradient(135deg,#e5d1a8 0%,#d9c295 36%,#c9ae7d 72%,#d7bf91 100%);
+  box-shadow:inset 0 0 30px rgba(88,53,25,.25);
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.3));
+}
+.campaign-session:before{
+  inset:7px;border:1px solid rgba(111,72,34,.17);border-radius:0;clip-path:none;
+  background:
+    radial-gradient(ellipse at 12% 15%,rgba(125,79,38,.13),transparent 28%),
+    radial-gradient(ellipse at 84% 76%,rgba(125,79,38,.11),transparent 25%),
+    repeating-linear-gradient(0deg,rgba(112,79,43,.04) 0,rgba(112,79,43,.04) 1px,transparent 1px,transparent 4px),
+    radial-gradient(circle at 18% 24%,rgba(112,75,39,.07) 0 1px,transparent 1.8px),
+    radial-gradient(circle at 76% 68%,rgba(112,75,39,.06) 0 1px,transparent 1.8px);
+  background-size:auto,auto,auto,19px 23px,27px 31px;opacity:.8;
+}
+.campaign-session:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8;
+  background:
+    linear-gradient(154deg,transparent 0 15.7%,rgba(255,250,226,.5) 15.9%,rgba(255,250,226,.12) 16.5%,rgba(94,63,34,.14) 17%,transparent 18.1%),
+    linear-gradient(154deg,transparent 0 16.1%,rgba(93,63,35,.13) 16.3%,transparent 17.1%),
+    linear-gradient(27deg,transparent 0 31.5%,rgba(255,249,225,.42) 31.8%,rgba(255,249,225,.1) 32.4%,rgba(91,62,36,.13) 32.9%,transparent 34%),
+    linear-gradient(27deg,transparent 0 32%,rgba(91,62,36,.13) 32.2%,transparent 33%),
+    linear-gradient(166deg,transparent 0 57.5%,rgba(255,250,229,.36) 57.8%,rgba(255,250,229,.08) 58.4%,rgba(91,62,36,.14) 59%,transparent 60%),
+    linear-gradient(166deg,transparent 0 58%,rgba(91,62,36,.12) 58.2%,transparent 59%),
+    linear-gradient(112deg,transparent 0 72%,rgba(255,250,229,.32) 72.3%,rgba(255,250,229,.08) 72.8%,rgba(91,62,36,.11) 73.2%,transparent 74%),
+    radial-gradient(ellipse at 14% 42%,rgba(255,249,224,.27),transparent 23%),
+    radial-gradient(ellipse at 88% 58%,rgba(87,58,31,.11),transparent 20%),
+    radial-gradient(ellipse at 47% 92%,rgba(255,249,224,.21),transparent 18%);
+  mix-blend-mode:multiply;
+}
+.campaign-session>*{position:relative;z-index:1}
+@media(max-width:520px){.campaign-session:after{opacity:.68}}
 

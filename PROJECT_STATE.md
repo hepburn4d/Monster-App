@@ -722,3 +722,11 @@ Useful links:
 - Added the actual generated fantasy character lineup as `characters-lineup.webp` and pointed the Characters card overlay to that verified local asset.
 - Retained the approved visual treatment: muted forest-green/antique-gold tone, strongest image visibility on the right, and a gradual transparent fade on the left for text legibility.
 - No NPC or player-character functionality, navigation, saved records or storage formats were changed. Awaiting live GitHub Pages verification on desktop and mobile Safari.
+
+
+### Locations home-card parchment map artwork — 10 December 2026
+
+- Added an original wide antique fantasy map asset, inspired by the supplied parchment reference: weathered beige paper, fine sepia coastlines, mountain ranges, forests, rivers, islands and settlements.
+- Applied the map only to the existing Locations home-menu card (`.shops-card`). The treatment uses warm parchment/sepia tones with the established left-to-right transparency mask, preserving clear text on the left and stronger map detail on the right.
+- The image is stored locally as an optimised WebP asset. No JavaScript, navigation, location records or browser-storage formats changed.
+- Awaiting owner verification on live GitHub Pages, including the crop and text contrast on mobile Safari.

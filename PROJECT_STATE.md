@@ -810,3 +810,12 @@ Useful links:
 - Updated the Campaign description in both the initial home markup and its dynamic refresh logic, so the concise wording remains consistent when a campaign name is not displayed.
 - No navigation, section functionality, badge logic, browser-storage keys, saved records or responsive styling changed.
 - Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.
+
+
+### Encounters home-card desktop image loading correction — 10 December 2026
+
+- Replaced the Encounters card's CSS background-image pseudo-element with a real, eager-loaded HTML image element pointing to the existing repository asset at /Monster-App/encounters-dragon.jpg.
+- Kept the image right-weighted with the existing crimson/sepia treatment. Recreated the left-to-right fade using a separate overlay gradient rather than CSS masking, reducing reliance on browser-specific pseudo-element/background/mask rendering.
+- Kept the image decorative (empty alt text and aria-hidden) so the card's accessible name and navigation remain unchanged. The card's text and badge remain layered above the artwork.
+- Updated the stylesheet cache-busting query. No JavaScript, navigation, encounter data, browser-storage keys or saved user data changed.
+- Awaiting owner verification on desktop (especially Firefox) and mobile Safari; the code change is not considered confirmed until tested on the live app.

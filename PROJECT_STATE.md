@@ -998,3 +998,11 @@ Useful links:
 - Changed the D12 to use the former D10 eight-sided silhouette. The D20 keeps its existing ten-sided silhouette.
 - Updated `styles.css`, refreshed the stylesheet cache-busting query in `index.html`, and updated this project state entry. Dice rolling, values, colours, critical results, animation, browser-storage keys and saved user data are unchanged.
 - Awaiting owner visual verification on the live GitHub Pages app, especially mobile Safari.
+
+
+### Dice descriptor spacing refinement — 10 December 2026
+
+- Repositioned each die-type descriptor (D4, D6, etc.) into the same centred vertical stack as its rolled value, with a small 3px gap directly beneath the number.
+- Removed the previous absolute bottom positioning and per-die upward number offsets so the number and descriptor move together as one visual group. Dice silhouettes, dimensions, colours, critical callouts, rolling animation and result totals remain unchanged.
+- Updated `styles.css`, the stylesheet cache-busting query in `index.html`, and this project state file. No JavaScript, browser-storage keys or saved user data changed.
+- Awaiting owner visual verification on the live GitHub Pages app, especially all die shapes on mobile Safari.

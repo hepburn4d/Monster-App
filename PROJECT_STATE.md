@@ -1394,3 +1394,11 @@ Useful links:
 - Preserved the die's size, position, enlarged invisible touch target, click handling, random result, clockwise spin/landing animation, critical effects and reduced-motion behaviour.
 - CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, navigation, browser-storage keys or saved user data changed.
 - Awaiting owner visual testing on the live app, especially whether the warmer finish blends with the background while keeping the result easy to read.
+
+### Restore transparent D20 touch area — 10 December 2026
+
+- Corrected a CSS cascade conflict: the antique-bronze face override had reapplied an opaque gradient to the full 100×100 px D20 button, including its enlarged invisible touch area.
+- Reasserted a transparent background, border, outline and box shadow on the button in every interaction state. The visible bronze die remains painted by its inset pseudo-element artwork, not by the button surface.
+- Preserved the 100×100 px desktop / 88×88 px mobile hit target, die artwork, number, flecks, click handling, spin animation and critical effects.
+- CSS-only fix in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, campaign data, browser-storage keys or saved user data changed.
+- Awaiting owner confirmation that the transparent hit area is restored on the live app, especially on iPhone Safari.

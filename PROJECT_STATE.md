@@ -975,3 +975,9 @@ Useful links:
 - Removed the outer background, border and padding from the dice-colour control so the select itself fills the available picker cell.
 - Tightened the dice quantity row grid and constrained each +/- button to its grid cell with centred content and clipped overflow. The narrow-screen layout now uses smaller fixed control columns and gaps to prevent plus symbols/buttons overflowing their boxes.
 - Updated `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Dice shapes, roll logic, colours, critical results, animation and saved data are unchanged. Awaiting owner verification on mobile Safari and desktop.
+
+
+### D20 critical result terminology — 10 December 2026
+
+- Renamed the D20 natural 20 callout from **Critical Hit!** to **Critical Success!** and the natural 1 callout from **Critical Miss!** to **Critical Fail!**.
+- Detection logic, visual styling, animation and result timing are unchanged. Updated `loot.js` and this project state file. Awaiting owner verification on the live app.

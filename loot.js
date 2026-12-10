@@ -268,3 +268,44 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
  });
  updateDicePicker();
 })();
+
+
+/* Home-card quick D20: independent from the Roll Engine navigation button. */
+(function initQuickD20Roll(){
+ const button=document.getElementById('quickD20Roll');
+ const feedback=document.getElementById('quickD20Feedback');
+ if(!button||!feedback)return;
+ let rolling=false;
+ button.addEventListener('click',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  if(rolling)return;
+  rolling=true;
+  feedback.hidden=true;
+  feedback.textContent='';
+  button.classList.remove('dice-critical-hit','dice-critical-miss');
+  button.classList.add('die-rolling');
+  button.querySelector('strong').textContent='…';
+  const value=1+Math.floor(Math.random()*20);
+  const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finish=()=>{
+   button.classList.remove('die-rolling');
+   button.querySelector('strong').textContent=String(value);
+   rolling=false;
+   if(value===20){
+    button.classList.add('dice-critical-hit');
+    feedback.textContent='Critical Success!';
+    feedback.className='quick-d20-feedback critical-hit';
+    feedback.hidden=false;
+   }else if(value===1){
+    button.classList.add('dice-critical-miss');
+    feedback.textContent='Critical Fail!';
+    feedback.className='quick-d20-feedback critical-miss';
+    feedback.hidden=false;
+   }
+   button.setAttribute('aria-label','D20 result '+value+'. Roll again');
+  };
+  if(reducedMotion)finish();
+  else window.setTimeout(finish,900);
+ });
+})();

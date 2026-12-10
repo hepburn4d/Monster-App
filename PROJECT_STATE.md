@@ -585,3 +585,10 @@ Useful links:
 - Renamed the panel heading from **Defence & movement** to **Defence**; its existing armour calculation, shield, AC bonus, proficiency bonus and derived-stat controls remain unchanged.
 - Preserved all existing element IDs and field bindings, so the current character data, AC calculations, proficiency display and save behaviour continue to use the same code and storage format.
 - HTML-only in `index.html`; no JavaScript, CSS, browser-storage keys, character records or backup formats changed. Awaiting owner testing on the live app, including mobile Safari.
+
+
+### Session weather placeholder cleanup — 10 December 2026
+
+- In Campaign > Sessions, the weather/atmosphere strip is now omitted entirely until the session has a recorded weather entry. This removes the “Weather not recorded” placeholder and avoids showing an empty weather panel.
+- Once weather is recorded, the existing weather icon, condition, in-game period and time display as before. Session creation, weather entry editing, event history, styling and stored data are unchanged.
+- Updated `campaign.js` only; awaiting owner testing on the live GitHub Pages app, including a session with no weather and one with recorded weather.

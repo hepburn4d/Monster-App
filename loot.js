@@ -243,7 +243,13 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
   const dieStyle='--die-top:'+theme[0]+';--die-bottom:'+theme[1];
   const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rolling=!reducedMotion;
-  results.innerHTML=rolls.map((roll,index)=>'<div class="dice-result '+(rolling?'die-rolling':'')+'" style="'+dieStyle+';animation-delay:'+(index%8*45)+'ms"><span>D'+roll.die.sides+'</span><strong>'+(rolling?'…':roll.value)+'</strong></div>').join('');
+  const criticalHit=rolls.some(roll=>roll.die.key==='d20'&&roll.value===20);
+  const criticalMiss=rolls.some(roll=>roll.die.key==='d20'&&roll.value===1);
+  const criticalMarkup=(criticalHit?'<div class="dice-critical-callout critical-hit" role="status"><strong>Critical Hit!</strong><span>Natural 20</span></div>':'')+(criticalMiss?'<div class="dice-critical-callout critical-miss" role="status"><strong>Critical Miss!</strong><span>Natural 1</span></div>':'');
+  results.innerHTML=rolls.map((roll,index)=>{
+   const criticalClass=roll.die.key==='d20'&&roll.value===20?' dice-critical-hit':roll.die.key==='d20'&&roll.value===1?' dice-critical-miss':'';
+   return '<div class="dice-result'+criticalClass+' '+(rolling?'die-rolling':'')+'" style="'+dieStyle+';animation-delay:'+(index%8*45)+'ms"><span>D'+roll.die.sides+'</span><strong>'+(rolling?'…':roll.value)+'</strong></div>';
+  }).join('');
   if(rolling){
    updateDicePicker();
    window.setTimeout(()=>{
@@ -251,12 +257,12 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
     cards.forEach((card,index)=>{card.classList.remove('die-rolling');card.querySelector('strong').textContent=String(rolls[index].value);});
     rolling=false;
     const total=rolls.reduce((sum,roll)=>sum+roll.value,0);
-    results.insertAdjacentHTML('beforeend','<div class="dice-roll-total"><span>Total ('+rolls.length+' dice)</span><strong>'+total+'</strong></div>');
+    results.insertAdjacentHTML('beforeend','<div class="dice-roll-total"><span>Total ('+rolls.length+' dice)</span><strong>'+total+'</strong></div>'+criticalMarkup);
     updateDicePicker();
    },900);
   }else{
    const total=rolls.reduce((sum,roll)=>sum+roll.value,0);
-   results.insertAdjacentHTML('beforeend','<div class="dice-roll-total"><span>Total ('+rolls.length+' dice)</span><strong>'+total+'</strong></div>');
+   results.insertAdjacentHTML('beforeend','<div class="dice-roll-total"><span>Total ('+rolls.length+' dice)</span><strong>'+total+'</strong></div>'+criticalMarkup);
    updateDicePicker();
   }
  });

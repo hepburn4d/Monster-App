@@ -3583,3 +3583,64 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   margin-left:auto;
   justify-content:flex-start;
 }
+
+
+/* Campaign journal entries: solid category panel on the left, light reading
+   surface on the right, with the right-hand corners kept rounded. */
+.campaign-session .campaign-event{
+  padding:0;
+  border:1px solid rgba(112,79,43,.28);
+  border-left:0;
+  border-radius:0 10px 10px 0;
+  overflow:hidden;
+  background:#f5f0e4;
+  box-shadow:0 1px 3px rgba(74,49,22,.12);
+}
+.campaign-session .campaign-event summary{
+  min-height:58px;
+  background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(235,225,204,.16));
+}
+.campaign-session .campaign-event-icon{
+  flex:0 0 58px;
+  width:58px;
+  min-height:58px;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-shadow:inset -1px 0 0 rgba(65,43,25,.16);
+  font-size:24px;
+}
+.campaign-session .campaign-event-summary strong{color:#382a1d}
+.campaign-session .campaign-event-summary small{color:#6f604e}
+.campaign-session .campaign-event-time{color:#776650}
+.campaign-session .campaign-event[data-kind="encounter"] .campaign-event-icon{color:#fff3e7;background:#bd3026}
+.campaign-session .campaign-event[data-kind="shop"] .campaign-event-icon{color:#fff2dc;background:#a96832}
+.campaign-session .campaign-event[data-kind="npc"] .campaign-event-icon{color:#f2f6df;background:#587c53}
+.campaign-session .campaign-event[data-kind="note"] .campaign-event-icon{color:#edf4ff;background:#52769e}
+.campaign-session .campaign-event[data-kind="time"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="rest"] .campaign-event-icon{color:#f5edff;background:#80659f}
+.campaign-session .campaign-event[data-kind="loot"] .campaign-event-icon{color:#fff7df;background:#a9822d}
+.campaign-session .campaign-event[data-kind="magicItem"] .campaign-event-icon{color:#f8efff;background:#8062a7}
+.campaign-session .campaign-event[data-kind="quest"] .campaign-event-icon{color:#fff6df;background:#9c762e}
+.campaign-session .campaign-event[data-kind="weather"] .campaign-event-icon{color:#eafffc;background:#42847e}
+.campaign-session .campaign-event-edit{
+  color:#57432b;
+}
+@media(max-width:520px){
+  .campaign-session .campaign-event summary{
+    grid-template-columns:48px minmax(0,1fr);
+    min-height:48px;
+  }
+  .campaign-session .campaign-event-icon{
+    grid-column:1;
+    grid-row:1 / span 2;
+    flex-basis:48px;
+    width:48px;
+    min-height:48px;
+    margin:0;
+    font-size:21px;
+  }
+  .campaign-session .campaign-event-summary{padding:4px 8px 2px}
+  .campaign-session .campaign-event-time{padding:1px 8px 4px}
+  .campaign-session .campaign-event-edit{margin:7px 8px 2px 56px}
+}

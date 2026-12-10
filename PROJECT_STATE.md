@@ -139,6 +139,8 @@ The backup feature is intended to export and restore campaign-related app data. 
 ## 6. Current known work and recent changes
 
 ### Player character campaign assignment — 10 December 2026
+- Updated the main-menu Characters badge to count only characters assigned to the active campaign, using the same multi-campaign visibility helper as the Players section. The count refreshes when the main menu is shown, including after returning from editing or switching campaigns.
+
 
 - Added a Campaign assignment dropdown to the character Edit section. A character can be assigned to **All campaigns** or to multiple individually selected campaigns.
 - Character tabs and the visible Players workspace now follow the active campaign, matching the existing campaign-scoped behaviour used by NPCs and Locations. Characters assigned to multiple campaigns appear in each; legacy characters without an assignment remain visible in all campaigns.

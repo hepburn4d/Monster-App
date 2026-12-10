@@ -2400,3 +2400,28 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  background-position:23% 25%,74% 18%,86% 53%,27% 72%,62% 85%,46% 12%,12% 49%,91% 78%,39% 43%;
  background-repeat:no-repeat;
 }
+
+
+/* Correctly position separate tiny blood flecks across the ivory D20 face.
+   Keep the centre clear for the changing roll result. */
+.quick-d20-button.dice-result strong{
+ background-image:
+  radial-gradient(circle at 14% 22%,rgba(116,20,25,.78) 0 1.05px,transparent 1.8px),
+  radial-gradient(circle at 27% 13%,rgba(151,34,35,.66) 0 .75px,transparent 1.45px),
+  radial-gradient(circle at 78% 17%,rgba(121,18,24,.72) 0 1.2px,transparent 1.9px),
+  radial-gradient(circle at 91% 31%,rgba(155,38,37,.62) 0 .8px,transparent 1.5px),
+  radial-gradient(circle at 12% 48%,rgba(130,22,27,.72) 0 .9px,transparent 1.6px),
+  radial-gradient(circle at 87% 55%,rgba(111,17,23,.78) 0 1.15px,transparent 1.85px),
+  radial-gradient(circle at 22% 76%,rgba(150,31,33,.68) 0 .85px,transparent 1.55px),
+  radial-gradient(circle at 76% 83%,rgba(122,19,25,.76) 0 1.25px,transparent 1.95px),
+  radial-gradient(circle at 43% 8%,rgba(147,32,34,.56) 0 .65px,transparent 1.3px),
+  radial-gradient(circle at 58% 93%,rgba(115,18,24,.7) 0 .9px,transparent 1.55px),
+  radial-gradient(circle at 6% 66%,rgba(154,39,38,.58) 0 .7px,transparent 1.35px),
+  radial-gradient(circle at 96% 72%,rgba(119,19,25,.68) 0 .8px,transparent 1.45px),
+  radial-gradient(circle at 35% 88%,rgba(134,23,28,.62) 0 .75px,transparent 1.4px),
+  radial-gradient(circle at 67% 7%,rgba(112,17,23,.64) 0 .7px,transparent 1.35px),
+  radial-gradient(circle at 8% 34%,rgba(154,37,37,.48) 0 .55px,transparent 1.15px),
+  radial-gradient(circle at 94% 44%,rgba(132,21,27,.55) 0 .6px,transparent 1.25px);
+ background-repeat:no-repeat;
+ background-position:center;
+}

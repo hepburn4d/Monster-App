@@ -1365,3 +1365,10 @@ Useful links:
 - Added a handful of tiny, irregular dark-red flecks to the white D20's face, using transparent radial-gradient marks on the existing full-face number layer.
 - Kept the speckles restrained and away from the central result numeral so the ivory facets and engraved number remain readable. The D20 hit area, animation, focus treatment and surrounding menu are unchanged.
 - Refreshed the stylesheet cache token. No JavaScript, dice logic, navigation, storage keys or saved user data changed. Awaiting owner visual testing.
+
+### Home D20 blood-speckle positioning refinement — 10 December 2026
+
+- Corrected the blood-fleck CSS so each fleck uses its own explicit position within the D20 face, rather than positioning whole-face gradients (which caused them to collapse visually into a central dot).
+- Added a restrained scatter of 16 tiny red flecks in varied sizes around the outer facets, leaving the central result numeral clear.
+- Kept the white faceted finish, hitbox, focus transparency and roll animation unchanged. Refreshed the stylesheet cache token.
+- No JavaScript, dice logic, navigation, storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.

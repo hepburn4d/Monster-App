@@ -967,3 +967,11 @@ Useful links:
 - Increased the D6 result number size to 36px. Increased D10, D12 and D20 result numbers to 34px and moved them higher within their existing symmetrical silhouettes.
 - Moved the D100 result number slightly down to improve its visual centring. D4 geometry and existing result placement are unchanged.
 - Updated `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Dice generation, colour themes, critical results, animation and saved data are unchanged. Awaiting owner verification on desktop and mobile Safari.
+
+
+### Dice result sizing and picker layout polish — 10 December 2026
+
+- Increased the D6 result to 40px and moved it higher within its square. Increased the D8 result to 36px. Increased the D100 result to 34px and moved it slightly upwards for better centring.
+- Removed the outer background, border and padding from the dice-colour control so the select itself fills the available picker cell.
+- Tightened the dice quantity row grid and constrained each +/- button to its grid cell with centred content and clipped overflow. The narrow-screen layout now uses smaller fixed control columns and gaps to prevent plus symbols/buttons overflowing their boxes.
+- Updated `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Dice shapes, roll logic, colours, critical results, animation and saved data are unchanged. Awaiting owner verification on mobile Safari and desktop.

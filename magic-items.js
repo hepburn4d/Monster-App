@@ -73,7 +73,7 @@ document.getElementById('randomMagicItem').addEventListener('click',()=>{
  const weights=pool.map(item=>(base[item.rarity]??8)*Math.pow(1+bias*0.85,tier[item.rarity]??2));
  let roll=Math.random()*weights.reduce((a,b)=>a+b,0),chosen=pool[0];for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0){chosen=pool[i];break;}}
  itemState.collection='all';itemState.expanded=chosen.name;
- document.getElementById('itemSearch').value='';document.getElementById('itemRarityFilter').value='';document.getElementById('itemTypeFilter').value='';document.getElementById('itemAttunementFilter').value='';
+ document.getElementById('itemSearch').value='';document.getElementById('itemRarityFilter').value='';document.getElementById('itemTypeFilter').value='';
  renderMagicItems();const card=document.querySelector('.magic-item[data-item-name="'+CSS.escape(chosen.name)+'"]');if(card){requestAnimationFrame(()=>card.scrollIntoView({behavior:'smooth',block:'center'}));}
 });
 document.getElementById('itemList').addEventListener('click',event=>{

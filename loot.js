@@ -235,9 +235,15 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
   const selected=diceTypes.flatMap(die=>Array.from({length:quantities[die.key]},()=>die));
   if(!selected.length)return;
   const rolls=selected.map(die=>({die,value:1+Math.floor(Math.random()*die.sides)}));
+  const colourThemes={
+   ruby:['#b84d55','#64232f'],sapphire:['#477fb9','#1c365f'],emerald:['#3f9a70','#174c3a'],
+   amethyst:['#9665b6','#48275f'],gold:['#c59a43','#65451d'],obsidian:['#626a78','#202631'],ivory:['#e6d9b7','#9d8961']
+  };
+  const theme=colourThemes[document.getElementById('diceColour').value]||colourThemes.ruby;
+  const dieStyle='--die-top:'+theme[0]+';--die-bottom:'+theme[1];
   const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   rolling=!reducedMotion;
-  results.innerHTML=rolls.map((roll,index)=>'<div class="dice-result '+(rolling?'die-rolling':'')+'" style="animation-delay:'+(index%8*45)+'ms"><span>D'+roll.die.sides+'</span><strong>'+(rolling?'…':roll.value)+'</strong></div>').join('');
+  results.innerHTML=rolls.map((roll,index)=>'<div class="dice-result '+(rolling?'die-rolling':'')+'" style="'+dieStyle+';animation-delay:'+(index%8*45)+'ms"><span>D'+roll.die.sides+'</span><strong>'+(rolling?'…':roll.value)+'</strong></div>').join('');
   if(rolling){
    updateDicePicker();
    window.setTimeout(()=>{

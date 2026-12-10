@@ -99,7 +99,7 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .tab-navigation{display:flex;align-items:center;gap:6px}
 .tab-page-button{width:36px;min-width:36px;min-height:40px;padding:3px;font-size:24px;line-height:1;flex:none;background:#28384a;border-color:#53677f}
 .tab-page-button:disabled{opacity:.28;cursor:default}
-.tab-page-button:not(:disabled){border-color:var(--gold);color:#f1d9a8}
+.tab-page-button:not(:disabled){border-color:#c66b70;color:#f1d9a8}
 .monster-tabs{order:2;display:flex;flex:1 1 100%;width:100%;min-width:0;gap:6px;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:10px 1px 5px 9px}
 .monster-tabs::-webkit-scrollbar{display:none}
 .monster-tabs:empty{display:none}

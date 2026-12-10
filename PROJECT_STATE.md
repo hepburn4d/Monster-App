@@ -1149,3 +1149,11 @@ Useful links:
 - All section return controls use the shared class, including Encounters, Campaign, Quick Reference, Roll Engine, Characters, NPCs, Magical Items, Spells, Locations and placeholder screens. Button size, placement, background, accessibility labels and navigation handlers remain unchanged.
 - CSS-only icon update plus stylesheet cache refresh. No JavaScript, navigation logic, saved data or storage keys changed.
 - Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Remove the D20 caption from the home quick-roll die — 10 December 2026
+
+- Removed the visible "D20" label from the home-screen quick die; its shape makes the die type clear, while its accessible label and title still identify the quick-roll action for assistive technology.
+- Centred the roll result within the die face now that the caption is gone. No other dice labels or the Dice Values panel changed.
+- Updated the home markup, CSS and project state. No JavaScript, roll behaviour, animations, saved data or storage keys changed.
+- The bone/ivory visual direction was discussed as a proposed next design: individual warm ivory and aged-yellow facets with the rolled number styled as a recessed engraving. Awaiting owner approval before changing the existing ruby finish.

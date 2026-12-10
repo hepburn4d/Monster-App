@@ -1374,3 +1374,6 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-event summary.dm-expand-trigger{padding-right:34px}
 .campaign-event summary.dm-expand-trigger:after{right:5px}
 @media(prefers-reduced-motion:reduce){.dm-expand-trigger:after,.dm-expand-icon,.rng-chevron,.campaign-quest-expand{transition:none!important}}
+
+/* The Campaign quest-board header has a more specific legacy selector; keep its open-state rotation in sync. */
+.campaign-collapsible[open]>.campaign-collapsible-summary:after{transform:translateY(-50%) rotate(45deg)}

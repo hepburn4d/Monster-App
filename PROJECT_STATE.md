@@ -929,3 +929,10 @@ Useful links:
 - Critical D20 tiles receive a subtle matching highlight, and the callout appears with the final results after the normal dice animation. If a roll contains multiple D20s and includes both outcomes, both callouts are shown.
 - The callouts use the existing results live region for assistive announcements. Reduced-motion preferences remain respected; no browser-storage keys or saved data are changed.
 - Updated `loot.js`, `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Awaiting owner testing on the live GitHub Pages app, including multiple D20s and mobile Safari.
+
+
+### Dice colour picker compact layout — 10 December 2026
+
+- Removed the visible **Dice colour** label and retained an accessible label on the select control, reducing the selector tile to the same overall height as the adjacent dice quantity tiles.
+- Styled the **Ivory** dropdown option with dark text and an ivory background so its name remains legible against the pale colour.
+- Updated `index.html`, `styles.css` and this project state file. Dice colour choices and roll behaviour are unchanged; awaiting owner verification on desktop and mobile Safari.

@@ -312,8 +312,8 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
     effect.hidden=false;
    }
    button.setAttribute('aria-label','D20 result '+value+'. Roll again');
-   if(!reducedMotion&&value===1)window.setTimeout(()=>{effect.hidden=true;},1200);
-   if(!reducedMotion&&value===20)window.setTimeout(()=>{effect.hidden=true;},1050);
+   if(value===1)window.setTimeout(()=>{effect.hidden=true;},1200);
+   if(value===20)window.setTimeout(()=>{effect.hidden=true;},1050);
    if(value===1||value===20)feedback.hidden=false;
   };
   if(reducedMotion)finish();

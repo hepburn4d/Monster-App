@@ -1522,3 +1522,11 @@ Useful links:
 - Left all transforms, hover/active scaling, roll keyframes, spin angle, animation timing and JavaScript untouched. The smaller artwork remains centred within the same hit area.
 - CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No data, navigation, storage or handlers changed.
 - Awaiting owner visual and interaction testing on the live app, especially mobile Safari.
+
+### Corrected home D20 size adjustment — 10 December 2026
+
+- Replaced the previous inset/font-size adjustment with a 90% scale applied to the floating D20's own face layers and result numeral. The Roll Engine card/tile behind it is not modified.
+- Restored the face-layer insets to their original 12px desktop / 11px mobile values before applying the scale.
+- Preserved the transparent button's full 100×100 px desktop / 88×88 px mobile hit area, plus all existing button transforms, hover/press feedback, roll animation keyframes, spin and bounce behaviour.
+- CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, data, storage or handlers changed.
+- Awaiting owner visual and interaction testing on the live app, especially mobile Safari.

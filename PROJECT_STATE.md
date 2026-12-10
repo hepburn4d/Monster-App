@@ -1157,3 +1157,12 @@ Useful links:
 - Centred the roll result within the die face now that the caption is gone. No other dice labels or the Dice Values panel changed.
 - Updated the home markup, CSS and project state. No JavaScript, roll behaviour, animations, saved data or storage keys changed.
 - The bone/ivory visual direction was discussed as a proposed next design: individual warm ivory and aged-yellow facets with the rolled number styled as a recessed engraving. Awaiting owner approval before changing the existing ruby finish.
+
+
+### Give the home quick D20 an aged bone finish — 10 December 2026
+
+- Replaced the home quick D20's ruby facet palette with warm ivory, bone-white, aged cream and honey-ochre facet shading. Each polygon follows the established facet boundaries; seams use muted brown/ochre rather than red.
+- Added restrained surface grain and warm highlights. Styled the rolled number in dark bone-brown with offset light/dark text shadows to suggest a recessed engraving.
+- Removed caption remains absent; D20 dimensions, silhouette, home-card sizing, quick-roll action, animation, critical effects and navigation remain unchanged.
+- CSS-only update plus stylesheet cache refresh. No JavaScript, dice logic, storage keys or saved user data changed.
+- Awaiting owner visual testing on desktop and mobile Safari; the engraved-number effect is an approximation using CSS text shadows, not a true 3D indentation.

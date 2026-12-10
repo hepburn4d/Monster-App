@@ -1206,3 +1206,11 @@ Useful links:
 - Made the section background full-width while keeping the content aligned to its existing 1080px reading width. Used a fixed desktop background and a scroll-attached mobile fallback for Safari compatibility.
 - Added `quickref-cartographer.webp`, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
 - No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Fix Quick Reference background upload and reposition Encounters artwork — 10 December 2026
+
+- Diagnosed the missing Quick Reference background: the previously committed WebP was truncated during upload (the file header declared a larger image than the stored file contained). Replaced it with a freshly encoded, complete WebP version at the same repository path, preserving the existing CSS reference.
+- Changed the Encounters card artwork crop from vertical centre to 78% on desktop and mobile, revealing more of the lower part of the dragon illustration without changing the card dimensions or markup.
+- Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the fix.
+- No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

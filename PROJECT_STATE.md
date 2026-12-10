@@ -1593,3 +1593,10 @@ Useful links:
 - Anchored the entry expand (+) affordance at the top-right rather than vertically centring it, and reserved space so it does not overlap the timestamp.
 - Updated `campaign.js`, `styles.css`, and the stylesheet cache token in `index.html`. The display uses existing in-world calendar calculations; no saved dates, campaign data or browser storage changed.
 - Awaiting owner testing on desktop and mobile Safari, including longer month names and multi-line entry summaries.
+
+### iPhone Safari form-focus zoom prevention — 10 December 2026
+
+- Added a mobile breakpoint rule setting text inputs, textareas and select controls to a minimum 16px font size, preventing iOS Safari's automatic page zoom when a small form control receives focus.
+- Kept the viewport configuration unchanged and preserved normal user pinch-to-zoom; this only prevents the automatic focus zoom.
+- CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, form behaviour, saved data or browser storage changed.
+- Awaiting owner testing on iPhone Safari across text inputs, multi-line textareas and selects.

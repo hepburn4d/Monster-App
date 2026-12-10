@@ -1507,3 +1507,10 @@ Useful links:
 - Removed the negative overlap from the New session folder tab so it sits above the first parchment session card rather than covering its heading/content on narrow screens. The tab remains right-aligned and retains its parchment styling.
 - Updated `campaign.js`, `styles.css` and the stylesheet cache token in `index.html`. No campaign/session data, storage keys, event handlers or other functionality changed.
 - Awaiting owner testing on the live app, especially mobile Safari.
+
+### Campaign journal arrow styling — 10 December 2026
+
+- Matched the Campaign banner selector's left/right arrow buttons to the Players section navigation treatment: blue-grey button fill, slate border, pale text, rounded corners and green active-state border/text.
+- Kept the existing arrow dimensions, placement, scroll step, disabled logic and campaign tab styling unchanged. Disabled arrows retain the muted opacity treatment.
+- CSS-only visual change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, campaign data, storage keys or handlers changed.
+- Awaiting owner visual testing on desktop and mobile Safari.

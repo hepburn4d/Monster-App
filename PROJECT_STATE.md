@@ -981,3 +981,11 @@ Useful links:
 
 - Renamed the D20 natural 20 callout from **Critical Hit!** to **Critical Success!** and the natural 1 callout from **Critical Miss!** to **Critical Fail!**.
 - Detection logic, visual styling, animation and result timing are unchanged. Updated `loot.js` and this project state file. Awaiting owner verification on the live app.
+
+
+### Dice size and ivory text contrast — 10 December 2026
+
+- Reduced the D6 result tile width slightly to 84px so it sits more proportionately alongside the other dice.
+- Moved the D100 result number further upwards for improved visual centring.
+- When the Ivory dice colour is selected, both the die type label and rolled result use dark text without a light text shadow for clear contrast. Other colour themes retain their existing light lettering.
+- Updated `styles.css`, `loot.js`, the stylesheet cache version in `index.html`, and this project state file. Dice shapes, roll logic, critical results, animation and saved data are unchanged. Awaiting owner verification on desktop and mobile Safari.

@@ -1410,3 +1410,11 @@ Useful links:
 - Kept the two compact session actions side-by-side and Add entry full-width on mobile, retaining 46px minimum touch height and responsive wrapping.
 - CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. Existing session data, weather, event actions, navigation, JavaScript and browser storage are unchanged.
 - Awaiting owner visual testing on iPhone Safari for edge appearance, button fit and tap behaviour.
+
+### Complete Campaign journal parchment styling — 10 December 2026
+
+- Extended the parchment palette to the remaining Campaign journal surfaces: the New session folder tab, empty-entry placeholder, Add entry menu and the forms/composers opened inside a session.
+- Styled composer headings, labels, inputs, selects, textareas, time presets, helper text and action buttons with warm paper/wood colours, retaining a darker bronze primary action for clear hierarchy.
+- Also applied the paper palette to the standalone new-session editor so the creation flow matches the journal cards.
+- Kept all controls, event creation handlers, form fields, session data, responsive layout and storage unchanged. CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`.
+- Awaiting owner visual testing on mobile Safari, especially the entry menu, forms, empty state and New session editor.

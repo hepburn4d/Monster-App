@@ -2174,3 +2174,10 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:700px){
  .quickref-screen{background-attachment:scroll;background-position:center top;padding-left:14px;padding-right:14px}
 }
+
+
+/* Final crop adjustment: bring the lower dragon artwork into the Encounters banner. */
+.monster-card .monster-card-art{object-position:center 78%}
+@media(max-width:520px){
+ .monster-card .monster-card-art{object-position:center 78%}
+}

@@ -1274,3 +1274,12 @@ Useful links:
 - Left the campaign screen, navigation target, session descriptions, campaign data, badges and all other functionality unchanged.
 - Updated only the visible button label in `index.html`; no JavaScript or saved user data changed.
 - Awaiting owner visual verification in the live app.
+
+
+### Refine home-menu D20 placement and roll animation — 10 December 2026
+
+- Adjusted the independent quick-roll D20 on the Roll Engine home card so it sits slightly higher and further right, with a subtle 7-degree tilt for a less mechanically centred appearance.
+- Added a click animation that spins rapidly at first, decelerates through a couple of small vertical bounces, and settles at the new resting angle. Kept the existing die art, random result, critical success/failure effects, click isolation and accessibility labels.
+- Matched the existing quick-roll completion delay to the 1.08-second animation. Preserved the reduced-motion path, which skips the animation and reports the result immediately.
+- Scoped the CSS to `.quick-d20-button` only; other dice in the Roll Engine and encounters are unaffected. Updated `styles.css`, `loot.js`, stylesheet cache token in `index.html`, and this project state.
+- No navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

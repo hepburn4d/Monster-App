@@ -1241,3 +1241,12 @@ Useful links:
 - Kept Quick Reference's green identity through a restrained green-tinted overlay and colour adjustment, while allowing the artwork to blend naturally into the card rather than forming a dark text panel.
 - Retained the native shared card dimensions, live title/subtitle, navigation and mobile layout. Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
 - No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Unify dark-left image treatment across illustrated home menu cards — 10 December 2026
+
+- Applied the stronger dark-left-to-clear-right gradient treatment the user preferred on Quick Reference to all illustrated home menu cards: Campaign, Quick Reference, Encounters, Roll Engine, Characters and Locations.
+- Preserved each card's own colour identity (blue/grey, green, red, warm amber, muted green and parchment brown) while using consistent gradient stops: strong dark contrast behind the title and subtitle, a gradual transition through the middle, and substantially clearer artwork on the right.
+- Removed the previous left-to-right CSS image masks from Campaign, Quick Reference, Characters, Locations and Roll Engine. Those masks had hidden the artwork on the left instead of providing the darker text backing. Encounters' existing overlay was adjusted to the same gradient profile.
+- Kept card dimensions, text, badges, artwork positioning, navigation, responsive layout and image assets unchanged. Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
+- No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

@@ -2115,3 +2115,21 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .quick-d20-button.dice-result strong{font-size:23px}
 }
+
+
+/* Scattered, softly worn brown patina over the ivory quick D20. */
+.quick-d20-button.dice-result::before{
+ background:
+  radial-gradient(ellipse 13% 8% at 23% 25%,rgba(111,78,49,.22) 0%,rgba(111,78,49,.13) 42%,transparent 100%),
+  radial-gradient(ellipse 8% 12% at 73% 19%,rgba(124,91,61,.19) 0%,rgba(124,91,61,.1) 48%,transparent 100%),
+  radial-gradient(ellipse 17% 9% at 83% 54%,rgba(105,76,52,.17) 0%,rgba(105,76,52,.09) 48%,transparent 100%),
+  radial-gradient(ellipse 10% 7% at 29% 70%,rgba(126,91,58,.2) 0%,rgba(126,91,58,.1) 48%,transparent 100%),
+  radial-gradient(ellipse 7% 10% at 61% 84%,rgba(111,78,49,.17) 0%,rgba(111,78,49,.08) 48%,transparent 100%),
+  radial-gradient(ellipse 5% 4% at 47% 13%,rgba(105,76,52,.15) 0%,transparent 100%),
+  radial-gradient(ellipse 5% 6% at 11% 48%,rgba(124,91,61,.14) 0%,transparent 100%),
+  radial-gradient(ellipse 6% 4% at 91% 78%,rgba(105,76,52,.14) 0%,transparent 100%),
+  radial-gradient(ellipse at 35% 18%,rgba(255,255,255,.72),transparent 48%),
+  radial-gradient(ellipse at 78% 82%,rgba(78,76,68,.1),transparent 55%);
+ opacity:.9;
+ filter:blur(.45px);
+}

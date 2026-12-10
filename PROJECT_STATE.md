@@ -706,3 +706,11 @@ Useful links:
 - Kept the approved Campaign card visual treatment: muted warm bronze/gold tint, dark overlay and left-to-right transparency fade so the artwork is strongest on the right and recedes behind the title and description on the left.
 - Added the image as an optimised local JPEG asset (720 × 320, approximately 34 KB). No external image hosting or runtime JavaScript is required.
 - Existing navigation, card text, badges, responsive layout, campaign records and browser-storage formats remain unchanged. Awaiting owner visual verification on live GitHub Pages, including mobile Safari.
+
+
+### NPCs home-card character artwork — 10 December 2026
+
+- Added a cinematic fantasy character lineup inspired by the user's supplied portrait reference: distinct adventurer archetypes including an elf, dwarf, warrior, sorceress, orc, rogue and cleric.
+- Applied the same visual treatment as the Campaign card, adapted to the NPCs card's muted green accent: dark green-gold toning, image strongest on the right and a left-to-right transparency mask to preserve readable text.
+- Added the artwork as an optimised local JPEG (800 × 267, approximately 31 KB). No external image hosting or JavaScript changes.
+- Existing NPCs card text, badge, navigation, responsive layout, NPC records and browser-storage formats remain unchanged. Awaiting owner visual verification on GitHub Pages and mobile Safari.

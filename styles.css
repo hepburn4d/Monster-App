@@ -1526,3 +1526,27 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .campaign-card:after{background-position:center 54%;opacity:.82}
 }
+
+
+/* NPCs home card: cinematic character portraits in the section's muted green palette. */
+.npcs-card:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ border-radius:inherit;
+ background-image:
+  linear-gradient(90deg,rgba(29,43,36,.04) 0%,rgba(29,43,36,.12) 34%,rgba(29,43,36,.34) 100%),
+  url("characters-art.jpg");
+ background-size:cover;
+ background-position:center 48%;
+ opacity:.88;
+ filter:sepia(.18) saturate(.78) hue-rotate(5deg) brightness(.82);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ pointer-events:none;
+}
+.npcs-card .home-card-icon{opacity:.04}
+@media(max-width:520px){
+ .npcs-card:after{background-position:center 48%;opacity:.82}
+}

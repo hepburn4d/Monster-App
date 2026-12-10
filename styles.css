@@ -2183,25 +2183,19 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 
 
-/* Quick Reference home card: cartographer's study artwork, matching the section backdrop. */
+
+/* Quick Reference home card: retain native card layout and overlay clean artwork. */
 .quickref-card{
- min-height:154px;
- padding:0;
- border:1px solid rgba(106,167,92,.72);
- border-left:3px solid #6eaa55;
- background-color:#10271a;
+ --card-accent:#69b979;
+ --card-glow:rgba(65,153,83,.2);
  background-image:
-  linear-gradient(90deg,rgba(6,23,15,.08) 0%,rgba(6,23,15,.02) 55%,rgba(6,23,15,.06) 100%),
-  url("/Monster-App/quickref-home-card.webp");
+  linear-gradient(90deg,rgba(7,25,16,.96) 0%,rgba(7,25,16,.86) 29%,rgba(7,25,16,.52) 55%,rgba(7,25,16,.13) 100%),
+  linear-gradient(0deg,rgba(5,17,11,.24),transparent 58%),
+  url("/Monster-App/quickref-home-card-clean.webp");
  background-size:cover;
- background-position:center 52%;
+ background-position:center 53%;
  background-repeat:no-repeat;
- box-shadow:inset 0 0 0 1px rgba(188,220,139,.12),0 5px 18px rgba(0,0,0,.2);
 }
-.quickref-card .home-card-title,
-.quickref-card small,
-.quickref-card .home-card-icon{opacity:0}
-.quickref-card:before{display:none}
 @media(max-width:520px){
- .quickref-card{min-height:148px;background-position:center 52%}
+ .quickref-card{background-position:center 53%}
 }

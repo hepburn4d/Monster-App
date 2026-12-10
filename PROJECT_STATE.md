@@ -835,3 +835,10 @@ Useful links:
 - Added Safari gesture-event prevention for `gesturestart` and `gesturechange` to cover iOS Safari's gesture handling.
 - Single-finger scrolling and ordinary touch interactions remain unchanged. The page viewport was not restricted with `user-scalable=no`, avoiding a blanket viewport-level zoom lock.
 - Updated `app.js` only; no navigation, feature logic, browser-storage keys or saved user data changed. Awaiting owner testing on live iPhone Safari, including normal scrolling and confirming two-finger pinch no longer zooms.
+
+### Compact Encounters monster picker header — 10 December 2026
+
+- Removed the initial “Choose a monster from the list or search for one to view its stat block.” helper text from the bottom of the Encounters screen. The empty-state element is retained but starts hidden because the encounter tab logic reuses it when a newly created tab has no monster selected.
+- Moved the live “X of Y monsters” result count onto the same line as the “Find a monster” label, above the search field. Search and filter updates continue to use the existing result-count logic.
+- Updated `index.html`, `styles.css` and this project state file. No monster data, search/filter behaviour, tab behaviour, browser-storage keys or saved user data changed.
+- Awaiting owner verification on the live GitHub Pages app, including narrow mobile Safari layouts and the empty state of a newly created monster tab.

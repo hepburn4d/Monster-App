@@ -1791,14 +1791,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .quick-d20-button.dice-result{
  position:absolute;z-index:3;top:50%;right:17px;justify-self:auto;
  width:76px;min-width:76px;max-width:76px;height:76px;min-height:76px;
- padding:13px 4px 5px;border:0;cursor:pointer;touch-action:manipulation;
+ padding:13px 4px 5px;border:0;cursor:pointer;touch-action:manipulation;transform:translateY(-50%);
  --die-top:#b84d55;--die-bottom:#64232f;
 }
 .quick-d20-button.dice-result span{bottom:14%;font-size:9px;pointer-events:none}
 .quick-d20-button.dice-result strong{font-size:29px;transform:translateY(-9px);pointer-events:none}
 .quick-d20-button.dice-result:hover{filter:brightness(1.16);transform:translateY(-50%) scale(1.04)}
 .quick-d20-button.dice-result:active{filter:brightness(1.2)}
-.quick-d20-button.dice-result.die-rolling{animation:dice-tumble .82s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}
+.quick-d20-button.dice-result.die-rolling{animation:quick-d20-tumble .82s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}
 .quick-d20-button.dice-result.die-rolling strong{color:#fff0c4}
 .quick-d20-button.dice-result.dice-critical-hit,.quick-d20-button.dice-result.dice-critical-miss{transform:translateY(-50%)}
 .quick-d20-feedback{position:absolute;z-index:5;right:7px;top:calc(50% - 58px);padding:5px 8px;border-radius:7px;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 3px 10px #0008;pointer-events:none}
@@ -1807,3 +1807,5 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .quick-d20-feedback.critical-miss{color:#ffd0cc;background:#43262b;border:1px solid #c46b70}
 @media(max-width:520px){.roll-engine-card-wrap{min-height:126px}.roll-engine-card-wrap>.loot-card{min-height:126px;padding:16px 96px 16px 19px}.quick-d20-button.dice-result{right:12px;width:66px;min-width:66px;max-width:66px;height:66px;min-height:66px}.quick-d20-button.dice-result strong{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.quick-d20-button.dice-result.die-rolling{animation:none}}
+
+@keyframes quick-d20-tumble{0%{transform:translateY(calc(-50% - 15px)) rotate(-18deg) scale(.78);opacity:.25}45%{transform:translateY(calc(-50% + 4px)) rotate(12deg) scale(1.08);opacity:1}72%{transform:translateY(calc(-50% - 3px)) rotate(-5deg) scale(.97)}100%{transform:translateY(-50%) rotate(0) scale(1)}}

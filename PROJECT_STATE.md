@@ -1064,3 +1064,11 @@ Useful links:
 - Updated the D20 silhouette in the Dice Values results and the home-screen quick D20 to use the six-sided polygon previously used by the D10. The quick D20 shares the same `dice-shape-d20` class, so both appearances stay in sync.
 - Changed both D10 and D12 to a five-sided pentagon silhouette. The D4, D6, D8 and D100 silhouettes, dice colours, roll logic, animation and critical-result behaviour are unchanged.
 - Updated `styles.css`, the stylesheet cache-busting token in `index.html`, and this project state file. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Roll Engine banner sizing and critical D20 effects — 10 December 2026
+
+- Fixed the Roll Engine home-card wrapper to a defined 142px desktop / 126px mobile height, with the original banner button absolutely filling that space. The floating D20 and its effects no longer contribute to grid sizing, preventing the banner from growing taller than the other home cards.
+- Replaced the small visible critical-result labels with animated visual effects while keeping the critical messages available to screen readers. A natural 1 now produces a skull that grows and fades away; a natural 20 produces a warm golden sparkle burst. The die still shows the rolled number and retains its critical outline.
+- Kept the existing D20 tumble, quick-roll independence, click handling, random result, and reduced-motion accessibility. Effects are decorative, pointer-transparent and do not alter navigation or saved data.
+- Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner testing on desktop and mobile Safari, including card-height alignment, repeated rolls, skull/sparkle effects and reduced-motion behaviour.

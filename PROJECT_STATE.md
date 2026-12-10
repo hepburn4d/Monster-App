@@ -646,3 +646,11 @@ Useful links:
 - Changed the active arrow outline from gold to the existing Encounter crimson accent (`#c66b70`). Disabled arrows retain their subdued slate styling.
 - Updated `index.html`, `styles.css` and this project state file. No monster data, tab behaviour, browser-storage keys or saved user data changed.
 - Awaiting owner verification on the live GitHub Pages app, including mobile Safari.
+
+### Character and Encounter new-tab focus feedback — 10 December 2026
+
+- Replaced the persistent gold click-focus outline on the Characters plus and Encounters plus new-tab buttons with a short 1.15-second fade.
+- The Encounters button uses the section crimson (#c66b70); the Characters button uses the section green (#79ad87).
+- Keyboard-visible focus remains clearly outlined in the matching section colour. Reduced-motion preferences skip the animation and avoid leaving a persistent pointer-focus outline.
+- CSS-only in styles.css; no JavaScript, tab creation/navigation behaviour, browser-storage keys or saved user data changed.
+- Awaiting owner testing on the live GitHub Pages app, including mobile Safari.

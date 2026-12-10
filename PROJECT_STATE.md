@@ -1339,3 +1339,10 @@ Useful links:
 - Applied a soft masked fade consistent with the other illustrated home-menu cards, retaining the Magical Items card's established violet/gold accent palette and keeping its title, subtitle, badge, dimensions and navigation clear.
 - Added the optimised `magical-items-home-card.webp` asset, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
 - No JavaScript, magical-item content, navigation handlers, browser-storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.
+
+### NPCs home-card market artwork — 10 December 2026
+
+- Added a wide-format medieval-fantasy market illustration inspired by the supplied reference, featuring merchants, travellers, a guard, colourful stalls and a distant civic hall.
+- Kept the left side darker and less busy for menu text, then applied the same soft masked fade used by the Spells and Magical Items cards. The artwork is subtly graded to complement the NPCs card's established forest-green accent.
+- Added the optimised `npcs-home-card.webp` asset, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
+- No JavaScript, NPC content, navigation handlers, browser-storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.

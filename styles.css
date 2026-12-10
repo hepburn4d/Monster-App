@@ -1651,7 +1651,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .dice-result.dice-shape-d4{clip-path:polygon(50% 1%,99% 96%,1% 96%);padding-top:23px}
 .dice-result.dice-shape-d6{clip-path:none;border-radius:9px}
 .dice-result.dice-shape-d8{clip-path:polygon(29% 2%,71% 2%,98% 29%,98% 71%,71% 98%,29% 98%,2% 71%,2% 29%)}
-.dice-result.dice-shape-d10{clip-path:polygon(50% 1%,79% 10%,97% 35%,90% 75%,65% 97%,35% 97%,10% 75%,3% 35%,21% 10%)}
+.dice-result.dice-shape-d10{clip-path:polygon(50% 1%,79% 6%,97% 28%,97% 62%,79% 89%,50% 99%,21% 89%,3% 62%,3% 28%,21% 6%)}
 .dice-result.dice-shape-d12{clip-path:polygon(50% 1%,75% 7%,93% 25%,99% 50%,93% 75%,75% 93%,50% 99%,25% 93%,7% 75%,1% 50%,7% 25%,25% 7%)}
 .dice-result.dice-shape-d20{clip-path:polygon(50% 0%,66% 3%,81% 9%,92% 20%,98% 35%,100% 50%,98% 65%,92% 80%,81% 91%,66% 97%,50% 100%,34% 97%,19% 91%,8% 80%,2% 65%,0% 50%,2% 35%,8% 20%,19% 9%,34% 3%)}
 .dice-result.dice-shape-d100{clip-path:circle(49% at 50% 50%);padding-top:5px}

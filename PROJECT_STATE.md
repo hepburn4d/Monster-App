@@ -904,3 +904,12 @@ Useful links:
 - A monster receives its colour the first time it appears in the active encounter tabs. Duplicate tabs for that monster share the same colour, and removing tabs or other monster groups no longer shifts the remaining colours.
 - The existing palette and tab layout are unchanged. No browser-storage keys, saved encounter formats, monster data or user records changed.
 - Updated `encounters.js` and this project state file. Awaiting owner testing on the live GitHub Pages app, including deleting the first/last tab in a group, duplicates and mobile Safari.
+
+
+### Roll Engine Dice Values roller — 10 December 2026
+
+- Added **Dice values** as the first expandable option in the Roll Engine's **Roll for ...** section, ahead of Encounter loot.
+- Added quantity controls for D4, D6, D8, D10, D12, D20 and D100. Each die type can be selected independently, with up to 20 of each; plus/minus controls are touch-friendly and the picker adapts to narrow mobile screens.
+- **Roll dice** generates an individual result for every selected die and displays the combined total. Results animate with a short tumbling/reveal effect; the animation respects the device's reduced-motion preference. Dice can be rolled again or cleared without affecting other Roll Engine tools.
+- The feature is self-contained in a private JavaScript scope to avoid collisions between the app's classic scripts. No browser-storage keys, saved encounter data, campaign data or existing loot behaviour changed.
+- Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner testing on the live GitHub Pages app, especially quantity controls, mixed dice rolls, animation and mobile Safari.

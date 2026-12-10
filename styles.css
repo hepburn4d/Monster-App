@@ -2425,3 +2425,10 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  background-repeat:no-repeat;
  background-position:center;
 }
+
+
+/* Keep the fleck pattern inside the visible D20 rather than the larger touch target. */
+.quick-d20-button.dice-result strong{
+ background-size:72% 72%;
+ background-position:center;
+}

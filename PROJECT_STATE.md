@@ -1372,3 +1372,9 @@ Useful links:
 - Added a restrained scatter of 16 tiny red flecks in varied sizes around the outer facets, leaving the central result numeral clear.
 - Kept the white faceted finish, hitbox, focus transparency and roll animation unchanged. Refreshed the stylesheet cache token.
 - No JavaScript, dice logic, navigation, storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.
+
+### Home D20 speckle area scaled to visible die — 10 December 2026
+
+- Scaled the complete speckle pattern to 72% of the number layer and centred it, so the flecks sit within the visible D20 face instead of extending into the larger transparent touch target around it.
+- The individual fleck positions, sizes, colour variation and clear centre remain unchanged. Hitbox, animation, button transparency and dice logic are untouched.
+- Refreshed the stylesheet cache token. Awaiting owner visual testing on desktop and mobile Safari.

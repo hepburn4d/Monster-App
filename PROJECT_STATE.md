@@ -1079,3 +1079,10 @@ Useful links:
 - Repositioned the result numeral on the home-screen quick D20 lower so it sits more centrally in the die, and raised the small D20 label so it sits closer to the number.
 - Added a restrained layered drop shadow behind the quick die to make it feel raised above the Roll Engine banner. Hover and pressed states retain a slightly adjusted shadow for depth.
 - No changes to die dimensions, banner height, roll outcomes, animation timing, critical effects, navigation or saved data. Updated `styles.css`, the stylesheet cache-busting token in `index.html`, and this project state file. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Keep Roll Engine available in Player mode — 10 December 2026
+
+- Removed the Roll Engine (`loot`) from the Player-mode hidden-screen list. The Roll Engine home card, including its quick D20 control, now remains visible when Player mode is selected so players can use the dice roller.
+- Encounters, Locations and NPCs remain hidden in Player mode as before. DM mode and the stored interface-mode preference are unchanged; no user data or storage keys changed.
+- Updated `app.js` and this project state file. Awaiting owner verification on the live app, including switching between DM and Player modes.

@@ -1636,9 +1636,9 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 /* Roll Engine dice picker and animated results */
 .dice-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
-.dice-picker-row{display:grid;grid-template-columns:minmax(42px,1fr) 38px 30px 38px;align-items:center;gap:5px;min-width:0;padding:7px 8px;background:#202936;border:1px solid #465363;border-radius:9px}
+.dice-picker-row{display:grid;grid-template-columns:minmax(42px,1fr) 34px 26px 34px;align-items:center;gap:4px;min-width:0;padding:7px 8px;background:#202936;border:1px solid #465363;border-radius:9px}
 .dice-type{color:#f1d9a8;font-weight:800;font-size:14px;letter-spacing:.04em}
-.dice-quantity{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;border:1px solid #78643e;border-radius:8px;background:#302b22;color:#f3d89d;font-size:20px;font-weight:700;line-height:1}
+.dice-quantity{width:34px;min-width:34px;height:38px;min-height:38px;padding:0;border:1px solid #78643e;border-radius:8px;background:#302b22;color:#f3d89d;font-size:20px;font-weight:700;line-height:1}
 .dice-quantity:disabled{opacity:.3;cursor:default}
 .dice-count{display:block;text-align:center;color:#fff;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .dice-actions button{min-height:44px}

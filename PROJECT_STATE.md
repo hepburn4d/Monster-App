@@ -1125,3 +1125,11 @@ Useful links:
 - The quick D20 remains absolutely positioned over the wrapper, so it does not contribute to the card's height or padding. The wrapper retains its stacking order to prevent the following Characters card covering the die.
 - Removed the fixed 142px desktop / 112px mobile wrapper sizing effect through a final targeted CSS override. No JavaScript, navigation, dice logic, saved data or storage keys changed.
 - Refreshed stylesheet cache token. Awaiting owner confirmation on the live app at desktop and mobile widths.
+
+
+### Correct Roll Engine responsive card height and D20 facet seams — 10 December 2026
+
+- The user's latest mobile screenshot showed the Roll Engine card at 142px while neighbouring cards are 82px (78px on narrow screens). Matched the Roll Engine wrapper and card to the same responsive minimum heights: 142px desktop, 82px mobile, 78px at 360px and below. The quick D20 remains absolutely positioned and does not set row height.
+- Corrected the geometric facet seam paths to match the supplied reference: top triangular face, straight upper crossbar, two long diagonals meeting at the lower centre, side facets and the split lower facets.
+- Kept the existing ruby red shading, D20 silhouette, roll action, animation, overlay stacking and saved data unchanged. CSS and stylesheet cache token only.
+- Awaiting owner visual testing on live app, particularly mobile menu height and the facet line positions.

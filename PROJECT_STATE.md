@@ -1442,3 +1442,10 @@ Useful links:
 - Added a responsive two-column/auto-fit notice layout on wider screens and a single-column layout on mobile. Expanded quest fields, status selector, remove action, quest composer and empty state use coordinated parchment/wood colours.
 - Preserved the existing quest data model, status values, edit/remove handlers, accordion behaviour, counts and browser storage. Only CSS and the visible heading text changed; no JavaScript or saved data changed.
 - Refreshed the stylesheet cache token in `index.html`. Awaiting owner visual testing on desktop and mobile Safari, especially quest expansion, status colours and narrow-screen layout.
+
+### Quest Board count alignment — 10 December 2026
+
+- Moved the combined quest total and active count to the left side of the wooden Quest Board title plaque, leaving the generated accordion expand/collapse plus/minus control clear on the right.
+- Added responsive left/right padding and a bounded count width with ellipsis so longer totals do not collide with the title or expand control on narrow mobile screens.
+- CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No quest markup, counts, JavaScript, accordion behaviour or saved campaign data changed.
+- Awaiting owner confirmation on desktop and mobile Safari.

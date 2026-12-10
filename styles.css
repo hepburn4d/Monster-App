@@ -1484,3 +1484,15 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
     outline-color:transparent;
   }
 }
+
+/* Touch devices: do not leave desktop hover styling latched after a tap or while scrolling. */
+.home-card{-webkit-tap-highlight-color:transparent}
+@media (hover:none), (pointer:coarse){
+ .home-card:hover{
+  border-color:color-mix(in srgb,var(--card-accent) 38%,#263345);
+  border-left-color:var(--card-accent);
+  filter:none;
+  transform:none;
+  box-shadow:none;
+ }
+}

@@ -1700,3 +1700,19 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 /* Centre the selected dice colour in its compact picker control. */
 .dice-colour-control select{text-align:center;text-align-last:center;padding-left:24px}
+
+
+/* Temporary HP uses a proportional amber fill that smoothly shrinks as the pool is spent. */
+#playersScreen .player-temp-hp-stat{
+ background-color:#28291f;
+ background-image:linear-gradient(90deg,rgba(191,151,62,.34),rgba(191,151,62,.34));
+ background-repeat:no-repeat;
+ background-position:left center;
+ background-size:var(--player-temp-hp-percent,0%) 100%;
+ transition:background-size .32s ease,border-color .25s ease,box-shadow .25s ease;
+}
+#playersScreen .player-temp-hp-stat.has-temp-hp{
+ background-color:#28291f;
+ background-image:linear-gradient(90deg,rgba(191,151,62,.34),rgba(191,151,62,.34));
+}
+@media(prefers-reduced-motion:reduce){#playersScreen .player-temp-hp-stat{transition:none}}

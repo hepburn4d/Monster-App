@@ -1482,3 +1482,12 @@ Useful links:
 - Made the Add entry menu full-width beneath its trigger, with a two-column grid on desktop and mobile, reducing the session card's permanent control footprint.
 - Updated `campaign.js` and `styles.css`; refreshed the stylesheet cache token in `index.html`. Existing event kinds, session records, quest linking, time calculations, rest duration/wake-up validation and browser storage remain unchanged.
 - Awaiting owner testing on mobile Safari, especially opening Time passed/Long rest from the menu and saving each composer.
+
+### Campaign journal ribbon and compact event refinements — 10 December 2026
+
+- Reworked each session event's left edge into a full-height category ribbon, using stronger, darker category-specific colour gradients with a high-contrast icon. Existing event colours remain distinct; both Time passed and Long rest use the purple time ribbon.
+- Tightened the event list to a 2px gap and reduced vertical padding while keeping titles, descriptions and timestamps readable. The ribbon stretches to the full height of each event, including multi-line entries; edit controls remain indented clear of the ribbon.
+- Styled native number input steppers with a light colour scheme and muted parchment-toned controls to avoid the black spinner appearance on pale forms.
+- Adjusted the New session tab overlap and stacking so it sits above the first sheet edge, and softened the top border where the tab meets the paper to remove the visible dark seam.
+- CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No campaign JavaScript, event data, handlers or browser storage changed.
+- Awaiting owner testing on mobile Safari, especially the session tab join, numeric input controls and ribbon height/spacing.

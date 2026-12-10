@@ -1072,3 +1072,10 @@ Useful links:
 - Replaced the small visible critical-result labels with animated visual effects while keeping the critical messages available to screen readers. A natural 1 now produces a skull that grows and fades away; a natural 20 produces a warm golden sparkle burst. The die still shows the rolled number and retains its critical outline.
 - Kept the existing D20 tumble, quick-roll independence, click handling, random result, and reduced-motion accessibility. Effects are decorative, pointer-transparent and do not alter navigation or saved data.
 - Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner testing on desktop and mobile Safari, including card-height alignment, repeated rolls, skull/sparkle effects and reduced-motion behaviour.
+
+
+### Quick D20 face alignment and depth polish — 10 December 2026
+
+- Repositioned the result numeral on the home-screen quick D20 lower so it sits more centrally in the die, and raised the small D20 label so it sits closer to the number.
+- Added a restrained layered drop shadow behind the quick die to make it feel raised above the Roll Engine banner. Hover and pressed states retain a slightly adjusted shadow for depth.
+- No changes to die dimensions, banner height, roll outcomes, animation timing, critical effects, navigation or saved data. Updated `styles.css`, the stylesheet cache-busting token in `index.html`, and this project state file. Awaiting owner visual verification on desktop and mobile Safari.

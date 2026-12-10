@@ -989,3 +989,12 @@ Useful links:
 - Moved the D100 result number further upwards for improved visual centring.
 - When the Ivory dice colour is selected, both the die type label and rolled result use dark text without a light text shadow for clear contrast. Other colour themes retain their existing light lettering.
 - Updated `styles.css`, `loot.js`, the stylesheet cache version in `index.html`, and this project state file. Dice shapes, roll logic, critical results, animation and saved data are unchanged. Awaiting owner verification on desktop and mobile Safari.
+
+### Dice result silhouette refinement — 10 December 2026
+
+- Reduced the D6 result tile width from 84px to 78px.
+- Widened and shortened the D8 diamond by increasing its width and changing its aspect ratio, while retaining the four-point silhouette.
+- Changed the D10 to a six-sided hexagon.
+- Changed the D12 to use the former D10 eight-sided silhouette. The D20 keeps its existing ten-sided silhouette.
+- Updated `styles.css`, refreshed the stylesheet cache-busting query in `index.html`, and updated this project state entry. Dice rolling, values, colours, critical results, animation, browser-storage keys and saved user data are unchanged.
+- Awaiting owner visual verification on the live GitHub Pages app, especially mobile Safari.

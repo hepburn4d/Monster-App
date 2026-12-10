@@ -873,3 +873,11 @@ Useful links:
 - After a monster is selected from the picker (including the recent/random selection paths that use the same selection handler), the Encounters page now smoothly scrolls back to the top on the next animation frame.
 - This avoids leaving the user at the bottom of the long monster list after adding a creature. Existing tab ordering, selection, combat rendering, scroll-position storage for tab switching, browser-storage keys and saved user data are unchanged.
 - Updated `encounters.js` only for behaviour, plus this project state entry. Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
+
+### Roll Engine loot generator refinement — 10 December 2026
+
+- Updated the **Encounter loot** summary to say it generates treasure for the currently selected encounter. Shortened its helper text to explain that finds use each creature's treasure category and challenge rating.
+- Removed the separate Challenge Rating dropdown from **Random loot**. The generator now derives its internal reward tier from the combination of **Treasure amount** and **Treasure focus**: modest/standard/generous sets the base tier, while magical, artefact and legendary focuses raise the tier where appropriate. This keeps the existing reward-generation tables and rarity rules in use without asking the DM to select a CR.
+- Shortened the Random loot summary and helper text to explain that amount and focus determine the reward's scale and rarity. Generated result titles now describe the treasure focus rather than displaying a manually selected CR.
+- Updated `index.html`, `loot.js` and this project state file. Encounter loot generation, campaign-save actions, browser-storage keys and saved user data are unchanged.
+- Awaiting owner testing on the live GitHub Pages app, including the different amount/focus combinations and mobile Safari.

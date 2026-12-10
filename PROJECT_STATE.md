@@ -1222,3 +1222,13 @@ Useful links:
 - Applied the artwork as the Quick Reference menu button background while keeping its existing button element, `data-screen="quickref"` navigation, layout grid and accessible text content intact. The title/subtitle/icon are visually hidden because the illustration already contains the Quick Reference label and supporting text.
 - Optimised the image to WebP for home-screen loading and mobile Safari. Added `quickref-home-card.webp`, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
 - No JavaScript, navigation handlers, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Correct Quick Reference home card artwork and layout — 10 December 2026
+
+- Replaced the previous menu-card artwork that contained baked-in lettering with a clean, text-free cartographer's desk illustration.
+- Restored the existing Quick Reference card title, subtitle and icon by removing the CSS that hid them.
+- Removed the custom oversized height, zero padding, custom border and hidden icon rules. The card now inherits the same dimensions, padding, responsive sizing, border treatment and text layout as the other home menu cards.
+- Added a dark forest-green left-to-right fade over the artwork so the original live text remains legible, with the parchment and cartographer details visible toward the right.
+- Added `quickref-home-card-clean.webp`, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
+- No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

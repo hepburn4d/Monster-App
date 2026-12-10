@@ -950,3 +950,5 @@ Useful links:
 - Changed the rolled dice tiles to use silhouettes based on their die type: triangular D4, square D6, octagonal D8, ten-sided D10, twelve-sided D12, twenty-sided D20 and circular D100.
 - Kept the selected colour gradients, critical-result highlights, roll animation and result labels. The tiles now use a consistent square footprint, with the die type positioned near the top and the result number centred more directly in the shape.
 - Updated `loot.js`, `styles.css`, the stylesheet cache version in `index.html`, and this project state file. No storage or saved data is changed. Awaiting owner visual testing, particularly narrow mobile Safari layouts.
+
+- Follow-up geometry check: refined the D10 silhouette to use ten distinct vertices, matching its ten-sided form. The change is CSS-only.

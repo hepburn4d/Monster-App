@@ -661,3 +661,11 @@ Useful links:
 - Desktop hover feedback remains unchanged. The normal pressed response and keyboard-visible focus treatment are retained; the cards also suppress the browser's default tap-highlight overlay.
 - CSS-only in styles.css; no JavaScript, navigation, browser-storage keys or saved user data changed.
 - Awaiting owner testing on the live GitHub Pages app, especially scrolling the home menu on iPhone Safari and confirming desktop hover still works.
+
+
+### Encounter stat-block sticky monster banner — 10 December 2026
+
+- Changed the Encounters workspace bar so the Menu, encounter CR, previous/next arrows, add-monster button and monster tabs scroll naturally out of view rather than remaining pinned at the top.
+- Made the monster identity banner (size/type eyebrow and monster name) sticky at the top of the viewport once it reaches the top while the stat block continues scrolling beneath it. Added a restrained shadow and lower corner rounding to distinguish the pinned banner from the content behind it.
+- CSS-only in `styles.css`; no JavaScript, monster data, navigation, browser-storage keys or saved user data changed. Existing controls and monster tabs remain in place and are not removed.
+- Awaiting owner testing on the live GitHub Pages app, especially long stat blocks and mobile Safari. Confirm that the controls scroll away and the banner remains visible without obscuring the first content section.

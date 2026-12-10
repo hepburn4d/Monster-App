@@ -959,3 +959,11 @@ Useful links:
 - Moved each die label (D4, D6, etc.) below its result number and raised the result number slightly to improve visual balance inside the shape.
 - Refined the shapes to use symmetric silhouettes: D4 triangle, D6 square, D8 pointed diamond-like octagon, D10 regular octagon, and matching regular decagon silhouettes for D12 and D20. D100 remains circular.
 - Updated `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Dice generation, colours, critical results, animation and saved data are unchanged. Awaiting owner visual testing on desktop and mobile Safari.
+
+
+### Dice shape and typography polish — 10 December 2026
+
+- Changed the D8 from a concave/star-like polygon to a clean, elongated four-point diamond matching the supplied reference image.
+- Increased the D6 result number size to 36px. Increased D10, D12 and D20 result numbers to 34px and moved them higher within their existing symmetrical silhouettes.
+- Moved the D100 result number slightly down to improve its visual centring. D4 geometry and existing result placement are unchanged.
+- Updated `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Dice generation, colour themes, critical results, animation and saved data are unchanged. Awaiting owner verification on desktop and mobile Safari.

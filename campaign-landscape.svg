@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-label="Fantasy travellers crossing a green valley">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#405c55"/><stop offset=".58" stop-color="#9b9b70"/><stop offset="1" stop-color="#c2a875"/></linearGradient>
+ <linearGradient id="valley" x2="0" y2="1"><stop stop-color="#8d9a63"/><stop offset="1" stop-color="#344b39"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#8a8958"/><stop offset="1" stop-color="#263d32"/></linearGradient>
+ <linearGradient id="cloak" x2="0" y2="1"><stop stop-color="#46564a"/><stop offset="1" stop-color="#1b2926"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="900" height="400" fill="url(#sky)"/>
+<path d="M0 150 Q100 100 205 143 T420 132 T650 145 T900 110 V235 H0Z" fill="#c1b88d" opacity=".45"/>
+<path d="M0 195 Q120 150 250 190 T490 180 T720 175 T900 188 V400 H0Z" fill="#66795b"/>
+<path d="M0 238 Q125 190 245 220 Q365 250 490 207 Q620 174 760 226 Q830 244 900 215 V400 H0Z" fill="url(#valley)"/>
+<path d="M0 285 Q150 228 285 270 Q420 305 560 248 Q720 198 900 260 V400 H0Z" fill="#738052"/>
+<path d="M0 335 Q170 274 320 312 Q475 350 610 282 Q755 225 900 285 V400 H0Z" fill="url(#hill)"/>
+<path d="M0 265 Q180 205 300 250 Q430 300 545 244 Q700 180 900 240" fill="none" stroke="#b5aa73" stroke-width="7" opacity=".38"/>
+<path d="M0 320 Q180 266 330 306 Q490 348 625 278 Q770 222 900 278" fill="none" stroke="#b5a16b" stroke-width="5" opacity=".32"/>
+<path d="M35 248 Q105 222 170 245 T300 254 T435 244" fill="none" stroke="#b8c0a0" stroke-width="4" opacity=".48"/>
+<path d="M30 270 Q145 244 230 272 T400 267" fill="none" stroke="#d0bd83" stroke-width="3" opacity=".3"/>
+<!-- distant trees and broken branches -->
+<g fill="none" stroke="#29382d" stroke-linecap="round">
+ <path d="M72 308 Q63 258 54 216 M57 244 L29 218 M59 257 L89 226 M55 230 L49 202" stroke-width="8"/>
+ <path d="M842 275 Q828 191 854 93 M849 175 L806 128 M850 144 L884 108 M850 119 L829 68 M854 97 L887 60" stroke-width="13"/>
+ <path d="M800 230 Q785 170 800 125 M797 167 L773 146 M801 151 L824 129" stroke-width="6"/>
+</g>
+<g fill="#344a37" opacity=".85">
+ <path d="M45 213l-32-19 39 7-17-34 29 32 20-28-11 39z"/>
+ <path d="M805 128l-43-37 51 23-7-54 25 52 37-48-25 61z"/>
+ <path d="M860 91l-18-48 31 40 22-44-11 58z"/>
+</g>
+<!-- winding trail -->
+<path d="M900 360 Q780 320 700 338 Q605 362 540 320 Q480 285 410 312 Q315 352 250 328" fill="none" stroke="#b9a276" stroke-width="23" opacity=".6"/>
+<path d="M900 360 Q780 320 700 338 Q605 362 540 320 Q480 285 410 312 Q315 352 250 328" fill="none" stroke="#d1bd8d" stroke-width="3" opacity=".42"/>
+<!-- travelling party -->
+<g stroke="#1b2825" stroke-linejoin="round">
+ <g transform="translate(520 215)">
+  <path d="M-18 39 Q-22 7 -8 -14 L12 -16 Q26 7 23 40 L14 54 L-15 54Z" fill="#53694f" stroke-width="3"/>
+  <path d="M-10 -12 Q-5 -33 10 -30 Q25 -22 17 -4 L4 4Z" fill="#263b36" stroke-width="4"/>
+  <path d="M-8 4 L-28 29 M16 5 L31 26 M-8 51 L-15 78 M13 51 L21 78" fill="none" stroke-width="8" stroke-linecap="round"/>
+  <path d="M-21 18 L-32 52" stroke="#9b8a5e" stroke-width="4"/>
+  <path d="M-3 -14 Q-21 -3 -22 18 L-8 25 L5 0" fill="#7c8a63"/>
+ </g>
+ <g transform="translate(590 228)">
+  <path d="M-14 25 Q-17 -1 -7 -19 L10 -18 Q21 4 18 34 L12 52 L-12 52Z" fill="#3e514b" stroke-width="3"/>
+  <path d="M-9 -18 Q-8 -37 8 -36 Q23 -28 14 -8 L1 -2Z" fill="#1d2c2a" stroke-width="4"/>
+  <path d="M-9 8 L-25 34 M13 8 L29 31 M-7 50 L-12 77 M9 50 L15 76" fill="none" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-2 -19 L-24 43" stroke="#b69b67" stroke-width="3"/>
+ </g>
+ <g transform="translate(660 235)">
+  <path d="M-14 24 Q-16 -3 -4 -18 L13 -15 Q21 8 18 34 L12 51 L-13 51Z" fill="#283b38" stroke-width="3"/>
+  <path d="M-8 -17 Q-7 -35 8 -34 Q22 -27 13 -8 L0 -2Z" fill="#192725" stroke-width="4"/>
+  <path d="M-8 6 L-27 32 M13 7 L29 28 M-8 49 L-13 76 M10 49 L16 75" fill="none" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-1 -18 L-20 38" stroke="#a18c61" stroke-width="3"/>
+ </g>
+ <g transform="translate(445 245)">
+  <path d="M-13 25 Q-18 -4 -5 -19 L13 -18 Q22 6 16 36 L11 52 L-12 52Z" fill="#59624c" stroke-width="3"/>
+  <path d="M-8 -17 Q-7 -34 8 -33 Q20 -27 12 -8 L0 -1Z" fill="#27312e" stroke-width="4"/>
+  <path d="M-8 7 L-25 31 M12 8 L27 28 M-7 50 L-13 76 M10 50 L15 76" fill="none" stroke-width="7" stroke-linecap="round"/>
+ </g>
+</g>
+<!-- grass and foreground stones -->
+<g fill="#b2a06b" opacity=".75"><path d="M290 365l-8-26 15 22 5-28 3 31zM375 384l-3-25 11 22 7-25 0 31zM720 374l-3-28 13 22 8-29 0 35zM760 355l-2-22 10 19 7-22 1 29z"/></g>
+<g fill="#26342d" opacity=".8"><path d="M0 375l35-27 42 19 31-23 44 27zM700 400l32-34 45 21 35-29 88 42z"/></g>
+<rect width="900" height="400" fill="#a8874e" opacity=".13"/>
+</svg>

@@ -1023,3 +1023,13 @@ Useful links:
 - Existing character records remain compatible: records without a temporary-HP maximum use their current temporary HP as the initial maximum. The additional `tempHpMax` field is stored alongside the existing character record; no storage key or existing fields are changed.
 - Damage continues to consume temporary HP before normal HP. The fill is also cleared when damage exhausts the temporary HP pool.
 - Updated `players.js`, `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Awaiting owner testing on the live app, including increase/decrease behaviour, damage absorption, direct editing and mobile Safari.
+
+
+### Character spellbook mobile picker — 10 December 2026
+
+- Replaced the character Spellbook's inline datalist/search row with a dedicated modal picker that follows the existing mobile-friendly Items picker shell and touch targets.
+- Added live search across spell names, schools, casting time, range, components, duration, descriptions and associated classes.
+- Added filters for spell level (including cantrips), class and school of magic. Filter options are derived from the existing `window.SPELLS` dataset (424 spells at implementation time); no separate spell catalogue or external source was introduced.
+- Results show spell name, level, school, casting time and range. Selecting a spell adds it to the active character and marks it as Added in the picker; the modal remains open so multiple spells can be selected without reopening it.
+- Existing spell record format, character storage key, prepared/known toggles, spell details, spell-slot tracking and Actions integration remain unchanged. The old datalist control and its direct-add handler were removed.
+- Updated `players.js`, `index.html`, `styles.css` and this state file. JavaScript syntax check passed; awaiting owner testing on GitHub Pages and mobile Safari, including search, each filter, repeated additions and existing spellbook controls.

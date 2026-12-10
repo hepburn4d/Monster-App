@@ -2133,3 +2133,8 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  opacity:.9;
  filter:blur(.45px);
 }
+
+
+/* Red dragon artwork: preserve the ember-red palette without colour-shifting the image. */
+.monster-card .monster-card-art{filter:none;opacity:.94;object-position:center 50%}
+@media(max-width:520px){.monster-card .monster-card-art{opacity:.9;object-position:center 50%}}

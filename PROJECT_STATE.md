@@ -1499,3 +1499,11 @@ Useful links:
 - Added an explicit CURRENT marker to the selected campaign and stronger contrast, border and inset highlights so it is immediately clear which campaign is open.
 - Preserved campaign switching, creation, rename and activeCampaignId persistence. Updated `campaign.js`, `index.html` and `styles.css`; refreshed the stylesheet cache token. No campaign records or storage keys changed.
 - Awaiting owner testing on desktop and mobile Safari, particularly arrow scrolling, long campaign names and current-campaign visibility.
+
+### Campaign mobile readability and session layout polish — 10 December 2026
+
+- Simplified the Quest Board summary count to show only the number of active quests (for example, “1 active”), removing the total quest count.
+- Lightened inactive campaign banner tabs with warmer wood tones, brighter borders and stronger cream text so campaign names remain readable on mobile.
+- Removed the negative overlap from the New session folder tab so it sits above the first parchment session card rather than covering its heading/content on narrow screens. The tab remains right-aligned and retains its parchment styling.
+- Updated `campaign.js`, `styles.css` and the stylesheet cache token in `index.html`. No campaign/session data, storage keys, event handlers or other functionality changed.
+- Awaiting owner testing on the live app, especially mobile Safari.

@@ -1182,3 +1182,10 @@ Useful links:
 - When tapped, the numeral disappears during the roll rather than changing to an ellipsis; the rolled result appears when the existing roll animation settles.
 - Critical success/fail effects, roll timing, repeat-tap protection, reduced-motion handling, accessibility labels, die styling and all saved data remain unchanged.
 - Updated `index.html`, `loot.js` and this project state file. Awaiting owner testing on the live app, including desktop and mobile Safari.
+
+
+### Add scattered wear to the ivory quick D20 — 10 December 2026
+
+- Added a restrained, scattered brown patina to the home quick D20: soft irregular smudges and small worn patches across several facets, rather than an even tint or yellow wash.
+- Kept the clean ivory base, grey facet shading, dark numeral, dice geometry, click/roll behaviour, animation, critical effects and saved data unchanged.
+- CSS-only visual refinement plus stylesheet cache refresh. Awaiting owner visual verification on desktop and mobile Safari.

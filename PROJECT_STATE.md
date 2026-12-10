@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Player character campaign assignment — 10 December 2026
+
+- Added a Campaign assignment dropdown to the character Edit section. A character can be assigned to **All campaigns** or to multiple individually selected campaigns.
+- Character tabs and the visible Players workspace now follow the active campaign, matching the existing campaign-scoped behaviour used by NPCs and Locations. Characters assigned to multiple campaigns appear in each; legacy characters without an assignment remain visible in all campaigns.
+- Assignment is stored as an additive `campaignIds` field in the existing player record. Existing character data, inventory, spells, feats and other fields are preserved; no storage key or backup format was replaced.
+- The assignment picker uses touch-friendly checkboxes for mobile Safari. No campaign or character data is deleted when changing scope.
+- Awaiting owner testing on the live app, including switching campaigns and assigning one character to multiple campaigns.
+
 ### Campaign selector and sessions toolbar refinement — 10 December 2026
 
 - Changed the enabled left/right campaign-scroll arrows from green to a muted antique-gold/yellow treatment that matches the Campaign section.

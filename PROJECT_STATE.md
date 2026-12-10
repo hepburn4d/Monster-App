@@ -1359,3 +1359,9 @@ Useful links:
 - Removed the browser's visible button/focus/tap-highlight treatment from the expanded D20 hit area in default, hover, active and focused states. The die artwork remains on its clipped pseudo-elements, while the larger surrounding hit area stays transparent.
 - Refreshed the stylesheet cache token. No JavaScript, dice behaviour, navigation, storage keys or saved user data changed.
 - Awaiting owner verification on iPhone Safari that the white rectangle is gone and the larger hit area still works.
+
+### Home D20 subtle blood-speckle detail — 10 December 2026
+
+- Added a handful of tiny, irregular dark-red flecks to the white D20's face, using transparent radial-gradient marks on the existing full-face number layer.
+- Kept the speckles restrained and away from the central result numeral so the ivory facets and engraved number remain readable. The D20 hit area, animation, focus treatment and surrounding menu are unchanged.
+- Refreshed the stylesheet cache token. No JavaScript, dice logic, navigation, storage keys or saved user data changed. Awaiting owner visual testing.

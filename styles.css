@@ -2383,3 +2383,20 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .quick-d20-button.dice-result:focus:not(:focus-visible){
  outline:none !important;
 }
+
+
+/* Tiny dried-blood flecks on the white home D20; keep the result numeral clear. */
+.quick-d20-button.dice-result strong{
+ background-image:
+  radial-gradient(circle,rgba(126,24,27,.78) 0 1px,transparent 1.65px),
+  radial-gradient(circle,rgba(153,35,34,.62) 0 .8px,transparent 1.45px),
+  radial-gradient(circle,rgba(111,20,25,.72) 0 1.1px,transparent 1.8px),
+  radial-gradient(circle,rgba(157,43,39,.55) 0 .7px,transparent 1.35px),
+  radial-gradient(circle,rgba(120,25,28,.68) 0 .9px,transparent 1.55px),
+  radial-gradient(circle,rgba(143,29,31,.58) 0 .65px,transparent 1.25px),
+  radial-gradient(circle,rgba(110,19,24,.62) 0 .8px,transparent 1.4px),
+  radial-gradient(circle,rgba(150,38,35,.5) 0 .65px,transparent 1.25px),
+  radial-gradient(circle,rgba(118,23,27,.62) 0 .75px,transparent 1.4px);
+ background-position:23% 25%,74% 18%,86% 53%,27% 72%,62% 85%,46% 12%,12% 49%,91% 78%,39% 43%;
+ background-repeat:no-repeat;
+}

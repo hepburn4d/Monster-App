@@ -1514,3 +1514,11 @@ Useful links:
 - Kept the existing arrow dimensions, placement, scroll step, disabled logic and campaign tab styling unchanged. Disabled arrows retain the muted opacity treatment.
 - CSS-only visual change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, campaign data, storage keys or handlers changed.
 - Awaiting owner visual testing on desktop and mobile Safari.
+
+### Home-menu D20 visual size refinement — 10 December 2026
+
+- Reduced the visible D20 face artwork by approximately 10% on desktop and mobile by increasing only the inset of its decorative pseudo-elements and reducing the result numeral size proportionally.
+- Preserved the button's 100×100 px desktop and 88×88 px mobile dimensions, so the invisible touch target is unchanged.
+- Left all transforms, hover/active scaling, roll keyframes, spin angle, animation timing and JavaScript untouched. The smaller artwork remains centred within the same hit area.
+- CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No data, navigation, storage or handlers changed.
+- Awaiting owner visual and interaction testing on the live app, especially mobile Safari.

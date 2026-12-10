@@ -1650,10 +1650,13 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .dice-result strong{display:flex;align-items:center;justify-content:center;width:100%;color:#fff8e9;font-size:28px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.25);transform:translateY(-7px)}
 .dice-result.dice-shape-d4{clip-path:polygon(50% 1%,99% 96%,1% 96%)}
 .dice-result.dice-shape-d6{clip-path:none;border-radius:9px}
-.dice-result.dice-shape-d8{clip-path:polygon(50% 1%,65% 34%,99% 50%,65% 66%,50% 99%,35% 66%,1% 50%,35% 34%)}
+.dice-result.dice-shape-d6 strong{font-size:36px}
+.dice-result.dice-shape-d8{width:min(100%,72px);aspect-ratio:.72;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
 .dice-result.dice-shape-d10{clip-path:polygon(50% 1%,85% 15%,99% 50%,85% 85%,50% 99%,15% 85%,1% 50%,15% 15%)}
+.dice-result.dice-shape-d10 strong,.dice-result.dice-shape-d12 strong,.dice-result.dice-shape-d20 strong{font-size:34px;transform:translateY(-12px)}
 .dice-result.dice-shape-d12,.dice-result.dice-shape-d20{clip-path:polygon(50% 1%,79% 9%,97% 35%,97% 65%,79% 91%,50% 99%,21% 91%,3% 65%,3% 35%,21% 9%)}
 .dice-result.dice-shape-d100{clip-path:circle(49% at 50% 50%);padding-top:5px}
+.dice-result.dice-shape-d100 strong{transform:translateY(2px)}
 .dice-result.die-rolling{animation:dice-tumble .82s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}
 .dice-result.die-rolling strong{color:#fff0c4}
 .dice-roll-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:3px;padding:12px 14px;background:#342d20;border:1px solid #987a43;border-radius:10px;color:#f1d9a8;font-weight:750}

@@ -842,3 +842,10 @@ Useful links:
 - Moved the live “X of Y monsters” result count onto the same line as the “Find a monster” label, above the search field. Search and filter updates continue to use the existing result-count logic.
 - Updated `index.html`, `styles.css` and this project state file. No monster data, search/filter behaviour, tab behaviour, browser-storage keys or saved user data changed.
 - Awaiting owner verification on the live GitHub Pages app, including narrow mobile Safari layouts and the empty state of a newly created monster tab.
+
+### Encounters picker keeps creature groups while filtering — 10 December 2026
+
+- Changed the monster result renderer so filtered results remain inside their creature-type groups when a Challenge Rating or creature-type filter is selected. Search results also retain the same grouped presentation; group headings show the number of matching monsters in each group.
+- Removed the “Choose a creature to add it to your tabs” helper text beside the **Browse monsters** heading to reduce visual clutter.
+- Updated `encounters.js`, `index.html` and this project state file. Existing search/filter matching, monster selection, recent-monster behaviour, tabs, monster data, browser-storage keys and saved user data are unchanged.
+- Awaiting owner verification on the live GitHub Pages app, including combinations of CR/type filters and mobile Safari.

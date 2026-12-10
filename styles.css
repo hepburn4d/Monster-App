@@ -2222,16 +2222,22 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  transform:translate(4px,-50%) rotate(7deg) scale(.98);
 }
 .quick-d20-button.dice-result.die-rolling{
- animation:quick-d20-spin-bounce 1.08s cubic-bezier(.12,.72,.16,1) both;
+ animation:quick-d20-spin-bounce 1.08s linear both;
  transform-origin:50% 50%;
+ will-change:transform;
 }
 @keyframes quick-d20-spin-bounce{
- 0%{transform:translate(4px,calc(-50% - 17px)) rotate(-353deg) scale(.78);filter:brightness(1.18) drop-shadow(0 9px 7px rgba(0,0,0,.38))}
- 24%{transform:translate(4px,calc(-50% + 3px)) rotate(735deg) scale(1.08);filter:brightness(1.14) drop-shadow(0 3px 3px rgba(0,0,0,.42))}
- 48%{transform:translate(4px,calc(-50% - 7px)) rotate(1288deg) scale(1.02)}
- 67%{transform:translate(4px,calc(-50% + 2px)) rotate(1395deg) scale(1.035)}
- 82%{transform:translate(4px,calc(-50% - 2px)) rotate(1428deg) scale(.99)}
- 100%{transform:translate(4px,-50%) rotate(1447deg) scale(1);filter:brightness(1) drop-shadow(0 5px 4px rgba(0,0,0,.42))}
+ 0%{
+  transform:translate3d(4px,calc(-50% - 16px),0) rotate(7deg) scale(.84);
+  animation-timing-function:cubic-bezier(.16,.72,.18,1);
+ }
+ 78%{
+  transform:translate3d(4px,-50%,0) rotate(var(--quick-d20-spin-end,1447deg)) scale(1.035);
+  animation-timing-function:cubic-bezier(.2,.8,.25,1);
+ }
+ 87%{transform:translate3d(4px,calc(-50% - 4px),0) rotate(var(--quick-d20-spin-end,1447deg)) scale(1.015)}
+ 94%{transform:translate3d(4px,calc(-50% + 1px),0) rotate(var(--quick-d20-spin-end,1447deg)) scale(.995)}
+ 100%{transform:translate3d(4px,-50%,0) rotate(var(--quick-d20-spin-end,1447deg)) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){
  .quick-d20-button.dice-result.die-rolling{animation:none}

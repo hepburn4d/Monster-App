@@ -794,3 +794,11 @@ Useful links:
 - Reused the shared expandable-panel plus-to-cross animation, driven by the existing `aria-expanded` state. The Settings panel still opens/closes through the same control and its backup, restore, clear-data and toolkit-mode actions are unchanged.
 - Updated `index.html`, `styles.css`, `backup.js` and this project state file. No browser-storage keys, backup formats or saved user data changed.
 - Awaiting owner visual and interaction testing on the live GitHub Pages app, especially mobile Safari.
+
+
+### Encounters artwork path and stacking correction — 10 December 2026
+
+- Further hardened the Encounters home-card image after the relative asset reference continued not to render reliably in the live app.
+- Changed the image URL to the explicit GitHub Pages project-site path (`/Monster-App/encounters-dragon.jpg`) and moved the artwork pseudo-element into the card's normal foreground stacking layer, below the card's text and controls.
+- Kept the existing image, crimson tint, fade, crop and responsive treatment. Updated the stylesheet cache-busting query in `index.html` so browsers request the revised CSS.
+- No JavaScript, navigation, encounter data, browser-storage keys or saved user data changed. Awaiting owner verification on live desktop and mobile Safari.

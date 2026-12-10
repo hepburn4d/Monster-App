@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Loot Generator add-to-campaign action — 10 December 2026
+
+- Changed the **Add to campaign** buttons on generated monster loot and CR-based loot to add the selected result directly to the latest session of the active campaign.
+- The action now creates a normal campaign loot entry using the generated title and full loot details, without opening an editor in the hidden Campaign screen or requiring a second save step.
+- Buttons show **Added to campaign** after a successful add and ignore repeat taps, preventing accidental duplicate entries. If there is no session, the existing prompt to create one is retained.
+- No storage keys or saved data formats changed. Awaiting owner testing on the live app, including mobile Safari.
+
+
 ### Compact NPC and Encounter session previews — 10 December 2026
 
 - Simplified collapsed NPC previews to show the interaction note when present, otherwise only the first two concise profile descriptors (typically ancestry and occupation). Background and secret details remain in the expanded editor.

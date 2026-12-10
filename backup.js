@@ -92,7 +92,6 @@ document.getElementById('dataToolsToggle').addEventListener('click',()=>{
  const expanded=toggle.getAttribute('aria-expanded')==='true';
  toggle.setAttribute('aria-expanded',String(!expanded));
  panel.hidden=expanded;
- toggle.querySelector('.data-tools-toggle-hint').innerHTML=expanded?'Backup and restore <span aria-hidden="true">＋</span>':'Backup and restore <span aria-hidden="true">−</span>';
 });
 document.getElementById('exportAppData').addEventListener('click',exportAppData);
 document.getElementById('clearAppData').addEventListener('click',clearAppData);

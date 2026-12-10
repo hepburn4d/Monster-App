@@ -1574,3 +1574,28 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .shops-card:after{background-position:center 52%;opacity:.84}
 }
+
+
+/* Encounters home card: cinematic dragon artwork in the restrained crimson palette. */
+.monster-card:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ border-radius:inherit;
+ background-image:
+  linear-gradient(90deg,rgba(43,25,29,.06) 0%,rgba(43,25,29,.18) 34%,rgba(43,25,29,.48) 100%),
+  url("encounters-dragon.jpg");
+ background-size:cover;
+ background-position:center 48%;
+ opacity:.9;
+ filter:sepia(.16) saturate(.82) hue-rotate(318deg) brightness(.76) contrast(1.04);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ pointer-events:none;
+}
+.monster-card>*{z-index:1}
+.monster-card .home-card-icon{opacity:.04}
+@media(max-width:520px){
+ .monster-card:after{background-position:center 48%;opacity:.84}
+}

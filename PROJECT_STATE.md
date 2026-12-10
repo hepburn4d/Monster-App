@@ -730,3 +730,11 @@ Useful links:
 - Applied the map only to the existing Locations home-menu card (`.shops-card`). The treatment uses warm parchment/sepia tones with the established left-to-right transparency mask, preserving clear text on the left and stronger map detail on the right.
 - The image is stored locally as a valid, optimised WebP asset. The initial upload used an invalidly encoded image payload; this follow-up replaces it with a verified WebP file and places the pseudo-element above the card background while keeping its text and badge above the artwork. No JavaScript, navigation, location records or browser-storage formats changed.
 - Awaiting owner verification on live GitHub Pages, including the crop and text contrast on mobile Safari.
+
+
+### Encounters home-card dragon artwork — 10 December 2026
+
+- Added the supplied cinematic red-dragon image as a local optimised JPEG asset (400 × 225, approximately 10.6 KB).
+- Applied the artwork only to the Encounters home-menu card (.monster-card), using a restrained crimson/dark-red tint to match the existing encounter accent.
+- Reused the established image treatment: strongest detail on the right, fading smoothly to the clear left side so the Encounters title and description remain legible. The card's existing text, badge, icon slot, navigation and responsive layout are retained.
+- No JavaScript, encounter data, browser-storage keys or saved user data changed. Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.

@@ -881,3 +881,11 @@ Useful links:
 - Shortened the Random loot summary and helper text to explain that amount and focus determine the reward's scale and rarity. Generated result titles now describe the treasure focus rather than displaying a manually selected CR.
 - Updated `index.html`, `loot.js` and this project state file. Encounter loot generation, campaign-save actions, browser-storage keys and saved user data are unchanged.
 - Awaiting owner testing on the live GitHub Pages app, including the different amount/focus combinations and mobile Safari.
+
+### Quick Reference header alignment and count removal — 10 December 2026
+
+- Vertically centred the Quick Reference header row and set both the Menu button and search input to an explicit 42px height so their outer edges align.
+- Removed the “64 entries” count beneath the search field, including its now-unused update logic and styling.
+- Reduced the header's bottom spacing and removed the groups' extra top margin so the expandable reference sections sit higher on the screen.
+- Updated `index.html`, `quick-reference.js`, `styles.css` and this project state file. Search filtering, expandable groups, reference content, navigation and saved data are unchanged.
+- Awaiting owner visual verification on the live GitHub Pages app, especially mobile Safari.

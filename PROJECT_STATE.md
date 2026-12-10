@@ -1563,3 +1563,10 @@ Useful links:
 - Applied readable dark text to entry titles, descriptions and timestamps. Each existing entry category keeps its own distinct panel colour.
 - CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, entry markup, event handlers, campaign/session data or browser storage changed.
 - Awaiting owner visual testing on desktop and mobile Safari.
+
+### Campaign session weather, light and date alignment — 10 December 2026
+
+- Reorganised the session atmosphere strip into two aligned groups: current weather and time-of-day/light remain on the left; the in-world time and date sit right-aligned on the right.
+- Increased the time display size and weight so it is the strongest item in the right-hand group, with the date directly beneath in smaller muted text.
+- Uses the existing campaign calendar calculation and session end-time values; no date/time data is duplicated or newly persisted. Existing weather selection, session calculations and event behaviour are unchanged.
+- Updated `campaign.js` and `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here. Awaiting owner testing on desktop and mobile Safari.

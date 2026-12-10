@@ -1049,3 +1049,11 @@ Useful links:
 - Added a consistent, subtle colour identity for all eight schools of magic. Spell cards receive a matching left accent and a restrained tinted background, while the school name is shown as a matching colour tag. This works across the full list and remains consistent when the school filter narrows the results.
 - Kept the existing school filter, search, collections, favourites, spell details and source data unchanged. No JavaScript storage keys or saved spell preferences were changed.
 - Updated `spells.js`, `index.html`, `styles.css` and this state file. Awaiting owner visual and interaction testing on GitHub Pages, especially combinations of class/level/school filters and mobile Safari.
+
+
+### Roll Engine home-card quick D20 — 10 December 2026
+
+- Added a separate, compact D20 button on the right side of the Roll Engine home banner. It is a sibling control rather than a nested button, so tapping the banner still opens the Roll Engine and tapping the die only rolls.
+- The quick die reuses the Roll Engine's existing D20 silhouette, Ruby colour treatment, typography, tumble animation and natural 20/1 critical highlighting. It displays the result on the die; natural 20 and natural 1 also show **Critical Success!** and **Critical Fail!** callouts.
+- The roll is independent of the full Dice Values picker and does not change its quantities, results, selected colour, or any saved campaign data. Respects reduced-motion settings and supports repeated taps after each roll completes.
+- Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner testing on the live GitHub Pages app, especially independent click behaviour, repeat rolls, critical outcomes and mobile Safari.

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=encounters-img-element-20261210">
+<link rel="stylesheet" href="styles.css?v=encounter-picker-compact-20261210">
 </head>
 <body>
 <main>
@@ -297,7 +297,7 @@
  <nav id="monsterTabs" class="monster-tabs" aria-label="Open monsters"></nav>
 </div>
 <section id="selectionPanel" class="picker" aria-label="Monster selection">
- <div class="picker-search"><div><label for="search">Find a monster</label><input id="search" type="search" placeholder="Search name, creature type, CR, habitat…" autocomplete="off"></div><div id="resultCount" aria-live="polite"></div></div>
+ <div class="picker-search"><div class="picker-search-field"><div class="picker-search-label"><label for="search">Find a monster</label><div id="resultCount" aria-live="polite"></div></div><input id="search" type="search" placeholder="Search name, creature type, CR, habitat…" autocomplete="off"></div></div>
  <div class="picker-actions"><button type="button" id="randomMonster">🎲 Random monster</button><div><label for="randomCr">Random monster by CR</label><div class="random-cr-row"><select id="randomCr"><option value="">Choose a CR…</option></select><button type="button" id="randomByCr">Roll</button></div></div></div>
  <div class="picker-filters"><div><label for="crFilter">Challenge rating</label><select id="crFilter"><option value="">Any CR</option><option value="0-1">CR 0–1</option><option value="2-4">CR 2–4</option><option value="5-10">CR 5–10</option><option value="11-16">CR 11–16</option><option value="17-20">CR 17–20</option><option value="21+">CR 21+</option></select></div><div><label for="typeFilter">Creature type</label><select id="typeFilter"><option value="">All creature types</option></select></div></div>
  <div id="recentSection" class="recent-section" hidden><h3>Recently used</h3><div id="recentResults" class="monster-results"></div></div>
@@ -315,7 +315,7 @@
  <div id="monsterResults" class="monster-results" aria-live="polite"></div>
   <select id="monsterSelect" hidden aria-hidden="true"><option value="">Select a monster…</option></select>
 </section>
-<div id="empty">Choose a monster from the list or search for one to view its stat block.</div>
+<div id="empty" hidden></div>
 <article id="monster" hidden></article>
 <div id="monsterSpellOverlay" class="monster-spell-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="monsterSpellTitle">
  <div class="monster-spell-dialog">

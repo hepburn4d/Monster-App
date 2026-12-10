@@ -42,7 +42,7 @@ function refreshHomeBadges(){
  const campaignTitle=document.getElementById('campaignHomeTitle');
  const campaignName=(homeCampaign?.name||'').trim();
  const hasNamedCampaign=!!campaignName&&campaignName!=='My Campaign';
- if(campaignDescription){campaignDescription.hidden=hasNamedCampaign;campaignDescription.textContent='Keep session notes, encounters, NPCs, locations and the campaign clock together.';}
+ if(campaignDescription){campaignDescription.hidden=hasNamedCampaign;campaignDescription.textContent='Keep session notes, quests and events.';}
  if(campaignTitle){campaignTitle.hidden=!hasNamedCampaign;campaignTitle.textContent=hasNamedCampaign?campaignName:'';campaignTitle.title=hasNamedCampaign?campaignName:'';}
  const latestSession=homeCampaign?.sessions?.[0];
  set('campaign',latestSession?'Session '+(latestSession.number||(homeCampaign?.sessions?.length||0)):'Session —','Latest session');

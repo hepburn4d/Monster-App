@@ -1117,3 +1117,11 @@ Useful links:
 - Raised the wrapper stacking context above the following grid item so the floating die cannot be covered by the Characters card. The die remains a separate interactive button; its faceted ruby finish and roll behaviour are retained.
 - Updated CSS, stylesheet cache token and project state only. No JavaScript, navigation, dice logic, storage keys or saved user data changed.
 - Awaiting owner verification on the live app, especially the home-menu order and quick D20 click behaviour on mobile Safari.
+
+
+### Match Roll Engine card height to the other home cards — 10 December 2026
+
+- Corrected the previous wrapper-height approach: the Roll Engine wrapper now participates in the home grid's normal sizing, and its actual loot-card button remains in normal flow with the same 142px minimum height as the other home cards.
+- The quick D20 remains absolutely positioned over the wrapper, so it does not contribute to the card's height or padding. The wrapper retains its stacking order to prevent the following Characters card covering the die.
+- Removed the fixed 142px desktop / 112px mobile wrapper sizing effect through a final targeted CSS override. No JavaScript, navigation, dice logic, saved data or storage keys changed.
+- Refreshed stylesheet cache token. Awaiting owner confirmation on the live app at desktop and mobile widths.

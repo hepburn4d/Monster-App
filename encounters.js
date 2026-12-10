@@ -43,7 +43,7 @@ function renderMonsterResults(){
  if(q||crBand||type){results.innerHTML=filtered.map(monsterButton).join('');return;}
  const groups={};
  filtered.forEach(m=>{const t=creatureType(m);(groups[t]??=[]).push(m);});
- results.innerHTML=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0])).map(([type,items])=>`<details class="browse-group"><summary>${esc(type)} <span class="muted">(${items.length})</span></summary><div class="monster-results">${items.map(monsterButton).join('')}</div></details>`).join('');
+ results.innerHTML=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0])).map(([type,items])=>`<details class="browse-group"><summary class="dm-expand-trigger">${esc(type)} <span class="muted">(${items.length})</span></summary><div class="monster-results">${items.map(monsterButton).join('')}</div></details>`).join('');
 }
 function metric(label,value,icon=''){return `<div class="metric ${label==='Challenge'?'challenge-metric':''}"><span class="metric-label">${icon?`<svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>`:''}${esc(label)}</span><strong>${esc(value||'—')}</strong></div>`}
 function detail(label,value){if(!value)return '';return `<div class="detail"><b>${esc(label)}</b><span>${esc(value)}</span></div>`}
@@ -272,18 +272,18 @@ function showMonster(index){
    return 3;
  };
  const orderedSections=[...m.sections].sort((a,b)=>sectionPriority(a.title)-sectionPriority(b.title));
- const sectionHtml=orderedSections.map(sec=>`<details><summary>${esc(sec.title)}</summary><div class="inside">${features([sec],activeTab,String(index))}</div></details>`).join('');
+ const sectionHtml=orderedSections.map(sec=>`<details><summary class="dm-expand-trigger">${esc(sec.title)}</summary><div class="inside">${features([sec],activeTab,String(index))}</div></details>`).join('');
  const intro=m.intro||{};
  const glanceDetails=[detail('Habitat',intro.habitat),detail('Treasure',intro.treasure)].join('');
  const introDescription=resolveMonsterIntroDescription(m);
  result.innerHTML=`<div class="hero"><div class="eyebrow">${esc((m.sizeType||'').split(',')[0].toUpperCase())}${hpMax>0&&hpPercent<50?' - INJURED':''}</div><h2>${esc(m.name)}</h2></div>
  <div class="metrics"><div class="metric ac-metric"><div class="ac-shield" aria-label="Armour class ${esc(ac||'—')}"><svg viewBox="0 0 72 82" aria-hidden="true" focusable="false"><path class="player-ac-shield-outline" d="M36 4 7 15v22c0 19 12 31 29 40 17-9 29-21 29-40V15L36 4Z"/><path class="player-ac-shield-inner" d="M36 11 14 19v18c0 15 9 26 22 33 13-7 22-18 22-33V19L36 11Z"/></svg><span>AC</span><strong>${esc(ac||'—')}</strong></div></div><div class="metric hp-metric" style="--hp-percent:${hpPercent}%"><span class="metric-label"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>Hit Points</span><div class="hp-value-row"><strong>${hpCurrent}${hpMax?' / '+hpMax:''}</strong><div class="hp-controls"><button type="button" data-hp-step="-10" aria-label="Decrease hit points by 10">−10</button><button type="button" data-hp-step="-1" aria-label="Decrease hit points by 1">−</button><button type="button" data-hp-step="1" aria-label="Increase hit points by 1">＋</button><button type="button" data-hp-step="10" aria-label="Increase hit points by 10">＋10</button></div></div></div>${metric('Speed',speed,'<path d="M3 9h16"/><path d="m15 5 4 4-4 4"/><path d="M3 15h16"/><path d="m15 11 4 4-4 4"/>')}${metric('Challenge',cr,'<path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.4l6.3-.9L12 2.8Z"/>')}</div>
  <div class="content">
- <section class="panel"><h3>Ability Scores</h3><div class="abilities">${abilityHtml}</div><details class="combat-collapse" open><summary>Combat details</summary><div class="details">${detail('Initiative',init)}${detail('Hit Dice',s['Hit Points']?.match(/\((.*?)\)/)?.[1]||'')}${other}</div></details></section>
+ <section class="panel"><h3>Ability Scores</h3><div class="abilities">${abilityHtml}</div><details class="combat-collapse" open><summary class="dm-expand-trigger">Combat details</summary><div class="details">${detail('Initiative',init)}${detail('Hit Dice',s['Hit Points']?.match(/\((.*?)\)/)?.[1]||'')}${other}</div></details></section>
  <section class="panel"><h3>At a glance</h3>${glanceDetails?`<div class="details">${glanceDetails}</div>`:'' }
  <div class="monster-condition-box"><h4>Conditions</h4><div class="monster-condition-list">${(quickReferenceData.find(group=>group.title==='Conditions')?.items||[]).map(([name])=>`<button type="button" class="monster-condition-chip" data-monster-condition="${esc(name)}" aria-pressed="${activeTab?.conditions?.includes(name)?'true':'false'}">${esc(name)}</button>`).join('')}</div></div>
  ${sectionHtml||'<p class="muted">No additional features were found in this entry.</p>'}
- ${introDescription?`<details><summary>Description</summary><div class="inside intro"><p>${inline(introDescription)}</p></div></details>`:''}</section></div>`;
+ ${introDescription?`<details><summary class="dm-expand-trigger">Description</summary><div class="inside intro"><p>${inline(introDescription)}</p></div></details>`:''}</section></div>`;
 }
 let tabs=[],activeTabId=null,nextTabId=1;
 function shortName(name){

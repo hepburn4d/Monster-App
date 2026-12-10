@@ -1349,3 +1349,28 @@ input:hover,select:hover,textarea:hover{border-color:#65758a}
 #playersScreen .player-temp-hp-stat .player-hp-buttons button:active{background:#5a4b2d;}
 @media(max-width:700px){#playersScreen .player-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){#playersScreen .player-temp-hp-stat .player-hp-buttons{gap:3px}#playersScreen .player-temp-hp-stat .player-hp-buttons button{font-size:11px;padding:4px 2px}}
+
+/* Shared expandable-panel interaction: plus rotates into a close cross. */
+.dm-expand-trigger{position:relative;padding-right:46px!important}
+summary.dm-expand-trigger:after,.dm-expand-trigger:after{content:"＋"!important;display:block!important;position:absolute;right:15px;top:50%;float:none;margin:0;color:var(--gold);font-family:system-ui,sans-serif;font-size:21px;font-weight:400;line-height:1;transform:translateY(-50%) rotate(0deg);transform-origin:center;transition:transform .18s ease}
+details[open]>.dm-expand-trigger:after,.dm-expand-trigger[aria-expanded="true"]:after,.expanded>.dm-expand-trigger:after{transform:translateY(-50%) rotate(45deg)}
+.dm-expand-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.dm-expand-icon{display:inline-block;flex:none;color:var(--gold);font-size:21px;line-height:1;transform:rotate(0deg);transform-origin:center;transition:transform .18s ease}
+details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{transform:rotate(45deg)}
+.rng-summary.dm-expand-trigger:after{content:none!important;display:none!important}
+.rng-chevron{transition:transform .18s ease}
+.rng-panel[open] .rng-chevron{transform:rotate(45deg)}
+.magic-item-main.dm-expand-trigger{padding-right:84px!important}
+.magic-item-main:after{content:"＋";transform:translateY(-50%) rotate(0deg);transition:transform .18s ease}
+.magic-item[open]>.magic-item-main:after{content:"＋";transform:translateY(-50%) rotate(45deg)}
+.magic-item-favourite{right:43px}
+.magic-item-main.dm-expand-trigger:after{right:14px}
+.spell-open.dm-expand-trigger{padding-right:34px!important}
+.spell-open.dm-expand-trigger:after{right:5px}
+.spell-card.expanded>.spell-card-head>.spell-open:after{transform:translateY(-50%) rotate(45deg)}
+.campaign-quest-details>.campaign-quest-summary:after{content:none!important;display:none!important}
+.campaign-quest-details[open] .campaign-quest-expand{color:#d8bd86;transform:rotate(45deg)}
+.campaign-quest-expand{transition:transform .18s ease}
+.campaign-event summary.dm-expand-trigger{padding-right:34px}
+.campaign-event summary.dm-expand-trigger:after{right:5px}
+@media(prefers-reduced-motion:reduce){.dm-expand-trigger:after,.dm-expand-icon,.rng-chevron,.campaign-quest-expand{transition:none!important}}

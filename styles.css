@@ -2305,3 +2305,62 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 .npcs-card>*{z-index:1}.npcs-card .home-card-icon{opacity:.04}
 @media(max-width:520px){.npcs-card:after{background-position:center 53%;opacity:.86}}
+
+
+/* Larger invisible hit area for the home D20; preserve the existing visible die size. */
+.quick-d20-button.dice-result{
+ top:calc(50% - 9px);
+ right:2px;
+ width:100px;
+ min-width:100px;
+ max-width:100px;
+ height:100px;
+ min-height:100px;
+ padding:0;
+ clip-path:none;
+ background:transparent !important;
+ border:0;
+ box-shadow:none;
+ transform:translate(10px,-50%) rotate(7deg);
+}
+.quick-d20-button.dice-result::before,
+.quick-d20-button.dice-result::after{
+ inset:12px;
+ clip-path:polygon(50% 1%,94% 25%,94% 75%,50% 99%,6% 75%,6% 25%);
+}
+.quick-d20-button.dice-result:hover{
+ transform:translate(10px,-50%) rotate(7deg) scale(1.045);
+}
+.quick-d20-button.dice-result:active{
+ transform:translate(10px,-50%) rotate(7deg) scale(.98);
+}
+.quick-d20-button.dice-result.die-rolling{
+ animation:quick-d20-spin-bounce 1.08s linear both;
+}
+@keyframes quick-d20-spin-bounce{
+ 0%{transform:translate3d(10px,calc(-50% - 16px),0) rotate(7deg) scale(.84);animation-timing-function:cubic-bezier(.16,.72,.18,1)}
+ 78%{transform:translate3d(10px,-50%,0) rotate(var(--quick-d20-spin-end,1447deg)) scale(1.035);animation-timing-function:cubic-bezier(.2,.8,.25,1)}
+ 87%{transform:translate3d(10px,calc(-50% - 4px),0) rotate(var(--quick-d20-spin-end,1447deg)) scale(1.015)}
+ 94%{transform:translate3d(10px,calc(-50% + 1px),0) rotate(var(--quick-d20-spin-end,1447deg)) scale(.995)}
+ 100%{transform:translate3d(10px,-50%,0) rotate(var(--quick-d20-spin-end,1447deg)) scale(1)}
+}
+.quick-d20-button.dice-result.dice-critical-hit,
+.quick-d20-button.dice-result.dice-critical-miss{
+ transform:translate(10px,-50%) rotate(7deg);
+}
+@media(max-width:520px){
+ .quick-d20-button.dice-result{
+  top:calc(50% - 3px);
+  right:6px;
+  width:88px;
+  min-width:88px;
+  max-width:88px;
+  height:88px;
+  min-height:88px;
+ }
+ .quick-d20-button.dice-result::before,
+ .quick-d20-button.dice-result::after{inset:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .quick-d20-button.dice-result.die-rolling{animation:none}
+}

@@ -1346,3 +1346,10 @@ Useful links:
 - Kept the left side darker and less busy for menu text, then applied the same soft masked fade used by the Spells and Magical Items cards. The artwork is subtly graded to complement the NPCs card's established forest-green accent.
 - Added the optimised `npcs-home-card.webp` asset, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
 - No JavaScript, NPC content, navigation handlers, browser-storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.
+
+### Home D20 touch target and position — 10 December 2026
+
+- Increased the independent home D20 button's invisible clickable area to 100×100 px on desktop and 88×88 px on mobile, while keeping the visible carved die at its existing 76 px / 66 px size.
+- Shifted the D20 slightly right and upwards. Updated the hover, active, critical-result and spin-bounce transforms together so the animation lands at the new resting position without a snap.
+- Kept the larger target confined to the D20 button; it does not change the Roll Engine card or other menu buttons. Refreshed the stylesheet cache token.
+- No JavaScript, navigation, dice logic, browser-storage keys or saved user data changed. Awaiting owner testing on desktop and mobile Safari, especially taps around the visible die edges and adjacent menu card.

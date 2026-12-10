@@ -936,3 +936,10 @@ Useful links:
 - Removed the visible **Dice colour** label and retained an accessible label on the select control, reducing the selector tile to the same overall height as the adjacent dice quantity tiles.
 - Styled the **Ivory** dropdown option with dark text and an ivory background so its name remains legible against the pale colour.
 - Updated `index.html`, `styles.css` and this project state file. Dice colour choices and roll behaviour are unchanged; awaiting owner verification on desktop and mobile Safari.
+
+
+### Critical result callout text refinement — 10 December 2026
+
+- Removed the secondary **Natural 20** and **Natural 1** labels from the D20 result callouts. The messages now display only **Critical Hit!** or **Critical Miss!**.
+- The natural-roll detection, individual die highlights, animation and result timing are unchanged. No storage or saved data is affected.
+- Updated `loot.js` and this project state file. Awaiting owner verification on the live app.

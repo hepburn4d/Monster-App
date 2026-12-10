@@ -913,3 +913,11 @@ Useful links:
 - **Roll dice** generates an individual result for every selected die and displays the combined total. Results animate with a short tumbling/reveal effect; the animation respects the device's reduced-motion preference. Dice can be rolled again or cleared without affecting other Roll Engine tools.
 - The feature is self-contained in a private JavaScript scope to avoid collisions between the app's classic scripts. No browser-storage keys, saved encounter data, campaign data or existing loot behaviour changed.
 - Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner testing on the live GitHub Pages app, especially quantity controls, mixed dice rolls, animation and mobile Safari.
+
+
+### Dice Values visual styling and colour selector — 10 December 2026
+
+- Restyled rolled dice as solid, softly graded colour blocks without an outline. The die type now sits near the top of each result tile, while the rolled value is centred prominently in the remaining space.
+- Added a **Dice colour** selector beside the D100 quantity control, with Ruby red, Sapphire blue, Emerald green, Amethyst purple, Ancient gold, Obsidian and Ivory themes. The chosen theme is applied consistently to every die in the next roll.
+- Kept the dice picker, quantity limits, roll totals, animation, reduced-motion support and existing Roll Engine features intact. The colour choice is a presentation setting for the current page session and does not alter saved campaign or encounter data.
+- Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner visual and interaction testing on the live GitHub Pages app, especially narrow mobile Safari layouts and all colour choices.

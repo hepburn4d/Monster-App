@@ -669,3 +669,10 @@ Useful links:
 - Made the monster identity banner (size/type eyebrow and monster name) sticky at the top of the viewport once it reaches the top while the stat block continues scrolling beneath it. Added a restrained shadow and lower corner rounding to distinguish the pinned banner from the content behind it.
 - CSS-only in `styles.css`; no JavaScript, monster data, navigation, browser-storage keys or saved user data changed. Existing controls and monster tabs remain in place and are not removed.
 - Awaiting owner testing on the live GitHub Pages app, especially long stat blocks and mobile Safari. Confirm that the controls scroll away and the banner remains visible without obscuring the first content section.
+
+
+### Duplicate monster numbering in stat-block title — 10 December 2026
+
+- When multiple encounter tabs contain the same monster, the main sticky monster title now displays the matching instance number in brackets, such as **Goblin (1)** and **Goblin (2)**, in the same order as the numbered monster tabs.
+- A monster with only one open instance keeps its original unnumbered title. The number is derived from the current in-memory encounter tabs; no monster source data, tab records, browser-storage keys or saved encounter formats changed.
+- Updated `encounters.js` only. Awaiting owner testing on the live GitHub Pages app, including switching between duplicate monster tabs and checking the sticky title while scrolling on mobile Safari.

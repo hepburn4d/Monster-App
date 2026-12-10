@@ -1266,3 +1266,11 @@ Useful links:
 - Restored `styles.css` to the exact version immediately before that change (commit `13059bc982a658f32f675e8da176df5cc2757cd1`). This returns Campaign, Encounters, Roll Engine, Characters and Locations to their prior individual image fades, and restores the previous Quick Reference masked fade.
 - Updated the stylesheet cache token in `index.html` so browsers load the reverted styling.
 - No JavaScript, navigation, card content, artwork assets, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Rename Campaign home menu button — 10 December 2026
+
+- Renamed the home-screen menu button from “Campaign” to “Campaign journal”, as requested.
+- Left the campaign screen, navigation target, session descriptions, campaign data, badges and all other functionality unchanged.
+- Updated only the visible button label in `index.html`; no JavaScript or saved user data changed.
+- Awaiting owner visual verification in the live app.

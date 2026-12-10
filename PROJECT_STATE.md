@@ -1086,3 +1086,9 @@ Useful links:
 - Removed the Roll Engine (`loot`) from the Player-mode hidden-screen list. The Roll Engine home card, including its quick D20 control, now remains visible when Player mode is selected so players can use the dice roller.
 - Encounters, Locations and NPCs remain hidden in Player mode as before. DM mode and the stored interface-mode preference are unchanged; no user data or storage keys changed.
 - Updated `app.js` and this project state file. Awaiting owner verification on the live app, including switching between DM and Player modes.
+
+
+### Rotate the Roll Engine D12 silhouette — 10 December 2026
+
+- Changed the Roll Engine D12 result shape to use the same six-sided silhouette as the D20, rotated 90 degrees. The D12 result text remains upright; only the outline orientation changes.
+- The Dice Values D20 and home-screen quick D20 remain unchanged, as do die colours, roll behaviour, animation and saved data. Updated `styles.css`, the stylesheet cache-busting token in `index.html`, and this project state file. Awaiting owner visual verification on desktop and mobile Safari.

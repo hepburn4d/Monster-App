@@ -186,10 +186,14 @@ document.getElementById('generateCrLoot').addEventListener('click',()=>{
 document.getElementById('clearMonsterLoot').addEventListener('click',()=>{lootGenerated.monster=[];document.getElementById('monsterLootResults').innerHTML='';});
 document.getElementById('clearCrLoot').addEventListener('click',()=>{lootGenerated.cr=[];document.getElementById('crLootResults').innerHTML='';});
 document.getElementById('lootScreen').addEventListener('click',event=>{
- const add=event.target.closest('[data-loot-add]');if(!add)return;
+ const add=event.target.closest('[data-loot-add]');if(!add||add.disabled||add.dataset.added==='true')return;
  const entry=lootGenerated[add.dataset.lootAdd]?.[Number(add.dataset.lootIndex)];if(!entry)return;
  const session=campaignCurrentSession();if(!session){alert('Create a campaign session first, then you can add treasure to it.');return;}
- openCampaignComposer('loot',session.id,entry);
+ add.disabled=true;
+ addCampaignEvent('loot',session.id,{title:entry.title||'Treasure recovered',summary:'',details:entry.details||'',hours:0});
+ add.dataset.added='true';
+ add.textContent='✓ Added to campaign';
+ add.setAttribute('aria-label','Loot added to the latest campaign session');
 });
 
 

@@ -290,7 +290,7 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
   effect.hidden=true;
   button.classList.remove('dice-critical-hit','dice-critical-miss');
   button.classList.add('die-rolling');
-  button.querySelector('strong').textContent='…';
+  button.querySelector('strong').textContent='';
   const value=1+Math.floor(Math.random()*20);
   const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finish=()=>{

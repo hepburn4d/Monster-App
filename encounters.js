@@ -40,7 +40,6 @@ function renderMonsterResults(){
  document.getElementById('recentResults').innerHTML=recent.map(monsterButton).join('');
  const results=document.getElementById('monsterResults');
  if(!filtered.length){results.innerHTML='<div class="no-results">No monsters match those filters. Try widening your search.</div>';return;}
- if(q||crBand||type){results.innerHTML=filtered.map(monsterButton).join('');return;}
  const groups={};
  filtered.forEach(m=>{const t=creatureType(m);(groups[t]??=[]).push(m);});
  results.innerHTML=Object.entries(groups).sort((a,b)=>a[0].localeCompare(b[0])).map(([type,items])=>`<details class="browse-group"><summary class="dm-expand-trigger">${esc(type)} <span class="muted">(${items.length})</span></summary><div class="monster-results">${items.map(monsterButton).join('')}</div></details>`).join('');

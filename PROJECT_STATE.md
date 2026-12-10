@@ -1539,3 +1539,12 @@ Useful links:
 - Inactive campaign tabs, campaign navigation arrows, campaign switching, campaign data and browser storage are unchanged.
 - Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the correction here. No JavaScript or saved user data changed.
 - Awaiting owner visual verification on the live app, especially mobile Safari.
+
+
+### Campaign navigation moved to header — 10 December 2026
+
+- Moved the Campaign previous/next arrows into the top header row, matching the Players section arrangement: back-to-menu control on the left, navigation arrows in the header, and Edit on the right.
+- Moved the campaign tabs to their own row underneath, retaining the existing heraldic banner styling and horizontal scrolling.
+- Matched arrow sizing, slate/blue-grey fill, rounded shape, pale text, green enabled-state accents and disabled opacity to the character tab navigation.
+- Kept the existing arrow element IDs and campaign tab container ID, so the existing JavaScript scroll and switching handlers remain connected. No campaign data or storage changed.
+- Updated `index.html`, `styles.css` and this project state; refreshed the stylesheet cache token. Awaiting live-app verification, especially mobile Safari.

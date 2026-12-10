@@ -1401,7 +1401,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .magic-item-main:after{content:"＋";transform:translateY(-50%) rotate(0deg);transition:transform .18s ease}
 .magic-item[open]>.magic-item-main:after{content:"＋";transform:translateY(-50%) rotate(45deg)}
 .magic-item-favourite{right:43px}
-.magic-item-main.dm-expand-trigger:after{right:64px}
+.magic-item-main.dm-expand-trigger:after{top:31px;right:64px}
 .spell-open.dm-expand-trigger{padding-right:34px!important}
 .spell-open.dm-expand-trigger:after{right:5px}
 .spell-card.expanded>.spell-card-head>.spell-open:after{transform:translateY(-50%) rotate(45deg)}

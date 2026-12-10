@@ -631,3 +631,10 @@ Useful links:
 - Removed attunement-filter checks from normal results and the random-item selection pool, and removed its event listener and reset reference so no code attempts to access the deleted control.
 - Search text, favourites, item attunement labels, random rarity weighting, expansion behaviour and all saved user data remain unchanged.
 - Updated `index.html` and `magic-items.js`; awaiting owner testing on live GitHub Pages, including mobile Safari.
+
+### Circle Magic Quick Reference pink theme — 10 December 2026
+
+- Added a muted rose-pink accent to the Circle Magic Quick Reference group, matching the existing subtle gradient, heading and border treatment used by the other rules groups.
+- Assigned a dedicated group class in the renderer so the colour remains attached to Circle Magic when search filters and reorders the visible groups.
+- Updated `quick-reference.js`, `styles.css` and this project state file. No rule content, navigation, browser-storage keys or saved user data changed.
+- Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.

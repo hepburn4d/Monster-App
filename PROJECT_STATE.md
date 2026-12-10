@@ -1100,3 +1100,11 @@ Useful links:
 - Explicitly retained the D20's ruby gradient for normal, hover, active and focus states so the global button interaction background cannot wash out its colour.
 - Updated `styles.css`, the stylesheet cache token in `index.html`, and this project state file. No JavaScript, navigation, dice outcomes, animations, browser-storage keys or saved user data changed.
 - Awaiting owner visual and interaction testing on the live GitHub Pages app, including desktop, mobile Safari, hover and repeated taps.
+
+
+### Add faceted ruby shading to the Roll Engine D20 — 10 December 2026
+
+- Styled the home-menu quick D20 with a faceted gemstone finish inspired by the user's supplied geometric D20 reference: six individually shaded red facet regions, a central hexagonal face, and dark red internal seams.
+- Retained the existing D20 silhouette, number/label, quick-roll action, roll animation and critical effects. Hover, active and focus states preserve the ruby finish.
+- CSS-only change plus stylesheet cache refresh; no JavaScript, navigation, dice outcomes, storage keys or saved user data changed.
+- Awaiting owner visual testing on the live app, including desktop and mobile Safari.

@@ -1696,3 +1696,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .dice-result.dice-shape-d12 strong,
 .dice-result.dice-shape-d20 strong,
 .dice-result.dice-shape-d100 strong{transform:none}
+
+
+/* Centre the selected dice colour in its compact picker control. */
+.dice-colour-control select{text-align:center;text-align-last:center;padding-left:24px}

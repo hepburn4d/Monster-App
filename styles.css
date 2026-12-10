@@ -3575,3 +3575,11 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
     flex-basis:36px;width:36px;min-width:36px;min-height:40px;
   }
 }
+
+
+/* Keep Campaign's tab arrows beside Edit at the right of the header,
+   matching the right-hand navigation controls used by other sections. */
+.campaign-heading>.campaign-tab-navigation{
+  margin-left:auto;
+  justify-content:flex-start;
+}

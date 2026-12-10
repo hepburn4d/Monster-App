@@ -1325,3 +1325,10 @@ Useful links:
 - Removed animated filter changes from the roll to reduce repaint/compositing work, particularly on mobile Safari. Kept the 1.08-second result timing, random D20 value, critical success/failure effects, click isolation, die position/art and reduced-motion behaviour.
 - Updated styles.css, loot.js, the stylesheet cache token in index.html, and this project state. No navigation, campaign data, browser-storage keys or saved user data changed.
 - Awaiting owner testing on the live GitHub Pages app, especially smoothness and landing feel on iPhone Safari.
+
+### Spells home-card arcane artwork — 10 December 2026
+
+- Added a dedicated wide-format, text-free arcane ritual illustration to the Spells home-menu card, inspired by the supplied reference and generated to fit the existing dark-fantasy menu style.
+- Applied the same soft masked artwork fade used by the illustrated menu cards, with a restrained cool blue/cyan treatment that complements the existing Spells accent colour. The live title, subtitle, spell-count badge, card dimensions and navigation remain unchanged.
+- Added the optimised `spells-home-card.webp` asset, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
+- No JavaScript, spell content, navigation handlers, browser-storage keys or saved user data changed. Awaiting owner visual testing on desktop and mobile Safari.

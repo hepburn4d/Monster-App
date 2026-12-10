@@ -1057,3 +1057,10 @@ Useful links:
 - The quick die reuses the Roll Engine's existing D20 silhouette, Ruby colour treatment, typography, tumble animation and natural 20/1 critical highlighting. It displays the result on the die; natural 20 and natural 1 also show **Critical Success!** and **Critical Fail!** callouts.
 - The roll is independent of the full Dice Values picker and does not change its quantities, results, selected colour, or any saved campaign data. Respects reduced-motion settings and supports repeated taps after each roll completes.
 - Updated `index.html`, `styles.css`, `loot.js` and this project state file. Awaiting owner testing on the live GitHub Pages app, especially independent click behaviour, repeat rolls, critical outcomes and mobile Safari.
+
+
+### Dice silhouette update — 10 December 2026
+
+- Updated the D20 silhouette in the Dice Values results and the home-screen quick D20 to use the six-sided polygon previously used by the D10. The quick D20 shares the same `dice-shape-d20` class, so both appearances stay in sync.
+- Changed both D10 and D12 to a five-sided pentagon silhouette. The D4, D6, D8 and D100 silhouettes, dice colours, roll logic, animation and critical-result behaviour are unchanged.
+- Updated `styles.css`, the stylesheet cache-busting token in `index.html`, and this project state file. Awaiting owner visual verification on desktop and mobile Safari.

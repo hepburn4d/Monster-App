@@ -2015,3 +2015,21 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  background-size:100% 100%;
  background-repeat:no-repeat;
 }
+
+
+/* The home quick die needs no D20 caption; centre the roll result on the bone face. */
+.quick-d20-button.dice-result span{display:none}
+.quick-d20-button.dice-result{padding:0;align-items:center;justify-content:center}
+.quick-d20-button.dice-result strong{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+ height:100%;
+ margin:0;
+ transform:none;
+ font-size:30px;
+}
+@media(max-width:520px){
+ .quick-d20-button.dice-result strong{font-size:27px}
+}

@@ -1197,3 +1197,12 @@ Useful links:
 - Embedded the optimised artwork within the existing `encounters-dragon.svg` asset so the home-card markup, image loading behaviour, navigation, badge and accessibility treatment remain unchanged.
 - Removed the previous colour-shifting filter from the artwork while retaining the restrained dark overlay that keeps the card title readable. Updated the stylesheet cache token.
 - No JavaScript, browser-storage keys, campaign records or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Forest-green cartographer's study background for Quick Reference — 10 December 2026
+
+- Created and added a custom wide-format fantasy cartographer's desk background inspired by the user's supplied reference: aged maps, rolled scrolls, quill and inkwell, brass compass and magnifier, dark green leather books and warm lamplight.
+- Added a dark forest-green overlay so the artwork supports rather than competes with Quick Reference content. The existing coloured rule-family accents, pink Circle Magic treatment, headings, search, expandable groups and entry styling remain intact.
+- Made the section background full-width while keeping the content aligned to its existing 1080px reading width. Used a fixed desktop background and a scroll-attached mobile fallback for Safari compatibility.
+- Added `quickref-cartographer.webp`, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
+- No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

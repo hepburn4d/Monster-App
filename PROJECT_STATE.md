@@ -1166,3 +1166,11 @@ Useful links:
 - Removed caption remains absent; D20 dimensions, silhouette, home-card sizing, quick-roll action, animation, critical effects and navigation remain unchanged.
 - CSS-only update plus stylesheet cache refresh. No JavaScript, dice logic, storage keys or saved user data changed.
 - Awaiting owner visual testing on desktop and mobile Safari; the engraved-number effect is an approximation using CSS text shadows, not a true 3D indentation.
+
+
+### Whiten the home quick D20 and refine its numeral — 10 December 2026
+
+- Shifted the faceted bone finish away from yellow/ochre towards cleaner ivory-white, with subtle cool grey shading and restrained neutral seams.
+- Darkened the rolled number to deep charcoal-brown and reduced its size slightly (25px desktop / 23px mobile) so it sits more comfortably within the central face.
+- Kept the D20 silhouette, facet geometry, dimensions, quick-roll action, animation, critical effects, navigation and saved data unchanged. CSS-only visual refinement plus stylesheet cache refresh.
+- Awaiting owner visual verification on the live app, including mobile Safari.

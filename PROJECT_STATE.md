@@ -738,3 +738,11 @@ Useful links:
 - Applied the artwork only to the Encounters home-menu card (.monster-card), using a restrained crimson/dark-red tint to match the existing encounter accent.
 - Reused the established image treatment: strongest detail on the right, fading smoothly to the clear left side so the Encounters title and description remain legible. The card's existing text, badge, icon slot, navigation and responsive layout are retained.
 - No JavaScript, encounter data, browser-storage keys or saved user data changed. Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.
+
+
+### Encounters image loading fix — 10 December 2026
+
+- Changed the Encounters card artwork from a relative image-file URL to an embedded JPEG data URI in the stylesheet. This avoids GitHub Pages base-path and static-asset resolution issues on the project site.
+- Kept the artwork, crimson tint, fade, card text layering and responsive positioning unchanged.
+- The separate encounters-dragon.jpg asset remains in the repository as the original source image. No JavaScript, encounter data, browser-storage keys or saved user data changed.
+- Awaiting owner verification on the live app, including mobile Safari.

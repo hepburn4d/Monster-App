@@ -2181,3 +2181,27 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .monster-card .monster-card-art{object-position:center 78%}
 }
+
+
+/* Quick Reference home card: cartographer's study artwork, matching the section backdrop. */
+.quickref-card{
+ min-height:154px;
+ padding:0;
+ border:1px solid rgba(106,167,92,.72);
+ border-left:3px solid #6eaa55;
+ background-color:#10271a;
+ background-image:
+  linear-gradient(90deg,rgba(6,23,15,.08) 0%,rgba(6,23,15,.02) 55%,rgba(6,23,15,.06) 100%),
+  url("/Monster-App/quickref-home-card.webp");
+ background-size:cover;
+ background-position:center 52%;
+ background-repeat:no-repeat;
+ box-shadow:inset 0 0 0 1px rgba(188,220,139,.12),0 5px 18px rgba(0,0,0,.2);
+}
+.quickref-card .home-card-title,
+.quickref-card small,
+.quickref-card .home-card-icon{opacity:0}
+.quickref-card:before{display:none}
+@media(max-width:520px){
+ .quickref-card{min-height:148px;background-position:center 52%}
+}

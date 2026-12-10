@@ -3644,3 +3644,53 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-event-time{padding:1px 8px 4px}
   .campaign-session .campaign-event-edit{margin:7px 8px 2px 56px}
 }
+
+
+/* Campaign session atmosphere: weather/light left, prominent time/date right. */
+.campaign-session-atmosphere{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.campaign-session-atmosphere-weather{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.campaign-session-atmosphere-datetime{
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+  text-align:right;
+}
+.campaign-session-atmosphere-datetime strong{
+  color:#f5e4c3;
+  font-size:16px;
+  font-weight:800;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.025em;
+}
+.campaign-session-atmosphere-datetime small{
+  color:#c2b49d;
+  font-size:10px;
+  line-height:1.25;
+  text-align:right;
+}
+.campaign-session-atmosphere-copy small{
+  text-transform:uppercase;
+  letter-spacing:.09em;
+}
+@media(max-width:520px){
+  .campaign-session-atmosphere{gap:8px;padding:8px 9px}
+  .campaign-session-atmosphere-weather{gap:7px}
+  .campaign-session-atmosphere-datetime strong{font-size:15px}
+  .campaign-session-atmosphere-datetime small{font-size:9px}
+}

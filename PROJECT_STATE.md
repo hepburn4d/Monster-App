@@ -1465,3 +1465,11 @@ Useful links:
 - Scoped all changes to events inside `.campaign-session`; the Quest Board and other application sections are unaffected.
 - CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No event data, JavaScript, edit/expand handlers or browser storage changed.
 - Awaiting owner visual testing on mobile Safari for category contrast, compactness and readability.
+
+### Campaign journal full-height event icons — 10 December 2026
+
+- Enlarged the event category icons from small square badges into taller, full-height coloured tabs at the left of each journal entry. The icon column stretches with the entry content, so longer descriptions do not leave the marker short.
+- Increased icon size and category-tinted background strength while retaining each existing category colour and the compact event spacing.
+- Adjusted the mobile grid so the icon spans the title and timestamp rows, keeping text alignment tidy and touch/expand behaviour unchanged.
+- CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No event markup, JavaScript, data or browser storage changed.
+- Awaiting owner testing on mobile Safari for icon proportions and readability.

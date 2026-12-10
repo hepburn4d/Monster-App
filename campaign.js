@@ -33,6 +33,22 @@ function campaignLinkedRecordAction(event){
 }
 function campaignEventIcon(kind){return {encounter:'⚔',shop:'⌂',npc:'♙',note:'✎',time:'◷',rest:'☾',magicItem:'✧',loot:'◈',quest:'⚑',weather:'☁'}[kind]||'•';}
 function campaignKindLabel(kind){return {encounter:'Encounter',shop:'Shop visited',location:'Location visited',npc:'NPC interaction',note:'Campaign note',time:'Time passed',rest:'Long rest',magicItem:'Magical item found',loot:'Treasure recovered',quest:'Quest',weather:'Weather'}[kind]||'Campaign event';}
+function campaignEventPreview(event){
+ const summary=String(event.summary||'').trim(),details=String(event.details||'').trim();
+ if(summary)return summary;
+ if(event.kind==='npc'){
+  const descriptors=details.split(/\r?\n/).map(value=>value.trim()).filter(Boolean).slice(0,2);
+  return descriptors.join(' · ')||'NPC interaction';
+ }
+ if(event.kind==='encounter'){
+  const lines=details.split(/\r?\n/).map(value=>value.trim()).filter(Boolean);
+  if(!lines.length)return 'Encounter recorded';
+  const compact=lines.slice(0,2).map(line=>line.replace(/\s*\(CR\s+[^)]+\)/i,''));
+  if(lines.length>2)compact.push('+'+(lines.length-2)+' more');
+  return compact.join(' · ');
+ }
+ return details||campaignKindLabel(event.kind);
+}
 function campaignMonsterSnapshot(){
  const counts={};tabs.forEach(tab=>{if(tab.monsterIndex!=null){const monster=monsters[Number(tab.monsterIndex)];if(monster){const key=monster.name+'|'+(monster.stats.Challenge||'—');counts[key]=(counts[key]||0)+1;}}});
  return Object.entries(counts).map(([key,count])=>{const [name,cr]=key.split('|');return count+' × '+name+' (CR '+cr+')';});
@@ -57,7 +73,7 @@ function renderCampaign(){
   const weatherKey=/blizzard|snow/.test(weatherName)?'snow':/fog|mist/.test(weatherName)?'fog':/rain|shower|drizzle|flood/.test(weatherName)?'rain':/storm|thunder|tornado|hurricane|hail/.test(weatherName)?'storm':/wind/.test(weatherName)?'wind':/dust/.test(weatherName)?'dust':/heat wave|heatwave/.test(weatherName)?'heat':/earthquake/.test(weatherName)?'earthquake':/wildfire/.test(weatherName)?'wildfire':/cloud|overcast/.test(weatherName)?'cloudy':/clear|sunny/.test(weatherName)?'clear':'none';
   const sessionPeriod=endTime.hour>=5&&endTime.hour<7?'dawn':endTime.hour>=7&&endTime.hour<17?'day':endTime.hour>=17&&endTime.hour<20?'dusk':'night';
   const events=(session.events||[]).map(event=>{
-   const at=campaignTime(event.atMinute||0),eventDate=campaignCalendarLabel(at.day-1).replace(/,\s*\d+\s*DR$/,''),eventClock=String(at.hour).padStart(2,'0')+':'+String(at.minute).padStart(2,'0'),preview=(event.summary||'').trim()||((event.details||'').trim())||campaignKindLabel(event.kind),questStatus=event.kind==='quest'?campaignQuestStatusLabel(event.status||'active') : '';
+   const at=campaignTime(event.atMinute||0),eventDate=campaignCalendarLabel(at.day-1).replace(/,\s*\d+\s*DR$/,''),eventClock=String(at.hour).padStart(2,'0')+':'+String(at.minute).padStart(2,'0'),preview=campaignEventPreview(event),questStatus=event.kind==='quest'?campaignQuestStatusLabel(event.status||'active') : '';
    return '<details class="campaign-event" data-kind="'+esc(event.kind)+'"><summary class="dm-expand-trigger"><span class="campaign-event-icon">'+campaignEventIcon(event.kind)+'</span><span class="campaign-event-summary"><strong>'+esc(event.title||campaignKindLabel(event.kind))+'</strong><small>'+(questStatus?'<b class="campaign-quest-status '+(event.status||'active')+'">'+questStatus+'</b> · ':'')+esc(preview)+'</small></span><span class="campaign-event-time"><span class="campaign-event-date">'+esc(eventDate)+'</span><span class="campaign-event-clock">'+eventClock+'</span></span></summary><div class="campaign-event-edit"><label>Title<input type="text" data-campaign-event-field="title" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'" value="'+esc(event.title||'')+'"></label>'+(event.kind==='quest'?'<label>Status<select data-campaign-event-field="status" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'"><option value="active" '+((event.status||'active')==='active'?'selected':'')+'>Active</option><option value="paused" '+(event.status==='paused'?'selected':'')+'>On hold</option><option value="completed" '+(event.status==='completed'?'selected':'')+'>Completed</option><option value="failed" '+(event.status==='failed'?'selected':'')+'>Failed</option></select></label>':'')+'<label>Summary<textarea data-campaign-event-field="summary" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'">'+esc(event.summary||'')+'</textarea></label><label>More details<textarea data-campaign-event-field="details" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'">'+esc(event.details||'')+'</textarea></label>'+campaignLinkedRecordAction(event)+'<button type="button" class="campaign-event-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(session.id)+'">Delete entry</button></div></details>';
   }).join('');
   const atmosphereIcon=weatherKey==='clear'||weatherKey==='heat'?'☀':weatherKey==='cloudy'?'☁':weatherKey==='rain'||weatherKey==='flood'?'🌧':weatherKey==='fog'?'〰':weatherKey==='snow'?'❄':weatherKey==='storm'?'⚡':weatherKey==='wind'?'🌬':weatherKey==='dust'?'🌫':weatherKey==='earthquake'?'⌁':weatherKey==='wildfire'?'♨':'◷';
@@ -133,7 +149,7 @@ document.getElementById('campaignComposer').addEventListener('click',event=>{
  const restSave=event.target.closest('#campaignSaveRest');if(restSave){const mode=document.getElementById('campaignRestFinish').value,sessionId=document.getElementById('campaignComposer').dataset.timeSessionId;let hours=Number(document.getElementById('campaignRestHours').value)||8;if(mode!=='duration'){const target=Number(mode),now=((campaignState.clockMinute%1440)+1440)%1440,delta=(target-now+1440)%1440;hours=(delta||1440)/60;if(hours<6){alert('That wake-up time is less than 6 hours away. Choose a later wake-up time, or use the duration option.');return;}}campaignAdvanceTime(hours,'The party takes a long rest.','rest',sessionId);return;}
  const save=event.target.closest('[data-campaign-save-event]');if(!save)return;
  const kind=save.dataset.campaignSaveEvent,sessionId=save.dataset.sessionId;let title=campaignKindLabel(kind),summary='',details='',hours=Number(document.getElementById('campaignComposerHours')?.value)||0,linkedId=null,linkedType=null;
- if(kind==='encounter'){const list=document.getElementById('campaignEncounterMonsters').value.trim();summary=document.getElementById('campaignComposerSummary').value.trim();details=list;title=list.split('\n').filter(Boolean).join(', ')||'Monster encounter';}
+ if(kind==='encounter'){const list=document.getElementById('campaignEncounterMonsters').value.trim();summary=document.getElementById('campaignComposerSummary').value.trim();details=list;title='Encounter';}
  else if(kind==='location'||kind==='shop'){const id=document.getElementById('campaignLinkedLocation')?.value||'',place=savedShops.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=place?.title||manual||'Unnamed location';linkedId=place?.id||null;linkedType=place?.locationType||null;summary=document.getElementById('campaignComposerSummary').value.trim();details=place?('Type: '+(place.locationType==='poi'?(place.poiType||'Point of interest'):place.locationType==='tavern'?(place.kind||'Tavern & inn'):'Shop')+'\n'+(place.summary||'')+(place.notes?'\nCampaign notes: '+place.notes:'')):'';}
  else if(kind==='npc'){const id=document.getElementById('campaignLinkedNpc').value,npc=npcState.saved.find(x=>x.id===id),manual=document.getElementById('campaignManualName').value.trim();title=npc?.name||manual||'Unnamed NPC';linkedId=npc?.id||null;linkedType=npc?'npc':null;summary=document.getElementById('campaignComposerSummary').value.trim();details=npc?[(npc.race||''),(npc.occupation||''),(npc.background||''),(npc.secret?'Secret: '+npc.secret:'')].filter(Boolean).join('\n'):'';}
  else if(kind==='magicItem'){title=document.getElementById('campaignManualName').value.trim()||'Unnamed magical item';summary=document.getElementById('campaignComposerSummary').value.trim();details=document.getElementById('campaignComposerDetails').value.trim();}
@@ -151,9 +167,9 @@ document.getElementById('campaignSessions').addEventListener('input',event=>{
   entry[eventField]=event.target.value;
   const eventCard=event.target.closest('.campaign-event'),eventSummary=eventCard?.querySelector('.campaign-event-summary');
   if(eventSummary){
-   if(eventField==='title'){const heading=eventSummary.querySelector('strong');if(heading)heading.textContent=entry.title||campaignKindLabel(entry.kind);}
+   if(eventField==='title'){const heading=eventSummary.querySelector('strong');if(heading)heading.textContent=entry.kind==='encounter'?'Encounter':(entry.title||campaignKindLabel(entry.kind));}
    if(eventField==='summary'||eventField==='details'){
-    const preview=(entry.summary||'').trim()||(entry.details||'').trim()||campaignKindLabel(entry.kind),small=eventSummary.querySelector('small');
+    const preview=campaignEventPreview(entry),small=eventSummary.querySelector('small');
     if(small){const statusBadge=small.querySelector('.campaign-quest-status');if(statusBadge){statusBadge.textContent=campaignQuestStatusLabel(entry.status||'active');if(statusBadge.nextSibling)statusBadge.nextSibling.textContent=' · '+preview;else small.appendChild(document.createTextNode(' · '+preview));}else small.textContent=preview;}
    }
   }

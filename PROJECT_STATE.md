@@ -1283,3 +1283,12 @@ Useful links:
 - Matched the existing quick-roll completion delay to the 1.08-second animation. Preserved the reduced-motion path, which skips the animation and reports the result immediately.
 - Scoped the CSS to `.quick-d20-button` only; other dice in the Roll Engine and encounters are unaffected. Updated `styles.css`, `loot.js`, stylesheet cache token in `index.html`, and this project state.
 - No navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Smooth clockwise home D20 roll — 10 December 2026
+
+- Reworked the independent home-menu D20 animation so it rotates continuously clockwise through three full turns instead of alternating rotational direction.
+- The die accelerates into the spin, decelerates sharply as it lands, makes a restrained vertical bounce, and settles without a final rotational wobble.
+- Matched the CSS animation duration to the existing 1.08-second result-display delay. Preserved the die's position, appearance, click handling, random result, critical effects and reduced-motion behaviour.
+- Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here. No JavaScript, navigation, storage keys or saved user data changed.
+- Awaiting owner testing on the live GitHub Pages app, especially the feel of the clockwise spin and landing bounce on mobile Safari.

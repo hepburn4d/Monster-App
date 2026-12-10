@@ -1530,3 +1530,12 @@ Useful links:
 - Preserved the transparent button's full 100×100 px desktop / 88×88 px mobile hit area, plus all existing button transforms, hover/press feedback, roll animation keyframes, spin and bounce behaviour.
 - CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, data, storage or handlers changed.
 - Awaiting owner visual and interaction testing on the live app, especially mobile Safari.
+
+
+### Campaign active banner contrast correction — 10 December 2026
+
+- Corrected a CSS specificity conflict where the generic Campaign section-theme button rule overrode the active campaign tab's parchment-gold background, leaving it dark with gold lettering.
+- Added a narrowly scoped `#campaignScreen .campaign-tab.active` treatment after the shared section theme: warm gold parchment gradient, near-black campaign title, dark CURRENT marker and antique-brass edging.
+- Inactive campaign tabs, campaign navigation arrows, campaign switching, campaign data and browser storage are unchanged.
+- Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the correction here. No JavaScript or saved user data changed.
+- Awaiting owner visual verification on the live app, especially mobile Safari.

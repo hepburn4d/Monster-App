@@ -138,6 +138,13 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Campaign entry live title and summary previews — 10 December 2026
+
+- Updated the session-entry editor so its collapsed title and summary preview refresh immediately while the user types, rather than waiting for the Campaign section to be reopened or rerendered.
+- The preview follows the same fallback order as the rendered entry: summary, then additional details, then the entry-kind label. Quest status styling is retained.
+- Existing campaign event objects, save behaviour, storage keys and quest synchronisation are unchanged. Awaiting owner testing on the live app, including mobile Safari.
+
+
 ### Player character campaign assignment — 10 December 2026
 - Updated the main-menu Characters badge to count only characters assigned to the active campaign, using the same multi-campaign visibility helper as the Players section. The count refreshes when the main menu is shown, including after returning from editing or switching campaigns.
 

@@ -93,3 +93,18 @@ window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-
   if(event.key===modeKey)applyHomeMode(event.newValue||'dm',false);
  });
 })();
+
+
+/* Prevent accidental two-finger pinch zoom on touch devices.
+   Single-finger scrolling and normal browser accessibility settings remain available. */
+(function(){
+ function blockMultiTouchZoom(event){
+  if(event.touches&&event.touches.length>1&&event.cancelable)event.preventDefault();
+ }
+ document.addEventListener('touchmove',blockMultiTouchZoom,{passive:false,capture:true});
+ ['gesturestart','gesturechange'].forEach(type=>{
+  document.addEventListener(type,event=>{
+   if(event.cancelable)event.preventDefault();
+  },{passive:false,capture:true});
+ });
+})();

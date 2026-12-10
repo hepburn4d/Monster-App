@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=20261210-player-spell-picker-1">
+<link rel="stylesheet" href="styles.css?v=20261210-hamburger-menu-1">
 </head>
 <body>
 <main>
@@ -56,12 +56,12 @@
 
 
 <section id="quickReferenceScreen" class="quickref-screen" hidden>
- <div class="quickref-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div class="quickref-search-stack"><input id="quickRefSearch" type="search" placeholder="Search actions, conditions, movement…" aria-label="Search quick reference"></div></div>
+ <div class="quickref-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div class="quickref-search-stack"><input id="quickRefSearch" type="search" placeholder="Search actions, conditions, movement…" aria-label="Search quick reference"></div></div>
  <div id="quickRefGroups" class="quickref-groups"></div>
 </section>
 
 <section id="campaignScreen" class="campaign-screen" hidden>
- <div class="campaign-heading"><button class="back-home" type="button" data-back-home>← Menu</button><button type="button" id="campaignEditDetails" class="campaign-edit-details" aria-expanded="false" aria-controls="campaignDetailsEditor">✎ Edit</button></div>
+ <div class="campaign-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><button type="button" id="campaignEditDetails" class="campaign-edit-details" aria-expanded="false" aria-controls="campaignDetailsEditor">✎ Edit</button></div>
  <div id="campaignTabs" class="campaign-tabs" aria-label="Your campaigns"></div>
  <section class="campaign-overview">
   <div class="campaign-overview-heading"><div class="campaign-overview-identity"><span id="campaignOverviewDate">Choose a start date</span><span id="campaignMoonPhase" class="campaign-moon-phase" aria-live="polite">🌕 Selûne · Full moon · 100%</span></div></div>
@@ -77,7 +77,7 @@
 </section>
 
 <section id="lootScreen" class="loot-screen" hidden>
- <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Roll for ...</h2></div></div>
+ <div class="loot-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div><h2>Roll for ...</h2></div></div>
  <details class="loot-panel rng-panel loot-collapsible dice-panel">
   <summary class="rng-summary dm-expand-trigger"><span><strong>Dice values</strong><small>Choose your dice, set quantities and roll.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">
@@ -157,7 +157,7 @@
 </section>
 
 <section id="npcScreen" class="npc-screen" hidden>
- <div class="npc-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>NPC Generator</h2></div></div>
+ <div class="npc-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div><h2>NPC Generator</h2></div></div>
  <div class="npc-section-tabs"><button type="button" class="active" data-npc-section="generator">NPC Generator</button><button type="button" data-npc-section="saved">Saved NPCs <span id="npcTabSavedCount">(0)</span></button></div>
  <div id="npcGeneratorTabPanel">
  <div class="npc-mode-row"><button type="button" class="active" data-npc-mode="random">🎲 Random NPC</button><button type="button" data-npc-mode="custom">✎ Custom NPC</button></div>
@@ -181,7 +181,7 @@
 
 <section id="itemsScreen" class="items-screen" hidden>
  <div class="item-toolbar">
-  <div class="item-heading"><button class="back-home" type="button" data-back-home>← Menu</button><h2>Magical items</h2></div>
+  <div class="item-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><h2>Magical items</h2></div>
   <div class="item-search-row"><input id="itemSearch" type="search" placeholder="Search items or magical effects…" aria-label="Search magical items"><button type="button" class="item-filter-toggle" id="itemFiltersToggle" aria-expanded="false" aria-controls="itemControls">Show filters ▾</button></div>
   <div class="item-controls" id="itemControls" hidden><div class="item-filter-row"><select id="itemRarityFilter" aria-label="Filter by rarity"><option value="">All rarities</option></select><select id="itemTypeFilter" aria-label="Filter by item type"><option value="">All types</option></select></div>
    <div class="item-collections"><button type="button" class="item-collection-chip" id="randomMagicItem">Random item</button><select id="itemRandomBias" aria-label="Random item rarity weighting" style="max-width:190px;min-width:0"><option value="0">Standard odds</option><option value="1">Slightly rarer</option><option value="2">Rare item bias</option><option value="3">Very rare bias</option><option value="4">Legendary bias</option></select><button type="button" class="item-collection-chip" data-item-collection="all">All items</button><button type="button" class="item-collection-chip" data-item-collection="favourites">★ Favourites (<span id="itemFavouriteCount">0</span>)</button></div>
@@ -193,7 +193,7 @@
 
 <section id="spellScreen" class="spell-screen" hidden>
  <div class="spell-toolbar">
-  <div class="spell-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Spells</h2></div></div>
+  <div class="spell-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div><h2>Spells</h2></div></div>
   <div class="spell-search-row">
    <input id="spellSearch" type="search" placeholder="Search spells, effects or classes…" aria-label="Search spells">
    <button type="button" class="spell-filter-toggle" id="spellFiltersToggle" aria-expanded="false" aria-controls="spellControls">Show filters ▾</button>
@@ -214,7 +214,7 @@
 
 <section id="playersScreen" class="players-screen" hidden>
  <div class="player-toolbar">
-  <div class="player-toolbar-top"><div class="player-heading"><button class="back-home" type="button" data-back-home>← Menu</button></div><div class="player-tab-navigation" aria-label="Player navigation"><button type="button" class="tab-page-button" id="playerTabsPrev" aria-label="Previous player" title="Previous player" disabled>‹</button><button type="button" class="tab-page-button" id="playerTabsNext" aria-label="Next player" title="Next player" disabled>›</button><button type="button" id="addPlayer" class="add-tab player-add" aria-label="Add player" title="Add player">＋</button></div></div>
+  <div class="player-toolbar-top"><div class="player-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button></div><div class="player-tab-navigation" aria-label="Player navigation"><button type="button" class="tab-page-button" id="playerTabsPrev" aria-label="Previous player" title="Previous player" disabled>‹</button><button type="button" class="tab-page-button" id="playerTabsNext" aria-label="Next player" title="Next player" disabled>›</button><button type="button" id="addPlayer" class="add-tab player-add" aria-label="Add player" title="Add player">＋</button></div></div>
   <div class="player-tabbar"><nav id="playerTabs" class="player-tabs" aria-label="Player characters"></nav></div>
  </div>
  <div id="playerEmpty" class="player-empty" hidden><div class="player-empty-icon">♙</div><h3>Your adventuring party starts here</h3><p>Create a character to build their sheet, track equipment and manage spells.</p><button type="button" class="player-primary" id="createFirstPlayer">＋ Create first player</button></div>
@@ -266,7 +266,7 @@
 
 <section id="shopsScreen" class="shop-screen" hidden>
  <div class="shop-toolbar">
-  <div class="shop-heading"><button class="back-home" type="button" data-back-home>← Menu</button><h2>Locations</h2></div>
+  <div class="shop-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><h2>Locations</h2></div>
   <div class="shop-mode-row"><button type="button" class="active" data-shop-mode="catalogue">Shops</button><button type="button" data-shop-mode="generator">Shop creator</button><button type="button" data-shop-mode="poi">Points of interest</button><button type="button" data-shop-mode="taverns">Taverns &amp; inns</button><button type="button" data-shop-mode="saved">Saved locations <span id="shopSavedCount">(0)</span></button></div>
  </div>
  <div id="shopCatalogue">
@@ -297,10 +297,10 @@
 <div class="shop-actions"><button type="button" class="shop-roll-button" id="generateTavern">🎲 Generate random tavern / inn</button><button type="button" id="saveTavern">＋ Save establishment</button></div><div id="tavernPreview" aria-live="polite"></div></div></div><div id="shopSavedPanel" hidden><div class="shop-panel"><h3>Saved locations</h3><p class="shop-muted">All saved places, labelled by type for easy campaign selection.</p><div id="shopSavedList" class="shop-saved-list"></div></div></div>
 </section>
 
-<section id="placeholderScreen" class="placeholder-screen" hidden><button class="back-home" type="button" data-back-home>← Menu</button><div class="placeholder-content"><div class="eyebrow">Dungeon Master’s Companion</div><h2 id="placeholderTitle">Coming soon</h2><p>This section is a placeholder for now. More tools will be added here.</p></div></section>
+<section id="placeholderScreen" class="placeholder-screen" hidden><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div class="placeholder-content"><div class="eyebrow">Dungeon Master’s Companion</div><h2 id="placeholderTitle">Coming soon</h2><p>This section is a placeholder for now. More tools will be added here.</p></div></section>
 <section id="monsterScreen" hidden>
 <div class="workspace-bar">
- <div class="workspace-controls"><button id="menuToggle" class="back-home" type="button" aria-label="Return to main menu">← Menu</button><button id="encounterCr" class="encounter-cr" type="button" aria-haspopup="dialog" aria-controls="encounterModal" title="Open the 2024 DMG encounter difficulty calculator.">CR —</button><div class="tab-navigation"><button type="button" class="tab-page-button" id="tabsPrev" disabled aria-label="Previous monster" title="Previous monster">‹</button><button type="button" class="tab-page-button" id="tabsNext" disabled aria-label="Next monster" title="Next monster">›</button><button type="button" class="add-tab" id="addMonsterTab" aria-label="Add monster" title="Add another monster">＋</button></div></div>
+ <div class="workspace-controls"><button id="menuToggle" class="back-home back-home--icon" type="button" aria-label="Return to main menu" title="Return to main menu"></button><button id="encounterCr" class="encounter-cr" type="button" aria-haspopup="dialog" aria-controls="encounterModal" title="Open the 2024 DMG encounter difficulty calculator.">CR —</button><div class="tab-navigation"><button type="button" class="tab-page-button" id="tabsPrev" disabled aria-label="Previous monster" title="Previous monster">‹</button><button type="button" class="tab-page-button" id="tabsNext" disabled aria-label="Next monster" title="Next monster">›</button><button type="button" class="add-tab" id="addMonsterTab" aria-label="Add monster" title="Add another monster">＋</button></div></div>
  <div id="encounterModal" class="encounter-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="encounterModalTitle">
   <section class="encounter-modal">
    <div class="encounter-modal-head"><div><h2 id="encounterModalTitle">Encounter difficulty</h2><div class="encounter-modal-sub">2024 Dungeon Master's Guide · Party XP budgets</div><div class="encounter-modal-sub" id="partySummary"></div></div><button type="button" class="encounter-close" id="closeEncounterModal" aria-label="Close calculator">×</button></div>

@@ -556,3 +556,10 @@ Useful links:
 - Positioned each Random Generator panel's plus/expand icon in a fixed right-side slot, matching the shared expandable-header placement used by the other sections.
 - Reserved consistent right padding for the heading text and retained the existing 45-degree open-state rotation, transition and touch-friendly summary area.
 - CSS-only in `styles.css`; no JavaScript, navigation, generated content, browser storage or saved user data changed. Awaiting owner visual verification on the live app, including mobile Safari.
+
+### Dungeon Master / Player home-screen modes — 10 December 2026
+
+- Added a **Toolkit mode** selector to the home-screen Settings area, with **Dungeon master mode** and **Player mode** choices. Dungeon Master mode is the default and shows every section.
+- Player mode hides only the home-screen entry cards for Encounters, Random Generator, Locations and NPCs. Their screens, scripts, browser-storage records and existing campaign data are not deleted or modified; switching back to Dungeon Master mode restores the cards.
+- The selected mode is saved separately in browser storage and restored on the next visit. It is an interface preference, not part of campaign backups, and is retained when app data is cleared.
+- Added responsive styling for the two-option selector and accessible pressed-state semantics. JavaScript syntax check passed; awaiting owner testing on the live app, especially mode persistence and mobile Safari.

@@ -140,10 +140,9 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ### Expanded session entry category rail — 10 December 2026
 
-- When a campaign session entry is expanded, its category colour now continues down the full left edge of the open card rather than ending at the icon row.
-- The expanded rail uses a softer pastel tint for each entry type (encounter, shop, NPC, note, time/rest, loot/quest, magical item and weather); the icon remains legible in a darker matching tone.
-- Closed entries retain their existing stronger category-coloured icon tags. No session data, markup generation, or JavaScript behaviour changed.
-- Includes a narrower rail and adjusted edit-content inset on mobile Safari.
+- When a campaign session entry is expanded, its original category colour now continues down the full left edge of the open card.
+- The expanded rail uses the same original category colour gradients and icon contrast as the closed entry tag; the softer pastel treatment has been removed.
+- No session data, markup generation, or JavaScript behaviour changed. The mobile rail width and edit-content inset remain responsive.
 - Awaiting owner testing on the live GitHub Pages app.
 
 

@@ -287,6 +287,16 @@ function showMonster(index){
  ${introDescription?`<details><summary class="dm-expand-trigger">Description</summary><div class="inside intro"><p>${inline(introDescription)}</p></div></details>`:''}</section></div>`;
 }
 let tabs=[],activeTabId=null,nextTabId=1;
+const encounterTabPalette=['#b86c45','#5d9b9b','#8c78b8','#b28a42','#668eae','#a56d91','#78965b','#b16f63'];
+const encounterTabColorMap=new Map();
+let encounterTabColorSequence=0;
+function encounterTabColorForMonster(monsterIndex){
+ const key=String(monsterIndex);
+ if(!encounterTabColorMap.has(key)){
+  encounterTabColorMap.set(key,encounterTabPalette[encounterTabColorSequence++%encounterTabPalette.length]);
+ }
+ return encounterTabColorMap.get(key);
+}
 function shortName(name){
  const words=name.trim().split(/\s+/);
  return words.length>2?words.slice(0,2).join(' '):name;
@@ -391,9 +401,8 @@ document.getElementById('partyList').addEventListener('click',e=>{const b=e.targ
 
 function renderTabs(){
  const nav=document.getElementById('monsterTabs');
- const totals={},groupColors={},palette=['#b86c45','#5d9b9b','#8c78b8','#b28a42','#668eae','#a56d91','#78965b','#b16f63'];
+ const totals={};
  tabs.forEach(tab=>{if(tab.monsterIndex!=null)totals[tab.monsterIndex]=(totals[tab.monsterIndex]||0)+1;});
- let groupNumber=0;Object.keys(totals).forEach(index=>{groupColors[index]=palette[groupNumber++%palette.length];});
  const seen={};
  const previousScroll=nav.scrollLeft;
  nav.innerHTML=tabs.map(tab=>{
@@ -401,7 +410,7 @@ function renderTabs(){
   const hpMax=monster?Number((monster.stats['Hit Points']||'').match(/^\s*(\d+)/)?.[1]||0):0;
   const hpCurrent=hpMax?(typeof tab.hpCurrent==='number'?tab.hpCurrent:hpMax):0;
   const hpPercent=hpMax?Math.max(0,Math.min(100,hpCurrent/hpMax*100)):0;let label='Choose monster',groupColor='#99505a',conditionCount=Array.isArray(tab.conditions)?tab.conditions.length:0;
-  if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=groupColors[index];if(hpMax>0&&hpCurrent===0)label='☠ '+label;}
+  if(monster){const index=tab.monsterIndex;seen[index]=(seen[index]||0)+1;label=shortName(monster.name)+(totals[index]>1?' ('+seen[index]+')':'');groupColor=encounterTabColorForMonster(index);if(hpMax>0&&hpCurrent===0)label='☠ '+label;}
   const conditionBadge=conditionCount?'<span class="tab-condition-badge" title="'+conditionCount+' active condition'+(conditionCount===1?'':'s')+'">'+conditionCount+'</span>':'';
   return '<div class="monster-tab '+(tab.id===activeTabId?'active':'')+(hpMax>0&&hpPercent<50?' injured':'')+'" data-tab-id="'+tab.id+'" style="--tab-hp-percent:'+hpPercent+'%;--tab-group-color:'+groupColor+'"><button class="tab-select '+(conditionCount?'has-conditions':'')+'" type="button" data-tab-id="'+tab.id+'" aria-label="'+esc(label)+(conditionCount?'. '+conditionCount+' active condition'+(conditionCount===1?'':'s'):'')+'" aria-current="'+(tab.id===activeTabId?'page':'false')+'"><span class="tab-monster-name">'+esc(label)+'</span></button>'+conditionBadge+'<button class="tab-close" type="button" data-close-id="'+tab.id+'" aria-label="Remove '+esc(label)+' tab" title="Remove monster">×</button></div>';
  }).join('');

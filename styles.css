@@ -3480,3 +3480,22 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-session-stack-tab button{
   z-index:2;
 }
+
+
+/* Reduce only the visible home D20 artwork by 10%; retain its full touch target and motion. */
+.quick-d20-button.dice-result::before,
+.quick-d20-button.dice-result::after{
+  inset:16.8px;
+}
+.quick-d20-button.dice-result strong{
+  font-size:27px;
+}
+@media(max-width:520px){
+  .quick-d20-button.dice-result::before,
+  .quick-d20-button.dice-result::after{
+    inset:14.3px;
+  }
+  .quick-d20-button.dice-result strong{
+    font-size:24.3px;
+  }
+}

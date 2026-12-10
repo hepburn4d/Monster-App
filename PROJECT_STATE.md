@@ -1473,3 +1473,12 @@ Useful links:
 - Adjusted the mobile grid so the icon spans the title and timestamp rows, keeping text alignment tidy and touch/expand behaviour unchanged.
 - CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No event markup, JavaScript, data or browser storage changed.
 - Awaiting owner testing on mobile Safari for icon proportions and readability.
+
+### Unified Campaign Add entry menu — 10 December 2026
+
+- Removed the standalone Time passed and Long rest buttons from each session card and moved both actions into the Add entry menu. Their existing time-advance and long-rest composers, validations and save handlers are retained; selecting either now closes the menu before opening its existing composer.
+- Reordered menu choices to: Note, Time passed, Long rest, Encounter, Weather, Quest, then Location, NPC, Magical item and Loot.
+- Renamed “Quest or goal” to “Quest” in the menu and relevant composer labels.
+- Made the Add entry menu full-width beneath its trigger, with a two-column grid on desktop and mobile, reducing the session card's permanent control footprint.
+- Updated `campaign.js` and `styles.css`; refreshed the stylesheet cache token in `index.html`. Existing event kinds, session records, quest linking, time calculations, rest duration/wake-up validation and browser storage remain unchanged.
+- Awaiting owner testing on mobile Safari, especially opening Time passed/Long rest from the menu and saving each composer.

@@ -1791,13 +1791,13 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .quick-d20-button.dice-result{
  position:absolute;z-index:3;top:50%;right:17px;justify-self:auto;
  width:76px;min-width:76px;max-width:76px;height:76px;min-height:76px;
- padding:13px 4px 5px;border:0;cursor:pointer;touch-action:manipulation;transform:translateY(-50%);
+ padding:13px 4px 5px;border:0;cursor:pointer;touch-action:manipulation;transform:translateY(-50%);filter:drop-shadow(0 5px 4px rgba(0,0,0,.48)) drop-shadow(0 1px 1px rgba(255,225,170,.16));
  --die-top:#b84d55;--die-bottom:#64232f;
 }
-.quick-d20-button.dice-result span{bottom:14%;font-size:9px;pointer-events:none}
-.quick-d20-button.dice-result strong{font-size:29px;transform:translateY(-9px);pointer-events:none}
-.quick-d20-button.dice-result:hover{filter:brightness(1.16);transform:translateY(-50%) scale(1.04)}
-.quick-d20-button.dice-result:active{filter:brightness(1.2)}
+.quick-d20-button.dice-result span{bottom:20%;font-size:10px;line-height:1;pointer-events:none}
+.quick-d20-button.dice-result strong{font-size:29px;transform:translateY(0);pointer-events:none}
+.quick-d20-button.dice-result:hover{filter:brightness(1.16) drop-shadow(0 5px 4px rgba(0,0,0,.48)) drop-shadow(0 1px 1px rgba(255,225,170,.16));transform:translateY(-50%) scale(1.04)}
+.quick-d20-button.dice-result:active{filter:brightness(1.2) drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 .quick-d20-button.dice-result.die-rolling{animation:quick-d20-tumble .82s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}
 .quick-d20-button.dice-result.die-rolling strong{color:#fff0c4}
 .quick-d20-button.dice-result.dice-critical-hit,.quick-d20-button.dice-result.dice-critical-miss{transform:translateY(-50%)}

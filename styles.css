@@ -1377,3 +1377,17 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 /* The Campaign quest-board header has a more specific legacy selector; keep its open-state rotation in sync. */
 .campaign-collapsible[open]>.campaign-collapsible-summary:after{transform:translateY(-50%) rotate(45deg)}
+
+/* Shared favourite-star control for Spells and Magical Items. */
+.dm-favourite-button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;min-width:42px;height:42px;min-height:42px;padding:0;border:1px solid #53677f;border-radius:10px;background:#202d3b;color:#aebdca;font:600 23px/1 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;transition:color .15s ease,border-color .15s ease,background .15s ease,transform .15s ease}
+.dm-favourite-button:hover{color:#f0d18a;border-color:#a9823e;background:#302b20}
+.dm-favourite-button:active{transform:scale(.94)}
+.dm-favourite-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.spell-card-head{align-items:center;gap:14px}
+.spell-fav.dm-favourite-button{margin-left:0}
+.spell-fav.dm-favourite-button.is-fav{color:#ffd36e;border-color:#c49a4e;background:#4b3d27}
+.magic-item-main.dm-expand-trigger{padding-right:112px!important}
+.magic-item-favourite.dm-favourite-button{position:absolute;top:10px;right:58px;z-index:2}
+.magic-item-favourite.dm-favourite-button.active{color:#ffd36e;border-color:#c49a4e;background:#4b3d27}
+@media(max-width:520px){.spell-card-head{gap:12px}.dm-favourite-button{flex-basis:42px;width:42px;min-width:42px;height:42px;min-height:42px}}
+@media(prefers-reduced-motion:reduce){.dm-favourite-button{transition:none}}

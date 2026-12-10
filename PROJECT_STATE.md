@@ -714,3 +714,11 @@ Useful links:
 - Applied the same visual treatment as the Campaign card, adapted to the NPCs card's muted green accent: dark green-gold toning, image strongest on the right and a left-to-right transparency mask to preserve readable text.
 - Added the artwork as an optimised local JPEG (800 × 267, approximately 31 KB). No external image hosting or JavaScript changes.
 - Existing NPCs card text, badge, navigation, responsive layout, NPC records and browser-storage formats remain unchanged. Awaiting owner visual verification on GitHub Pages and mobile Safari.
+
+
+### Correct Characters home-card artwork target and asset — 10 December 2026
+
+- Corrected the previous artwork application error: the Characters home-menu card is `.players-card`, not `.npcs-card`. Removed the erroneous NPC-card overlay so NPCs returns to its original appearance.
+- Added the actual generated fantasy character lineup as `characters-lineup.webp` and pointed the Characters card overlay to that verified local asset.
+- Retained the approved visual treatment: muted forest-green/antique-gold tone, strongest image visibility on the right, and a gradual transparent fade on the left for text legibility.
+- No NPC or player-character functionality, navigation, saved records or storage formats were changed. Awaiting live GitHub Pages verification on desktop and mobile Safari.

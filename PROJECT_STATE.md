@@ -1214,3 +1214,11 @@ Useful links:
 - Changed the Encounters card artwork crop from vertical centre to 78% on desktop and mobile, revealing more of the lower part of the dragon illustration without changing the card dimensions or markup.
 - Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the fix.
 - No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Add cartographer artwork to Quick Reference home button — 10 December 2026
+
+- Added a dedicated wide-format Quick Reference home-card illustration based on the cartographer's study theme: forest-green framing, glowing open-book motif, parchment maps, rolled scrolls, a quill, brass compass and magnifying glass.
+- Applied the artwork as the Quick Reference menu button background while keeping its existing button element, `data-screen="quickref"` navigation, layout grid and accessible text content intact. The title/subtitle/icon are visually hidden because the illustration already contains the Quick Reference label and supporting text.
+- Optimised the image to WebP for home-screen loading and mobile Safari. Added `quickref-home-card.webp`, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
+- No JavaScript, navigation handlers, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

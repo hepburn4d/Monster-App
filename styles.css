@@ -2033,3 +2033,49 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .quick-d20-button.dice-result strong{font-size:27px}
 }
+
+
+/* Warm carved-bone finish for the home quick-roll D20. */
+.quick-d20-button.dice-result,
+.quick-d20-button.dice-result:hover,
+.quick-d20-button.dice-result:active,
+.quick-d20-button.dice-result:focus,
+.quick-d20-button.dice-result:focus-visible{
+ background:linear-gradient(145deg,#fff5d8 0%,#e4d1a5 48%,#a98a5b 100%) !important;
+}
+.quick-d20-button.dice-result{
+ --die-top:#f8edcc;
+ --die-bottom:#b99b69;
+ box-shadow:inset 0 1px 3px rgba(255,255,235,.88),inset 0 -5px 9px rgba(91,65,31,.3),0 4px 8px rgba(0,0,0,.42);
+ filter:drop-shadow(0 5px 4px rgba(0,0,0,.42));
+}
+.quick-d20-button.dice-result::before{
+ background:
+  radial-gradient(ellipse at 35% 18%,rgba(255,255,242,.72),transparent 45%),
+  radial-gradient(ellipse at 78% 82%,rgba(130,94,45,.16),transparent 55%),
+  repeating-linear-gradient(24deg,rgba(133,105,63,.035) 0 1px,transparent 1px 5px);
+}
+.quick-d20-button.dice-result::after{
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%0A%3Cdefs%3E%0A%20%3ClinearGradient%20id%3D%22bone%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.2%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff6d9%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23e8d7aa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b99b69%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22sun%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f9edc7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d4b879%22%2F%3E%3C%2FlinearGradient%3E%0A%20%3ClinearGradient%20id%3D%22shade%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d8c18e%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239f8052%22%2F%3E%3C%2FlinearGradient%3E%0A%3C%2Fdefs%3E%0A%3Cg%20stroke%3D%22%238e744d%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%3E%0A%20%3Cpath%20fill%3D%22url(%23sun)%22%20d%3D%22M50%201L20%2032L80%2032Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23f8edcc%22%20d%3D%22M50%201L20%2032L8%2024Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23d8c18e%22%20d%3D%22M50%201L80%2032L92%2024Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23d9c18d%22%20d%3D%22M8%2024L20%2032L5%2075L5%2033Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23f2e4bd%22%20d%3D%22M92%2024L80%2032L95%2075L95%2033Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23b99d6d%22%20d%3D%22M20%2032L50%2082L12%2083L5%2075Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23e5d2a5%22%20d%3D%22M80%2032L50%2082L88%2083L95%2075Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22url(%23bone)%22%20d%3D%22M20%2032L80%2032L50%2082Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23c7ad7c%22%20d%3D%22M12%2083L50%2082L50%2099Z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23eadbb5%22%20d%3D%22M88%2083L50%2082L50%2099Z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cpath%20d%3D%22M20%2032H80M20%2032L50%2082M80%2032L50%2082M12%2083L50%2082L88%2083M50%2082V99%22%20fill%3D%22none%22%20stroke%3D%22%238e744d%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M50%202L20%2032L8%2024M50%202L80%2032L92%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff9e8%22%20stroke-opacity%3D%22.62%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cpath%20d%3D%22M16%2036L8%2070M84%2036L92%2070%22%20fill%3D%22none%22%20stroke%3D%22%23fff3d2%22%20stroke-opacity%3D%22.22%22%20stroke-width%3D%221%22%2F%3E%0A%3C%2Fsvg%3E");
+ background-size:100% 100%;
+ background-repeat:no-repeat;
+}
+.quick-d20-button.dice-result strong{
+ color:#755832 !important;
+ font-weight:900;
+ text-shadow:
+  0 1px 0 rgba(255,249,224,.92),
+  0 -1px 0 rgba(92,65,35,.72),
+  1px 0 1px rgba(103,75,42,.48),
+  -1px 0 1px rgba(255,247,218,.72),
+  0 2px 3px rgba(72,49,24,.48) !important;
+ transform:translateY(1px);
+ letter-spacing:-.045em;
+}
+.quick-d20-button.dice-result.die-rolling strong{color:#755832 !important}
+.quick-d20-button.dice-result:hover{
+ filter:brightness(1.045) drop-shadow(0 5px 4px rgba(0,0,0,.42));
+}
+.quick-d20-button.dice-result:active{
+ filter:brightness(.98) drop-shadow(0 3px 2px rgba(0,0,0,.4));
+}

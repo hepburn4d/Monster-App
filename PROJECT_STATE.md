@@ -1548,3 +1548,10 @@ Useful links:
 - Matched arrow sizing, slate/blue-grey fill, rounded shape, pale text, green enabled-state accents and disabled opacity to the character tab navigation.
 - Kept the existing arrow element IDs and campaign tab container ID, so the existing JavaScript scroll and switching handlers remain connected. No campaign data or storage changed.
 - Updated `index.html`, `styles.css` and this project state; refreshed the stylesheet cache token. Awaiting live-app verification, especially mobile Safari.
+
+### Campaign header arrows right-aligned — 10 December 2026
+
+- Moved the Campaign previous/next arrows to the right-hand side of the header, immediately before the Edit button, matching the placement of navigation/action controls in other sections.
+- Kept the back-to-menu control on the left, with the campaign arrows and Edit grouped at the right. The campaign tabs remain on their own row below.
+- CSS-only layout adjustment; existing arrow IDs, scroll handlers, disabled states, Edit control and campaign data are unchanged. No JavaScript or browser-storage changes.
+- Refreshed the stylesheet cache token. Awaiting owner visual testing on desktop and mobile Safari.

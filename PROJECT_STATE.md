@@ -623,3 +623,11 @@ Useful links:
 - Shortened **Requires attunement** to **Attunement** in the item-card tag row. Items with unspecified attunement retain the existing **Attunement not specified** label.
 - Updated `magic-items.js` only. Item data, search/filter behaviour, favourites, expansion controls, browser-storage keys and saved user data are unchanged.
 - Awaiting owner verification on the live GitHub Pages app, including mobile Safari.
+
+
+### Magical Items attunement filter removal — 10 December 2026
+
+- Removed the attunement dropdown from the Magical Items filter controls; rarity and item type remain available.
+- Removed attunement-filter checks from normal results and the random-item selection pool, and removed its event listener and reset reference so no code attempts to access the deleted control.
+- Search text, favourites, item attunement labels, random rarity weighting, expansion behaviour and all saved user data remain unchanged.
+- Updated `index.html` and `magic-items.js`; awaiting owner testing on live GitHub Pages, including mobile Safari.

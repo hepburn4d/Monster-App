@@ -3482,20 +3482,25 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 
 
-/* Reduce only the visible home D20 artwork by 10%; retain its full touch target and motion. */
+/* Scale the floating D20 face itself, not the Roll Engine card behind it.
+   The button dimensions remain the full invisible touch target. */
 .quick-d20-button.dice-result::before,
 .quick-d20-button.dice-result::after{
-  inset:16.8px;
+  inset:12px;
+  transform:scale(.9);
+  transform-origin:center;
 }
 .quick-d20-button.dice-result strong{
-  font-size:27px;
+  transform:translateY(1px) scale(.9);
+  transform-origin:center;
 }
 @media(max-width:520px){
   .quick-d20-button.dice-result::before,
   .quick-d20-button.dice-result::after{
-    inset:14.3px;
+    inset:11px;
+    transform:scale(.9);
   }
   .quick-d20-button.dice-result strong{
-    font-size:24.3px;
+    transform:translateY(1px) scale(.9);
   }
 }

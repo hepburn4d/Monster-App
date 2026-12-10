@@ -308,6 +308,7 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .quickref-group:nth-child(4){--qr-accent:#aa91d2;--qr-wash:rgba(116,84,159,.16);border-color:rgba(170,145,210,.42)}
 .quickref-group:nth-child(5){--qr-accent:#7da6d8;--qr-wash:rgba(65,106,161,.16);border-color:rgba(125,166,216,.42)}
 .quickref-group:nth-child(6){--qr-accent:#8ebc83;--qr-wash:rgba(75,126,66,.15);border-color:rgba(142,188,131,.42)}
+.quickref-circle-magic{--qr-accent:#d98caf;--qr-wash:rgba(171,79,119,.15);border-color:rgba(217,140,175,.44)}
 .quickref-group>summary{color:var(--qr-accent);background:linear-gradient(105deg,var(--qr-wash),rgba(32,41,54,.92) 72%);border-bottom:1px solid color-mix(in srgb,var(--qr-accent) 30%,transparent)}
 .quickref-group>summary:focus-visible{outline:2px solid var(--qr-accent);outline-offset:-3px}
 .quickref-entry h4{color:var(--qr-accent)}

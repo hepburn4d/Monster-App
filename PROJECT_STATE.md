@@ -866,3 +866,10 @@ Useful links:
 - Renamed the second expandable loot panel from **Random treasure by CR** to **Random loot**.
 - Updated the panel summary labels in `index.html` only. Panel descriptions, controls, generation logic, navigation, browser-storage keys and saved user data are unchanged.
 - Awaiting owner visual and interaction testing on the live GitHub Pages app, including mobile Safari.
+
+
+### Encounters picker returns to top after adding a monster — 10 December 2026
+
+- After a monster is selected from the picker (including the recent/random selection paths that use the same selection handler), the Encounters page now smoothly scrolls back to the top on the next animation frame.
+- This avoids leaving the user at the bottom of the long monster list after adding a creature. Existing tab ordering, selection, combat rendering, scroll-position storage for tab switching, browser-storage keys and saved user data are unchanged.
+- Updated `encounters.js` only for behaviour, plus this project state entry. Awaiting owner testing on the live GitHub Pages app, including mobile Safari.

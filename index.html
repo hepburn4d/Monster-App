@@ -63,7 +63,7 @@
   </div>
  </section>
  <div id="campaignComposer" class="campaign-composer" hidden></div>
- <details class="campaign-quest-board campaign-collapsible"><summary class="campaign-collapsible-summary"><strong id="campaignQuestHeading">Quests</strong><span id="campaignQuestCount">0 quests</span></summary><div class="campaign-quest-body"><div class="campaign-quest-toolbar"><button type="button" class="campaign-primary" id="addCampaignQuest">＋ Add quest</button></div><div id="campaignQuestComposer" class="campaign-quest-composer" hidden><div class="campaign-quest-form-grid"><div class="campaign-field"><label for="campaignNewQuestTitle">Quest title</label><input id="campaignNewQuestTitle" maxlength="160" placeholder="e.g. Find the missing heir"></div><div class="campaign-field"><label for="campaignNewQuestObjective">Objective</label><textarea id="campaignNewQuestObjective" placeholder="What does the party need to do?"></textarea></div><div class="campaign-field"><label for="campaignNewQuestReward">Reward</label><textarea id="campaignNewQuestReward" placeholder="Gold, items, favours, experience…"></textarea></div><div class="campaign-field"><label for="campaignNewQuestNotes">Clues and notes</label><textarea id="campaignNewQuestNotes" placeholder="Quest giver, leads, clues and anything else to remember…"></textarea></div></div><div class="campaign-composer-actions"><button type="button" class="campaign-primary" id="saveCampaignQuest">Save quest</button><button type="button" id="cancelCampaignQuest">Cancel</button></div></div><div id="campaignQuestList" class="campaign-quest-list"></div></div></details>
+ <details class="campaign-quest-board campaign-collapsible"><summary class="campaign-collapsible-summary dm-expand-trigger"><strong id="campaignQuestHeading">Quests</strong><span id="campaignQuestCount">0 quests</span></summary><div class="campaign-quest-body"><div class="campaign-quest-toolbar"><button type="button" class="campaign-primary" id="addCampaignQuest">＋ Add quest</button></div><div id="campaignQuestComposer" class="campaign-quest-composer" hidden><div class="campaign-quest-form-grid"><div class="campaign-field"><label for="campaignNewQuestTitle">Quest title</label><input id="campaignNewQuestTitle" maxlength="160" placeholder="e.g. Find the missing heir"></div><div class="campaign-field"><label for="campaignNewQuestObjective">Objective</label><textarea id="campaignNewQuestObjective" placeholder="What does the party need to do?"></textarea></div><div class="campaign-field"><label for="campaignNewQuestReward">Reward</label><textarea id="campaignNewQuestReward" placeholder="Gold, items, favours, experience…"></textarea></div><div class="campaign-field"><label for="campaignNewQuestNotes">Clues and notes</label><textarea id="campaignNewQuestNotes" placeholder="Quest giver, leads, clues and anything else to remember…"></textarea></div></div><div class="campaign-composer-actions"><button type="button" class="campaign-primary" id="saveCampaignQuest">Save quest</button><button type="button" id="cancelCampaignQuest">Cancel</button></div></div><div id="campaignQuestList" class="campaign-quest-list"></div></div></details>
  <div class="campaign-session-stack"><div class="campaign-session-stack-tab"><button type="button" id="newCampaignSession" aria-label="Create a new session">＋ New session</button></div>
  <div id="campaignSessions" class="campaign-sessions"></div></div>
 </section>
@@ -71,7 +71,7 @@
 <section id="lootScreen" class="loot-screen" hidden>
  <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Generator</h2></div></div>
  <details class="loot-panel rng-panel loot-collapsible">
-  <summary class="rng-summary"><span><strong>Loot from your monsters</strong><small>Generate treasure for the creatures currently selected in Monsters.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Loot from your monsters</strong><small>Generate treasure for the creatures currently selected in Monsters.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">
    <p class="loot-muted">Uses the monsters currently open in the Monsters section, including repeated tabs. Creature treasure categories are used as guidance; the individual finds are generated to fit the creature and its challenge rating.</p>
    <div id="lootEncounterSummary" class="loot-muted">No monsters have been added yet.</div>
@@ -80,7 +80,7 @@
   </div>
  </details>
  <details class="loot-panel rng-panel loot-collapsible">
-  <summary class="rng-summary"><span><strong>Random treasure by CR</strong><small>Create a standalone reward based on challenge rating.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Random treasure by CR</strong><small>Create a standalone reward based on challenge rating.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">
    <p class="loot-muted">Create a standalone reward using a challenge rating. Higher CRs produce more valuable coin, gems and a better chance of magical rewards.</p>
    <div class="loot-controls">
@@ -93,7 +93,7 @@
   </div>
  </details>
  <details class="loot-panel rng-panel">
-  <summary class="rng-summary"><span><strong>Random encounters</strong><small>Quick scenes for wilderness, cities, dungeons and more.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Random encounters</strong><small>Quick scenes for wilderness, cities, dungeons and more.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="rng-controls">
    <div><label for="rngEncounterEnvironment">Environment</label><select id="rngEncounterEnvironment"><option value="Any">Any environment</option><option>Forest</option><option>Mountains</option><option>Swamp</option><option>Desert</option><option>Urban</option><option>Dungeon</option><option>Coastal</option><option>Underdark</option></select></div>
    <div><label for="rngEncounterStyle">Encounter type</label><select id="rngEncounterStyle"><option value="Any">Any type</option><option value="Combat">Combat</option><option value="Social">Social</option><option value="Exploration">Exploration</option></select></div>
@@ -104,7 +104,7 @@
   <div id="rngEncounterResult" class="loot-results" aria-live="polite"></div>
  </details>
  <details class="loot-panel rng-panel">
-  <summary class="rng-summary"><span><strong>Rumours and secrets</strong><small>Tavern gossip, plot hooks, faction whispers and hidden truths.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Rumours and secrets</strong><small>Tavern gossip, plot hooks, faction whispers and hidden truths.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="rng-controls">
    <div><label for="rngRumourType">Rumour category</label><select id="rngRumourType"><option value="Any">Any category</option><option value="Local">Local gossip</option><option value="Quest">Quest hook</option><option value="Faction">Faction intrigue</option><option value="Mystery">Mystery</option></select></div>
    <div><label for="rngRumourTruth">Reliability</label><select id="rngRumourTruth"><option value="Any">Any reliability</option><option value="True">True</option><option value="Partly true">Partly true</option><option value="False">False</option></select></div>
@@ -113,7 +113,7 @@
   <div id="rngRumourResult" class="loot-results" aria-live="polite"></div>
  </details>
  <details class="loot-panel rng-panel">
-  <summary class="rng-summary"><span><strong>Traps and dungeon features</strong><small>Traps, hazards, secret doors and strange rooms.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Traps and dungeon features</strong><small>Traps, hazards, secret doors and strange rooms.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="rng-controls">
    <div><label for="rngTrapKind">Feature type</label><select id="rngTrapKind"><option value="Any">Any feature</option><option value="Trap">Mechanical trap</option><option value="Magical">Magical trap</option><option value="Hazard">Environmental hazard</option><option value="Secret">Secret door or passage</option><option value="Room">Unusual room feature</option></select></div>
    <div><label for="rngTrapLevel">Party level</label><select id="rngTrapLevel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></div>
@@ -122,7 +122,7 @@
   <div id="rngTrapResult" class="loot-results" aria-live="polite"></div>
  </details>
  <details class="loot-panel rng-panel">
-  <summary class="rng-summary"><span><strong>Puzzles and complications</strong><small>Riddles, mechanisms, moral choices and unexpected twists.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Puzzles and complications</strong><small>Riddles, mechanisms, moral choices and unexpected twists.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="rng-controls">
    <div><label for="rngPuzzleType">Puzzle type</label><select id="rngPuzzleType"><option value="Any">Any type</option><option value="Riddle">Riddle</option><option value="Logic">Logic</option><option value="Environmental">Environmental</option><option value="Moral">Moral choice</option><option value="Complication">Unexpected complication</option></select></div>
    <div><label for="rngPuzzleTone">Tone</label><select id="rngPuzzleTone"><option>Any</option><option>Light-hearted</option><option>Mysterious</option><option>Dangerous</option><option>Dark</option></select></div>

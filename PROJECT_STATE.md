@@ -1457,3 +1457,11 @@ Useful links:
 - Explicitly set the quest expand icon to a plus in its closed state and rotate it 45 degrees into a cross when the quest details open, matching the rest of the app's expand affordance.
 - CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No quest/session JavaScript, stored data or handlers changed.
 - Awaiting owner confirmation on desktop and mobile Safari.
+
+### Campaign journal event accents and spacing — 10 December 2026
+
+- Increased the visibility of event categories on the light parchment session cards with stronger, more saturated coloured left rails and softly tinted matching icon tiles. Distinct colours remain assigned to encounters, shops, NPCs, notes, time/rest, loot, magic items, quests and weather.
+- Tightened the vertical rhythm of event cards: reduced list gaps, card padding, icon dimensions and secondary text spacing. Kept expandable summaries and the existing mobile metadata layout intact.
+- Scoped all changes to events inside `.campaign-session`; the Quest Board and other application sections are unaffected.
+- CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No event data, JavaScript, edit/expand handlers or browser storage changed.
+- Awaiting owner visual testing on mobile Safari for category contrast, compactness and readability.

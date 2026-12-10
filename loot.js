@@ -289,7 +289,8 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
   effect.textContent='';
   effect.hidden=true;
   button.classList.remove('dice-critical-hit','dice-critical-miss');
-  const spinEnd=7+(4+Math.random()*2)*360;
+  const spinTurns=4+Math.floor(Math.random()*3);
+  const spinEnd=7+spinTurns*360;
   button.style.setProperty('--quick-d20-spin-end',spinEnd+'deg');
   button.querySelector('strong').textContent='';
   const value=1+Math.floor(Math.random()*20);

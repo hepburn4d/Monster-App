@@ -2079,3 +2079,39 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .quick-d20-button.dice-result:active{
  filter:brightness(.98) drop-shadow(0 3px 2px rgba(0,0,0,.4));
 }
+
+
+/* Whiten the carved-bone quick D20 and tighten the engraved result numeral. */
+.quick-d20-button.dice-result,
+.quick-d20-button.dice-result:hover,
+.quick-d20-button.dice-result:active,
+.quick-d20-button.dice-result:focus,
+.quick-d20-button.dice-result:focus-visible{
+ background:linear-gradient(145deg,#fffefa 0%,#e9e7dc 54%,#c4c0b2 100%) !important;
+}
+.quick-d20-button.dice-result{
+ box-shadow:inset 0 1px 3px rgba(255,255,255,.96),inset 0 -4px 8px rgba(67,62,51,.22),0 4px 8px rgba(0,0,0,.42);
+}
+.quick-d20-button.dice-result::before{
+ background:
+  radial-gradient(ellipse at 35% 18%,rgba(255,255,255,.82),transparent 48%),
+  radial-gradient(ellipse at 78% 82%,rgba(78,76,68,.12),transparent 55%),
+  repeating-linear-gradient(24deg,rgba(92,89,79,.035) 0 1px,transparent 1px 5px);
+}
+.quick-d20-button.dice-result::after{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%237a776d' stroke-width='1.35' stroke-linejoin='round'%3E%3Cpath fill='%23f4f2e9' d='M50 1L20 32L80 32Z'/%3E%3Cpath fill='%23fffefa' d='M50 1L20 32L8 24Z'/%3E%3Cpath fill='%23e4e2d8' d='M50 1L80 32L92 24Z'/%3E%3Cpath fill='%23e8e6dc' d='M8 24L20 32L5 75L5 33Z'/%3E%3Cpath fill='%23f8f7f0' d='M92 24L80 32L95 75L95 33Z'/%3E%3Cpath fill='%23d8d6cc' d='M20 32L50 82L12 83L5 75Z'/%3E%3Cpath fill='%23eeece3' d='M80 32L50 82L88 83L95 75Z'/%3E%3Cpath fill='%23f0eee5' d='M20 32L80 32L50 82Z'/%3E%3Cpath fill='%23d3d1c7' d='M12 83L50 82L50 99Z'/%3E%3Cpath fill='%23f5f3eb' d='M88 83L50 82L50 99Z'/%3E%3C/g%3E%3Cpath d='M20 32H80M20 32L50 82M80 32L50 82M12 83L50 82L88 83M50 82V99' fill='none' stroke='%237a776d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 2L20 32L8 24M50 2L80 32L92 24' fill='none' stroke='%23ffffff' stroke-opacity='.78' stroke-width='1.2'/%3E%3C/svg%3E");
+ background-size:100% 100%;
+ background-repeat:no-repeat;
+}
+.quick-d20-button.dice-result strong{
+ color:#292720 !important;
+ font-size:25px;
+ font-weight:900;
+ text-shadow:0 1px 0 rgba(255,255,255,.68),0 -1px 1px rgba(24,23,19,.72),0 2px 2px rgba(34,31,24,.42) !important;
+ letter-spacing:-.055em;
+ transform:translateY(1px);
+}
+.quick-d20-button.dice-result.die-rolling strong{color:#292720 !important}
+@media(max-width:520px){
+ .quick-d20-button.dice-result strong{font-size:23px}
+}

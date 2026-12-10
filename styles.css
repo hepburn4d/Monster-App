@@ -2551,3 +2551,16 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .quick-d20-button.dice-result:hover{filter:brightness(1.06) drop-shadow(0 5px 4px rgba(0,0,0,.42))}
 .quick-d20-button.dice-result:active{filter:brightness(.97) drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 
+/* Restore the invisible D20 hit area after the antique-bronze face styling. */
+.quick-d20-button.dice-result,
+.quick-d20-button.dice-result:hover,
+.quick-d20-button.dice-result:active,
+.quick-d20-button.dice-result:focus,
+.quick-d20-button.dice-result:focus-visible{
+  background:transparent !important;
+  border:0 !important;
+  outline:none !important;
+  box-shadow:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+

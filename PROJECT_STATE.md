@@ -1402,3 +1402,11 @@ Useful links:
 - Preserved the 100×100 px desktop / 88×88 px mobile hit target, die artwork, number, flecks, click handling, spin animation and critical effects.
 - CSS-only fix in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, campaign data, browser-storage keys or saved user data changed.
 - Awaiting owner confirmation that the transparent hit area is restored on the live app, especially on iPhone Safari.
+
+### Worn parchment session edges and paper-toned controls — 10 December 2026
+
+- Refined Campaign session cards with a subtly irregular polygon silhouette, creating lightly worn/cut paper edges rather than smooth rounded rectangles. The irregularity is restrained and sits outside the padded content area.
+- Recoloured the session's Time passed, Long rest and Add entry controls with warm parchment/aged-wood surfaces, brown lettering and soft inset highlights so they belong visually to the journal. The Add entry menu now uses matching paper tones.
+- Kept the two compact session actions side-by-side and Add entry full-width on mobile, retaining 46px minimum touch height and responsive wrapping.
+- CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. Existing session data, weather, event actions, navigation, JavaScript and browser storage are unchanged.
+- Awaiting owner visual testing on iPhone Safari for edge appearance, button fit and tap behaviour.

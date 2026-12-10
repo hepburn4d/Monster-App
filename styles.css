@@ -3004,3 +3004,62 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-quest-board>.campaign-collapsible-summary:after{right:8px}
 }
 
+/* Refine the session folder tab overlap and quest notice status/expand affordances. */
+/* Extend the folder tab beneath the first parchment sheet so no dark seam shows. */
+.campaign-session-stack-tab{
+  margin-bottom:-9px;
+  padding-right:18px;
+}
+.campaign-session-stack-tab button{
+  min-width:168px;
+  min-height:40px;
+  padding:7px 23px 10px;
+  border-radius:10px 10px 0 0;
+}
+.campaign-session-stack #campaignSessions{z-index:1}
+@media(max-width:520px){
+  .campaign-session-stack-tab{padding-right:12px;margin-bottom:-9px}
+  .campaign-session-stack-tab button{min-width:156px;min-height:40px;padding:7px 20px 10px}
+}
+/* Improve the Active label contrast on the pale pinned notices. */
+.campaign-quest-summary-meta .campaign-quest-status.active{
+  color:#4b3219!important;
+  background:rgba(255,246,220,.94);
+  border-color:#987342;
+  font-weight:800;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.campaign-quest-summary-meta .campaign-quest-status.completed{
+  color:#294d30!important;
+  background:rgba(232,241,210,.94);
+  border-color:#79905d;
+  font-weight:800;
+}
+.campaign-quest-summary-meta .campaign-quest-status.failed{
+  color:#702b24!important;
+  background:rgba(250,226,205,.95);
+  border-color:#a96850;
+  font-weight:800;
+}
+.campaign-quest-summary-meta .campaign-quest-status.paused{
+  color:#514a3c!important;
+  background:rgba(238,231,210,.95);
+  border-color:#96896e;
+  font-weight:800;
+}
+/* A plus when closed, rotating 45 degrees into a cross when expanded. */
+.campaign-quest-summary .campaign-quest-expand{
+  display:inline-block;
+  color:#795a31!important;
+  transform:rotate(0deg)!important;
+  transform-origin:center;
+  transition:transform .18s ease,color .18s ease;
+}
+.campaign-quest-details[open] .campaign-quest-summary .campaign-quest-expand{
+  color:#684326!important;
+  transform:rotate(45deg)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .campaign-quest-summary .campaign-quest-expand{transition:none}
+}
+

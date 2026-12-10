@@ -1378,3 +1378,11 @@ Useful links:
 - Scaled the complete speckle pattern to 72% of the number layer and centred it, so the flecks sit within the visible D20 face instead of extending into the larger transparent touch target around it.
 - The individual fleck positions, sizes, colour variation and clear centre remain unchanged. Hitbox, animation, button transparency and dice logic are untouched.
 - Refreshed the stylesheet cache token. Awaiting owner visual testing on desktop and mobile Safari.
+
+### Campaign session parchment styling — 10 December 2026
+
+- Restyled the existing Campaign session cards as aged parchment using CSS-only layered gradients, subtle paper grain, warm edge shading and a restrained inset border/shadow.
+- Shifted session text and editable fields to readable dark brown tones, and softened the nested weather, prompt and event surfaces so they sit naturally on the paper rather than retaining stark charcoal panels.
+- Kept the session structure, weather/time-of-day data attributes, event colours, controls, responsive layout, JavaScript, browser-storage format and saved campaign data unchanged.
+- Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here.
+- Awaiting owner visual testing on the live app, especially the parchment contrast and readability on mobile Safari.

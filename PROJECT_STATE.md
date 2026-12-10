@@ -1041,3 +1041,11 @@ Useful links:
 - Kept the existing `data-back-home` and `#menuToggle` hooks unchanged, so the central delegated navigation behaviour is preserved. Added accessible labels and hover/focus styling; the icon is drawn with CSS and does not rely on an external icon library.
 - Updated `index.html`, `styles.css` and this project state file. No JavaScript, browser-storage keys, campaign data, character records or other saved user data changed.
 - Awaiting owner visual and navigation testing on the live GitHub Pages app, including mobile Safari.
+
+
+### Spell filters, dynamic heading and school colour coding — 10 December 2026
+
+- The Spells heading now reflects the active class and level filters: for example, **Druid spells**, **Spells (3)** or **Druid spells (3)**. Cantrips are labelled explicitly. The heading updates immediately when filters change and resets naturally when the spell screen is reopened.
+- Added a consistent, subtle colour identity for all eight schools of magic. Spell cards receive a matching left accent and a restrained tinted background, while the school name is shown as a matching colour tag. This works across the full list and remains consistent when the school filter narrows the results.
+- Kept the existing school filter, search, collections, favourites, spell details and source data unchanged. No JavaScript storage keys or saved spell preferences were changed.
+- Updated `spells.js`, `index.html`, `styles.css` and this state file. Awaiting owner visual and interaction testing on GitHub Pages, especially combinations of class/level/school filters and mobile Safari.

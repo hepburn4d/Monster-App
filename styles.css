@@ -1731,3 +1731,30 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .player-spell-picker-result:disabled>b{color:#9ab59e;font-size:11px}
 @media(max-width:560px){.player-spell-picker-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.player-spell-picker-filters label:last-child{grid-column:1/-1}#playersScreen .player-spell-picker-dialog{max-height:92dvh;padding:11px}}
 @media(max-width:360px){.player-spell-picker-filters{grid-template-columns:1fr}.player-spell-picker-filters label:last-child{grid-column:auto}}
+
+
+/* Compact, consistent hamburger controls for returning to the main menu. */
+.back-home.back-home--icon{
+ width:40px;
+ min-width:40px;
+ max-width:40px;
+ height:40px;
+ min-height:40px;
+ padding:0;
+ flex:0 0 40px;
+ border:1px solid #53677f;
+ border-radius:9px;
+ background:#28384a;
+ color:#f1d9a8;
+}
+.back-home.back-home--icon::before{
+ content:"";
+ display:block;
+ width:18px;
+ height:2px;
+ border-radius:2px;
+ background:currentColor;
+ box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;
+}
+.back-home.back-home--icon:hover{background:#354a61;border-color:#8192a7}
+.back-home.back-home--icon:focus-visible{outline:2px solid var(--gold);outline-offset:3px}

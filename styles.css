@@ -2184,18 +2184,26 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 
 
-/* Quick Reference home card: retain native card layout and overlay clean artwork. */
-.quickref-card{
- --card-accent:#69b979;
- --card-glow:rgba(65,153,83,.2);
+
+/* Quick Reference home card: match the soft masked artwork treatment used by other menu cards. */
+.quickref-card:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ border-radius:inherit;
  background-image:
-  linear-gradient(90deg,rgba(7,25,16,.96) 0%,rgba(7,25,16,.86) 29%,rgba(7,25,16,.52) 55%,rgba(7,25,16,.13) 100%),
-  linear-gradient(0deg,rgba(5,17,11,.24),transparent 58%),
+  linear-gradient(90deg,rgba(24,39,31,.04) 0%,rgba(24,39,31,.12) 34%,rgba(24,39,31,.38) 100%),
   url("/Monster-App/quickref-home-card-clean.webp");
  background-size:cover;
  background-position:center 53%;
- background-repeat:no-repeat;
+ opacity:.9;
+ filter:sepia(.18) saturate(.78) hue-rotate(8deg) brightness(.84) contrast(.98);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 25%,rgba(0,0,0,.72) 59%,#000 100%);
+ pointer-events:none;
 }
+.quickref-card .home-card-icon{opacity:.04}
 @media(max-width:520px){
- .quickref-card{background-position:center 53%}
+ .quickref-card:after{background-position:center 53%;opacity:.84}
 }

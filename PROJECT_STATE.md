@@ -1,6 +1,6 @@
 # Dungeon Master's Toolkit — Project State
 
-Last updated: 9 December 2026  
+Last updated: 10 December 2026  
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
@@ -137,6 +137,13 @@ Other feature keys are defined in their respective JavaScript files. Before chan
 The backup feature is intended to export and restore campaign-related app data. Test backup/restore after any changes to stored data structures.
 
 ## 6. Current known work and recent changes
+
+### Campaign selector and sessions toolbar refinement — 10 December 2026
+
+- Changed the enabled left/right campaign-scroll arrows from green to a muted antique-gold/yellow treatment that matches the Campaign section.
+- Removed the redundant **Sessions** heading above the session list; the **＋ New session** control remains in the same toolbar, aligned to the right.
+- Gave the first campaign tab a rich crimson treatment, including a matching active state, while leaving the remaining campaign tabs and campaign switching behaviour unchanged.
+- CSS/markup only. No JavaScript, campaign records, session records, or browser-storage formats changed. Awaiting owner testing on the live app, including mobile Safari.
 
 ### Expanded session entry category rail — 10 December 2026
 

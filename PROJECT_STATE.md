@@ -1434,3 +1434,11 @@ Useful links:
 - This is a CSS-only rollback of the latest distress layer; no JavaScript, campaign/session data, event content, controls or browser storage changed.
 - Refreshed the stylesheet cache token in `index.html` and documented the visual rollback here.
 - Awaiting owner confirmation that the gentler edges are preferable on the live app.
+
+### Tavern-style Campaign Quest Board — 10 December 2026
+
+- Re-themed the existing Campaign Quests accordion as a tavern noticeboard using CSS-only layered oak plank gradients, wood-grain bands, a dark inset frame and a raised wooden title plaque labelled “Quest Board”.
+- Recast each existing quest card as a pinned parchment notice with warm paper gradients, subtle irregular edges, a small brass pin and soft shadow. Pin colours reflect the existing status: brass for active, green for completed, red for failed and muted grey for paused.
+- Added a responsive two-column/auto-fit notice layout on wider screens and a single-column layout on mobile. Expanded quest fields, status selector, remove action, quest composer and empty state use coordinated parchment/wood colours.
+- Preserved the existing quest data model, status values, edit/remove handlers, accordion behaviour, counts and browser storage. Only CSS and the visible heading text changed; no JavaScript or saved data changed.
+- Refreshed the stylesheet cache token in `index.html`. Awaiting owner visual testing on desktop and mobile Safari, especially quest expansion, status colours and narrow-screen layout.

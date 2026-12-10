@@ -147,7 +147,19 @@ document.getElementById('campaignComposer').addEventListener('click',event=>{
 document.getElementById('campaignSessions').addEventListener('input',event=>{
  const sessionId=event.target.dataset.sessionId,session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return;
  const field=event.target.dataset.campaignSessionField;if(field){session[field]=event.target.value;saveCampaign();return;}
- const eventField=event.target.dataset.campaignEventField;if(eventField){const entry=(session.events||[]).find(x=>x.id===event.target.dataset.eventId);if(entry){entry[eventField]=event.target.value;if(entry.kind==='quest'){const quest=campaignState.quests.find(q=>q.id===entry.linkedQuestId||q.sourceEventId===entry.id);if(quest){if(eventField==='title')quest.title=entry.title;if(eventField==='summary')quest.objective=entry.summary;if(eventField==='details')quest.notes=entry.details;if(eventField==='status')quest.status=entry.status;}}saveCampaign();if(entry.kind==='quest')renderCampaignQuests();}}
+ const eventField=event.target.dataset.campaignEventField;if(eventField){const entry=(session.events||[]).find(x=>x.id===event.target.dataset.eventId);if(entry){
+  entry[eventField]=event.target.value;
+  const eventCard=event.target.closest('.campaign-event'),eventSummary=eventCard?.querySelector('.campaign-event-summary');
+  if(eventSummary){
+   if(eventField==='title'){const heading=eventSummary.querySelector('strong');if(heading)heading.textContent=entry.title||campaignKindLabel(entry.kind);}
+   if(eventField==='summary'||eventField==='details'){
+    const preview=(entry.summary||'').trim()||(entry.details||'').trim()||campaignKindLabel(entry.kind),small=eventSummary.querySelector('small');
+    if(small){const statusBadge=small.querySelector('.campaign-quest-status');if(statusBadge){statusBadge.textContent=campaignQuestStatusLabel(entry.status||'active');if(statusBadge.nextSibling)statusBadge.nextSibling.textContent=' · '+preview;else small.appendChild(document.createTextNode(' · '+preview));}else small.textContent=preview;}
+   }
+  }
+  if(entry.kind==='quest'){const quest=campaignState.quests.find(q=>q.id===entry.linkedQuestId||q.sourceEventId===entry.id);if(quest){if(eventField==='title')quest.title=entry.title;if(eventField==='summary')quest.objective=entry.summary;if(eventField==='details')quest.notes=entry.details;if(eventField==='status')quest.status=entry.status;}}
+  saveCampaign();if(entry.kind==='quest')renderCampaignQuests();
+ }}
 });
 document.getElementById('campaignSessions').addEventListener('change',event=>{const field=event.target.dataset.campaignEventField;if(field!=='status')return;const session=campaignState.sessions.find(x=>x.id===event.target.dataset.sessionId);const entry=session?.events?.find(x=>x.id===event.target.dataset.eventId);if(!entry)return;const quest=campaignState.quests.find(q=>q.id===entry.linkedQuestId||q.sourceEventId===entry.id);if(quest){quest.status=event.target.value;saveCampaign();renderCampaignQuests();}});
 document.getElementById('campaignSessions').addEventListener('click',event=>{

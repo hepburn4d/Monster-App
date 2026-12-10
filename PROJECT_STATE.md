@@ -690,3 +690,11 @@ Useful links:
 
 - Corrected the open-state transform on Random Generator plus icons so it retains its original `translateY(-50%)` vertical centring while adding the 45-degree rotation. The symbol now rotates in place rather than shifting downward as the panel opens.
 - Updated `styles.css` only. Expand/collapse behaviour, panel content, search/generation logic, browser-storage keys and saved user data are unchanged. Awaiting owner visual verification on the live app, including mobile Safari.
+
+
+### Campaign home-card landscape artwork — 10 December 2026
+
+- Added a small original fantasy-landscape SVG asset inspired by the supplied reference image, showing a travelling party crossing a muted green valley.
+- Applied the artwork only to the Campaign home-menu card. It is tinted with a restrained warm bronze/gold treatment to complement the Campaign card accent, with a left-to-right transparency mask so the image is strongest on the right and fades away behind the title and description on the left.
+- Kept the existing Campaign button, text, badge, navigation, responsive layout and saved campaign data unchanged. The effect is CSS-only and uses a local SVG asset; no external image service or runtime JavaScript is required.
+- Awaiting owner visual verification on the live GitHub Pages app, especially the text contrast and crop on mobile Safari. This is an initial small-scale test before considering artwork on other menu cards.

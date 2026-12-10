@@ -33,6 +33,8 @@ textarea{display:block;line-height:1.5;resize:vertical}button{cursor:pointer;bac
 .data-tools-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:36px;padding:4px 2px;background:transparent;border:0;color:#9eacbc;text-align:left;font:600 12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif}
 .data-tools-toggle:hover{background:transparent;color:#d7c39e}
 .data-tools-toggle:focus-visible{outline:2px solid #a88750;outline-offset:3px}
+/* Pointer taps should not leave a persistent gold focus ring on Settings. */
+#dataToolsToggle:focus:not(:focus-visible){outline:none;box-shadow:none}
 .data-tools-toggle-hint{display:flex;align-items:center;gap:8px;color:#78899c;font-size:11px;font-weight:500}
 .data-tools-toggle-hint span{font-size:16px;line-height:1}
 .data-tools-panel[hidden]{display:none}

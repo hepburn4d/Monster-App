@@ -4048,3 +4048,22 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   color:#f2f6df!important;
   background:linear-gradient(180deg,#7c9d70,#587c53)!important;
 }
+
+/* Campaign journal note editing: two clear fields with mobile-friendly, growing text areas. */
+.campaign-session .campaign-event-edit textarea.campaign-note-summary,
+.campaign-session .campaign-event-edit textarea.campaign-note-details{
+  display:block;box-sizing:border-box;width:100%;min-height:42px;padding:10px 11px;
+  border:1px solid rgba(112,79,43,.34);border-radius:8px;background:rgba(255,250,235,.62);
+  color:#493820;font:14px/1.65 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;
+  overflow:hidden;resize:none;-webkit-appearance:none;
+}
+.campaign-session .campaign-event-edit textarea.campaign-note-details{min-height:112px;line-height:1.7}
+.campaign-session .campaign-event-edit textarea.campaign-note-summary:focus,
+.campaign-session .campaign-event-edit textarea.campaign-note-details:focus{border-color:#a88750;box-shadow:0 0 0 2px rgba(168,135,80,.16)}
+.campaign-composer textarea.campaign-note-summary,
+.campaign-composer textarea.campaign-note-details{
+  box-sizing:border-box;width:100%;min-height:44px;padding:11px 12px;background:#fffaf0;
+  border:1px solid rgba(112,79,43,.34);border-radius:8px;color:#493820;
+  font:14px/1.65 system-ui,sans-serif;overflow:hidden;resize:vertical;
+}
+.campaign-composer textarea.campaign-note-details{min-height:150px;line-height:1.7}

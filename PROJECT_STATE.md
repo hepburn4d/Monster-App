@@ -676,3 +676,11 @@ Useful links:
 - When multiple encounter tabs contain the same monster, the main sticky monster title now displays the matching instance number in brackets, such as **Goblin (1)** and **Goblin (2)**, in the same order as the numbered monster tabs.
 - A monster with only one open instance keeps its original unnumbered title. The number is derived from the current in-memory encounter tabs; no monster source data, tab records, browser-storage keys or saved encounter formats changed.
 - Updated `encounters.js` only. Awaiting owner testing on the live GitHub Pages app, including switching between duplicate monster tabs and checking the sticky title while scrolling on mobile Safari.
+
+
+### Quick Reference compact search header — 10 December 2026
+
+- Moved the Quick Reference search field onto the same row as the Menu button, removing the separate green-tinted outer toolbar panel.
+- Placed the live entry count directly beneath the search field, right-aligned and reduced in size. The search input remains full-width within the space available beside Menu.
+- Kept the combined header sticky so search remains accessible while browsing long reference groups; responsive spacing is tightened for mobile Safari.
+- Updated `index.html` and `styles.css` only. Search filtering, entry counts, reference content, navigation, browser-storage keys and saved user data are unchanged. Awaiting owner visual and interaction testing on the live app, especially narrow mobile layouts.

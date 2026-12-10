@@ -1250,3 +1250,11 @@ Useful links:
 - Removed the previous left-to-right CSS image masks from Campaign, Quick Reference, Characters, Locations and Roll Engine. Those masks had hidden the artwork on the left instead of providing the darker text backing. Encounters' existing overlay was adjusted to the same gradient profile.
 - Kept card dimensions, text, badges, artwork positioning, navigation, responsive layout and image assets unchanged. Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
 - No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Apply consistent strong left-side contrast to all illustrated cards — 10 December 2026
+
+- Finalised the shared dark-left gradient on the base artwork layers for Campaign, Quick Reference, Encounters, Roll Engine, Characters and Locations.
+- The gradient is intentionally strongest behind the text (94% dark tint at the left, easing through 82% and 42% to 12% at the right) so headings remain crisp while artwork remains visible.
+- Removed the previous CSS masks that were fading the artwork itself out at the left. Each card retains its own subtle section-colour tint and existing image treatment.
+- Kept all original card sizes, live text, badges, art positioning, navigation and mobile layout. Updated the stylesheet cache token. No JavaScript or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

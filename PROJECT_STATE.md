@@ -1092,3 +1092,11 @@ Useful links:
 
 - Changed the Roll Engine D12 result shape to use the same six-sided silhouette as the D20, rotated 90 degrees. The D12 result text remains upright; only the outline orientation changes.
 - The Dice Values D20 and home-screen quick D20 remain unchanged, as do die colours, roll behaviour, animation and saved data. Updated `styles.css`, the stylesheet cache-busting token in `index.html`, and this project state file. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Roll Engine home-card alignment and persistent quick-die colour — 10 December 2026
+
+- Changed the Roll Engine wrapper to stretch to the home grid row height rather than imposing a shorter fixed height. The card itself remains absolutely positioned to fill the wrapper, while the quick D20 remains an independent absolutely positioned sibling floating above the card; it does not contribute to layout sizing or padding.
+- Explicitly retained the D20's ruby gradient for normal, hover, active and focus states so the global button interaction background cannot wash out its colour.
+- Updated `styles.css`, the stylesheet cache token in `index.html`, and this project state file. No JavaScript, navigation, dice outcomes, animations, browser-storage keys or saved user data changed.
+- Awaiting owner visual and interaction testing on the live GitHub Pages app, including desktop, mobile Safari, hover and repeated taps.

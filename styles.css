@@ -3354,16 +3354,16 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   min-width:36px;
   min-height:40px;
   padding:3px;
-  border:1px solid #657184;
-  border-radius:8px;
-  background:linear-gradient(180deg,#303d4d,#202b38);
-  color:#e7d6b5;
+  border:1px solid #53677f;
+  border-radius:12px;
+  background:#28384a;
+  color:#d7e0eb;
   font-size:23px;
   line-height:1;
 }
 .campaign-tab-navigation>.tab-page-button:not(:disabled){
-  border-color:#b08a4a;
-  color:#f2d9a8;
+  border-color:#79ad87;
+  color:#e4f0e6;
 }
 .campaign-tab-navigation>.tab-page-button:disabled{
   opacity:.28;

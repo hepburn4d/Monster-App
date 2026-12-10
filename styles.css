@@ -1393,19 +1393,20 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(prefers-reduced-motion:reduce){.dm-favourite-button{transition:none}}
 
 
-/* Home-screen toolkit mode selector. */
+/* Toolkit mode controls live inside the expanded Settings panel. */
 .home-card[hidden]{display:none!important}
-.home-mode-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0 14px;padding:14px 16px;background:linear-gradient(145deg,#202c39,#171e28);border:1px solid #46566b;border-radius:13px}
+.settings-mode-section{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 2px}
 .home-mode-copy{min-width:0}
-.home-mode-copy h2{margin:0;color:#f1d9a8;font:700 17px Georgia,serif}
+.home-mode-copy h2{margin:0;color:#e6d0a7;font:700 16px Georgia,serif}
 .home-mode-copy p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
-.home-mode-toggle{display:flex;flex:0 0 auto;gap:4px;padding:4px;border:1px solid #3d4c5d;border-radius:10px;background:#111923}
-.home-mode-toggle button{width:auto;min-height:38px;padding:7px 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:#aeb9c7;font-size:12px;font-weight:700;white-space:nowrap}
+.home-mode-toggle{display:flex;flex:0 0 auto;gap:4px;padding:4px;border:1px solid #3d4c5d;border-radius:9px;background:#111923}
+.home-mode-toggle button{width:auto;min-height:40px;padding:7px 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:#aeb9c7;font-size:12px;font-weight:700;white-space:nowrap}
 .home-mode-toggle button:hover{background:#ffffff0a;color:#f1d9a8}
 .home-mode-toggle button[aria-pressed="true"]{border-color:#a88750;background:linear-gradient(145deg,#514329,#332d22);color:#fff1d2;box-shadow:0 2px 8px #0004}
 .home-mode-toggle button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.settings-divider{height:1px;margin:13px 0;background:#344152}
 @media(max-width:600px){
- .home-mode-panel{align-items:stretch;flex-direction:column;gap:10px;padding:13px}
+ .settings-mode-section{align-items:stretch;flex-direction:column;gap:10px}
  .home-mode-toggle{display:grid;grid-template-columns:1fr 1fr;width:100%}
  .home-mode-toggle button{white-space:normal;line-height:1.25;padding:8px 6px}
 }

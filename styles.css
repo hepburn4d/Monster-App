@@ -3340,3 +3340,121 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-event-edit{margin:7px 8px 2px 54px}
 }
 
+/* Campaign selector: scroll arrows and heraldic active-campaign banners. */
+.campaign-tab-navigation{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  margin:10px 0 4px;
+}
+.campaign-tab-navigation>.tab-page-button{
+  flex:0 0 36px;
+  width:36px;
+  min-width:36px;
+  min-height:40px;
+  padding:3px;
+  border:1px solid #657184;
+  border-radius:8px;
+  background:linear-gradient(180deg,#303d4d,#202b38);
+  color:#e7d6b5;
+  font-size:23px;
+  line-height:1;
+}
+.campaign-tab-navigation>.tab-page-button:not(:disabled){
+  border-color:#b08a4a;
+  color:#f2d9a8;
+}
+.campaign-tab-navigation>.tab-page-button:disabled{
+  opacity:.28;
+  cursor:default;
+}
+.campaign-tabs{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+  padding:3px 2px 8px;
+  gap:9px;
+  overflow-x:auto;
+  overflow-y:visible;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+}
+.campaign-tabs::-webkit-scrollbar{display:none}
+.campaign-tab,.campaign-tab-add{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:43px;
+  padding:8px 17px;
+  border:1px solid #765536;
+  border-radius:5px 5px 9px 9px;
+  background:
+    repeating-linear-gradient(0deg,rgba(244,210,157,.045) 0 1px,transparent 1px 5px),
+    linear-gradient(180deg,#4b3528,#30251f);
+  color:#d9c4a0;
+  box-shadow:inset 0 1px 0 rgba(255,226,181,.14),0 3px 5px rgba(0,0,0,.24);
+  font:700 12px Georgia,serif;
+  letter-spacing:.015em;
+  white-space:nowrap;
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.campaign-tab:not(.active):hover{
+  color:#f0dfbd;
+  background:linear-gradient(180deg,#60442e,#3b2b21);
+}
+.campaign-tab-name{display:inline-block}
+.campaign-tab.active{
+  min-height:48px;
+  padding:7px 17px 8px;
+  flex-direction:column;
+  gap:2px;
+  border:1px solid #e1bd72;
+  background:
+    repeating-linear-gradient(0deg,rgba(112,72,31,.045) 0 1px,transparent 1px 5px),
+    linear-gradient(180deg,#f0d9a7 0%,#d4b574 52%,#b48a4f 100%);
+  color:#49331e;
+  font-weight:800;
+  box-shadow:inset 0 1px 0 rgba(255,250,222,.82),inset 0 -3px 0 rgba(104,69,34,.15),0 0 0 2px rgba(192,151,82,.2),0 4px 8px rgba(0,0,0,.3);
+}
+.campaign-tab.active .campaign-tab-name{
+  color:#49331e;
+  font-size:13px;
+  text-shadow:0 1px 0 rgba(255,246,216,.58);
+}
+.campaign-tab-current{
+  display:inline-block;
+  color:#72512b;
+  font:800 8px/1 Arial,sans-serif;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.campaign-tab-add{
+  border:1px dashed #a48758;
+  background:linear-gradient(180deg,#2d3945,#202a34);
+  color:#e9d4aa;
+  font-family:inherit;
+}
+.campaign-tab-add:hover{
+  border-color:#d0ad70;
+  background:linear-gradient(180deg,#3b4650,#28313b);
+  color:#fff0cc;
+}
+@media(max-width:520px){
+  .campaign-tab-navigation{gap:5px}
+  .campaign-tab-navigation>.tab-page-button{flex-basis:32px;width:32px;min-width:32px;min-height:38px}
+  .campaign-tabs{gap:7px;padding:3px 1px 7px}
+  .campaign-tab,.campaign-tab-add{min-height:40px;padding:7px 13px;font-size:11px}
+  .campaign-tab.active{min-height:45px;padding:6px 13px}
+  .campaign-tab.active .campaign-tab-name{font-size:12px}
+  .campaign-tab-current{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .campaign-tabs{scroll-behavior:auto}
+  .campaign-tab{transition:none}
+}
+

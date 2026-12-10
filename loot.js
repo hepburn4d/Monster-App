@@ -317,6 +317,6 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
    if(value===1||value===20)feedback.hidden=false;
   };
   if(reducedMotion)finish();
-  else window.setTimeout(finish,900);
+  else window.setTimeout(finish,1080);
  });
 })();

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=dice-roller-20261210">
+<link rel="stylesheet" href="styles.css?v=dice-roller-colours-20261210">
 </head>
 <body>
 <main>
@@ -90,6 +90,7 @@
     <div class="dice-picker-row" data-dice-row="d12"><span class="dice-type">D12</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d12" aria-label="Remove one D12" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d12" aria-label="Add one D12">＋</button></div>
     <div class="dice-picker-row" data-dice-row="d20"><span class="dice-type">D20</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d20" aria-label="Remove one D20" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d20" aria-label="Add one D20">＋</button></div>
     <div class="dice-picker-row" data-dice-row="d100"><span class="dice-type">D100</span><button type="button" class="dice-quantity" data-dice-step="-1" data-dice-type="d100" aria-label="Remove one D100" disabled>−</button><output class="dice-count">0</output><button type="button" class="dice-quantity" data-dice-step="1" data-dice-type="d100" aria-label="Add one D100">＋</button></div>
+    <div class="dice-colour-control"><label for="diceColour">Dice colour</label><select id="diceColour"><option value="ruby">Ruby red</option><option value="sapphire">Sapphire blue</option><option value="emerald">Emerald green</option><option value="amethyst">Amethyst purple</option><option value="gold">Ancient gold</option><option value="obsidian">Obsidian</option><option value="ivory">Ivory</option></select></div>
    </div>
    <div class="loot-actions dice-actions"><button type="button" class="loot-primary" id="rollDice" disabled>🎲 Roll dice</button><button type="button" id="clearDice" disabled>Clear dice</button></div>
    <div id="diceResults" class="dice-results" aria-live="polite"></div>

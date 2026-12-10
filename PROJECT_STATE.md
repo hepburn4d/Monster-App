@@ -138,6 +138,15 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Campaign journal entry colour consistency — 10 December 2026
+
+- Fixed the expanded-entry styling so opening a journal entry no longer replaces its category icon panel with a generic purple rail. Category colours now remain consistent between collapsed and expanded states.
+- Added the missing Character category styling using the same muted green family as the existing NPC green treatment, including its icon panel and expanded state.
+- No JavaScript, event data, character data, storage keys or existing journal entries were changed. Updated the stylesheet cache token in `index.html`.
+- Awaiting owner testing on the live app, including mobile Safari.
+
+
+
 ### Campaign character journal entries — 10 December 2026
 
 - Replaced the **Magical item** choice in each session's **Add entry** menu with **Character**.

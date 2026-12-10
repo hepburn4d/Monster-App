@@ -3221,3 +3221,122 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-add-entry-menu button{min-height:42px;font-size:12px}
 }
 
+/* Campaign journal polish: parchment-friendly number steppers, ribbon accents and tighter stacking. */
+/* Use the light parchment palette for native numeric stepper controls. */
+.campaign-session input[type="number"],
+.campaign-session-composer-slot input[type="number"],
+.campaign-composer input[type="number"]{
+  color-scheme:light;
+  accent-color:#92764d;
+}
+.campaign-session input[type="number"]::-webkit-inner-spin-button,
+.campaign-session-composer-slot input[type="number"]::-webkit-inner-spin-button,
+.campaign-composer input[type="number"]::-webkit-inner-spin-button{
+  opacity:.58;
+  filter:sepia(.72) saturate(.62) hue-rotate(350deg);
+}
+/* Make the new-session tab overlap the sheet itself, not leave a dark hairline. */
+.campaign-session-stack-tab{
+  z-index:3;
+  margin-bottom:-12px;
+}
+.campaign-session-stack-tab button{
+  z-index:3;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 2px rgba(42,29,15,.1);
+}
+.campaign-session-stack #campaignSessions{z-index:1}
+.campaign-session-stack #campaignSessions>.campaign-session:first-child{
+  border-top-color:rgba(213,189,142,.18);
+}
+@media(max-width:520px){
+  .campaign-session-stack-tab{margin-bottom:-12px}
+}
+/* Event notices become a close-set timeline with a full-height category ribbon. */
+.campaign-session .campaign-event-list{
+  gap:2px;
+  margin-top:5px;
+}
+.campaign-session .campaign-event{
+  padding:6px 0;
+  border:1px solid rgba(112,79,43,.2);
+  border-left:0;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 1px 1px rgba(74,49,22,.06);
+}
+.campaign-session .campaign-event summary{
+  align-items:stretch;
+  gap:0;
+  min-height:46px;
+}
+.campaign-session .campaign-event-icon{
+  align-self:stretch;
+  flex:0 0 46px;
+  width:46px;
+  min-height:46px;
+  height:auto;
+  margin:-6px 0;
+  border:0;
+  border-radius:0;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  line-height:1;
+  box-shadow:inset -1px 0 0 rgba(75,48,23,.12),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.campaign-session .campaign-event-summary{
+  align-self:center;
+  padding:4px 9px;
+}
+.campaign-session .campaign-event-time{
+  align-self:center;
+  padding:0 9px 0 3px;
+}
+.campaign-session .campaign-event-edit{
+  margin:8px 10px 2px 56px;
+}
+.campaign-session .campaign-event[data-kind="encounter"] .campaign-event-icon{color:#fff3e7;background:linear-gradient(180deg,#bd6662,#a64d4b)}
+.campaign-session .campaign-event[data-kind="shop"] .campaign-event-icon{color:#fff2dc;background:linear-gradient(180deg,#c58b52,#a96d37)}
+.campaign-session .campaign-event[data-kind="npc"] .campaign-event-icon{color:#f2f6df;background:linear-gradient(180deg,#7c9d70,#587c53)}
+.campaign-session .campaign-event[data-kind="note"] .campaign-event-icon{color:#edf4ff;background:linear-gradient(180deg,#7898bd,#52769e)}
+.campaign-session .campaign-event[data-kind="time"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="rest"] .campaign-event-icon{color:#f5edff;background:linear-gradient(180deg,#a28abc,#80659f)}
+.campaign-session .campaign-event[data-kind="loot"] .campaign-event-icon{color:#fff7df;background:linear-gradient(180deg,#c7a14f,#a9822d)}
+.campaign-session .campaign-event[data-kind="magicItem"] .campaign-event-icon{color:#f8efff;background:linear-gradient(180deg,#a58bc4,#8062a7)}
+.campaign-session .campaign-event[data-kind="quest"] .campaign-event-icon{color:#fff6df;background:linear-gradient(180deg,#c19a4f,#9c762e)}
+.campaign-session .campaign-event[data-kind="weather"] .campaign-event-icon{color:#eafffc;background:linear-gradient(180deg,#69aaa3,#42847e)}
+@media(max-width:520px){
+  .campaign-session .campaign-event-list{gap:2px;margin-top:4px}
+  .campaign-session .campaign-event{padding:5px 0}
+  .campaign-session .campaign-event summary{
+    display:grid;
+    grid-template-columns:46px minmax(0,1fr);
+    column-gap:0;
+    row-gap:1px;
+    align-items:stretch;
+  }
+  .campaign-session .campaign-event-icon{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:46px;
+    min-height:44px;
+    margin:-5px 0;
+    align-self:stretch;
+  }
+  .campaign-session .campaign-event-summary{
+    grid-column:2;
+    grid-row:1;
+    align-self:end;
+    padding:3px 8px 1px;
+  }
+  .campaign-session .campaign-event-time{
+    grid-column:2;
+    grid-row:2;
+    align-self:start;
+    justify-self:stretch;
+    padding:1px 8px 3px;
+    white-space:normal;
+  }
+  .campaign-session .campaign-event-edit{margin:7px 8px 2px 54px}
+}
+

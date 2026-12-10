@@ -3765,3 +3765,78 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-event .campaign-event-summary{padding:7px 9px}
   .campaign-session .campaign-event .campaign-event-time{padding:6px 9px 6px 3px}
 }
+
+
+/* Improve contrast in the session atmosphere strip with a warm light surface
+   and dark, readable type for weather, light, time and date. */
+.campaign-session .campaign-session-atmosphere{
+  background:linear-gradient(110deg,#eee4d0,#dfd0b2)!important;
+  border-color:rgba(112,82,45,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 3px rgba(0,0,0,.16);
+}
+.campaign-session .campaign-session-atmosphere-copy strong,
+.campaign-session .campaign-session-atmosphere-datetime strong{
+  color:#30271c!important;
+}
+.campaign-session .campaign-session-atmosphere-copy small,
+.campaign-session .campaign-session-atmosphere-datetime small{
+  color:#62513b!important;
+  font-weight:600;
+}
+
+/* Keep the expand affordance clear of event timestamps: date wraps above
+   the clock, while the plus remains anchored to the top-right corner. */
+.campaign-session .campaign-event>summary.dm-expand-trigger{
+  position:relative;
+  padding-right:42px!important;
+}
+.campaign-session .campaign-event>summary.dm-expand-trigger:after{
+  top:12px!important;
+  right:10px!important;
+  transform:none!important;
+}
+.campaign-session details.campaign-event[open]>summary.dm-expand-trigger:after{
+  transform:rotate(45deg)!important;
+}
+.campaign-session .campaign-event .campaign-event-time{
+  display:flex;
+  flex:0 0 92px;
+  max-width:92px;
+  min-width:0;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:2px;
+  align-self:center;
+  padding:7px 8px 7px 2px;
+  white-space:normal;
+  text-align:right;
+}
+.campaign-session .campaign-event-date{
+  max-width:100%;
+  color:#776650;
+  font-size:10px;
+  line-height:1.2;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:right;
+}
+.campaign-session .campaign-event-clock{
+  color:#66543e;
+  font-size:10px;
+  line-height:1.15;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+@media(max-width:520px){
+  .campaign-session .campaign-event>summary.dm-expand-trigger{padding-right:38px!important}
+  .campaign-session .campaign-event>summary.dm-expand-trigger:after{top:10px!important;right:8px!important}
+  .campaign-session .campaign-event .campaign-event-time{
+    flex-basis:76px;
+    max-width:76px;
+    padding:6px 7px 6px 2px;
+  }
+  .campaign-session .campaign-event-date{font-size:9px}
+  .campaign-session .campaign-event-clock{font-size:9px}
+}

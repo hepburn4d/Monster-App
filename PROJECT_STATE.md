@@ -550,3 +550,9 @@ Useful links:
 - Increased separation between the favourite star and expand/collapse plus: Spell cards use a wider header gap; Magical Items position the star in its own right-side slot with additional reserved header space.
 - Added consistent accessible pressed-state and tooltip labels to Spell favourites; both libraries now expose the same add/remove wording and pressed-state semantics.
 - Existing favourite storage keys, saved favourites, filters, collections and expand/collapse actions remain unchanged. JavaScript parse checks and CSS brace-balance check passed. Awaiting owner verification on the live app, including mobile Safari.
+
+### Random Generator expand icon alignment — 10 December 2026
+
+- Positioned each Random Generator panel's plus/expand icon in a fixed right-side slot, matching the shared expandable-header placement used by the other sections.
+- Reserved consistent right padding for the heading text and retained the existing 45-degree open-state rotation, transition and touch-friendly summary area.
+- CSS-only in `styles.css`; no JavaScript, navigation, generated content, browser storage or saved user data changed. Awaiting owner visual verification on the live app, including mobile Safari.

@@ -2649,3 +2649,117 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-add-entry-trigger{transition:none}
 }
 
+/* Complete the campaign journal parchment theme across menus, composers and empty states. */
+/* The folder tab that creates a session belongs to the parchment journal. */
+.campaign-session-stack-tab button,
+.campaign-session-stack-tab button:hover,
+.campaign-session-stack-tab button:active{
+  color:#5b4327;
+  background:linear-gradient(180deg,#f2e4c2 0%,#d5bd8e 100%);
+  border-color:#9b8057;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 5px rgba(42,29,15,.2);
+}
+.campaign-session-stack-tab button:hover{background:linear-gradient(180deg,#fff1cf,#ddc18b)}
+.campaign-session-stack-tab button:active{background:#cfb27c}
+/* Empty journal entries should look like an unmarked area of the same sheet. */
+.campaign-session .campaign-empty{
+  color:#765d3d;
+  background:rgba(255,247,224,.48);
+  border:1px dashed rgba(128,94,53,.52);
+  border-radius:8px;
+}
+/* Entry forms open inside a session card: keep the whole composer in the paper palette. */
+.campaign-session .campaign-session-composer-slot:not(:empty){
+  margin:11px 0;
+  padding:13px;
+  color:#493820;
+  background:rgba(255,247,224,.62);
+  border:1px solid rgba(128,94,53,.48);
+  border-radius:9px;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.48);
+}
+.campaign-session .campaign-session-composer-slot h3{
+  margin:0 0 11px;
+  color:#563d23;
+  font:700 17px Georgia,serif;
+}
+.campaign-session .campaign-session-composer-slot .campaign-field label{
+  color:#765b37;
+}
+.campaign-session .campaign-session-composer-slot input,
+.campaign-session .campaign-session-composer-slot select,
+.campaign-session .campaign-session-composer-slot textarea{
+  color:#493820;
+  background:rgba(255,252,239,.86);
+  border:1px solid rgba(128,94,53,.52);
+  border-radius:7px;
+}
+.campaign-session .campaign-session-composer-slot input::placeholder,
+.campaign-session .campaign-session-composer-slot textarea::placeholder{
+  color:#927d5c;
+}
+.campaign-session .campaign-session-composer-slot .campaign-field-hint{
+  color:#806b4b;
+}
+.campaign-session .campaign-session-composer-slot .campaign-time-presets button{
+  color:#5b4327;
+  background:linear-gradient(180deg,#f5e9cb,#dfc99e);
+  border-color:#a58a5d;
+}
+.campaign-session .campaign-session-composer-slot .campaign-time-presets button:hover{
+  background:#f8edcf;
+}
+.campaign-session .campaign-session-composer-slot .campaign-composer-actions button{
+  color:#5b4327;
+  background:linear-gradient(180deg,#f2e4c2,#d5bd8e);
+  border:1px solid #9b8057;
+  border-radius:8px;
+  font-weight:750;
+}
+.campaign-session .campaign-session-composer-slot .campaign-composer-actions button.campaign-primary{
+  color:#fff5dc;
+  background:linear-gradient(180deg,#8b7046,#654b2e);
+  border-color:#745936;
+}
+.campaign-session .campaign-session-composer-slot .campaign-composer-actions button:hover{
+  filter:brightness(1.04);
+}
+.campaign-session .campaign-session-composer-slot .campaign-composer-actions button:active{
+  transform:translateY(1px);
+}
+/* The standalone new-session editor uses the same paper treatment as a session page. */
+.campaign-composer{
+  color:#493820;
+  background:linear-gradient(145deg,#e9d8b4,#d4bd91);
+  border:1px solid #9b8057;
+  border-radius:10px;
+  box-shadow:inset 0 0 18px rgba(103,64,31,.1),0 4px 12px rgba(0,0,0,.16);
+}
+.campaign-composer h3{color:#563d23}
+.campaign-composer .campaign-field label{color:#765b37}
+.campaign-composer input,
+.campaign-composer select,
+.campaign-composer textarea{
+  color:#493820;
+  background:rgba(255,252,239,.86);
+  border-color:rgba(128,94,53,.52);
+}
+.campaign-composer .campaign-composer-actions button{
+  color:#5b4327;
+  background:linear-gradient(180deg,#f2e4c2,#d5bd8e);
+  border-color:#9b8057;
+}
+.campaign-composer .campaign-composer-actions button.campaign-primary{
+  color:#fff5dc;
+  background:linear-gradient(180deg,#8b7046,#654b2e);
+  border-color:#745936;
+}
+@media(max-width:520px){
+  .campaign-session .campaign-session-composer-slot:not(:empty){padding:10px}
+  .campaign-session .campaign-session-composer-slot .campaign-composer-actions{gap:7px}
+  .campaign-session .campaign-session-composer-slot .campaign-composer-actions button{min-width:0;padding:8px 9px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .campaign-session-stack-tab button{transition:none}
+}
+

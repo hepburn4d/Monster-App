@@ -1585,3 +1585,11 @@ Useful links:
 - Kept the label sizing, padding, rounded shape and all school colours unchanged. Spell cards and spell behaviour are unaffected.
 - CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, spell data or browser storage changed.
 - Awaiting owner visual testing on desktop and mobile Safari.
+
+### Campaign atmosphere contrast and compact entry timestamps — 10 December 2026
+
+- Increased readability of the session weather/light/time/date strip by using a warm light parchment surface with dark, higher-contrast text.
+- Reworked each journal entry timestamp into a compact two-line date and time display. The date no longer includes the year or DR suffix, and is allowed to wrap within its reserved right-hand column.
+- Anchored the entry expand (+) affordance at the top-right rather than vertically centring it, and reserved space so it does not overlap the timestamp.
+- Updated `campaign.js`, `styles.css`, and the stylesheet cache token in `index.html`. The display uses existing in-world calendar calculations; no saved dates, campaign data or browser storage changed.
+- Awaiting owner testing on desktop and mobile Safari, including longer month names and multi-line entry summaries.

@@ -1716,3 +1716,18 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  background-image:linear-gradient(90deg,rgba(191,151,62,.34),rgba(191,151,62,.34));
 }
 @media(prefers-reduced-motion:reduce){#playersScreen .player-temp-hp-stat{transition:none}}
+
+
+/* Character spell picker: reuse the item picker shell with spell-specific filters and result metadata. */
+#playersScreen .player-spell-picker-dialog{width:min(700px,100%);max-height:min(90dvh,900px)}
+.player-spell-picker-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.player-spell-picker-filters label{display:grid;gap:5px;margin:0;color:#b9cbbd;font-size:12px;font-weight:700}
+.player-spell-picker-filters select{width:100%;min-width:0;min-height:48px;padding:9px 10px;border:1px solid #485e4d;border-radius:8px;background:#111c16;color:#f0dfbd;font-size:13px;font-weight:650;color-scheme:dark}
+.player-spell-picker-filters select option{background:#1b2920;color:#f0dfbd}
+.player-spell-picker-results{flex:1;min-height:120px}
+.player-spell-picker-result{min-height:62px}
+.player-spell-picker-result small{font-size:10px;line-height:1.4}
+.player-spell-picker-result:disabled{opacity:.62;cursor:default;border-color:#3c5947;background:#1b2a21}
+.player-spell-picker-result:disabled>b{color:#9ab59e;font-size:11px}
+@media(max-width:560px){.player-spell-picker-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.player-spell-picker-filters label:last-child{grid-column:1/-1}#playersScreen .player-spell-picker-dialog{max-height:92dvh;padding:11px}}
+@media(max-width:360px){.player-spell-picker-filters{grid-template-columns:1fr}.player-spell-picker-filters label:last-child{grid-column:auto}}

@@ -654,3 +654,10 @@ Useful links:
 - Keyboard-visible focus remains clearly outlined in the matching section colour. Reduced-motion preferences skip the animation and avoid leaving a persistent pointer-focus outline.
 - CSS-only in styles.css; no JavaScript, tab creation/navigation behaviour, browser-storage keys or saved user data changed.
 - Awaiting owner testing on the live GitHub Pages app, including mobile Safari.
+
+### Mobile home-menu sticky hover correction — 10 December 2026
+
+- Scoped the home-menu card hover appearance away from touch-first devices using hover/pointer capability media queries. This prevents mobile Safari from retaining the desktop hover brightness, border highlight, lift and shadow after a tap or while scrolling.
+- Desktop hover feedback remains unchanged. The normal pressed response and keyboard-visible focus treatment are retained; the cards also suppress the browser's default tap-highlight overlay.
+- CSS-only in styles.css; no JavaScript, navigation, browser-storage keys or saved user data changed.
+- Awaiting owner testing on the live GitHub Pages app, especially scrolling the home menu on iPhone Safari and confirming desktop hover still works.

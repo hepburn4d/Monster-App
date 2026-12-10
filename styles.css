@@ -1398,7 +1398,7 @@ details[open]>.dm-expand-trigger:after,.dm-expand-trigger[aria-expanded="true"]:
 details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{transform:rotate(45deg)}
 .rng-summary.dm-expand-trigger:after{content:none!important;display:none!important}
 .rng-chevron{transition:transform .18s ease}
-.rng-panel[open] .rng-chevron{transform:rotate(45deg)}
+.rng-panel[open] .rng-chevron{transform:translateY(-50%) rotate(45deg)}
 .magic-item-main.dm-expand-trigger{padding-right:84px!important}
 .magic-item-main:after{content:"＋";transform:translateY(-50%) rotate(0deg);transition:transform .18s ease}
 .magic-item[open]>.magic-item-main:after{content:"＋";transform:translateY(-50%) rotate(45deg)}

@@ -3458,3 +3458,25 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-tab{transition:none}
 }
 
+
+
+/* Campaign mobile readability and session-stack spacing refinements — 10 December 2026. */
+.campaign-tab:not(.active){
+  background:
+    repeating-linear-gradient(0deg,rgba(255,224,174,.075) 0 1px,transparent 1px 5px),
+    linear-gradient(180deg,#72513a 0%,#59402f 100%);
+  border-color:#a17a4b;
+  color:#f2dfbd;
+  text-shadow:0 1px 1px rgba(0,0,0,.55);
+}
+.campaign-tab:not(.active):hover{
+  background:linear-gradient(180deg,#815d40,#654832);
+  color:#fff0d2;
+}
+.campaign-session-stack-tab{
+  z-index:2;
+  margin-bottom:0;
+}
+.campaign-session-stack-tab button{
+  z-index:2;
+}

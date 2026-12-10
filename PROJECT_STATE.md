@@ -615,3 +615,11 @@ Useful links:
 - Raised the Magical Items plus/expand icon from the vertical centre of the full multi-row summary to a fixed 31px top position, aligning it with the favourite star's centre and the compact header-control placement used by Spells.
 - The plus remains immediately left of the always-visible favourite star; open-state rotation, item layout, click handling, favourites and saved data are unchanged.
 - CSS-only in `styles.css`; CSS brace-balance check passed. Awaiting owner visual verification on live GitHub Pages, including mobile Safari.
+
+
+### Magical Items attunement tag simplification — 10 December 2026
+
+- Removed the redundant **No attunement** tag from magical items that do not require attunement.
+- Shortened **Requires attunement** to **Attunement** in the item-card tag row. Items with unspecified attunement retain the existing **Attunement not specified** label.
+- Updated `magic-items.js` only. Item data, search/filter behaviour, favourites, expansion controls, browser-storage keys and saved user data are unchanged.
+- Awaiting owner verification on the live GitHub Pages app, including mobile Safari.

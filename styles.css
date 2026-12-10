@@ -2520,3 +2520,34 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 @media(prefers-reduced-motion:reduce){.campaign-session{transition:none}}
 
+/* Aged bronze finish for the home quick-roll D20, tuned to the warm dice artwork. */
+.quick-d20-button.dice-result,
+.quick-d20-button.dice-result:hover,
+.quick-d20-button.dice-result:active,
+.quick-d20-button.dice-result:focus,
+.quick-d20-button.dice-result:focus-visible{
+  background:linear-gradient(145deg,#c4ad80 0%,#9b8058 52%,#655039 100%) !important;
+}
+.quick-d20-button.dice-result{
+  box-shadow:inset 0 1px 3px rgba(244,224,183,.48),inset 0 -5px 9px rgba(42,27,13,.38),0 4px 8px rgba(0,0,0,.42);
+  filter:drop-shadow(0 5px 4px rgba(0,0,0,.42));
+}
+.quick-d20-button.dice-result::before{
+  background:
+    radial-gradient(ellipse at 35% 18%,rgba(245,224,181,.34),transparent 48%),
+    radial-gradient(ellipse at 78% 82%,rgba(47,31,17,.2),transparent 55%),
+    repeating-linear-gradient(24deg,rgba(61,43,25,.055) 0 1px,transparent 1px 5px);
+}
+.quick-d20-button.dice-result::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%235b452e' stroke-width='1.35' stroke-linejoin='round'%3E%3Cpath fill='%23bda77d' d='M50 1L20 32L80 32Z'/%3E%3Cpath fill='%23cbb88f' d='M50 1L20 32L8 24Z'/%3E%3Cpath fill='%23a58d66' d='M50 1L80 32L92 24Z'/%3E%3Cpath fill='%23968160' d='M8 24L20 32L5 75L5 33Z'/%3E%3Cpath fill='%23b29c73' d='M92 24L80 32L95 75L95 33Z'/%3E%3Cpath fill='%23836c4d' d='M20 32L50 82L12 83L5 75Z'/%3E%3Cpath fill='%23a58d65' d='M80 32L50 82L88 83L95 75Z'/%3E%3Cpath fill='%23b39d74' d='M20 32L80 32L50 82Z'/%3E%3Cpath fill='%23917a56' d='M12 83L50 82L50 99Z'/%3E%3Cpath fill='%23b19a70' d='M88 83L50 82L50 99Z'/%3E%3C/g%3E%3Cpath d='M20 32H80M20 32L50 82M80 32L50 82M12 83L50 82L88 83M50 82V99' fill='none' stroke='%235b452e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M50 2L20 32L8 24M50 2L80 32L92 24' fill='none' stroke='%23e0cda5' stroke-opacity='.55' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+.quick-d20-button.dice-result strong{
+  color:#302719 !important;
+  text-shadow:0 1px 0 rgba(231,211,170,.62),0 -1px 1px rgba(25,18,11,.7),0 2px 2px rgba(34,25,15,.48) !important;
+}
+.quick-d20-button.dice-result.die-rolling strong{color:#302719 !important}
+.quick-d20-button.dice-result:hover{filter:brightness(1.06) drop-shadow(0 5px 4px rgba(0,0,0,.42))}
+.quick-d20-button.dice-result:active{filter:brightness(.97) drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+

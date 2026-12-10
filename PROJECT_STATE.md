@@ -1449,3 +1449,11 @@ Useful links:
 - Added responsive left/right padding and a bounded count width with ellipsis so longer totals do not collide with the title or expand control on narrow mobile screens.
 - CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No quest markup, counts, JavaScript, accordion behaviour or saved campaign data changed.
 - Awaiting owner confirmation on desktop and mobile Safari.
+
+### Session tab overlap and Quest Board affordances — 10 December 2026
+
+- Extended and widened the New session folder tab and pulled it farther underneath the first parchment session card, removing the visible dark seam between the tab and paper. Added matching desktop/mobile sizing.
+- Increased contrast for Active, Completed, Failed and Paused status pills on the pinned quest notices; Active now uses a darker brown label on a clearer pale badge.
+- Explicitly set the quest expand icon to a plus in its closed state and rotate it 45 degrees into a cross when the quest details open, matching the rest of the app's expand affordance.
+- CSS-only update in `styles.css`; refreshed stylesheet cache token in `index.html`. No quest/session JavaScript, stored data or handlers changed.
+- Awaiting owner confirmation on desktop and mobile Safari.

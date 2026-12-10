@@ -1033,3 +1033,11 @@ Useful links:
 - Results show spell name, level, school, casting time and range. Selecting a spell adds it to the active character and marks it as Added in the picker; the modal remains open so multiple spells can be selected without reopening it.
 - Existing spell record format, character storage key, prepared/known toggles, spell details, spell-slot tracking and Actions integration remain unchanged. The old datalist control and its direct-add handler were removed.
 - Updated `players.js`, `index.html`, `styles.css` and this state file. JavaScript syntax check passed; awaiting owner testing on GitHub Pages and mobile Safari, including search, each filter, repeated additions and existing spellbook controls.
+
+
+### Compact hamburger menu controls — 10 December 2026
+
+- Replaced the text-based **← Menu** controls across all section headers, including Encounters, with a compact 40px square button displaying three horizontal lines.
+- Kept the existing `data-back-home` and `#menuToggle` hooks unchanged, so the central delegated navigation behaviour is preserved. Added accessible labels and hover/focus styling; the icon is drawn with CSS and does not rely on an external icon library.
+- Updated `index.html`, `styles.css` and this project state file. No JavaScript, browser-storage keys, campaign data, character records or other saved user data changed.
+- Awaiting owner visual and navigation testing on the live GitHub Pages app, including mobile Safari.

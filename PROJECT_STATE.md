@@ -1174,3 +1174,11 @@ Useful links:
 - Darkened the rolled number to deep charcoal-brown and reduced its size slightly (25px desktop / 23px mobile) so it sits more comfortably within the central face.
 - Kept the D20 silhouette, facet geometry, dimensions, quick-roll action, animation, critical effects, navigation and saved data unchanged. CSS-only visual refinement plus stylesheet cache refresh.
 - Awaiting owner visual verification on the live app, including mobile Safari.
+
+
+### Quick D20 initial face and rolling display — 10 December 2026
+
+- The home-screen quick D20 now displays **20** on first load, making the die type immediately recognisable without a separate caption.
+- When tapped, the numeral disappears during the roll rather than changing to an ellipsis; the rolled result appears when the existing roll animation settles.
+- Critical success/fail effects, roll timing, repeat-tap protection, reduced-motion handling, accessibility labels, die styling and all saved data remain unchanged.
+- Updated `index.html`, `loot.js` and this project state file. Awaiting owner testing on the live app, including desktop and mobile Safari.

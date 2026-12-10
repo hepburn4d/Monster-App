@@ -827,3 +827,11 @@ Useful links:
 - Added a clean, self-contained SVG dragon-and-fortress illustration as `encounters-dragon.svg` and changed the Encounters card image element to use it. SVG is stored as UTF-8 text, avoiding the binary upload path that produced the malformed JPEG.
 - Kept the card's crimson tint, image layering, gradient fade, accessible decorative treatment, and all navigation unchanged. The original JPEG remains in the repository but is no longer referenced by the app.
 - Awaiting owner verification on desktop and mobile Safari.
+
+
+### Mobile pinch-zoom prevention — 10 December 2026
+
+- Added a document-level touch handler that prevents the default action when more than one finger is touching the screen, blocking accidental two-finger pinch zoom in mobile browsers.
+- Added Safari gesture-event prevention for `gesturestart` and `gesturechange` to cover iOS Safari's gesture handling.
+- Single-finger scrolling and ordinary touch interactions remain unchanged. The page viewport was not restricted with `user-scalable=no`, avoiding a blanket viewport-level zoom lock.
+- Updated `app.js` only; no navigation, feature logic, browser-storage keys or saved user data changed. Awaiting owner testing on live iPhone Safari, including normal scrolling and confirming two-finger pinch no longer zooms.

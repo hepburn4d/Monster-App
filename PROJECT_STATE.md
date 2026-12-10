@@ -571,3 +571,10 @@ Useful links:
 - Moved the existing **Toolkit mode** selector into the expanded **Settings** panel, above the backup/import and clear-data controls. The selector keeps its existing element ID, button data attributes, saved preference key and behaviour.
 - Restyled the selector as part of the Settings content, with a matching divider, aligned desktop layout and stacked full-width controls on narrow screens. The existing Settings expand/collapse, backup, restore and clear-data controls are unchanged.
 - HTML/CSS only; no JavaScript, browser-storage keys, saved records or backup formats changed. Awaiting owner testing on the live GitHub Pages app, including mode switching and persistence on mobile Safari.
+
+### Character Actions and Overview stat compaction — 10 December 2026
+
+- In Characters > Actions, equipped-item cards now show the item name without the redundant “Equipped item · Tap for details” helper text. The cards remain buttons and retain their existing detail modal, item descriptions, category styling and weapon-damage labels.
+- In Characters > Overview, the six derived combat-stat cards (Initiative, Proficiency, Speed, Passive Perception, Spell Save DC and Spell Attack) now place the value at the top/right opposite the label. Reduced padding and a shorter card layout make the grid more compact, including responsive sizing for mobile widths.
+- Hit Points and Temporary HP cards, including their existing controls, are explicitly excluded from the compact-stat styling and remain unchanged.
+- No character records, storage keys, calculations, navigation or data formats changed. The complete Players script passed a JavaScript syntax check and the stylesheet passed a brace-balance check. Awaiting owner testing on the live app, especially narrow mobile Safari layouts and equipped-item detail taps.

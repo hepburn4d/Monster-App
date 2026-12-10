@@ -1684,3 +1684,15 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 /* Ivory dice use dark lettering for clear contrast */
 .dice-result.dice-ivory span,.dice-result.dice-ivory strong{color:#171717;text-shadow:none}
+
+
+/* Keep each die descriptor directly beneath its rolled value. */
+.dice-result{flex-direction:column;gap:3px}
+.dice-result strong{order:1;transform:none}
+.dice-result span{position:static;order:2;width:auto;line-height:1.1}
+.dice-result.dice-shape-d6 strong,
+.dice-result.dice-shape-d8 strong,
+.dice-result.dice-shape-d10 strong,
+.dice-result.dice-shape-d12 strong,
+.dice-result.dice-shape-d20 strong,
+.dice-result.dice-shape-d100 strong{transform:none}

@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Session creation control moved above the parchment cards — 10 December 2026
+
+- Replaced the protruding folder-tab treatment for **＋ New session** with a dedicated toolbar directly above the session cards.
+- The toolbar places a clear **Sessions** heading on the left and a compact antique-gold **＋ New session** button on the right, visually separate from the parchment card stack.
+- Preserved the existing `newCampaignSession` element ID, click handler, session creation validation, animation, and browser-storage data. No JavaScript or saved data format changed.
+- Responsive spacing and button sizing are included for mobile Safari; keyboard focus remains visible.
+- Awaiting owner testing on the live GitHub Pages app.
+
 ### Quick D20 final rotation alignment — 10 December 2026
 
 - Corrected the spin-angle calculation in `loot.js`: the animation now uses an integer number of full turns (four, five or six) plus the existing 7-degree resting angle.

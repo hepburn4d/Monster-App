@@ -193,3 +193,66 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
 });
 
 
+
+
+/* Dice values roller — private scope avoids classic-script global collisions. */
+(function initDiceValuesRoller(){
+ const diceTypes=[{key:'d4',sides:4},{key:'d6',sides:6},{key:'d8',sides:8},{key:'d10',sides:10},{key:'d12',sides:12},{key:'d20',sides:20},{key:'d100',sides:100}];
+ const quantities=Object.fromEntries(diceTypes.map(die=>[die.key,0]));
+ const picker=document.getElementById('dicePicker');
+ const rollButton=document.getElementById('rollDice');
+ const clearButton=document.getElementById('clearDice');
+ const results=document.getElementById('diceResults');
+ let rolling=false;
+ function updateDicePicker(){
+  let total=0;
+  diceTypes.forEach(die=>{
+   const quantity=quantities[die.key],row=picker.querySelector('[data-dice-row="'+die.key+'"]');
+   row.querySelector('.dice-count').textContent=String(quantity);
+   row.querySelector('[data-dice-step="-1"]').disabled=quantity===0||rolling;
+   row.querySelector('[data-dice-step="1"]').disabled=quantity>=20||rolling;
+   total+=quantity;
+  });
+  rollButton.disabled=total===0||rolling;
+  clearButton.disabled=total===0||rolling;
+ }
+ picker.addEventListener('click',event=>{
+  const button=event.target.closest('[data-dice-step]');
+  if(!button||rolling)return;
+  const key=button.dataset.diceType;
+  if(!Object.prototype.hasOwnProperty.call(quantities,key))return;
+  quantities[key]=Math.max(0,Math.min(20,quantities[key]+Number(button.dataset.diceStep)));
+  updateDicePicker();
+ });
+ clearButton.addEventListener('click',()=>{
+  if(rolling)return;
+  diceTypes.forEach(die=>quantities[die.key]=0);
+  results.innerHTML='';
+  updateDicePicker();
+ });
+ rollButton.addEventListener('click',()=>{
+  if(rolling)return;
+  const selected=diceTypes.flatMap(die=>Array.from({length:quantities[die.key]},()=>die));
+  if(!selected.length)return;
+  const rolls=selected.map(die=>({die,value:1+Math.floor(Math.random()*die.sides)}));
+  const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rolling=!reducedMotion;
+  results.innerHTML=rolls.map((roll,index)=>'<div class="dice-result '+(rolling?'die-rolling':'')+'" style="animation-delay:'+(index%8*45)+'ms"><span>D'+roll.die.sides+'</span><strong>'+(rolling?'…':roll.value)+'</strong></div>').join('');
+  if(rolling){
+   updateDicePicker();
+   window.setTimeout(()=>{
+    const cards=results.querySelectorAll('.dice-result');
+    cards.forEach((card,index)=>{card.classList.remove('die-rolling');card.querySelector('strong').textContent=String(rolls[index].value);});
+    rolling=false;
+    const total=rolls.reduce((sum,roll)=>sum+roll.value,0);
+    results.insertAdjacentHTML('beforeend','<div class="dice-roll-total"><span>Total ('+rolls.length+' dice)</span><strong>'+total+'</strong></div>');
+    updateDicePicker();
+   },900);
+  }else{
+   const total=rolls.reduce((sum,roll)=>sum+roll.value,0);
+   results.insertAdjacentHTML('beforeend','<div class="dice-roll-total"><span>Total ('+rolls.length+' dice)</span><strong>'+total+'</strong></div>');
+   updateDicePicker();
+  }
+ });
+ updateDicePicker();
+})();

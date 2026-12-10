@@ -58,3 +58,28 @@ window.addEventListener('pageshow',()=>refreshHomeBadges());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshHomeBadges();});
 window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-journal-v1')refreshHomeBadges();});
 
+/* Home-screen mode preference: hide DM-only entry points in Player mode without touching saved data. */
+(function(){
+ const modeKey='dm-toolkit-interface-mode-v1';
+ const dmOnlyScreens=['monsters','loot','shops','npcs'];
+ const modeButtons=Array.from(document.querySelectorAll('[data-app-mode]'));
+ function applyHomeMode(mode,save){
+  const selected=mode==='player'?'player':'dm';
+  const playerMode=selected==='player';
+  dmOnlyScreens.forEach(screen=>{
+   const card=document.querySelector('.home-card[data-screen="'+screen+'"]');
+   if(card)card.hidden=playerMode;
+  });
+  modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.appMode===selected)));
+  if(save)DMStorage.write(modeKey,selected);
+ }
+ const toggle=document.getElementById('homeModeToggle');
+ if(toggle)toggle.addEventListener('click',event=>{
+  const button=event.target.closest('[data-app-mode]');
+  if(button&&toggle.contains(button))applyHomeMode(button.dataset.appMode,true);
+ });
+ applyHomeMode(DMStorage.read(modeKey,'dm'),false);
+ window.addEventListener('storage',event=>{
+  if(event.key===modeKey)applyHomeMode(event.newValue||'dm',false);
+ });
+})();

@@ -1292,3 +1292,11 @@ Useful links:
 - Matched the CSS animation duration to the existing 1.08-second result-display delay. Preserved the die's position, appearance, click handling, random result, critical effects and reduced-motion behaviour.
 - Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change here. No JavaScript, navigation, storage keys or saved user data changed.
 - Awaiting owner testing on the live GitHub Pages app, especially the feel of the clockwise spin and landing bounce on mobile Safari.
+
+
+### Restore charcoal Quick Reference card fills — 10 December 2026
+
+- Replaced the later solid forest-green fill on Quick Reference rule-group boxes with a translucent deep charcoal/slate surface, allowing the cartographer background to remain subtly visible.
+- Removed the later global green border override so each rules group retains its existing individual accent-coloured outline. Kept the coloured heading text and softened matching heading gradient, restored neutral light-grey body text and neutral charcoal empty-state fill.
+- Preserved the forest-green section artwork/background, pink Circle Magic accent, layout, content, expand/collapse behaviour and all navigation. CSS-only visual change plus stylesheet cache refresh; no JavaScript, storage keys or saved user data changed.
+- Awaiting owner visual testing on the live app, including mobile Safari.

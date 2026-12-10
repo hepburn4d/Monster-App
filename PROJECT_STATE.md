@@ -1006,3 +1006,11 @@ Useful links:
 - Removed the previous absolute bottom positioning and per-die upward number offsets so the number and descriptor move together as one visual group. Dice silhouettes, dimensions, colours, critical callouts, rolling animation and result totals remain unchanged.
 - Updated `styles.css`, the stylesheet cache-busting query in `index.html`, and this project state file. No JavaScript, browser-storage keys or saved user data changed.
 - Awaiting owner visual verification on the live GitHub Pages app, especially all die shapes on mobile Safari.
+
+
+### Dice picker decluttering and colour alignment — 10 December 2026
+
+- Removed the explanatory sentence beneath the Dice values panel heading; the heading already explains the purpose and the controls remain self-explanatory.
+- Centred the selected dice-colour text within its dropdown, using balanced horizontal padding so the text remains visually centred alongside the native dropdown indicator.
+- Updated `index.html`, `styles.css`, the stylesheet cache-busting query, and this project state file. Dice selection, colour options, rolling, results, browser storage and saved user data are unchanged.
+- Awaiting owner visual verification on desktop and mobile Safari.

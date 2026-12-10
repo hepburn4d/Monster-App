@@ -770,3 +770,11 @@ Useful links:
 - Investigated the missing Encounters artwork. The stylesheet contained a large embedded JPEG data URI even though the same original image was already committed as the root-level `encounters-dragon.jpg` asset. Replaced the embedded URI with a direct relative reference to that existing repository asset, matching the simpler local-asset pattern used by the other working image cards.
 - Retained the established crimson tint, right-weighted fade, card text layering and responsive crop. Added a fresh stylesheet cache-busting version to force the updated CSS to load.
 - No JavaScript, encounter data, browser-storage keys or saved user data changed. Awaiting owner verification on desktop and mobile Safari; a successful GitHub commit does not itself prove the live site renders the image.
+
+
+### Settings interaction refinement — 10 December 2026
+
+- Removed the persistent gold pointer-focus outline from the home-screen Settings toggle while retaining a visible gold focus indicator for keyboard navigation.
+- Selecting either Dungeon Master mode or Player mode now saves the selected mode as before and automatically collapses the Settings panel, resetting its expanded state and hint.
+- Updated `styles.css`, `app.js` and this project state file. No storage keys, saved user data, backup behaviour or mode visibility rules changed.
+- Awaiting owner testing on the live GitHub Pages app, including tapping Settings and switching modes on mobile Safari.

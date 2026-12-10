@@ -1600,3 +1600,11 @@ Useful links:
 - Kept the viewport configuration unchanged and preserved normal user pinch-to-zoom; this only prevents the automatic focus zoom.
 - CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, form behaviour, saved data or browser storage changed.
 - Awaiting owner testing on iPhone Safari across text inputs, multi-line textareas and selects.
+
+### Campaign selector solid heraldic colours and gold trim — 10 December 2026
+
+- Replaced the patterned wood-grain campaign tab fills with a restrained palette of solid heraldic colours (muted burgundy, forest, navy, plum, teal, russet and slate), cycling by visible tab order.
+- Kept the existing banner shape, campaign names, CURRENT marker, horizontal scrolling, arrow navigation and tab sizing. The selected campaign retains its own palette colour and is distinguished by a clear antique-gold border and subtle outer trim rather than a gold-filled background.
+- Removed tab texture/repeating-line effects and inner highlight treatments. Added a restrained brightness change on hover.
+- CSS-only visual change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, campaign records, storage keys or user data changed.
+- Awaiting owner visual testing on desktop and mobile Safari.

@@ -2207,3 +2207,33 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .quickref-card:after{background-position:center 53%;opacity:.84}
 }
+
+
+/* Give the home-menu D20 a slightly hand-placed, tilted look. */
+.quick-d20-button.dice-result{
+ top:calc(50% - 4px);
+ right:8px;
+ transform:translate(4px,-50%) rotate(7deg);
+ transform-origin:50% 50%;
+}
+.quick-d20-button.dice-result:hover{
+ transform:translate(4px,-50%) rotate(7deg) scale(1.045);
+}
+.quick-d20-button.dice-result:active{
+ transform:translate(4px,-50%) rotate(7deg) scale(.98);
+}
+.quick-d20-button.dice-result.die-rolling{
+ animation:quick-d20-spin-bounce 1.08s cubic-bezier(.12,.72,.16,1) both;
+ transform-origin:50% 50%;
+}
+@keyframes quick-d20-spin-bounce{
+ 0%{transform:translate(4px,calc(-50% - 17px)) rotate(-353deg) scale(.78);filter:brightness(1.18) drop-shadow(0 9px 7px rgba(0,0,0,.38))}
+ 24%{transform:translate(4px,calc(-50% + 3px)) rotate(735deg) scale(1.08);filter:brightness(1.14) drop-shadow(0 3px 3px rgba(0,0,0,.42))}
+ 48%{transform:translate(4px,calc(-50% - 7px)) rotate(1288deg) scale(1.02)}
+ 67%{transform:translate(4px,calc(-50% + 2px)) rotate(1395deg) scale(1.035)}
+ 82%{transform:translate(4px,calc(-50% - 2px)) rotate(1428deg) scale(.99)}
+ 100%{transform:translate(4px,-50%) rotate(1447deg) scale(1);filter:brightness(1) drop-shadow(0 5px 4px rgba(0,0,0,.42))}
+}
+@media(prefers-reduced-motion:reduce){
+ .quick-d20-button.dice-result.die-rolling{animation:none}
+}

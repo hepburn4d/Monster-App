@@ -1300,3 +1300,12 @@ Useful links:
 - Removed the later global green border override so each rules group retains its existing individual accent-coloured outline. Kept the coloured heading text and softened matching heading gradient, restored neutral light-grey body text and neutral charcoal empty-state fill.
 - Preserved the forest-green section artwork/background, pink Circle Magic accent, layout, content, expand/collapse behaviour and all navigation. CSS-only visual change plus stylesheet cache refresh; no JavaScript, storage keys or saved user data changed.
 - Awaiting owner visual testing on the live app, including mobile Safari.
+
+
+### Refine home-menu D20 into one continuous roll — 10 December 2026
+
+- Replaced the previous multi-stage spin, which made several large rotational jumps between keyframes, with one continuous clockwise spin that eases smoothly as the die lands.
+- Each click now chooses a slightly different number of full turns (four to six), then uses a small, damped vertical landing bounce. The die begins from its existing resting tilt and returns to that same resting angle without a rotational snap.
+- Removed animated filter changes from the roll to reduce repaint/compositing work, particularly on mobile Safari. Kept the 1.08-second result timing, random D20 value, critical success/failure effects, click isolation, die position/art and reduced-motion behaviour.
+- Updated styles.css, loot.js, the stylesheet cache token in index.html, and this project state. No navigation, campaign data, browser-storage keys or saved user data changed.
+- Awaiting owner testing on the live GitHub Pages app, especially smoothness and landing feel on iPhone Safari.

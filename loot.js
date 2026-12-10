@@ -245,7 +245,7 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
   rolling=!reducedMotion;
   const criticalHit=rolls.some(roll=>roll.die.key==='d20'&&roll.value===20);
   const criticalMiss=rolls.some(roll=>roll.die.key==='d20'&&roll.value===1);
-  const criticalMarkup=(criticalHit?'<div class="dice-critical-callout critical-hit" role="status"><strong>Critical Hit!</strong></div>':'')+(criticalMiss?'<div class="dice-critical-callout critical-miss" role="status"><strong>Critical Miss!</strong></div>':'');
+  const criticalMarkup=(criticalHit?'<div class="dice-critical-callout critical-hit" role="status"><strong>Critical Success!</strong></div>':'')+(criticalMiss?'<div class="dice-critical-callout critical-miss" role="status"><strong>Critical Fail!</strong></div>':'');
   results.innerHTML=rolls.map((roll,index)=>{
    const criticalClass=roll.die.key==='d20'&&roll.value===20?' dice-critical-hit':roll.die.key==='d20'&&roll.value===1?' dice-critical-miss':'';
    return '<div class="dice-result dice-shape-'+roll.die.key+criticalClass+' '+(rolling?'die-rolling':'')+'" style="'+dieStyle+';animation-delay:'+(index%8*45)+'ms"><span>D'+roll.die.sides+'</span><strong>'+(rolling?'…':roll.value)+'</strong></div>';

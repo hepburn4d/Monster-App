@@ -1418,3 +1418,11 @@ Useful links:
 - Also applied the paper palette to the standalone new-session editor so the creation flow matches the journal cards.
 - Kept all controls, event creation handlers, form fields, session data, responsive layout and storage unchanged. CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`.
 - Awaiting owner visual testing on mobile Safari, especially the entry menu, forms, empty state and New session editor.
+
+### Deeply weathered parchment session backgrounds — 10 December 2026
+
+- Increased the distress level of the large Campaign session sheets to better match the supplied crumpled, aged parchment reference: irregular hand-torn silhouette, stronger darkened perimeter, mottled stains, fine paper grain and layered crease/fold highlights and shadows.
+- Kept the foreground weather, event and action panels intact so their text remains clear against the more expressive paper beneath them.
+- Implemented the creases as CSS-only gradient layers, with no external image asset or added dependency. The pseudo-element texture layers remain pointer-transparent and behind session content.
+- Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented this change. No JavaScript, event handlers, session records, storage keys or saved campaign data changed.
+- Awaiting owner visual testing on desktop and mobile Safari to judge the crease intensity, torn silhouette and content readability.

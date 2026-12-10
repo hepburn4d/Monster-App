@@ -778,3 +778,10 @@ Useful links:
 - Selecting either Dungeon Master mode or Player mode now saves the selected mode as before and automatically collapses the Settings panel, resetting its expanded state and hint.
 - Updated `styles.css`, `app.js` and this project state file. No storage keys, saved user data, backup behaviour or mode visibility rules changed.
 - Awaiting owner testing on the live GitHub Pages app, including tapping Settings and switching modes on mobile Safari.
+
+
+### Roll Engine section heading — 10 December 2026
+
+- Changed the section heading from **Generator** to **Roll for ...** to give the Roll Engine a more inviting prompt-style title.
+- Updated `index.html` only; all generator panels, controls, logic, navigation and saved data remain unchanged.
+- Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.

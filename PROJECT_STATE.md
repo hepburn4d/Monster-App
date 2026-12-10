@@ -138,6 +138,12 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Campaign event timestamp order — 10 December 2026
+
+- Reordered the timestamp in each Campaign session entry so the in-world time appears above the date.
+- Kept the existing right-aligned, compact timestamp styling and mobile layout; no event data or storage changes.
+- Awaiting owner confirmation in the live app.
+
 ### Campaign notes mobile editing refinement — 10 December 2026
 
 - Simplified new Campaign note entries to two fields: **Summary** and **Details**. The optional elapsed-hours field is hidden for ordinary notes.

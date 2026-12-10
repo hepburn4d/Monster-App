@@ -896,3 +896,11 @@ Useful links:
 - Set the **Random loot** Treasure amount default to **Standard** and Treasure focus default to **Variety**.
 - The controls remain user-selectable; only the initial selected option changes. Loot generation logic, other options, browser-storage keys and saved user data are unchanged.
 - Updated `index.html` and this project state file. Awaiting owner verification on the live GitHub Pages app, including mobile Safari.
+
+
+### Stable Encounters monster tab colours — 10 December 2026
+
+- Replaced render-order-based monster group colours with a stable in-memory colour assignment keyed by monster identity.
+- A monster receives its colour the first time it appears in the active encounter tabs. Duplicate tabs for that monster share the same colour, and removing tabs or other monster groups no longer shifts the remaining colours.
+- The existing palette and tab layout are unchanged. No browser-storage keys, saved encounter formats, monster data or user records changed.
+- Updated `encounters.js` and this project state file. Awaiting owner testing on the live GitHub Pages app, including deleting the first/last tab in a group, duplicates and mobile Safari.

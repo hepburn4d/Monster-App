@@ -3139,3 +3139,62 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-event summary{column-gap:7px;row-gap:2px}
 }
 
+/* Taller category tabs: let each event icon fill the entry height. */
+.campaign-session .campaign-event summary{
+  align-items:stretch;
+  gap:9px;
+}
+.campaign-session .campaign-event-icon{
+  align-self:stretch;
+  width:44px;
+  min-height:56px;
+  height:auto;
+  margin:0;
+  border-radius:7px;
+  font-size:22px;
+  line-height:1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -2px 3px rgba(55,35,15,.12);
+}
+.campaign-session .campaign-event-summary{
+  align-self:center;
+  padding:2px 0;
+}
+.campaign-session .campaign-event-time{
+  align-self:center;
+}
+.campaign-session .campaign-event[data-kind="encounter"] .campaign-event-icon{background:rgba(185,79,80,.3)}
+.campaign-session .campaign-event[data-kind="shop"] .campaign-event-icon{background:rgba(189,120,61,.32)}
+.campaign-session .campaign-event[data-kind="npc"] .campaign-event-icon{background:rgba(86,134,83,.3)}
+.campaign-session .campaign-event[data-kind="note"] .campaign-event-icon{background:rgba(82,125,169,.3)}
+.campaign-session .campaign-event[data-kind="time"] .campaign-event-icon{background:rgba(128,96,165,.32)}
+.campaign-session .campaign-event[data-kind="loot"] .campaign-event-icon{background:rgba(184,137,41,.34)}
+.campaign-session .campaign-event[data-kind="magicItem"] .campaign-event-icon{background:rgba(136,98,177,.32)}
+.campaign-session .campaign-event[data-kind="quest"] .campaign-event-icon{background:rgba(167,123,39,.33)}
+.campaign-session .campaign-event[data-kind="weather"] .campaign-event-icon{background:rgba(54,142,138,.32)}
+@media(max-width:520px){
+  .campaign-session .campaign-event summary{
+    grid-template-columns:44px minmax(0,1fr);
+    column-gap:8px;
+    row-gap:2px;
+    align-items:stretch;
+  }
+  .campaign-session .campaign-event-icon{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:44px;
+    min-height:54px;
+    align-self:stretch;
+    font-size:21px;
+  }
+  .campaign-session .campaign-event-summary{
+    grid-column:2;
+    grid-row:1;
+    align-self:end;
+  }
+  .campaign-session .campaign-event-time{
+    grid-column:2;
+    grid-row:2;
+    align-self:start;
+  }
+}
+

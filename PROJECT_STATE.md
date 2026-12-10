@@ -849,3 +849,12 @@ Useful links:
 - Removed the “Choose a creature to add it to your tabs” helper text beside the **Browse monsters** heading to reduce visual clutter.
 - Updated `encounters.js`, `index.html` and this project state file. Existing search/filter matching, monster selection, recent-monster behaviour, tabs, monster data, browser-storage keys and saved user data are unchanged.
 - Awaiting owner verification on the live GitHub Pages app, including combinations of CR/type filters and mobile Safari.
+
+### Monster stat-block cross-creature lore cleanup — 10 December 2026
+
+- Investigated the Xorn stat block showing Yeti habitat and descriptive lore inside its Bonus Actions section. The issue was in the embedded monster data, not the stat-block renderer.
+- Audited all 503 monster records and found a systematic data-boundary problem: descriptive lore for the following creature had been appended to a preceding creature's final stat-block section in 247 records. In 23 cases, additional lore subheadings had also been stored as separate sections on the preceding creature.
+- Removed only the misplaced foreign-creature lore blocks and duplicate lore subheading sections. The lore remains in the correct creature's existing `intro` data. Monster names, statistics, abilities, correct actions, habitats, treasure metadata, and all other records were retained; no empty sections were created.
+- Verified the embedded JSON still parses, all 503 monster records remain, and an automated cross-record scan finds no remaining foreign intro-description blocks in stat-block sections. Xorn's Bonus Actions now contains only its Charge feature.
+- Updated `index.html` and this project state file. No JavaScript, search/filter behaviour, encounter tabs, browser-storage keys or saved user data changed.
+- Awaiting owner verification on the live GitHub Pages app, especially Xorn and a selection of other monsters whose final stat-block sections were cleaned.

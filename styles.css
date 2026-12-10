@@ -4022,3 +4022,29 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 .player-campaign-option input:disabled{opacity:.45}
 .player-campaign-all{padding-bottom:7px;border-bottom:1px solid #344a39;color:#f0dfbd}
+
+
+/* Keep campaign entry category colours identical in collapsed and expanded states.
+   The expanded rail previously replaced the icon tile with a generic purple strip. */
+.campaign-session .campaign-event[open]::before{display:none!important}
+.campaign-session .campaign-event[data-kind="encounter"][open] .campaign-event-icon{background:linear-gradient(180deg,#bd6662,#a64d4b)!important}
+.campaign-session .campaign-event[data-kind="shop"][open] .campaign-event-icon{background:linear-gradient(180deg,#c58b52,#a96d37)!important}
+.campaign-session .campaign-event[data-kind="npc"][open] .campaign-event-icon{background:linear-gradient(180deg,#7c9d70,#587c53)!important}
+.campaign-session .campaign-event[data-kind="note"][open] .campaign-event-icon{background:linear-gradient(180deg,#7898bd,#52769e)!important}
+.campaign-session .campaign-event[data-kind="time"][open] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="rest"][open] .campaign-event-icon{background:linear-gradient(180deg,#a28abc,#80659f)!important}
+.campaign-session .campaign-event[data-kind="loot"][open] .campaign-event-icon{background:linear-gradient(180deg,#c7a14f,#a9822d)!important}
+.campaign-session .campaign-event[data-kind="magicItem"][open] .campaign-event-icon{background:linear-gradient(180deg,#a58bc4,#8062a7)!important}
+.campaign-session .campaign-event[data-kind="quest"][open] .campaign-event-icon{background:linear-gradient(180deg,#c19a4f,#9c762e)!important}
+.campaign-session .campaign-event[data-kind="weather"][open] .campaign-event-icon{background:linear-gradient(180deg,#69aaa3,#42847e)!important}
+
+/* Character journal entries use the same restrained green family as NPC entries. */
+.campaign-session .campaign-event[data-kind="character"]{
+  border-left-color:#568653;
+  background:linear-gradient(90deg,rgba(86,134,83,.14),rgba(255,249,231,.54) 28%);
+}
+.campaign-session .campaign-event[data-kind="character"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="character"][open] .campaign-event-icon{
+  color:#f2f6df!important;
+  background:linear-gradient(180deg,#7c9d70,#587c53)!important;
+}

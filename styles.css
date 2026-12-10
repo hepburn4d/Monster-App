@@ -1937,3 +1937,31 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   min-height:66px;
  }
 }
+
+
+/* Let the Roll Engine card itself set the grid-row height, just like every other home card.
+   The wrapper stays in normal grid flow; only the D20 floats above the card. */
+.roll-engine-card-wrap{
+ display:flex;
+ flex-direction:column;
+ position:relative;
+ z-index:2;
+ width:100%;
+ height:auto;
+ min-height:0;
+ align-self:stretch;
+}
+.roll-engine-card-wrap>.loot-card{
+ position:relative;
+ inset:auto;
+ flex:1 1 auto;
+ width:100%;
+ height:auto;
+ min-height:142px;
+ box-sizing:border-box;
+}
+@media(max-width:520px){
+ .roll-engine-card-wrap>.loot-card{
+  min-height:142px;
+ }
+}

@@ -858,3 +858,11 @@ Useful links:
 - Verified the embedded JSON still parses, all 503 monster records remain, and an automated cross-record scan finds no remaining foreign intro-description blocks in stat-block sections. Xorn's Bonus Actions now contains only its Charge feature.
 - Updated `index.html` and this project state file. No JavaScript, search/filter behaviour, encounter tabs, browser-storage keys or saved user data changed.
 - Awaiting owner verification on the live GitHub Pages app, especially Xorn and a selection of other monsters whose final stat-block sections were cleaned.
+
+
+### Roll Engine loot panel names — 10 December 2026
+
+- Renamed the first expandable loot panel from **Loot from your monsters** to **Encounter loot**.
+- Renamed the second expandable loot panel from **Random treasure by CR** to **Random loot**.
+- Updated the panel summary labels in `index.html` only. Panel descriptions, controls, generation logic, navigation, browser-storage keys and saved user data are unchanged.
+- Awaiting owner visual and interaction testing on the live GitHub Pages app, including mobile Safari.

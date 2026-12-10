@@ -1232,3 +1232,12 @@ Useful links:
 - Added a dark forest-green left-to-right fade over the artwork so the original live text remains legible, with the parchment and cartographer details visible toward the right.
 - Added `quickref-home-card-clean.webp`, updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
 - No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Match Quick Reference artwork fade to the other home cards — 10 December 2026
+
+- Compared the Quick Reference treatment with Campaign, Characters and Roll Engine. The other cards use a separate pseudo-element artwork layer with a left-to-right CSS mask, muted colour treatment and image opacity; Quick Reference instead had an opaque green gradient directly on the card background.
+- Replaced the opaque background treatment with the same masked pseudo-element technique and matching mask stops used by the other illustrated cards.
+- Kept Quick Reference's green identity through a restrained green-tinted overlay and colour adjustment, while allowing the artwork to blend naturally into the card rather than forming a dark text panel.
+- Retained the native shared card dimensions, live title/subtitle, navigation and mobile layout. Updated `styles.css`, refreshed the stylesheet cache token in `index.html`, and documented the change.
+- No JavaScript, navigation, campaign data, browser-storage keys or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

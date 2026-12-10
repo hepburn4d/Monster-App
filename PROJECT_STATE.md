@@ -542,3 +542,11 @@ Useful links:
 - Kept each section's existing colours, content, open/closed state handling, search behaviour, favourites and campaign data. Magical Item favourite controls were shifted slightly to avoid colliding with the expand icon.
 - No browser-storage keys, record formats, or saved user data changed. JavaScript parse checks passed for all five modified feature scripts; CSS brace-balance check passed.
 - Awaiting owner testing on the live GitHub Pages app, especially nested Campaign panels and mobile Safari. Do not consider the visual result confirmed until tested by the owner.
+
+
+### Consistent favourite controls — 10 December 2026
+
+- Standardised the Spells and Magical Items favourite stars with one shared visual class: matching 42px square touch targets, consistent neutral/selected gold states, hover and focus-visible feedback, and a subtle press response.
+- Increased separation between the favourite star and expand/collapse plus: Spell cards use a wider header gap; Magical Items position the star in its own right-side slot with additional reserved header space.
+- Added consistent accessible pressed-state and tooltip labels to Spell favourites; both libraries now expose the same add/remove wording and pressed-state semantics.
+- Existing favourite storage keys, saved favourites, filters, collections and expand/collapse actions remain unchanged. JavaScript parse checks and CSS brace-balance check passed. Awaiting owner verification on the live app, including mobile Safari.

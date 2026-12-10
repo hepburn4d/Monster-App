@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Quick D20 animation finish alignment — 10 December 2026
+
+- Changed the home-screen D20 roll completion from a fixed 1,080 ms timeout to the actual `animationend` event for `quick-d20-spin-bounce`.
+- This prevents the JavaScript from removing the rolling class just before the final CSS animation frame is painted, which could produce a tiny reverse snap as the die returned to its resting transform.
+- The spin direction, duration, deceleration, bounce, and resting angle are unchanged. Reduced-motion behaviour is unchanged.
+- Awaiting owner testing on the live app, especially on mobile Safari.
+
+
 ### Settings and clear app data — 9 December 2026
 
 - Renamed the home-screen **Campaign data backup** panel to **Settings**, retaining the existing export and import backup controls.

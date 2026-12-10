@@ -1496,3 +1496,8 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   box-shadow:none;
  }
 }
+
+
+/* Encounter stat-block scroll behaviour: let the controls leave, then pin the creature identity. */
+#monsterScreen .workspace-bar{position:static;top:auto;z-index:auto}
+#monsterScreen #monster .hero{position:sticky;top:0;z-index:10;border-radius:0 0 12px 12px;box-shadow:0 8px 20px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,174,163,.08)}

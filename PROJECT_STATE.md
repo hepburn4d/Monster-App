@@ -1189,3 +1189,11 @@ Useful links:
 - Added a restrained, scattered brown patina to the home quick D20: soft irregular smudges and small worn patches across several facets, rather than an even tint or yellow wash.
 - Kept the clean ivory base, grey facet shading, dark numeral, dice geometry, click/roll behaviour, animation, critical effects and saved data unchanged.
 - CSS-only visual refinement plus stylesheet cache refresh. Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Red dragon Encounters home-card artwork — 10 December 2026
+
+- Replaced the previous Encounters menu illustration with a custom red dragon breathing fire over a dark fantasy city, inspired by the user's supplied reference image.
+- Embedded the optimised artwork within the existing `encounters-dragon.svg` asset so the home-card markup, image loading behaviour, navigation, badge and accessibility treatment remain unchanged.
+- Removed the previous colour-shifting filter from the artwork while retaining the restrained dark overlay that keeps the card title readable. Updated the stylesheet cache token.
+- No JavaScript, browser-storage keys, campaign records or saved user data changed. Awaiting owner visual verification on desktop and mobile Safari.

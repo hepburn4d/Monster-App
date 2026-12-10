@@ -34,7 +34,7 @@ const initiative=dex+num(p.initiativeBonus);
 const tempHpCurrent=Math.max(0,num(p.tempHp)),tempHpMax=Math.max(tempHpCurrent,num(p.tempHpMax)),tempHpPercent=tempHpMax?Math.min(100,tempHpCurrent/tempHpMax*100):0;
 const hpPercent=p.maxHp>0?Math.max(0,Math.min(100,p.hp/p.maxHp*100)):0;$('playerHeaderAc').textContent=ac;$('playerCombatStats').innerHTML='<div class="player-stat player-hp-stat" style="--player-hp-percent:'+hpPercent+'%"><span>HIT POINTS</span><strong id="playerHpValue">'+p.hp+' / '+p.maxHp+'</strong><div class="player-hp-buttons"><button type="button" data-hp-change="-10" aria-label="Take 10 damage">−10</button><button type="button" data-hp-change="-1" aria-label="Take 1 damage">−</button><button type="button" data-hp-change="1" aria-label="Restore 1 hit point">＋</button><button type="button" data-hp-change="10" aria-label="Restore 10 hit points">＋10</button></div></div><div class="player-stat player-temp-hp-stat '+(num(p.tempHp)>0?'has-temp-hp':'')+'" style="--player-temp-hp-percent:'+tempHpPercent+'%"><span>TEMPORARY HP</span><strong id="playerTempHpValue">'+Math.max(0,num(p.tempHp))+'</strong><div class="player-hp-buttons"><button type="button" data-temp-hp-change="-10" aria-label="Remove 10 temporary hit points">−10</button><button type="button" data-temp-hp-change="-1" aria-label="Remove 1 temporary hit point">−</button><button type="button" data-temp-hp-change="1" aria-label="Add 1 temporary hit point">＋</button><button type="button" data-temp-hp-change="10" aria-label="Add 10 temporary hit points">＋10</button></div></div>'+[['INITIATIVE',signed(initiative),'Dexterity based'],['PROFICIENCY',signed(prof),'Level '+p.level],['SPEED',p.speed+' ft.','Walking speed'],['PASSIVE PERCEPTION',passive,'Wisdom (Perception)'],['SPELL SAVE DC',8+prof+mod(p.abilities[spellAbility(p.class)]||10),'Based on '+spellAbility(p.class)],['SPELL ATTACK',signed(prof+mod(p.abilities[spellAbility(p.class)]||10)),'Spellcasting modifier']].map(([label,value,note])=>'<div class="player-stat"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>').join('');
 $('playerDerivedStats').innerHTML='<span class="player-derived-pill">AC '+ac+'</span><span class="player-derived-pill">Dexterity '+signed(dex)+'</span><span class="player-derived-pill">Passive Perception '+passive+'</span><span class="player-derived-pill">Proficiency '+signed(prof)+'</span>';
-renderInventory(p);renderSpells(p);renderActions(p);renderPlayerFeats(p);populateItemChoices();populateSpellChoices();populateCharacterOptions(p);
+renderInventory(p);renderSpells(p);renderActions(p);renderPlayerFeats(p);populateItemChoices();populateCharacterOptions(p);
 }
 function calculatePlayerAC(p){const dex=mod(p.abilities.DEX),wis=mod(p.abilities.WIS);let ac=10+dex;if(p.armour==='light')ac=11+dex;if(p.armour==='studded')ac=12+dex;if(p.armour==='medium')ac=13+Math.min(2,dex);if(p.armour==='halfplate')ac=15+Math.min(2,dex);if(p.armour==='heavy')ac=16;if(p.armour==='plate')ac=18;if(p.armour==='mage')ac=13+dex;if(p.armour==='monk')ac=10+dex+wis;return ac+(p.shield?2:0)+num(p.itemAcBonus);}
 function signed(n){return(n>=0?'+':'')+n;}
@@ -56,7 +56,55 @@ function renderPlayerFeatPicker(){
 function openPlayerFeatPicker(){const p=active();if(!p){$('playerSaveStatus').textContent='Select a character first';return;}selectedPlayerFeat=null;$('playerFeatSearch').value='';renderPlayerFeatPicker();$('playerFeatPicker').hidden=false;}
 function addSelectedPlayerFeat(){const p=active(),feat=(window.FAERUN_DATA?.feats||[]).find(f=>f.name===selectedPlayerFeat);if(!p||!feat)return;if(!p.feats.includes(feat.name))p.feats.push(feat.name);$('playerFeatPicker').hidden=true;render();save();}
 function renderPlayerFeats(p){const el=$('playerFeatList');if(!el)return;el.innerHTML=p.feats.length?p.feats.map((x,i)=>{const feat=(window.FAERUN_DATA?.feats||[]).find(f=>f.name===x);return '<span class="player-feat-chip" data-player-feat-info="'+i+'" title="Tap for feat details">'+escp(x)+(feat?'<small>'+escp(feat.category)+'</small>':'')+'<button type="button" class="player-feat-remove" data-player-feat-remove="'+i+'" aria-label="Remove '+escp(x)+'">×</button></span>';}).join(''):'<span class="player-item-empty">No feats added yet.</span>';}
-function populateSpellChoices(){const list=window.SPELLS||[];$('playerSpellOptions').innerHTML=list.map(x=>'<option value="'+escp(x.name)+'"></option>').join('');}
+function populatePlayerSpellFilters(){
+ const levels=Array.from({length:10},(_,i)=>i);
+ const levelFilter=$('playerSpellLevelFilter'),classFilter=$('playerSpellClassFilter'),schoolFilter=$('playerSpellSchoolFilter');
+ if(!levelFilter.dataset.ready){
+  levelFilter.innerHTML='<option value="">All levels</option>'+levels.map(level=>'<option value="'+level+'">'+(level===0?'Cantrips':'Level '+level)+'</option>').join('');
+  levelFilter.dataset.ready='1';
+ }
+ if(!classFilter.dataset.ready){
+  const classes=[...new Set((window.SPELLS||[]).flatMap(sp=>sp.classes||[]))].sort();
+  classFilter.innerHTML='<option value="">All classes</option>'+classes.map(name=>'<option value="'+escp(name)+'">'+escp(name)+'</option>').join('');
+  classFilter.dataset.ready='1';
+ }
+ if(!schoolFilter.dataset.ready){
+  const schools=[...new Set((window.SPELLS||[]).map(sp=>sp.school).filter(Boolean))].sort();
+  schoolFilter.innerHTML='<option value="">All schools</option>'+schools.map(name=>'<option value="'+escp(name)+'">'+escp(name)+'</option>').join('');
+  schoolFilter.dataset.ready='1';
+ }
+}
+function playerSpellLevelLabel(level){return Number(level)===0?'Cantrip':'Level '+level;}
+function renderPlayerSpellPicker(){
+ const p=active(),query=($('playerSpellPickerSearch').value||'').trim().toLowerCase();
+ const level=$('playerSpellLevelFilter').value,cls=$('playerSpellClassFilter').value,school=$('playerSpellSchoolFilter').value;
+ const matches=(window.SPELLS||[]).filter(sp=>{
+  if(level!==''&&String(sp.level)!==level)return false;
+  if(cls&&!(sp.classes||[]).includes(cls))return false;
+  if(school&&sp.school!==school)return false;
+  const haystack=[sp.name,sp.school,sp.castingTime,sp.range,sp.components,sp.duration,sp.description,(sp.classes||[]).join(' ')].join(' ').toLowerCase();
+  return !query||haystack.includes(query);
+ });
+ $('playerSpellPickerCount').textContent=matches.length+' '+(matches.length===1?'spell':'spells');
+ const shown=matches.slice(0,120);
+ $('playerSpellPickerResults').innerHTML=shown.length?shown.map(sp=>{
+  const added=!!p?.spells.some(known=>known.name===sp.name);
+  const meta=[playerSpellLevelLabel(sp.level),sp.school,sp.castingTime,sp.range].filter(Boolean).join(' · ');
+  return '<button type="button" class="player-picker-result player-spell-picker-result" data-player-spell-picker-add="'+escp(sp.name)+'" '+(added?'disabled':'')+'><span><strong>'+escp(sp.name)+'</strong><small>'+escp(meta)+'</small></span><b>'+(added?'Added':'＋')+'</b></button>';
+ }).join(''):'<div class="player-item-empty">No matching spells found. Try changing your search or filters.</div>';
+ if(matches.length>shown.length)$('playerSpellPickerCount').textContent+=' · showing first '+shown.length;
+}
+function openPlayerSpellPicker(){
+ if(!active()){$('playerSaveStatus').textContent='Select a character first';return;}
+ populatePlayerSpellFilters();
+ $('playerSpellPickerSearch').value='';
+ $('playerSpellLevelFilter').value='';
+ $('playerSpellClassFilter').value='';
+ $('playerSpellSchoolFilter').value='';
+ renderPlayerSpellPicker();
+ $('playerSpellPicker').hidden=false;
+ $('playerSpellPickerSearch').focus();
+}
 function renderInventory(p){$('playerInventoryList').innerHTML=p.inventory.length?p.inventory.map((it,i)=>'<div class="player-item-row"><div class="player-item-main"><strong>'+escp(it.name)+'</strong><small>'+escp(it.meta||'Inventory item')+(it.equipped?' · Equipped':'')+'</small></div><input aria-label="Quantity of '+escp(it.name)+'" type="number" min="1" value="'+(it.quantity||1)+'" data-player-quantity="'+i+'"><button type="button" data-player-equip="'+i+'">'+(it.equipped?'Unequip':'Equip')+'</button><button type="button" data-player-item-info="'+i+'">Info</button><button type="button" data-player-item-remove="'+i+'">×</button></div>').join(''):'<div class="player-item-empty">Your inventory is empty. Add equipment, adventuring gear or magical items above.</div>';}
 const fullSlotTable=[[2],[3],[4,2],[4,3],[4,3,2],[4,3,3],[4,3,3,1],[4,3,3,2],[4,3,3,3,1],[4,3,3,3,2],[4,3,3,3,2,1],[4,3,3,3,2,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1],[4,3,3,3,2,1,1,1,1],[4,3,3,3,3,1,1,1,1],[4,3,3,3,3,2,1,1,1],[4,3,3,3,3,2,2,1,1]];
 function getSpellSlotProfile(p){const cls=p.class||'',level=Math.max(1,Math.min(20,num(p.level)||1)),sub=(p.subclass||'').toLowerCase();if(cls==='Warlock'){const count=level>=17?4:level>=11?3:level>=2?2:1,slotLevel=level>=9?5:level>=7?4:level>=5?3:level>=3?2:1;return{label:'Pact Magic',slots:[slotLevel,count]};}let casterLevel=0;if(['Bard','Cleric','Druid','Sorcerer','Wizard'].includes(cls))casterLevel=level;else if(cls==='Paladin'||cls==='Ranger'||cls==='Artificer')casterLevel=Math.ceil(level/2);else if((cls==='Fighter'&&sub.includes('eldritch knight'))||(cls==='Rogue'&&sub.includes('arcane trickster')))casterLevel=Math.floor(level/3);if(!casterLevel)return null;return{label:'Spell Slots',slots:fullSlotTable[Math.max(0,casterLevel-1)]||[]};}
@@ -116,10 +164,18 @@ $('addPlayerCustomItem').addEventListener('click',()=>{
  p.inventory.push({name,meta:'Custom equipment',quantity:1,equipped:false,magic:false});
  $('playerCustomItem').value='';render();save();
 });
-$('addPlayerSpell').addEventListener('click',()=>{
- const name=$('playerSpellSearch').value.trim();
- if(name)addSpell(name);else $('playerSaveStatus').textContent='Choose a spell first';
- $('playerSpellSearch').value='';
+$('addPlayerSpell').addEventListener('click',openPlayerSpellPicker);
+$('closePlayerSpellPicker').addEventListener('click',()=>$('playerSpellPicker').hidden=true);
+$('playerSpellPicker').addEventListener('click',e=>{if(e.target===$('playerSpellPicker'))$('playerSpellPicker').hidden=true;});
+$('playerSpellPickerSearch').addEventListener('input',renderPlayerSpellPicker);
+['playerSpellLevelFilter','playerSpellClassFilter','playerSpellSchoolFilter'].forEach(id=>$(id).addEventListener('change',renderPlayerSpellPicker));
+$('playerSpellPickerResults').addEventListener('click',e=>{
+ const result=e.target.closest('[data-player-spell-picker-add]');
+ if(!result||result.disabled)return;
+ const p=active(),name=result.dataset.playerSpellPickerAdd;
+ if(!p||!name)return;
+ addSpell(name);
+ renderPlayerSpellPicker();
 });
 $('playerWorkspace').addEventListener('click',e=>{const slot=e.target.closest('[data-spell-slot]');if(slot){const p=active();if(!p)return;if(!p.spellSlotUsed||typeof p.spellSlotUsed!=='object')p.spellSlotUsed={};const key=slot.dataset.spellSlot,index=num(slot.dataset.slotIndex),used=num(p.spellSlotUsed[key]);p.spellSlotUsed[key]=index<used?index:index+1;renderSpellSlots(p);save();return;}const tempBtn=e.target.closest('[data-temp-hp-change]');const p=active();if(tempBtn&&p&&$('playerCombatStats').contains(tempBtn)){const previousTempHp=Math.max(0,num(p.tempHp)),nextTempHp=Math.max(0,previousTempHp+num(tempBtn.dataset.tempHpChange));p.tempHp=nextTempHp;if(nextTempHp>previousTempHp)p.tempHpMax=nextTempHp;else if(nextTempHp===0)p.tempHpMax=0;render();save();return;}const btn=e.target.closest('[data-hp-change]');if(!btn||!p||!$('playerCombatStats').contains(btn))return;const change=num(btn.dataset.hpChange);if(change<0){let damage=-change;const absorbed=Math.min(num(p.tempHp),damage);p.tempHp-=absorbed;if(p.tempHp<=0)p.tempHpMax=0;damage-=absorbed;p.hp=Math.max(0,num(p.hp)-damage);}else p.hp=Math.min(num(p.maxHp),num(p.hp)+change);render();save();});
 $('resetPlayerSpellSlots').addEventListener('click',()=>{const p=active();if(!p)return;p.spellSlotUsed={};renderSpellSlots(p);save();});

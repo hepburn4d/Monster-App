@@ -563,3 +563,11 @@ Useful links:
 - Player mode hides only the home-screen entry cards for Encounters, Random Generator, Locations and NPCs. Their screens, scripts, browser-storage records and existing campaign data are not deleted or modified; switching back to Dungeon Master mode restores the cards.
 - The selected mode is saved separately in browser storage and restored on the next visit. It is an interface preference, not part of campaign backups, and is retained when app data is cleared.
 - Added responsive styling for the two-option selector and accessible pressed-state semantics. JavaScript syntax check passed; awaiting owner testing on the live app, especially mode persistence and mobile Safari.
+
+### Home menu Characters order and Settings consolidation — 10 December 2026
+
+- Renamed the home-screen **Players** entry to **Characters** while retaining its existing `data-screen="players"`, badge identifier, character records and navigation/opening function. No stored data or internal Players screen identifiers changed.
+- Moved the Characters card directly above **Magical items** in the home menu.
+- Moved the existing **Toolkit mode** selector into the expanded **Settings** panel, above the backup/import and clear-data controls. The selector keeps its existing element ID, button data attributes, saved preference key and behaviour.
+- Restyled the selector as part of the Settings content, with a matching divider, aligned desktop layout and stacked full-width controls on narrow screens. The existing Settings expand/collapse, backup, restore and clear-data controls are unchanged.
+- HTML/CSS only; no JavaScript, browser-storage keys, saved records or backup formats changed. Awaiting owner testing on the live GitHub Pages app, including mode switching and persistence on mobile Safari.

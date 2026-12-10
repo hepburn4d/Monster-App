@@ -291,7 +291,6 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
   button.classList.remove('dice-critical-hit','dice-critical-miss');
   const spinEnd=7+(4+Math.random()*2)*360;
   button.style.setProperty('--quick-d20-spin-end',spinEnd+'deg');
-  button.classList.add('die-rolling');
   button.querySelector('strong').textContent='';
   const value=1+Math.floor(Math.random()*20);
   const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -319,6 +318,13 @@ document.getElementById('lootScreen').addEventListener('click',event=>{
    if(value===1||value===20)feedback.hidden=false;
   };
   if(reducedMotion)finish();
-  else window.setTimeout(finish,1080);
+  else{
+   // Wait for the actual CSS animation end; a fixed timeout can fire a frame early
+   // and snap the die back to its resting transform before the final frame is painted.
+   button.addEventListener('animationend',event=>{
+    if(event.target===button&&event.animationName==='quick-d20-spin-bounce')finish();
+   },{once:true});
+   button.classList.add('die-rolling');
+  }
  });
 })();

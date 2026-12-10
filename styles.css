@@ -1451,3 +1451,36 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  .home-mode-toggle button{white-space:normal;line-height:1.25;padding:8px 6px}
 }
 @media(prefers-reduced-motion:reduce){.home-mode-toggle button{transition:none}}
+
+/* New-tab buttons: brief section-coloured pointer feedback, with lasting keyboard focus. */
+@keyframes dm-add-tab-focus-fade{
+  from{outline-color:var(--add-tab-focus)}
+  to{outline-color:transparent}
+}
+#monsterScreen #addMonsterTab:focus:not(:focus-visible){
+  --add-tab-focus:#c66b70;
+  outline:2px solid var(--add-tab-focus);
+  outline-offset:2px;
+  animation:dm-add-tab-focus-fade 1.15s ease-out forwards;
+}
+#playersScreen #addPlayer:focus:not(:focus-visible){
+  --add-tab-focus:#79ad87;
+  outline:2px solid var(--add-tab-focus);
+  outline-offset:2px;
+  animation:dm-add-tab-focus-fade 1.15s ease-out forwards;
+}
+#monsterScreen #addMonsterTab:focus-visible{
+  outline:2px solid #c66b70;
+  outline-offset:2px;
+}
+#playersScreen #addPlayer:focus-visible{
+  outline:2px solid #79ad87;
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  #monsterScreen #addMonsterTab:focus:not(:focus-visible),
+  #playersScreen #addPlayer:focus:not(:focus-visible){
+    animation:none;
+    outline-color:transparent;
+  }
+}

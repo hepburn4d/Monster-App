@@ -819,3 +819,11 @@ Useful links:
 - Kept the image decorative (empty alt text and aria-hidden) so the card's accessible name and navigation remain unchanged. The card's text and badge remain layered above the artwork.
 - Updated the stylesheet cache-busting query. No JavaScript, navigation, encounter data, browser-storage keys or saved user data changed.
 - Awaiting owner verification on desktop (especially Firefox) and mobile Safari; the code change is not considered confirmed until tested on the live app.
+
+
+### Encounters artwork asset replacement — 10 December 2026
+
+- Investigated the browser console report, “Image corrupt or truncated.” The committed `encounters-dragon.jpg` binary is malformed: its decoded JPEG data does not contain the required JPEG end-of-image marker. This explains why browser-specific loading experiments did not solve the issue; the problem was the asset itself, not CSS or desktop caching.
+- Added a clean, self-contained SVG dragon-and-fortress illustration as `encounters-dragon.svg` and changed the Encounters card image element to use it. SVG is stored as UTF-8 text, avoiding the binary upload path that produced the malformed JPEG.
+- Kept the card's crimson tint, image layering, gradient fade, accessible decorative treatment, and all navigation unchanged. The original JPEG remains in the repository but is no longer referenced by the app.
+- Awaiting owner verification on desktop and mobile Safari.

@@ -1649,7 +1649,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .dice-result span{position:absolute;bottom:14%;top:auto;left:0;width:100%;color:rgba(255,245,225,.82);font-size:10px;font-weight:850;letter-spacing:.1em;line-height:1.2;text-align:center}
 .dice-result strong{display:flex;align-items:center;justify-content:center;width:100%;color:#fff8e9;font-size:28px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.25);transform:translateY(-7px)}
 .dice-result.dice-shape-d4{clip-path:polygon(50% 1%,99% 96%,1% 96%)}
-.dice-result.dice-shape-d6{clip-path:none;border-radius:9px}
+.dice-result.dice-shape-d6{width:min(100%,84px);clip-path:none;border-radius:9px}
 .dice-result.dice-shape-d6 strong{font-size:40px;transform:translateY(-11px)}
 .dice-result.dice-shape-d8{width:min(100%,72px);aspect-ratio:.72;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
 .dice-result.dice-shape-d8 strong{font-size:36px}
@@ -1657,7 +1657,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .dice-result.dice-shape-d10 strong,.dice-result.dice-shape-d12 strong,.dice-result.dice-shape-d20 strong{font-size:34px;transform:translateY(-12px)}
 .dice-result.dice-shape-d12,.dice-result.dice-shape-d20{clip-path:polygon(50% 1%,79% 9%,97% 35%,97% 65%,79% 91%,50% 99%,21% 91%,3% 65%,3% 35%,21% 9%)}
 .dice-result.dice-shape-d100{clip-path:circle(49% at 50% 50%);padding-top:5px}
-.dice-result.dice-shape-d100 strong{font-size:34px;transform:translateY(-2px)}
+.dice-result.dice-shape-d100 strong{font-size:34px;transform:translateY(-6px)}
 .dice-result.die-rolling{animation:dice-tumble .82s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}
 .dice-result.die-rolling strong{color:#fff0c4}
 .dice-roll-total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:3px;padding:12px 14px;background:#342d20;border:1px solid #987a43;border-radius:10px;color:#f1d9a8;font-weight:750}
@@ -1679,3 +1679,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .dice-critical-callout.critical-miss{color:#ffd0cc;background:linear-gradient(135deg,rgba(105,43,47,.96),rgba(49,29,34,.98));border:1px solid rgba(196,100,100,.76);box-shadow:inset 0 1px rgba(255,255,255,.1),0 4px 14px rgba(0,0,0,.2)}
 @keyframes dice-critical-pop{0%{transform:translateY(7px) scale(.94);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.dice-critical-callout{animation:none}}
+
+
+/* Ivory dice use dark lettering for clear contrast */
+.dice-result.dice-ivory span,.dice-result.dice-ivory strong{color:#171717;text-shadow:none}

@@ -1965,3 +1965,36 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   min-height:142px;
  }
 }
+
+
+/* Final sizing: follow the same responsive home-card height as neighbouring cards.
+   The floating die is absolute and must never establish the grid row's minimum size. */
+.roll-engine-card-wrap{
+ height:auto;
+ min-height:142px;
+}
+.roll-engine-card-wrap>.loot-card{
+ min-height:142px;
+ height:100%;
+}
+@media(max-width:520px){
+ .roll-engine-card-wrap,
+ .roll-engine-card-wrap>.loot-card{
+  min-height:82px;
+ }
+ .roll-engine-card-wrap>.loot-card{
+  height:100%;
+  padding:12px 88px 12px 16px;
+ }
+}
+@media(max-width:360px){
+ .roll-engine-card-wrap,
+ .roll-engine-card-wrap>.loot-card{
+  min-height:78px;
+ }
+}
+/* Align facet seams to the reference: top triangle, horizontal upper edge,
+   two long diagonals to the lower centre, side facets and split lower facets. */
+.quick-d20-button.dice-result::after{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 1L18 32L6 25 M50 1L82 32L94 25 M18 32H82 M18 32L50 82 M82 32L50 82 M6 75L18 32 M94 75L82 32 M6 75L50 82 M94 75L50 82 M50 82V100' fill='none' stroke='%233b101d' stroke-opacity='.92' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

@@ -762,3 +762,11 @@ Useful links:
 - Added the optimised WebP image as a local repository asset and applied it only to the Roll Generator card (.loot-card), using the existing antique-gold accent, darker warm toning and right-weighted artwork fade to keep text readable on the left.
 - Kept the card's navigation, underlying section ID, generator controls, JavaScript and saved data unchanged. Added a cache-busting stylesheet URL so browsers request the updated card styling.
 - Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Roll Engine rename and Encounters artwork asset-path fix — 10 December 2026
+
+- Renamed the home-menu card from “Roll generator” to “Roll engine”; the underlying section ID, navigation, description and generator behaviour remain unchanged.
+- Investigated the missing Encounters artwork. The stylesheet contained a large embedded JPEG data URI even though the same original image was already committed as the root-level `encounters-dragon.jpg` asset. Replaced the embedded URI with a direct relative reference to that existing repository asset, matching the simpler local-asset pattern used by the other working image cards.
+- Retained the established crimson tint, right-weighted fade, card text layering and responsive crop. Added a fresh stylesheet cache-busting version to force the updated CSS to load.
+- No JavaScript, encounter data, browser-storage keys or saved user data changed. Awaiting owner verification on desktop and mobile Safari; a successful GitHub commit does not itself prove the live site renders the image.

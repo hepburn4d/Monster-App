@@ -638,3 +638,11 @@ Useful links:
 - Assigned a dedicated group class in the renderer so the colour remains attached to Circle Magic when search filters and reorders the visible groups.
 - Updated `quick-reference.js`, `styles.css` and this project state file. No rule content, navigation, browser-storage keys or saved user data changed.
 - Awaiting owner visual verification on the live GitHub Pages app, including mobile Safari.
+
+### Encounter tab arrow initial and active states — 10 December 2026
+
+- Marked the Previous and Next monster arrows disabled in the initial HTML, so they render inactive immediately on first page load before the encounter tab renderer runs.
+- The existing `renderTabs()` logic continues to enable each arrow only when navigation in that direction is possible; it remains responsible for updating the disabled state as monster tabs are added, selected or removed.
+- Changed the active arrow outline from gold to the existing Encounter crimson accent (`#c66b70`). Disabled arrows retain their subdued slate styling.
+- Updated `index.html`, `styles.css` and this project state file. No monster data, tab behaviour, browser-storage keys or saved user data changed.
+- Awaiting owner verification on the live GitHub Pages app, including mobile Safari.

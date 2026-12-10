@@ -1014,3 +1014,12 @@ Useful links:
 - Centred the selected dice-colour text within its dropdown, using balanced horizontal padding so the text remains visually centred alongside the native dropdown indicator.
 - Updated `index.html`, `styles.css`, the stylesheet cache-busting query, and this project state file. Dice selection, colour options, rolling, results, browser storage and saved user data are unchanged.
 - Awaiting owner visual verification on desktop and mobile Safari.
+
+
+### Player temporary hit point fill indicator — 10 December 2026
+
+- Added a subtle amber fill to the character Overview's Temporary HP card. The fill starts at 100% when temporary hit points are added, then smoothly shrinks as temporary HP is spent.
+- The fill percentage is measured against the highest temporary HP value in the current pool. Increasing the current value resets the pool's visual fill to 100%; reducing it preserves the pool's previous maximum. Reaching zero clears the pool and its fill. Editing the temporary HP value directly establishes a fresh full pool.
+- Existing character records remain compatible: records without a temporary-HP maximum use their current temporary HP as the initial maximum. The additional `tempHpMax` field is stored alongside the existing character record; no storage key or existing fields are changed.
+- Damage continues to consume temporary HP before normal HP. The fill is also cleared when damage exhausts the temporary HP pool.
+- Updated `players.js`, `styles.css`, the stylesheet cache version in `index.html`, and this project state file. Awaiting owner testing on the live app, including increase/decrease behaviour, damage absorption, direct editing and mobile Safari.

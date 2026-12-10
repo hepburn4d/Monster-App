@@ -746,3 +746,10 @@ Useful links:
 - Kept the artwork, crimson tint, fade, card text layering and responsive positioning unchanged.
 - The separate encounters-dragon.jpg asset remains in the repository as the original source image. No JavaScript, encounter data, browser-storage keys or saved user data changed.
 - Awaiting owner verification on the live app, including mobile Safari.
+
+
+### Desktop stylesheet cache-busting — 10 December 2026
+
+- Added a build-specific query string to the main stylesheet URL in index.html after the Encounters artwork appeared on mobile but not in the desktop browser despite a hard refresh.
+- This forces browsers/CDN layers holding an older stylesheet URL to request the current CSS, including the embedded Encounters dragon image.
+- No styling, JavaScript, navigation, encounter data or saved data changed. Awaiting desktop browser verification.

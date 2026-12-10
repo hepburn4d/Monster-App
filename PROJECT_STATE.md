@@ -138,6 +138,14 @@ The backup feature is intended to export and restore campaign-related app data. 
 
 ## 6. Current known work and recent changes
 
+### Campaign notes mobile editing refinement — 10 December 2026
+
+- Simplified new Campaign note entries to two fields: **Summary** and **Details**. The optional elapsed-hours field is hidden for ordinary notes.
+- In the session timeline, a note's Summary is now its heading and Details supplies the compact preview. The expanded editor no longer shows a redundant Title field for notes.
+- Summary and Details remain in the existing `summary` and `details` properties. Existing note titles and all other event types remain preserved; no storage keys or event schemas changed.
+- Added auto-growing textareas for expanded journal entries, with a taller, readable Details area and no nested scrolling. The behaviour is designed for mobile Safari.
+- Awaiting owner testing on the live app, including editing older notes and longer multi-paragraph details.
+
 ### Campaign journal entry colour consistency — 10 December 2026
 
 - Fixed the expanded-entry styling so opening a journal entry no longer replaces its category icon panel with a generic purple rail. Category colours now remain consistent between collapsed and expanded states.

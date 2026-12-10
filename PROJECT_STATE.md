@@ -889,3 +889,10 @@ Useful links:
 - Reduced the header's bottom spacing and removed the groups' extra top margin so the expandable reference sections sit higher on the screen.
 - Updated `index.html`, `quick-reference.js`, `styles.css` and this project state file. Search filtering, expandable groups, reference content, navigation and saved data are unchanged.
 - Awaiting owner visual verification on the live GitHub Pages app, especially mobile Safari.
+
+
+### Random loot default selections — 10 December 2026
+
+- Set the **Random loot** Treasure amount default to **Standard** and Treasure focus default to **Variety**.
+- The controls remain user-selectable; only the initial selected option changes. Loot generation logic, other options, browser-storage keys and saved user data are unchanged.
+- Updated `index.html` and this project state file. Awaiting owner verification on the live GitHub Pages app, including mobile Safari.

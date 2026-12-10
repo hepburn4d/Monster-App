@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="A crimson dragon flying above a distant fortress">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#171b29"/><stop offset=".48" stop-color="#552d39"/><stop offset="1" stop-color="#c06b55"/></linearGradient>
+ <linearGradient id="wing" x2=".8" y2="1"><stop stop-color="#a94c50"/><stop offset="1" stop-color="#351e2a"/></linearGradient>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="#a94d4c"/><stop offset="1" stop-color="#281923"/></linearGradient>
+ <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#d58a69" stop-opacity=".35"/><stop offset="1" stop-color="#211d2a" stop-opacity="0"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="500" fill="url(#sky)"/>
+<circle cx="870" cy="190" r="115" fill="#e49a72" opacity=".22" filter="url(#soft)"/>
+<circle cx="870" cy="190" r="62" fill="#e8b18a" opacity=".18"/>
+<path d="M0 320 130 225 215 292 340 185 465 305 580 215 710 318 840 220 960 305 1090 200 1200 280V500H0Z" fill="#302432"/>
+<path d="M0 365 160 280 265 345 420 250 555 360 720 270 860 355 1010 265 1200 350V500H0Z" fill="#211e2b"/>
+<path d="M0 390 Q240 345 430 390T820 378T1200 390V500H0Z" fill="url(#haze)"/>
+<g fill="#171b24" opacity=".95">
+ <path d="M80 395v-72h18v-28h14v28h16v72zm60 0v-48h17v-38h15v38h16v48zm850 0v-88h18v-32h17v32h18v88zm64 0v-62h18v-42h16v42h18v62z"/>
+ <path d="M780 395v-80h18v-42h22v42h18v80zm52 0v-112h24v-36h20v36h20v112zm72 0v-75h19v-48h18v48h18v75z"/>
+</g>
+<g fill="#e7a26f" opacity=".55">
+ <path d="M813 308h8v12h-8zm42-24h8v13h-8zm54 32h8v13h-8zm-91 40h8v12h-8zm66-5h8v12h-8z"/>
+</g>
+<!-- Dragon silhouette -->
+<g transform="translate(0 2)">
+ <path d="M724 220 C665 170 614 92 525 70 C573 139 584 205 626 250 C552 226 495 207 425 216 C501 252 555 287 643 288 C683 289 709 270 744 258Z" fill="url(#wing)" stroke="#291b27" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M726 222 C766 161 835 95 932 78 C891 143 872 205 826 250 C898 231 966 224 1040 244 C968 278 899 308 817 294 C777 288 748 265 726 222Z" fill="url(#wing)" stroke="#291b27" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M525 70 Q614 127 626 250 L582 210 Q576 137 525 70ZM932 78 Q854 142 826 250 L870 207 Q884 139 932 78Z" fill="#d07869" opacity=".35"/>
+ <path d="M694 244 C723 211 756 202 793 216 C829 229 851 249 885 247 L940 233 969 249 928 270 876 270 C850 299 816 318 776 311 L735 291 692 284Z" fill="url(#body)" stroke="#241923" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M778 220 C800 188 824 169 852 163 L883 174 861 193 837 201 820 233Z" fill="#783b43" stroke="#241923" stroke-width="6"/>
+ <path d="M850 166 866 143 873 174 892 181 880 190Z" fill="#9f4b4d" stroke="#241923" stroke-width="5"/>
+ <path d="M874 177 906 169 932 182 909 194 882 191Z" fill="#9e4a4b" stroke="#241923" stroke-width="5"/>
+ <path d="M906 185 929 190 912 197" fill="none" stroke="#e2a078" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="897" cy="180" r="4" fill="#f4c47e"/>
+ <path d="M743 282 717 322 741 311 760 288M803 298 820 337 832 316 821 289" fill="#71343d" stroke="#241923" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M694 250 C651 267 625 292 599 328 C642 317 678 298 715 280" fill="#773b43" stroke="#241923" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M940 244 Q1000 223 1024 190 Q1015 240 978 264" fill="none" stroke="#7e3c43" stroke-width="13" stroke-linecap="round"/>
+ <path d="M1020 190 1044 178 1034 202Z" fill="#9d4a4b"/>
+</g>
+<path d="M0 430 Q230 392 430 425T840 418T1200 430V500H0Z" fill="#171c26" opacity=".72"/>
+<g fill="#111820" opacity=".8"><path d="M0 468 80 420 140 468 200 425 265 468 330 432 390 468V500H0Z"/><path d="M820 470 890 423 945 470 1015 420 1080 470 1140 430 1200 468V500H820Z"/></g>
+</svg>

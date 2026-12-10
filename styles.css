@@ -3894,38 +3894,38 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 
 
-/* Campaign expanded entry colour rail: carry the category tint down the
-   full left edge of an open card, softer than the closed icon tag. */
+/* Campaign expanded entry colour rail: use the same category colours as
+   the original icon tags, extended down the full left edge of open cards. */
 .campaign-session .campaign-event{position:relative}
 .campaign-session .campaign-event[open]::before{
   content:"";position:absolute;z-index:0;top:0;bottom:0;left:0;width:58px;
-  pointer-events:none;background:#e9dfcc;
+  pointer-events:none;background:#80659f;
 }
 .campaign-session .campaign-event[open]>summary,
 .campaign-session .campaign-event[open]>.campaign-event-edit{position:relative;z-index:1}
 .campaign-session .campaign-event[open] .campaign-event-icon{
-  background:transparent!important;box-shadow:inset -1px 0 0 rgba(65,43,25,.12);
+  background:transparent!important;box-shadow:inset -1px 0 0 rgba(65,43,25,.16);
 }
-.campaign-session .campaign-event[data-kind="encounter"][open]::before{background:#efd8d4}
-.campaign-session .campaign-event[data-kind="shop"][open]::before{background:#f1e2d1}
-.campaign-session .campaign-event[data-kind="npc"][open]::before{background:#e0e9dc}
-.campaign-session .campaign-event[data-kind="note"][open]::before{background:#dfe7f0}
+.campaign-session .campaign-event[data-kind="encounter"][open]::before{background:linear-gradient(180deg,#bd6662,#a64d4b)}
+.campaign-session .campaign-event[data-kind="shop"][open]::before{background:linear-gradient(180deg,#c58b52,#a96d37)}
+.campaign-session .campaign-event[data-kind="npc"][open]::before{background:linear-gradient(180deg,#7c9d70,#587c53)}
+.campaign-session .campaign-event[data-kind="note"][open]::before{background:linear-gradient(180deg,#7898bd,#52769e)}
 .campaign-session .campaign-event[data-kind="time"][open]::before,
-.campaign-session .campaign-event[data-kind="rest"][open]::before{background:#e8e1ef}
-.campaign-session .campaign-event[data-kind="loot"][open]::before,
-.campaign-session .campaign-event[data-kind="quest"][open]::before{background:#eee5cf}
-.campaign-session .campaign-event[data-kind="magicItem"][open]::before{background:#e9e0f0}
-.campaign-session .campaign-event[data-kind="weather"][open]::before{background:#dcebe8}
-.campaign-session .campaign-event[data-kind="encounter"][open] .campaign-event-icon{color:#934b45!important}
-.campaign-session .campaign-event[data-kind="shop"][open] .campaign-event-icon{color:#895a2f!important}
-.campaign-session .campaign-event[data-kind="npc"][open] .campaign-event-icon{color:#4f7049!important}
-.campaign-session .campaign-event[data-kind="note"][open] .campaign-event-icon{color:#496987!important}
+.campaign-session .campaign-event[data-kind="rest"][open]::before{background:linear-gradient(180deg,#a28abc,#80659f)}
+.campaign-session .campaign-event[data-kind="loot"][open]::before{background:linear-gradient(180deg,#c7a14f,#a9822d)}
+.campaign-session .campaign-event[data-kind="magicItem"][open]::before{background:linear-gradient(180deg,#a58bc4,#8062a7)}
+.campaign-session .campaign-event[data-kind="quest"][open]::before{background:linear-gradient(180deg,#c19a4f,#9c762e)}
+.campaign-session .campaign-event[data-kind="weather"][open]::before{background:linear-gradient(180deg,#69aaa3,#42847e)}
+.campaign-session .campaign-event[data-kind="encounter"][open] .campaign-event-icon{color:#fff3e7!important}
+.campaign-session .campaign-event[data-kind="shop"][open] .campaign-event-icon{color:#fff2dc!important}
+.campaign-session .campaign-event[data-kind="npc"][open] .campaign-event-icon{color:#f2f6df!important}
+.campaign-session .campaign-event[data-kind="note"][open] .campaign-event-icon{color:#edf4ff!important}
 .campaign-session .campaign-event[data-kind="time"][open] .campaign-event-icon,
-.campaign-session .campaign-event[data-kind="rest"][open] .campaign-event-icon{color:#705c89!important}
-.campaign-session .campaign-event[data-kind="loot"][open] .campaign-event-icon,
-.campaign-session .campaign-event[data-kind="quest"][open] .campaign-event-icon{color:#80601f!important}
-.campaign-session .campaign-event[data-kind="magicItem"][open] .campaign-event-icon{color:#71558d!important}
-.campaign-session .campaign-event[data-kind="weather"][open] .campaign-event-icon{color:#39746e!important}
+.campaign-session .campaign-event[data-kind="rest"][open] .campaign-event-icon{color:#f5edff!important}
+.campaign-session .campaign-event[data-kind="loot"][open] .campaign-event-icon{color:#fff7df!important}
+.campaign-session .campaign-event[data-kind="magicItem"][open] .campaign-event-icon{color:#f8efff!important}
+.campaign-session .campaign-event[data-kind="quest"][open] .campaign-event-icon{color:#fff6df!important}
+.campaign-session .campaign-event[data-kind="weather"][open] .campaign-event-icon{color:#eafffc!important}
 .campaign-session .campaign-event[open] .campaign-event-edit{margin-left:70px!important}
 @media(max-width:520px){
   .campaign-session .campaign-event[open]::before{width:48px}

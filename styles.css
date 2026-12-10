@@ -2159,18 +2159,17 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  background:linear-gradient(180deg,rgba(8,27,18,.97) 0%,rgba(8,27,18,.9) 72%,rgba(8,27,18,0) 100%);
 }
 .quickref-group{
- background:rgba(10,28,20,.88);
- border-color:rgba(112,157,119,.42);
+ background:rgba(18,25,34,.86);
  box-shadow:0 8px 24px rgba(0,0,0,.2);
  -webkit-backdrop-filter:blur(5px);
  backdrop-filter:blur(5px);
 }
 .quickref-group>summary{
- background:linear-gradient(105deg,var(--qr-wash),rgba(15,43,29,.96) 72%);
+ background:linear-gradient(105deg,var(--qr-wash),rgba(32,41,54,.96) 72%);
 }
-.quickref-entry{border-bottom-color:rgba(119,151,126,.28)}
-.quickref-entry p{color:#dce5dc}
-.quickref-empty{background:rgba(10,28,20,.9);border-color:rgba(112,157,119,.45)}
+.quickref-entry{border-bottom-color:color-mix(in srgb,var(--qr-accent) 22%,#344253)}
+.quickref-entry p{color:#d5dde7}
+.quickref-empty{background:rgba(18,25,34,.9);border-color:var(--line)}
 @media(max-width:700px){
  .quickref-screen{background-attachment:scroll;background-position:center top;padding-left:14px;padding-right:14px}
 }

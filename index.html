@@ -79,20 +79,19 @@
 <section id="lootScreen" class="loot-screen" hidden>
  <div class="loot-heading"><button class="back-home" type="button" data-back-home>← Menu</button><div><h2>Roll for ...</h2></div></div>
  <details class="loot-panel rng-panel loot-collapsible">
-  <summary class="rng-summary dm-expand-trigger"><span><strong>Encounter loot</strong><small>Generate treasure for the creatures currently selected in Monsters.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Encounter loot</strong><small>Treasure for the currently selected encounter.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">
-   <p class="loot-muted">Uses the monsters currently open in the Monsters section, including repeated tabs. Creature treasure categories are used as guidance; the individual finds are generated to fit the creature and its challenge rating.</p>
+   <p class="loot-muted">Generates finds using each creature’s treasure category and challenge rating.</p>
    <div id="lootEncounterSummary" class="loot-muted">No monsters have been added yet.</div>
    <div class="loot-actions"><button type="button" class="loot-primary" id="generateMonsterLoot">Generate encounter loot</button><button type="button" id="clearMonsterLoot">Clear treasure</button></div>
    <div id="monsterLootResults" class="loot-results" aria-live="polite"></div>
   </div>
  </details>
  <details class="loot-panel rng-panel loot-collapsible">
-  <summary class="rng-summary dm-expand-trigger"><span><strong>Random loot</strong><small>Create a standalone reward based on challenge rating.</small></span><span class="rng-chevron">＋</span></summary>
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Random loot</strong><small>Build a reward from its amount and treasure focus.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">
-   <p class="loot-muted">Create a standalone reward using a challenge rating. Higher CRs produce more valuable coin, gems and a better chance of magical rewards.</p>
+   <p class="loot-muted">Your amount and focus choices set the reward’s scale and rarity.</p>
    <div class="loot-controls">
-    <div><label for="lootCr">Challenge rating</label><select id="lootCr"><option value="0">CR 0</option><option value="1/8">CR 1/8</option><option value="1/4">CR 1/4</option><option value="1/2">CR 1/2</option><option value="1">CR 1</option><option value="2">CR 2</option><option value="3">CR 3</option><option value="4">CR 4</option><option value="5">CR 5</option><option value="6">CR 6</option><option value="7">CR 7</option><option value="8">CR 8</option><option value="9">CR 9</option><option value="10">CR 10</option><option value="11">CR 11</option><option value="12">CR 12</option><option value="13">CR 13</option><option value="14">CR 14</option><option value="15">CR 15</option><option value="16">CR 16</option><option value="17">CR 17</option><option value="18">CR 18</option><option value="19">CR 19</option><option value="20">CR 20</option><option value="21">CR 21</option><option value="22">CR 22</option><option value="23">CR 23</option><option value="24">CR 24</option><option value="25">CR 25</option><option value="26">CR 26</option><option value="27">CR 27</option><option value="28">CR 28</option><option value="29">CR 29</option><option value="30">CR 30</option></select></div>
     <div><label for="lootAmount">Treasure amount</label><select id="lootAmount"><option value="low">Modest</option><option value="standard" selected>Standard</option><option value="generous">Generous</option></select></div>
     <div><label for="lootStyle">Treasure focus</label><select id="lootStyle"><option value="gems">Gems</option><option value="magicalWeapons">Magical weapons</option><option value="mundaneWeapons">Mundane weapons</option><option value="coins">Coins</option><option value="scrolls">Scrolls</option><option value="mixed">Variety</option><option value="potions">Potions</option><option value="artifacts">Artifacts</option><option value="magicItems">Magical items</option><option value="legend">Item of legend</option><option value="traps">Trap</option></select></div>
    </div>

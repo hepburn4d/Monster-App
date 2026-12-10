@@ -578,3 +578,10 @@ Useful links:
 - In Characters > Overview, the six derived combat-stat cards (Initiative, Proficiency, Speed, Passive Perception, Spell Save DC and Spell Attack) now place the value at the top/right opposite the label. Reduced padding and a shorter card layout make the grid more compact, including responsive sizing for mobile widths.
 - Hit Points and Temporary HP cards, including their existing controls, are explicitly excluded from the compact-stat styling and remain unchanged.
 - No character records, storage keys, calculations, navigation or data formats changed. The complete Players script passed a JavaScript syntax check and the stylesheet passed a brace-balance check. Awaiting owner testing on the live app, especially narrow mobile Safari layouts and equipped-item detail taps.
+
+### Character Defence panel moved into Inventory — 10 December 2026
+
+- Moved the existing **Defence** panel from Characters > Abilities into Characters > Inventory, placing it directly above **Coins & carrying**.
+- Renamed the panel heading from **Defence & movement** to **Defence**; its existing armour calculation, shield, AC bonus, proficiency bonus and derived-stat controls remain unchanged.
+- Preserved all existing element IDs and field bindings, so the current character data, AC calculations, proficiency display and save behaviour continue to use the same code and storage format.
+- HTML-only in `index.html`; no JavaScript, CSS, browser-storage keys, character records or backup formats changed. Awaiting owner testing on the live app, including mobile Safari.

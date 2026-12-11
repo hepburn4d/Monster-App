@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=campaign-tabs-in-header-centred-20261211">
+<link rel="stylesheet" href="styles.css?v=campaign-editor-save-button-20261211">
 </head>
 <body>
 <main>
@@ -66,7 +66,7 @@
   <div class="campaign-overview-heading"><div class="campaign-overview-identity"><span id="campaignOverviewDate">Choose a start date</span><span id="campaignMoonPhase" class="campaign-moon-phase" aria-live="polite">🌕 Selûne · Full moon · 100%</span></div></div>
   <div id="campaignDetailsEditor" class="campaign-details-editor" hidden><label for="campaignName">Campaign name</label><input id="campaignName" type="text" maxlength="80" placeholder="Name your campaign">
   <div class="campaign-calendar-picker"><div class="campaign-field"><label for="campaignYear">Year (DR)</label><input id="campaignYear" type="number" min="1" max="9999" value="1492"></div><div class="campaign-field"><label for="campaignMonth">Month / festival</label><select id="campaignMonth"><option value="">Choose a month</option><option>Hammer</option><option>Midwinter</option><option>Alturiak</option><option>Ches</option><option>Tarsakh</option><option>Greengrass</option><option>Mirtul</option><option>Kythorn</option><option>Flamerule</option><option>Midsummer</option><option>Shieldmeet</option><option>Eleasis</option><option>Eleint</option><option>Highharvestide</option><option>Marpenoth</option><option>Uktar</option><option>Feast of the Moon</option><option>Nightal</option></select></div><div class="campaign-field"><label for="campaignDay">Day</label><select id="campaignDay"><option value="">Choose a day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></div></div>
-  <div class="campaign-top-actions"><button type="button" class="campaign-delete-current" id="deleteCampaign">Delete campaign</button></div>
+  <div class="campaign-top-actions"><button type="button" class="campaign-primary" id="saveCampaignDetails">Save</button><button type="button" class="campaign-delete-current" id="deleteCampaign">Delete campaign</button></div>
   </div>
  </section>
  <div id="campaignComposer" class="campaign-composer" hidden></div>
@@ -359,6 +359,6 @@
 <script src="npcs.js"></script>
 <script src="spells.js"></script>
 <script src="magic-items.js"></script>
-<script src="campaign.js?v=campaign-tabs-centre-active-20261211"></script>
+<script src="campaign.js?v=campaign-editor-save-close-20261211"></script>
 <script src="backup.js"></script>
 <script src="navigation.js"></script></body></html>

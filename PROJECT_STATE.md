@@ -1,3 +1,12 @@
+### Locations Discover hierarchy explorer — 11 December 2026
+
+- Replaced the flat reference-card browser with a source-attributed, drill-down atlas. The initial hierarchy starts at Faerûn and branches into the ten regional groupings described in *Forgotten Realms: Heroes of Faerûn*, then into supported realms, areas, settlements and named places.
+- Added a first expanded tranche from *Forgotten Realms: Adventures in Faerûn*: Icewind Dale and the Ten-Towns, including settlement-level entries and noteworthy places such as Dinev’s Rest, Frostshrine, the Watchtower, Buried Treasure, Ewin’s Trinkets, Frozenfar Expeditions and Hook, Line, and Sinker; also added Shadowdale Town and its named landmarks/temples.
+- Added breadcrumb navigation, child counts, cross-hierarchy search and Add to campaign actions at every reference level. Search results show their parent path.
+- Imported reference records retain their sourcebook, stable reference ID, parent ID and full hierarchy path in additional fields while continuing to use the existing `dm-companion-saved-shops-v1` record store. Existing saved locations and shop/generator behaviour are unchanged.
+- Reference summaries are concise paraphrases, not replacements for the sourcebooks. Entries are only included where the source material supports the name or description; further source extraction can extend the hierarchy.
+- Updated Discover markup, scoped mobile-first styling, stylesheet cache token and documentation. Static checks and live desktop/mobile Safari testing remain to be confirmed.
+
 ### Locations header and tab badge refinement — 11 December 2026
 
 - Removed the redundant Locations title and subtitle from the Locations screen header while retaining the back-to-home control.

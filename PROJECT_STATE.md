@@ -1,3 +1,12 @@
+### Adventurers and Denizens naming refinement — 11 December 2026
+
+- Renamed the main-menu Characters destination to Adventurers, with a descriptor focused on managing the party's characters, abilities and progress.
+- Renamed the main-menu NPCs destination to Denizens, with a descriptor explaining that it manages the people who inhabit the campaign world.
+- Updated the NPC workspace navigation to Discover, Create a denizen and My denizens. Reworded the Discover, Create and library headings and descriptions to consistently use denizen/world language.
+- Updated related search placeholders, reference/result labels, empty states and the dynamic Discover result count. Refreshed the NPC script cache token.
+- Presentation and terminology only: screen IDs, navigation contracts, NPC data structures, storage keys, campaign/location relationships, saved records and user data remain unchanged.
+- Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ### Campaign location expansion alignment — 11 December 2026
 
 - Fixed the Campaign journal location marker layout so the dot, handwritten title and remove control remain anchored in the header row when location details are expanded.

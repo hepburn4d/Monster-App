@@ -1,3 +1,10 @@
+### Campaign encounter ink markers — 11 December 2026
+
+- Replaced the standard Encounter journal entry card with a parchment-style crossed-swords marker based on the supplied reference image. The swords use a restrained deep red ink treatment to distinguish encounters from the brown Location route markers.
+- Clicking the swords opens a compact parchment slip showing the encounter title, in-world date/time and what happened (including legacy summary/details text). The slip includes an Edit encounter control so existing title/details editing remains available; the remove control stays right-aligned on the marker row.
+- Existing encounter records, timestamps, event IDs, saved data and storage formats are preserved. Updated only encounter rendering/interaction, scoped CSS and the campaign script cache token.
+- JavaScript syntax and CSS brace balance checked; awaiting owner testing on the live app, including mobile Safari and legacy encounter entries.
+
 ### Campaign location marker delete alignment — 11 December 2026
 
 - Anchored the Location marker remove (×) control to the far right of the marker row, independent of the location title length or wrapping. The title now flexes to occupy the available space while the remove control retains a fixed-width, non-shrinking position.

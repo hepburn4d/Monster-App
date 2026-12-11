@@ -4,6 +4,13 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign journal ribbon palette — 11 December 2026
+
+- Reassigned Weather entries to the existing Campaign Note blue.
+- Changed Campaign Note to a subtle parchment brown, Loot to a richer golden tone, Character to a dark forest green, NPC to a lighter complementary green, and Location to a muted map/parchment brown.
+- Applied the category colours consistently to the ribbon in both collapsed and expanded entry states, including the matching category edge accent. Existing event data, markup generation, storage keys and behaviour are unchanged.
+- Refreshed the stylesheet cache token in `index.html`. Awaiting owner visual testing on the live app, especially on mobile Safari.
+
 ### Campaign journal composer parchment tone — 11 December 2026
 
 - Reduced the bright cream background on controls inside Campaign session entry composers, including the Location and Long rest forms, to a warmer, slightly deeper parchment tone.

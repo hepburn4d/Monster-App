@@ -1,3 +1,10 @@
+### Shop inventory item database picker — 11 December 2026
+
+- Reused the Player sheet's existing mundane equipment catalogue (weapons, armour, adventuring gear, tools, mounts and vehicles) alongside the existing Magic Items database in each eligible campaign location's Inventory form.
+- Added a compact, searchable and category-filtered database browser. Selecting an entry prefills its name, category, listed cost and available rules description; all fields remain editable and custom items can still be entered manually. Magic item selection remains supported.
+- Exposed the existing Player mundane-item catalogue for reuse rather than maintaining a second copy. Existing inventory records, campaign scoping, quantity editing, remove behaviour and storage schema are unchanged.
+- Updated mobile-friendly picker styling and cache tokens for Players and Locations. Static checks and owner verification in the live app, including mobile Safari and existing saved inventory, remain required.
+
 ### Shop Discover gold outline — 11 December 2026
 
 - Gave Discover reference cards whose type is `shop` a warm gold/yellow border, left accent and subtle background tint, with a matching gold type label. Other location types retain the existing brown outline.

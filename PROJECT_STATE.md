@@ -1,3 +1,11 @@
+### Locations creation tools consolidation — 11 December 2026
+
+- Removed the visible legacy “Shop stock & location generators” toggle and nested old navigation from the Create workflow.
+- Moved the existing shop catalogue/stock browser, shop generator and tavern/inn creator into separate, optional accordions beneath the simple location form. This reuses the established generation and stock principles rather than duplicating generator logic.
+- Preserved the original shop generator, tavern generator, catalogue stock data, save handlers and storage payloads. Saves now inherit the campaign selected in the main Create form at the moment of saving.
+- The old specialist container remains hidden as a compatibility host for the remaining legacy controls; it is not visible in the Locations UI. The separate My Locations view remains the only saved-location browser.
+- Static checks and live deployment are pending; desktop and mobile Safari interaction still require owner testing.
+
 ### Locations world builder redesign — 11 December 2026
 
 - Replaced the disjointed Locations landing layout with three focused destinations: Discover, Create and My Locations.

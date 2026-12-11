@@ -67,6 +67,7 @@ function createSpellGroup(){
  const id='g'+Date.now().toString(36);spellState.groups.push({id,name:clean,spells:[]});spellState.collection='group:'+id;saveSpellState();refreshSpellLibrary();
 }
 function openSpellScreen(){populateSpellFilters();refreshSpellLibrary();showAppScreen('spellScreen');}
+window.openSpellScreen=openSpellScreen;
 document.getElementById('spellSearch').addEventListener('input',renderSpellList);
 document.getElementById('spellFiltersToggle').addEventListener('click',()=>{
  const controls=document.getElementById('spellControls');

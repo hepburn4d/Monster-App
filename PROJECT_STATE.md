@@ -1,3 +1,11 @@
+## Items collection controls inside filters; restore blue Spells filter — 11 December 2026
+
+- Moved the Items collection buttons (All items, Equipment, Magic items, Favourites and Random item) into the expandable Filter panel, matching the existing Spells layout. The collection controls are now hidden whenever the filter panel is collapsed.
+- Kept the existing collection navigation, random-item action, filter state, search behaviour and event delegation intact; the collection container retains its existing class and IDs.
+- Split the shared filter-button styling: Items retains its purple accent, while the Spells Filter button now uses the section's blue accent.
+- Updated stylesheet cache token. No JavaScript, storage keys, catalogues, saved favourites, campaign records or user data changed.
+- Static checks and owner verification in the live app, including desktop and mobile Safari, remain required. The change is not considered live-tested until the app owner verifies it.
+
 ## Compact Items and Spells search headers; remove Denizens sticky bar — 11 December 2026
 
 - Reworked Items and Spells into a shared compact sticky search row with the Home control, search field and Filter toggle aligned on one line. Removed the redundant section titles; Items also no longer shows its explanatory subtitle.

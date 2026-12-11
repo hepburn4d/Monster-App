@@ -4645,3 +4645,29 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .location-card-actions{display:flex;align-items:center;gap:8px;margin-top:10px}.location-card-actions select{flex:1;min-width:0;min-height:35px;font-size:11px}.location-card-actions button{width:auto;min-height:35px;padding:6px 10px;font-size:11px}
 .location-empty{padding:23px 14px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);font-size:13px;text-align:center;line-height:1.5}
 @media(max-width:560px){.location-topbar{padding-top:8px}.location-topbar .shop-heading{align-items:flex-start}.location-tabs button{font-size:11px;gap:4px}.location-search-row,.location-library-toolbar{grid-template-columns:1fr}.location-form-footer{grid-template-columns:1fr}.location-primary-button{width:100%}.location-reference-card,.location-saved-card{padding:12px}}
+
+
+/* Locations Create: bring the specialist shop tools into one calm, optional
+   accordion stack. The legacy navigation remains in the hidden compatibility
+   container only; it is no longer part of the visible workflow. */
+#shopsScreen .location-specialist-tools{margin-top:16px}
+#shopsScreen .location-specialist-heading{padding:2px 2px 8px}
+#shopsScreen .location-specialist-heading h4{margin:0 0 4px;color:var(--text);font:700 16px Georgia,serif}
+#shopsScreen .location-specialist-heading p,#shopsScreen .location-specialist-description{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+#shopsScreen .location-specialist-list{display:grid;gap:8px}
+#shopsScreen .location-specialist-card{min-width:0;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden}
+#shopsScreen .location-specialist-card>summary{padding:12px 2px;color:var(--text);font-size:13px;font-weight:750;cursor:pointer;list-style:none}
+#shopsScreen .location-specialist-card>summary::-webkit-details-marker{display:none}
+#shopsScreen .location-specialist-card>summary::after{content:"＋";float:right;color:var(--section-accent);font-size:17px;line-height:1}
+#shopsScreen .location-specialist-card[open]>summary::after{content:"−"}
+#shopsScreen .location-specialist-card>.location-specialist-description{padding:0 2px 10px}
+#shopsScreen .location-specialist-card[open]{padding-bottom:12px}
+#shopsScreen .location-specialist-card .shop-panel{margin:0;padding:10px 0 0;border:0;background:transparent;box-shadow:none}
+#shopsScreen .location-specialist-card #shopCatalogue,
+#shopsScreen .location-specialist-card #shopGenerator,
+#shopsScreen .location-specialist-card #shopTavernPanel{min-width:0}
+#shopsScreen #locationLegacyTools{display:none!important}
+@media(max-width:560px){
+ #shopsScreen .location-specialist-card{padding-left:10px;padding-right:10px}
+ #shopsScreen .location-specialist-card .shop-control-row{grid-template-columns:minmax(0,1fr)}
+}

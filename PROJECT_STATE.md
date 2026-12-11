@@ -1,3 +1,11 @@
+### Campaign location inventories — 11 December 2026
+
+- Added an optional Inventory accordion to saved campaign locations that are shops, taverns or inns, including reference entries imported from Discover with those types.
+- Each campaign's saved location record owns its own optional `inventory` array within the existing `dm-companion-saved-shops-v1` store. Discover reference data and other campaigns are not modified.
+- Inventory entries support item name, category, price, quantity and description; quantities can be adjusted in place and entries removed. Existing Magical Items can be selected through name suggestions, which prefill their category and description while leaving shop price and stock quantity campaign-specific.
+- Existing saved records are read without migration; inventory is added only when the user adds the first item. Search also includes inventory item names.
+- Added mobile-first inventory styling and refreshed the Locations script cache token. Static checks and owner testing in the live app, including mobile Safari and campaign isolation, remain required.
+
 ### Locations Discover label cleanup — 11 December 2026
 
 - Removed the redundant “Reference Atlas” eyebrow above the current Discover heading.

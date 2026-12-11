@@ -60,6 +60,7 @@ const references=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let activeTab='discover';
+let currentNodeId='faerun';
 function activeId(){return typeof activeCampaignIdForLibrary==='function'?activeCampaignIdForLibrary():null;}
 function scopeForNew(){return $('locationCampaignScope')?.value||activeId()||'all';}
 function visible(item){return typeof isVisibleInActiveCampaign==='function'?isVisibleInActiveCampaign(item):true;}
@@ -72,11 +73,23 @@ function setTab(tab){
  });
  if(tab==='library')renderLibrary();
 }
-function typeLabel(type){return ({region:'Region',city:'City',settlement:'Settlement',landmark:'Landmark',shop:'Shop',tavern:'Tavern / inn',poi:'Point of interest'})[type]||'Location';}
+function typeLabel(type){return ({setting:'Setting',region:'Region',realm:'Realm',area:'Area',city:'City',settlement:'Settlement',landmark:'Landmark',shop:'Shop',inn:'Inn / tavern',tavern:'Tavern',temple:'Temple',poi:'Point of interest'})[type]||'Location';}
+function childrenOf(id){return references.filter(x=>x.parentId===id);}
+function nodePath(item){const path=[];let current=item;while(current){path.unshift(current);current=current.parentId?references.find(x=>x.id===current.parentId):null;}return path;}
+function regionOf(item){let current=item;while(current&&current.type!=='region')current=current.parentId?references.find(x=>x.id===current.parentId):null;return current?.id||'';}
+function renderBreadcrumb(){const node=references.find(x=>x.id===currentNodeId);const path=node?nodePath(node):[];$('locationBreadcrumb').innerHTML=path.map((item,i)=>'<button type="button" data-location-breadcrumb="'+esc(item.id)+'"'+(i===path.length-1?' aria-current="location"':'')+'>'+esc(item.name)+'</button>').join('<span aria-hidden="true">›</span>');}
 function renderDiscover(){
  const q=($('locationSearch')?.value||'').trim().toLowerCase(),region=$('locationRegionFilter')?.value||'';
- const items=references.filter(x=>(!region||x.region===region)&&(!q||(x.name+' '+x.region+' '+x.summary+' '+(x.tags||'')+' '+(x.places||[]).join(' ')).toLowerCase().includes(q)));
- $('locationDiscoverList').innerHTML=items.length?items.map((item,i)=>'<article class="location-reference-card"><div class="location-card-meta"><span>'+esc(typeLabel(item.type))+'</span><span>'+esc(item.region)+'</span></div><h4>'+esc(item.name)+'</h4><p>'+esc(item.summary)+'</p>'+(item.places?.length?'<div class="location-place-tags">'+item.places.map(p=>'<span>'+esc(p)+'</span>').join('')+'</div>':'')+(item.tags?'<small>'+esc(item.tags)+'</small>':'')+'<button type="button" class="location-add-button" data-import-location="'+i+'">＋ Add to campaign</button></article>').join(''):'<div class="location-empty">No matching reference locations. Try another search.</div>';
+ const searching=!!q;
+ const items=searching?references.filter(x=>(x.name+' '+x.summary+' '+x.source+' '+nodePath(x).map(p=>p.name).join(' ')).toLowerCase().includes(q)):childrenOf(currentNodeId).filter(x=>!region||regionOf(x)===region||x.id===region);
+ renderBreadcrumb();
+ const current=references.find(x=>x.id===currentNodeId);
+ $('locationDiscoverHeading').textContent=searching?'Search results':(current?.name||'Explore Faerûn');
+ $('locationDiscoverDescription').textContent=searching?'Matching entries from across the reference library. Their full hierarchy is shown beneath each name.':(current?.summary||'Choose a region to begin exploring the Forgotten Realms.');
+ $('locationDiscoverList').innerHTML=items.length?items.map(item=>{
+  const children=childrenOf(item.id),path=nodePath(item).slice(0,-1).map(p=>p.name).join(' › ');
+  return '<article class="location-reference-card"><div class="location-card-meta"><span>'+esc(typeLabel(item.type))+'</span><span>'+esc(item.source||'Reference library')+'</span></div><h4>'+esc(item.name)+'</h4>'+(searching?'<small class="location-hierarchy-path">'+esc(path)+'</small>':'')+'<p>'+esc(item.summary)+'</p><div class="location-reference-actions">'+(children.length?'<button type="button" class="location-explore-button" data-open-location="'+esc(item.id)+'">Explore '+children.length+' '+(children.length===1?'place':'places')+' <span aria-hidden="true">›</span></button>':'<span class="location-leaf-label">End of reference entry</span>')+'<button type="button" class="location-add-button" data-import-location="'+esc(item.id)+'">＋ Add to campaign</button></div></article>';
+ }).join(''):'<div class="location-empty">No matching places here. Try another search or go back a level.</div>';
 }
 function renderLibrary(){
  const q=($('locationLibrarySearch')?.value||'').trim().toLowerCase(),scope=$('locationLibraryScope')?.value||'current';
@@ -93,11 +106,12 @@ function addRecord(record){
  saveShop({...record,campaignId:record.campaignId||scopeForNew()});
  if(typeof refreshHomeBadges==='function')refreshHomeBadges();
 }
-function importReference(index){
- const item=references[index];if(!item)return;
- const existing=savedShops.find(x=>x.referenceKey===item.name&&x.campaignId===scopeForNew());
+function importReference(id){
+ const item=references.find(x=>x.id===id);if(!item)return;
+ const existing=savedShops.find(x=>x.referenceKey===item.id&&x.campaignId===scopeForNew());
  if(existing){alert('This reference is already in your location library.');return;}
- addRecord({title:item.name,summary:item.summary,area:item.region,locationType:'reference',referenceType:item.type,source,sourceDetail:item.tags||'',referenceKey:item.name,notes:'',campaignId:scopeForNew()});
+ const path=nodePath(item),parentPath=path.slice(0,-1).map(x=>x.name).join(' › ');
+ addRecord({title:item.name,summary:item.summary,area:parentPath,locationType:'reference',referenceType:item.type,source:item.source||'Forgotten Realms reference',sourceDetail:item.sourceDetail||'',referenceKey:item.id,referenceId:item.id,referenceParentId:item.parentId||'',referencePath:path.map(x=>x.name),notes:'',campaignId:scopeForNew()});
  setTab('library');
 }
 function createLocation(event){
@@ -113,12 +127,13 @@ function openSavedLocationById(id){openShopScreen();setTab('library');requestAni
 window.openShopScreen=openShopScreen;window.openSavedLocationById=openSavedLocationById;
 root.querySelectorAll('[data-location-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.locationTab)));
 $('locationSearch').addEventListener('input',renderDiscover);
-$('locationRegionFilter').innerHTML='<option value="">All regions</option>'+[...new Set(references.map(x=>x.region))].sort().map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+$('locationRegionFilter').innerHTML='<option value="">All regions</option>'+references.filter(x=>x.type==='region').map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
 $('locationRegionFilter').addEventListener('change',renderDiscover);
+$('locationBreadcrumb').addEventListener('click',e=>{const b=e.target.closest('[data-location-breadcrumb]');if(b){currentNodeId=b.dataset.locationBreadcrumb;$('locationSearch').value='';renderDiscover();}});
 $('locationCreateForm').addEventListener('submit',createLocation);
 $('locationLibrarySearch').addEventListener('input',renderLibrary);
 $('locationLibraryScope').addEventListener('change',renderLibrary);
-$('locationDiscoverList').addEventListener('click',e=>{const b=e.target.closest('[data-import-location]');if(b)importReference(Number(b.dataset.importLocation));});
+$('locationDiscoverList').addEventListener('click',e=>{const open=e.target.closest('[data-open-location]');if(open){currentNodeId=open.dataset.openLocation;$('locationRegionFilter').value='';renderDiscover();return;}const b=e.target.closest('[data-import-location]');if(b)importReference(b.dataset.importLocation);});
 $('locationLibraryList').addEventListener('change',e=>{const s=e.target.closest('[data-location-scope]');if(!s)return;const item=savedShops.find(x=>x.id===s.dataset.locationScope);if(item){item.campaignId=s.value;DMStorage.write('dm-companion-saved-shops-v1',savedShops);renderLibrary();if(typeof refreshHomeBadges==='function')refreshHomeBadges();}});
 $('locationLibraryList').addEventListener('input',e=>{const t=e.target.closest('[data-location-note]');if(!t)return;const item=savedShops.find(x=>x.id===t.dataset.locationNote);if(item){item.notes=t.value;DMStorage.write('dm-companion-saved-shops-v1',savedShops);}});
 $('locationLibraryList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-location]');if(!b)return;if(!confirm('Delete this location?'))return;savedShops=savedShops.filter(x=>x.id!==b.dataset.deleteLocation);DMStorage.write('dm-companion-saved-shops-v1',savedShops);renderLibrary();if(typeof refreshHomeBadges==='function')refreshHomeBadges();});

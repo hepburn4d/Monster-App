@@ -44,13 +44,7 @@ function campaignLocationCategory(place){
 }
 function campaignLocationIcon(place){
  const category=campaignLocationCategory(place);
- const drawings={
-  region:'<path d="M5 34 16 18l7 9L34 10l12 24M9 34h34M12 34c5-5 8-5 12 0s8 5 12 0"/><path d="m12 18 4-6 4 6M34 23l4-5 4 5"/>',
-  settlement:'<path d="M5 38h39M8 38V23l9-7 9 7v15M26 38V19l8-7 8 7v19M13 27h5v6h-5zM31 24h5v6h-5zM18 38v-7h5v7M34 12V6h4v9"/><path d="M34 6c4 0 6 1 8 3-3 2-5 2-8 1"/>',
-  building:'<path d="m5 22 19-14 19 14M9 21v19h30V21M20 40V28h9v12M14 25h5v5h-5zM33 5v10M33 5h6"/><path d="M7 41h34"/>',
-  poi:'<path d="M12 39V18l12-10 12 10v21M8 40h32M18 22h12M18 28h12M18 34h12"/><path d="m24 3 2 4-2 3-2-3zM5 13l3 2M43 13l-3 2"/>'
- };
- return '<svg class="campaign-location-icon campaign-location-icon--'+category+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+drawings[category]+'</g></svg>';
+ return '<img class="campaign-location-icon campaign-location-icon--'+category+'" src="assets/location-'+category+'-ink.png" alt="" aria-hidden="true" width="160" height="160" decoding="async" draggable="false">';
 }
 function campaignLocationRouteMarkup(event,sessionId,eventDate,eventClock){
  const place=event.linkedId?savedShops.find(item=>item.id===event.linkedId):null;

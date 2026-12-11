@@ -418,3 +418,12 @@
 - Tuned the narrow-screen size separately so the complete artwork remains within the parchment width on mobile Safari.
 - CSS and stylesheet cache token only. No JavaScript, event handlers, session records, storage keys or saved user data changed.
 - Static regression checks and GitHub Pages deployment must be checked. The owner still needs to verify the final appearance and expansion behaviour in the live app; this is not considered tested until confirmed.
+
+
+## Campaign journal location icons replaced with engraved illustrations — 11 December 2026
+
+- Replaced the four small inline SVG location markers in Campaign session journals with individual transparent-background sepia ink PNG illustrations: mountain range for regions, walled town for settlements, timber-and-stone inn/building for buildings, and rune-carved standing stone for points of interest.
+- The existing location-category mapping remains unchanged, including reference locations and the fallback for manually entered/unlinked places. Each image is decorative inside the existing accessible button; the button label, click/tap expansion, linked-location action and delete control remain intact.
+- Increased the marker display area to 52px on desktop and 46px on narrow screens so the engraved details remain legible while preserving the journal row layout. Images are resolution-independent at their 160px source size and have transparent backgrounds.
+- Added four small optimized PNG assets under `assets/`; updated Campaign renderer, scoped CSS and cache tokens. No saved location/session records, storage keys, event handlers or user data changed.
+- Static JavaScript/markup checks and GitHub Pages deployment must be checked. Owner visual verification on desktop and mobile Safari remains required; the change is not considered live-tested until confirmed in the app.

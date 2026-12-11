@@ -5150,12 +5150,12 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  display:flex;
  align-items:center;
  justify-content:center;
- flex:0 0 38px;
- width:38px;
- height:38px;
- min-height:38px;
+ flex:0 0 52px;
+ width:52px;
+ height:52px;
+ min-height:52px;
  margin-left:16px!important;
- padding:2px;
+ padding:0;
  border:0;
  border-radius:0;
  background:transparent!important;
@@ -5167,8 +5167,11 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  display:block;
  width:100%;
  height:100%;
- overflow:visible;
- color:currentColor;
+ object-fit:contain;
+ object-position:center;
+ pointer-events:none;
+ user-select:none;
+ -webkit-user-drag:none;
 }
 #campaignScreen .campaign-location-dot:focus-visible{
  outline:2px solid rgba(118,82,56,.55);
@@ -5180,7 +5183,7 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  #campaignScreen .campaign-location-dot:hover,
  #campaignScreen .campaign-location-dot:active,
  #campaignScreen .campaign-location-dot[aria-expanded="true"]{
-  flex-basis:36px;width:36px;height:36px;margin-left:16px!important;
+  flex-basis:46px;width:46px;height:46px;margin-left:16px!important;
  }
 }
 
@@ -5278,9 +5281,7 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 #campaignScreen .campaign-location-dot{
   color:#4b321c!important;
 }
-#campaignScreen .campaign-location-icon g{
-  stroke-width:2.55!important;
-}
+
 #campaignScreen .campaign-location-trail path{
   stroke:#56391e!important;
   stroke-width:2.25!important;

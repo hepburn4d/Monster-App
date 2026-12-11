@@ -4107,3 +4107,28 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   color:#fff3df!important;
   background:linear-gradient(180deg,#c2a477,#94744b)!important;
 }
+
+
+/* Campaign session atmosphere: a continuous in-world time-of-day colour wash. */
+.campaign-session .campaign-session-atmosphere{
+  background:linear-gradient(105deg,#eee4d0 0%,#dfd0b2 38%,var(--campaign-atmo-colour,#527fa8) 100%)!important;
+  transition:background 850ms ease,border-color 850ms ease,box-shadow 850ms ease;
+}
+.campaign-session .campaign-session-atmosphere-copy strong,
+.campaign-session .campaign-session-atmosphere-datetime strong{
+  color:var(--campaign-atmo-text,#30271c)!important;
+  transition:color 850ms ease;
+}
+.campaign-session .campaign-session-atmosphere-copy small,
+.campaign-session .campaign-session-atmosphere-datetime small{
+  color:var(--campaign-atmo-muted,#62513b)!important;
+  font-weight:700;
+  transition:color 850ms ease;
+}
+@media(prefers-reduced-motion:reduce){
+  .campaign-session .campaign-session-atmosphere,
+  .campaign-session .campaign-session-atmosphere-copy strong,
+  .campaign-session .campaign-session-atmosphere-datetime strong,
+  .campaign-session .campaign-session-atmosphere-copy small,
+  .campaign-session .campaign-session-atmosphere-datetime small{transition:none}
+}

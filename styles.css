@@ -4553,3 +4553,10 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 #campaignScreen .campaign-quest-card-head{
   justify-content:space-between;
 }
+
+
+/* Campaign journal: a hand-inked day-change annotation on the session parchment. */
+.campaign-day-transition{display:flex;align-items:center;gap:10px;margin:9px 5px;color:#795b36;font:italic 12px/1.35 Georgia,serif;text-align:center;}
+.campaign-day-transition::before,.campaign-day-transition::after{content:"";flex:1 1 auto;min-width:12px;border-top:1px solid rgba(121,91,54,.58);box-shadow:0 1px 0 rgba(255,248,224,.28);}
+.campaign-day-transition span{flex:0 1 auto;}
+@media(max-width:520px){.campaign-day-transition{gap:7px;margin:8px 2px;font-size:11px;}}

@@ -22,7 +22,8 @@ function readBackupData(){
   spells:read(APP_STORAGE_KEYS.spells,{favourites:[],groups:[]}),
   items:read(APP_STORAGE_KEYS.items,{favourites:[]}),
   recent:read(APP_STORAGE_KEYS.recent,[]),
-  encounters:read(APP_STORAGE_KEYS.encounters,[])
+  encounters:read(APP_STORAGE_KEYS.encounters,[]),
+  party:read(APP_STORAGE_KEYS.party,{members:Array.from({length:4},(_,i)=>({name:'Character '+(i+1),level:5}))})
  };
 }
 function exportAppData(){
@@ -54,6 +55,7 @@ function validateAppBackup(backup){
  if(d.shops.length>5000||d.npcs.saved.length>5000||d.spells.favourites.length>5000||d.spells.groups.length>5000||d.items.favourites.length>5000||d.recent.length>100)throw new Error('The backup contains an unexpectedly large amount of data.');
  if(!d.shops.every(x=>x&&typeof x==='object')||!d.npcs.saved.every(x=>x&&typeof x==='object'&&typeof x.id==='string')||!d.spells.groups.every(x=>x&&typeof x==='object'))throw new Error('Some saved records in this backup are invalid.');
  if(d.encounters!==undefined&&(!Array.isArray(d.encounters)||d.encounters.length>2000||!d.encounters.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters))))throw new Error('The saved encounters in this backup are invalid.');
+ if(d.party!==undefined&&(!d.party||typeof d.party!=='object'||Array.isArray(d.party)||!Array.isArray(d.party.members)||d.party.members.length>12||!d.party.members.every(m=>m&&typeof m==='object'&&!Array.isArray(m)&&Number.isInteger(Number(m.level))&&Number(m.level)>=1&&Number(m.level)<=20&&(m.name===undefined||typeof m.name==='string'))))throw new Error('The party configuration in this backup is invalid.');
  if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
  return d;
 }
@@ -64,7 +66,7 @@ function restoreAppData(file){
  reader.onload=()=>{
   try{
    const backup=JSON.parse(String(reader.result)),data=validateAppBackup(backup);
-   if(!confirm('Import this backup and replace the saved campaigns, NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
+   if(!confirm('Import this backup and replace the saved campaigns, party settings (when included), NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
    const values={
     [APP_STORAGE_KEYS.campaign]:JSON.stringify(data.campaign||{campaigns:[],activeCampaignId:null}),
     [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),
@@ -75,6 +77,8 @@ function restoreAppData(file){
     [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
     [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[])
    };
+   // Version-1 backups created before party support have no party field; preserve the current party in that case.
+   if(data.party!==undefined)values[APP_STORAGE_KEYS.party]=JSON.stringify(data.party);
    const previous={};Object.values(APP_STORAGE_KEYS).forEach(key=>previous[key]=DMStorage.readRaw(key));
    try{Object.entries(values).forEach(([key,value])=>{if(!DMStorage.writeRaw(key,value))throw new Error('Storage write failed for '+key);});}
    catch(error){Object.entries(previous).forEach(([key,value])=>{if(value===null)DMStorage.remove(key);else DMStorage.writeRaw(key,value);});throw error;}

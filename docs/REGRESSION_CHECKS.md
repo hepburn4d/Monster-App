@@ -83,3 +83,14 @@ Record any failure with the build SHA and the exact section/control so it can be
 - Expand Create a tavern or inn, generate and save an establishment, and confirm its campaign assignment.
 - Confirm the three specialist accordions can be opened independently, the basic location form still works, and My Locations remains the only saved-location list.
 - Repeat the flows on mobile Safari and reload to verify persistence.
+
+
+### Locations Discover hierarchy explorer
+
+- Open Discover and confirm Faerûn shows the regional branches.
+- Drill down through The North → Icewind Dale → Ten-Towns → Caer-Dineval and confirm Dinev’s Rest, Frostshrine and The Watchtower appear at the settlement level.
+- Drill down through Ten-Towns → Bremen and confirm its inn, shop, tavern and local landmarks appear.
+- Drill down through Heartlands → Shadowdale Town and confirm Druid’s Grove, House of the Lady and Morningdawn Hall appear.
+- Use breadcrumbs to move back up; use search to find a deep entry and check that its full parent path is shown.
+- Add a region, settlement and individual building to a test campaign. Confirm each appears in My Locations with its source and parent path, and that campaign assignment, notes, delete and home badge still work.
+- Confirm the existing Create form, specialist shop/tavern tools, saved records and Campaign location links still work. Repeat on mobile Safari.

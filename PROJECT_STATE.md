@@ -1,3 +1,8 @@
+### Baldur's Gate deployment cache refresh — 11 December 2026
+
+- Updated the Locations script cache token in the application shell so browsers request the new Baldur's Gate reference data rather than a cached copy.
+- No other application shell behaviour changed.
+
 ### Baldur's Gate Discover gazetteer — 11 December 2026
 
 - Expanded the existing Baldur’s Gate city reference into a drill-down hierarchy for the Upper City, Lower City and Outer City, with their named neighbourhoods, gates and major landmarks.

@@ -5,7 +5,7 @@
 - Added breadcrumb navigation, child counts, cross-hierarchy search and Add to campaign actions at every reference level. Search results show their parent path.
 - Imported reference records retain their sourcebook, stable reference ID, parent ID and full hierarchy path in additional fields while continuing to use the existing `dm-companion-saved-shops-v1` record store. Existing saved locations and shop/generator behaviour are unchanged.
 - Reference summaries are concise paraphrases, not replacements for the sourcebooks. Entries are only included where the source material supports the name or description; further source extraction can extend the hierarchy.
-- Updated Discover markup, scoped mobile-first styling, stylesheet cache token and documentation. Static checks and live desktop/mobile Safari testing remain to be confirmed.
+- Updated Discover markup, scoped mobile-first styling, stylesheet cache token and documentation. GitHub Actions static regression checks passed on the implementation (`d058d9e`, run 48827649118). Live desktop/mobile Safari testing remains to be confirmed.
 
 ### Locations header and tab badge refinement — 11 December 2026
 

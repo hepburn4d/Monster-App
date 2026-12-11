@@ -4264,3 +4264,9 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-location-info p{margin:3px 0;color:#725a3a;white-space:pre-line}
 .campaign-location-open{width:auto;min-height:30px;margin-top:7px;padding:5px 9px;border:1px solid rgba(112,79,43,.45);border-radius:6px;background:rgba(221,197,151,.48);color:#654522;font-size:11px}
 @media(max-width:520px){.campaign-location-route{min-height:76px;padding-right:4px}.campaign-location-trail{left:calc(17% - 22px)}.campaign-location-dot{margin-left:calc(17% - 7px)}.campaign-location-ink{font-size:16px}.campaign-location-info{margin-left:calc(17% + 12px);margin-right:2px}}
+
+/* Keep the location-marker remove control anchored to the right edge. */
+.campaign-location-route{padding-right:0;box-sizing:border-box}
+.campaign-location-stop{box-sizing:border-box;padding-right:0}
+.campaign-location-ink{flex:1 1 auto}
+.campaign-location-delete{flex:0 0 25px;margin-left:auto;align-self:center}

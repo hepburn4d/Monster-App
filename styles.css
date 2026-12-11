@@ -4560,3 +4560,12 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-day-transition::before,.campaign-day-transition::after{content:"";flex:1 1 auto;min-width:12px;border-top:1px solid rgba(121,91,54,.58);box-shadow:0 1px 0 rgba(255,248,224,.28);}
 .campaign-day-transition span{flex:0 1 auto;}
 @media(max-width:520px){.campaign-day-transition{gap:7px;margin:8px 2px;font-size:11px;}}
+
+
+/* Improve long-rest annotation contrast on the parchment. */
+.campaign-rest-ink{color:#56351f;text-shadow:0 1px rgba(255,248,226,.78)}
+.campaign-rest-ink small{color:#68472e}
+.campaign-rest-info{color:#38271c}
+.campaign-rest-info strong{color:#4a2d1c}
+.campaign-rest-info>small{color:#62452f}
+.campaign-rest-info p{color:#493323}

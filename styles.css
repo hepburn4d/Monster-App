@@ -4569,3 +4569,30 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-rest-info strong{color:#4a2d1c}
 .campaign-rest-info>small{color:#62452f}
 .campaign-rest-info p{color:#493323}
+
+
+/* Location journal label: prevent the global full-width button rule from
+   squeezing the flex row, and keep the label visually stationary on hover/tap. */
+#campaignScreen .campaign-location-ink,
+#campaignScreen .campaign-location-ink:hover,
+#campaignScreen .campaign-location-ink:active,
+#campaignScreen .campaign-location-ink:focus,
+#campaignScreen .campaign-location-ink[aria-expanded="true"]{
+  display:flex;
+  flex:1 1 0%;
+  width:auto!important;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  justify-content:flex-start;
+  white-space:normal;
+  overflow-wrap:break-word;
+  word-break:normal;
+  transition:none!important;
+  transform:none!important;
+}
+#campaignScreen .campaign-location-ink:focus:not(:focus-visible),
+#campaignScreen .campaign-location-dot:focus:not(:focus-visible){
+  outline:none!important;
+  box-shadow:none!important;
+}

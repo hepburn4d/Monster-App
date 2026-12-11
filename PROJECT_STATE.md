@@ -384,3 +384,11 @@
 - Shifted the location dot 4px left so its centre sits more closely over the dashed route line, on both desktop and narrow/mobile layouts.
 - Fixed the decorative dashed route SVG to the marker row's original height (82px desktop / 76px mobile). Opening the location information slip can now expand the route container without stretching or shifting the dashed line.
 - Kept the location popup stacking beneath the marker, and preserved the click dispatcher, linked-location action, independent remove control, event records, storage keys and saved user data. CSS-only change; no JavaScript changes.
+
+## Campaign journal continuous fantasy-map margin — 11 December 2026
+
+- Refined the Campaign session parchment's right-hand margin into a more continuous antique-atlas illustration: a repeating engraved mountain ridge, winding river, compass rose and conifer cluster.
+- Replaced the previous scattered doodle composition with a coherent geographical border treatment. Artwork remains a CSS/SVG overlay behind journal content, edge-anchored and repeatable as sessions grow; no fixed-height map canvas or raster asset was introduced.
+- Added a reduced-scale, lower-opacity treatment for narrow mobile screens to preserve the journal's readable central column and controls.
+- CSS-only presentation change. No Campaign JavaScript, event handlers, session records, storage keys or saved user data changed. Refreshed the stylesheet cache token in index.html.
+- Static source review completed; live GitHub Pages appearance and mobile Safari behaviour still require owner verification. This build is not considered tested until confirmed in the live app.

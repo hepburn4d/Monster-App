@@ -1,3 +1,10 @@
+### Campaign encounter symbol artwork and alignment — 11 December 2026
+
+- Replaced the thin crossed-line encounter glyph with a solid crossed-swords silhouette, closer to the supplied reference image and retaining the restrained crimson ink colour.
+- Shifted the encounter symbol and handwritten title right to match the Location marker's responsive alignment (20% on wider layouts, 17% on narrow screens). The remove control remains at the far right.
+- Aligned the encounter information slip with the shifted symbol/title group. Existing click-to-open, edit, delete behaviour and saved encounter data remain unchanged.
+- Updated `campaign.js`, `styles.css` and the campaign script cache token. JavaScript syntax and CSS brace balance checked; awaiting owner visual testing on the live app, including mobile Safari.
+
 ### Campaign encounter ink markers — 11 December 2026
 
 - Replaced the standard Encounter journal entry card with a parchment-style crossed-swords marker based on the supplied reference image. The swords use a restrained deep red ink treatment to distinguish encounters from the brown Location route markers.

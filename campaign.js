@@ -199,7 +199,7 @@ function createCampaignSession(){
 function campaignAdvanceTime(hours,note,kind='time',sessionId=null){
  const minutes=Math.max(0,Math.round(Number(hours||0)*60));if(!minutes)return;
  const session=campaignState.sessions.find(x=>x.id===sessionId)||campaignCurrentSession();if(!session){alert('Create a session before advancing campaign time.');return;}
- addCampaignEvent(kind,session.id,{title:kind==='rest'?'Long rest':'Time passes',summary:'',details:note||((minutes/60)+' hours pass'),hours:minutes/60});
+ addCampaignEvent(kind,session.id,{title:kind==='rest'?'Long rest':'Time passes',summary:'',details:note||'',hours:minutes/60});
 }
 document.getElementById('campaignEditDetails').addEventListener('click',()=>{const editor=document.getElementById('campaignDetailsEditor'),button=document.getElementById('campaignEditDetails');editor.hidden=false;button.hidden=true;button.setAttribute('aria-expanded','true');if(!editor.hidden)document.getElementById('campaignName').focus();});
 document.getElementById('saveCampaignDetails').addEventListener('click',()=>{saveCampaign();const editor=document.getElementById('campaignDetailsEditor'),button=document.getElementById('campaignEditDetails');editor.hidden=true;button.hidden=false;button.setAttribute('aria-expanded','false');button.textContent='✎ Edit';});

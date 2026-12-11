@@ -1,3 +1,10 @@
+### Campaign location popup dispatch and quiet title styling — 11 December 2026
+
+- Moved location popup handling into the existing Campaign session click dispatcher instead of stopping propagation in a separate capture-phase listener. Both the marker dot and location name now use the same delegated toggle handler.
+- Always render the location information slip, including for manually entered locations that do not resolve to a saved Locations record. Linked saved locations still show their type, area, summary, campaign notes and View in Locations action.
+- Removed hover/active/expanded colour, underline, shadow and tap-highlight changes from the handwritten location title; the dot also retains its appearance while pressed or expanded.
+- Preserved the remove control, existing location links, campaign event records and storage keys. Updated Campaign JS/CSS cache tokens; awaiting live desktop and mobile Safari testing.
+
 ### Campaign location popup click targets — 11 December 2026
 
 - Made both the location marker dot and its handwritten location name independent, accessible button targets for opening the same parchment information slip. Clicking either now opens or closes the details; both controls keep their expanded state in sync.

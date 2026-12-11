@@ -5079,3 +5079,46 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   background:transparent;
   border-radius:0;
 }
+
+
+/* Character tabs: class identity is the accent; health is a separate bottom bar. */
+#playersScreen .player-tab{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:42px;
+  padding:7px 13px 10px;
+  border:1px solid color-mix(in srgb,var(--player-class-accent,#718096) 52%,#394452);
+  border-radius:9px;
+  background:linear-gradient(115deg,color-mix(in srgb,var(--player-class-accent,#718096) 15%,#202936),#202936 78%);
+  color:#e5eaf0;
+  box-shadow:inset 2px 0 0 color-mix(in srgb,var(--player-class-accent,#718096) 78%,transparent);
+  text-align:left;
+}
+#playersScreen .player-tab.active{
+  border-color:var(--player-class-accent,#9aa8b8);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--player-class-accent,#718096) 25%,#202936),#26313e 82%);
+  color:#fff;
+  box-shadow:inset 2px 0 0 var(--player-class-accent,#9aa8b8),0 0 0 1px color-mix(in srgb,var(--player-class-accent,#718096) 24%,transparent);
+}
+#playersScreen .player-tab-name{position:relative;z-index:1}
+#playersScreen .player-tab-remove{position:relative;z-index:2;color:#c5ced8}
+#playersScreen .player-tab-health{position:absolute;z-index:1;left:0;right:0;bottom:0;height:3px;background:#303a45}
+#playersScreen .player-tab-health::after{content:"";display:block;width:var(--player-hp-percent,0%);height:100%;background:#74b69a;transition:width .2s ease}
+#playersScreen .player-tab-health.wounded::after{background:#d2aa62}
+#playersScreen .player-tab-health.critical::after{background:#c66b70}
+#playersScreen .player-class-artificer{--player-class-accent:#c58c64}
+#playersScreen .player-class-barbarian{--player-class-accent:#c66b70}
+#playersScreen .player-class-bard{--player-class-accent:#c47c9a}
+#playersScreen .player-class-cleric{--player-class-accent:#c9a76b}
+#playersScreen .player-class-druid{--player-class-accent:#79ad87}
+#playersScreen .player-class-fighter{--player-class-accent:#8298b5}
+#playersScreen .player-class-monk{--player-class-accent:#b98b63}
+#playersScreen .player-class-paladin{--player-class-accent:#d0bd83}
+#playersScreen .player-class-ranger{--player-class-accent:#58a99c}
+#playersScreen .player-class-rogue{--player-class-accent:#9a83bb}
+#playersScreen .player-class-sorcerer{--player-class-accent:#b76b91}
+#playersScreen .player-class-warlock{--player-class-accent:#9878c2}
+#playersScreen .player-class-wizard{--player-class-accent:#7198d3}
+#playersScreen .player-class-unassigned{--player-class-accent:#8a96a5}
+@media(max-width:420px){#playersScreen .player-tab{padding-left:10px;padding-right:10px}}

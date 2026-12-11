@@ -1,3 +1,10 @@
+## Alphabetical Items catalogue — 11 December 2026
+
+- Sorts the visible Items results alphabetically by item name, case-insensitively, with numeric-aware comparison. Sorting applies consistently to All items, Equipment, Magic items and Favourites, and remains in effect after search and filter changes.
+- Sorting is applied to the newly constructed filtered result array, not the underlying equipment/magic catalogues or stored records. Random item selection continues to use its independent weighted random pool.
+- Refreshed the magic-items.js cache token. No catalogue data, favourite records, inventories, campaign records, storage keys or user data changed.
+- GitHub Actions static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Silver equipment styling; preserve purple magical items — 11 December 2026
 
 - Added a restrained silver/steel treatment to mundane equipment cards: cool grey-blue surface tint, silver border, title, expand marker and category tags. Expanded equipment cards receive a slightly clearer silver outline.

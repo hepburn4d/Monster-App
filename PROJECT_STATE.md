@@ -1,3 +1,10 @@
+### Locations header and tab badge refinement — 11 December 2026
+
+- Removed the redundant Locations title and subtitle from the Locations screen header while retaining the back-to-home control.
+- Adjusted the three-tab proportions and prevented the My Locations count badge from shrinking, including narrow mobile widths.
+- CSS-only presentation change plus cache-busting stylesheet reference; no JavaScript, storage keys, saved records or application behaviour changed.
+- Static checks and live owner testing remain to be confirmed.
+
 ### Locations creation tools consolidation — 11 December 2026
 
 - Removed the visible legacy “Shop stock & location generators” toggle and nested old navigation from the Create workflow.

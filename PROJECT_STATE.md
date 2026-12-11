@@ -1,3 +1,11 @@
+## Campaign session journal mapmaker parchment treatment — 11 December 2026
+
+- Introduced a first visual pass inspired by the supplied antique fantasy map: warm mottled parchment grain, subtle edge darkening and dirt variation, a crisp square ink border and fine inset frame.
+- Added low-contrast hand-drawn mountain/path, pine-tree and compass illustrations anchored to the session card margins. Decorations are CSS/SVG overlays rather than one fixed-size background image, so they remain pinned to the card edges as journal content grows. Central reading area stays clear.
+- Used a small repeating WebP paper-grain tile with layered CSS colour washes; no single stretched background or fixed-height map canvas. Mobile Safari receives smaller, quieter margin illustrations.
+- Presentation-only change to Campaign session cards. No journal rendering data, event handlers, campaign storage, saved sessions or records changed. Existing location icon work remains intact.
+- Refreshed stylesheet cache token. Needs owner visual verification on live GitHub Pages, especially long/expanding sessions and mobile Safari; not considered tested until confirmed.
+
 ## Campaign journal location map-ink icons — 11 December 2026
 
 - Replaced the plain circular location marker in Campaign session journal routes with four small hand-drawn cartographic SVG marks: terrain/mountains for Region, clustered buildings for Settlement, a simple roofline for Building, and a standing-stone landmark for Point of interest.

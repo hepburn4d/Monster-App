@@ -64,3 +64,11 @@ Before changing a shared function, storage key, script order or event listener:
 5. Test the affected section and the neighbouring navigation/save flows in the live app, including mobile Safari.
 
 Static checks do not simulate user interactions. A passing workflow is necessary regression protection, not proof that a UI change works in the browser.
+
+
+## Locations world builder — 11 December 2026
+
+- `shops.js` remains the owner of the existing shop catalogue, generator, saved location array and storage key `dm-companion-saved-shops-v1`.
+- `locations.js` owns the Locations screen presentation: Discover / Create / My Locations tabs, reference search and import, concise location creation, campaign assignment and saved-location management. It uses the existing `savedShops`, `saveShop`, `DMStorage`, campaign helpers and screen navigation contracts.
+- The reference browser currently contains concise, source-attributed entries from the uploaded *Forgotten Realms: Heroes of Faerûn* material. Extend the reference array only with verified source details; do not infer book facts.
+- The previous shop catalogue and generators remain in the Locations screen under the expandable “Shop stock & location generators” area. Keep their existing element IDs and event owners intact.

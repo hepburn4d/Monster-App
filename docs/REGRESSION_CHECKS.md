@@ -63,3 +63,13 @@ Use this after a change that affects the relevant area. Test the live deployed a
 - [ ] Background and restore Safari, then confirm the app and saved data remain available.
 
 Record any failure with the build SHA and the exact section/control so it can be reproduced.
+
+
+### Locations world builder
+
+- Open Locations from the home menu; check Discover / Create / My Locations tabs and narrow mobile layout.
+- Search and filter reference entries; import one and verify source attribution and campaign assignment.
+- Create a minimal location with only a name; verify optional fields can remain blank and the record appears in My Locations.
+- Edit campaign assignment and notes, delete a test location, and verify the home badge and Campaign linked-location picker update.
+- Expand Shop stock & location generators and test the existing shop catalogue, shop generator, tavern generator and points-of-interest save flow.
+- Verify existing dummy saved locations remain readable; reload and confirm new records persist. Test on mobile Safari.

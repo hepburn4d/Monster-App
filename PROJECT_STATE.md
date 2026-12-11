@@ -1,3 +1,13 @@
+### Locations world builder redesign — 11 December 2026
+
+- Replaced the disjointed Locations landing layout with three focused destinations: Discover, Create and My Locations.
+- Added a searchable/filterable reference browser with concise source-attributed entries based on the uploaded *Forgotten Realms: Heroes of Faerûn* material, including Sword Coast, the North, Vilhon Reach, Calimshan and Moonshae Isles examples.
+- Added a minimal location form: name required; type, area and description are quick optional/context fields; campaign assignment defaults to the active campaign.
+- Imported references and created locations are saved through the existing `dm-companion-saved-shops-v1` store, retaining compatibility with Campaign links and home badges. Existing saved data is not migrated or discarded.
+- Retained the existing shop catalogue, shop/tavern generators and point-of-interest controls in an expandable specialist-tools area.
+- Added `locations.js`, updated the Locations screen and section styling, and documented the module contract and manual regression steps.
+- Static syntax/markup checks and CI are required; live app and mobile Safari behaviour remain unverified until owner testing.
+
 ### Manual end-to-end regression checklist — 11 December 2026
 
 - Expanded `docs/REGRESSION_CHECKS.md` with a manual browser checklist covering home navigation and badges, feature controls and persistence, campaign-linked records, backup/restore including legacy version-1 files, and mobile Safari.

@@ -1,3 +1,10 @@
+## Campaign parchment repeat image loading fix — 11 December 2026
+
+- Corrected the repeat-tile asset so the original map PNG is embedded directly inside the SVG as a data URI, rather than relying on a nested relative image reference. This avoids browsers failing to resolve the PNG when the SVG is loaded as a CSS background.
+- Kept the complete 1040×1791 illustration and the transparent 271px tile buffer; desktop/mobile display sizes, artwork width, spacing, and parchment treatment are unchanged.
+- Added an asset query token and refreshed the stylesheet cache token. No campaign logic, session records, storage keys or user data changed.
+- Requires owner verification in live desktop and mobile Safari; not considered tested until confirmed.
+
 ## Campaign parchment repeat keeps full illustration — 11 December 2026
 
 - Corrected the repeat treatment after the CSS mask visibly clipped the bottom of each map illustration.

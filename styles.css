@@ -4773,3 +4773,68 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  #shopsScreen .location-quick-stock-controls{grid-template-columns:1fr}
  #shopsScreen .location-quick-stock-profiles button{flex:1 1 calc(50% - 6px)}
 }
+
+
+/* Shared section header rhythm — keep the Home control in the same place
+   across every workspace without changing each section's visual identity. */
+#campaignScreen,
+#quickReferenceScreen,
+#lootScreen,
+#npcScreen{
+  padding-top:12px;
+}
+#monsterScreen > .workspace-bar,
+#playersScreen > .player-toolbar{
+  margin-top:12px;
+}
+#shopsScreen > .location-topbar{
+  margin-top:8px;
+}
+#quickReferenceScreen .quickref-heading{
+  top:0;
+}
+:is(
+  #monsterScreen .workspace-controls,
+  #campaignScreen .campaign-heading,
+  #quickReferenceScreen .quickref-heading,
+  #lootScreen .loot-heading,
+  #npcScreen .npc-heading,
+  #itemsScreen .item-heading,
+  #spellScreen .spell-heading,
+  #playersScreen .player-toolbar-top,
+  #shopsScreen .location-topbar .shop-heading
+){
+  min-height:42px;
+  align-items:center!important;
+}
+:is(
+  #monsterScreen .workspace-controls,
+  #campaignScreen .campaign-heading,
+  #quickReferenceScreen .quickref-heading,
+  #lootScreen .loot-heading,
+  #npcScreen .npc-heading,
+  #itemsScreen .item-heading,
+  #spellScreen .spell-heading,
+  #playersScreen .player-toolbar-top,
+  #shopsScreen .location-topbar .shop-heading
+) > .back-home,
+:is(
+  #monsterScreen .workspace-controls,
+  #campaignScreen .campaign-heading,
+  #quickReferenceScreen .quickref-heading,
+  #lootScreen .loot-heading,
+  #npcScreen .npc-heading,
+  #itemsScreen .item-heading,
+  #spellScreen .spell-heading,
+  #playersScreen .player-toolbar-top,
+  #shopsScreen .location-topbar .shop-heading
+) .back-home{
+  align-self:center;
+  flex:0 0 40px;
+  width:40px;
+  min-width:40px;
+  max-width:40px;
+  height:40px;
+  min-height:40px;
+  margin:0;
+}

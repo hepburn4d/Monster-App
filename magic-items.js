@@ -76,7 +76,7 @@ document.getElementById('itemSearch').addEventListener('input',renderMagicItems)
 document.getElementById('itemFiltersToggle').addEventListener('click',()=>{
  const controls=document.getElementById('itemControls'),expanded=controls.hidden;controls.hidden=!expanded;
  document.getElementById('itemFiltersToggle').setAttribute('aria-expanded',String(expanded));
- document.getElementById('itemFiltersToggle').textContent=expanded?'Hide filters ▴':'Filters ▾';
+ document.getElementById('itemFiltersToggle').setAttribute('aria-label',expanded?'Hide filters':'Show filters');
 });
 document.querySelector('.item-collections').addEventListener('click',event=>{
  const button=event.target.closest('[data-item-collection]');if(!button)return;

@@ -4,6 +4,13 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign session time-of-day atmosphere — 11 December 2026
+
+- Added a continuous in-game-time colour wash to the right side of the session weather/time strip, moving through twilight blue, dawn rose, morning light, midday sky blue, afternoon blue, sunset amber/orange and dusk purple.
+- The palette interpolates between time anchors using the session's displayed in-world clock (including time advanced by journal actions and long rests); the weather side retains its parchment treatment.
+- Time/date text switches between dark ink and warm ivory based on the interpolated colour brightness. CSS transitions soften changes, with reduced-motion preferences respected.
+- No campaign storage keys, saved records, weather selection or clock behaviour changed. Updated CSS and campaign script cache tokens. Awaiting owner visual testing on the live app, especially on mobile Safari.
+
 ### Campaign journal ribbon palette — 11 December 2026
 
 - Reassigned Weather entries to the existing Campaign Note blue.

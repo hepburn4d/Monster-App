@@ -4542,3 +4542,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 #campaignScreen #campaignTabs::after{
   flex-basis:calc(50% + 60px);
 }
+
+
+/* Keep the manual NPC title field genuinely hidden when a saved NPC is linked. */
+#campaignScreen #campaignNpcManualTitle[hidden]{display:none!important}

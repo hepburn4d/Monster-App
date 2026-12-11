@@ -5016,3 +5016,40 @@ main>section:not(#homeScreen){
 .campaign-location-info{
   margin-top:0;
 }
+
+
+/* Unified Items compendium — equipment and magic share one searchable catalogue. */
+.items-screen{--item-accent:#a98bd2;--item-glow:rgba(116,77,160,.2)}
+.item-heading{align-items:center}
+.item-heading h2{color:#eadcf8}
+.item-heading p{color:#b8a9ca;font-size:12px;margin:3px 0 0}
+.item-toolbar{border-bottom-color:rgba(169,139,210,.34)}
+.item-search-row input:focus{border-color:var(--item-accent);box-shadow:0 0 0 3px var(--item-glow)}
+.item-filter-toggle{border-color:rgba(169,139,210,.48);background:#292438;color:#e8ddf5}
+.item-collections{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:11px 0 4px}
+.item-collection-chip{border-color:rgba(169,139,210,.4);background:#211e2c;color:#ded5eb}
+.item-collection-chip.active{border-color:var(--item-accent);background:rgba(116,77,160,.28);color:#f0e5ff;box-shadow:inset 0 0 0 1px rgba(169,139,210,.2)}
+.item-random-button{margin-left:auto}
+.item-controls[hidden]{display:none}
+.item-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.item-filter-row label{display:flex;flex-direction:column;gap:5px;color:#c7b9d7;font-size:11px;min-width:0}
+.item-filter-row label[hidden]{display:none}
+.item-filter-row select{width:100%;background:#1b1b28;border-color:rgba(169,139,210,.35);color:#e8e1f0}
+.item-count{color:#b9adc8}
+.item-list{gap:10px}
+.magic-item{border-color:rgba(169,139,210,.24);background:linear-gradient(145deg,#211f2b,#171923)}
+.magic-item[open]{border-color:rgba(169,139,210,.75);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.magic-item-name{color:#eadcf8}
+.magic-item-main:after{color:#c6a9ec}
+.magic-item-tag.item-kind-equipment{border-color:rgba(169,139,210,.42);color:#d7c7eb;background:rgba(116,77,160,.12)}
+.magic-item-favourite{border-color:rgba(169,139,210,.36);background:#292438;color:#cbb7e5}
+.magic-item-favourite.active{color:#f4d68c;border-color:#c49a4e;background:#4b3d27}
+.magic-item-equipment-details{color:#dce0e8;font-size:13px;line-height:1.55}
+.magic-item-equipment-details p{margin:0 0 9px}
+.magic-item-equipment-details .magic-item-source{margin-top:10px}
+@media(max-width:760px){
+ .item-random-button{margin-left:0}
+ .item-collections{gap:6px}
+ .item-collection-chip{padding:7px 10px;font-size:11px}
+ .item-filter-row{grid-template-columns:1fr}
+}

@@ -213,7 +213,10 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .item-toolbar{position:sticky;top:0;z-index:24;width:calc(100% + clamp(24px,4vw,44px));margin-left:calc(0px - clamp(12px,2vw,22px));margin-right:calc(0px - clamp(12px,2vw,22px));padding:10px clamp(12px,2vw,22px);background:linear-gradient(180deg,#101820 85%,#101820ed);border-bottom:1px solid #344152}
 .item-search-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center}
 .item-search-row input{min-width:0;min-height:42px;padding:9px 11px}
-.item-filter-toggle,.spell-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:88px;min-height:42px;padding:8px 11px;white-space:nowrap;background:#292438;border-color:rgba(169,139,210,.48);color:#e8ddf5;font-size:12px}
+.item-filter-toggle,.spell-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:88px;min-height:42px;padding:8px 11px;white-space:nowrap;font-size:12px}
+.item-filter-toggle{background:#292438;border-color:rgba(169,139,210,.48);color:#e8ddf5}
+.spell-filter-toggle{background:#202d3b;border-color:rgba(113,152,211,.55);color:#dce9fb}
+.spell-filter-toggle:hover{background:#26384e;border-color:#7198d3}
 .filter-toggle-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;font-size:20px;font-weight:500;line-height:1;transform:rotate(0deg);transition:transform .2s ease}
 .item-filter-toggle[aria-expanded="true"] .filter-toggle-icon,.spell-filter-toggle[aria-expanded="true"] .filter-toggle-icon{transform:rotate(45deg)}
 .item-controls[hidden],.spell-controls[hidden]{display:none}
@@ -5123,3 +5126,8 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 #playersScreen .player-class-wizard{--player-class-accent:#7198d3}
 #playersScreen .player-class-unassigned{--player-class-accent:#8a96a5}
 @media(max-width:420px){#playersScreen .player-tab{padding-left:10px;padding-right:10px}}
+
+
+/* Keep the Items collection actions inside its expandable filter panel. */
+.item-controls .item-collections{padding-top:11px}
+@media(max-width:760px){.item-controls .item-collections{gap:6px}.item-controls .item-collection-chip{padding:7px 10px;font-size:11px}}

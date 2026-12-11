@@ -63,6 +63,7 @@ function populateShopSelects(){
  document.getElementById('generatedShopType').innerHTML='<option value="random">Surprise me</option>'+opts;
 }
 function openShopScreen(){populateShopSelects();document.getElementById('shopTypeSelect').value=selectedShopId;renderShopCatalogue();renderSavedShops();showAppScreen('shopsScreen');}
+window.openShopScreen=openShopScreen;
 function openSavedLocationById(id){
  const place=savedShops.find(x=>x.id===id);if(!place){alert('This saved location could not be found. It may have been deleted.');return;}
  openShopScreen();

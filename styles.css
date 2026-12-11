@@ -5003,3 +5003,16 @@ main>section:not(#homeScreen){
   background:rgba(70,127,83,.12);
 }
 #npcScreen .location-associated-npcs>strong{color:#a9d2ae}
+
+/* Campaign location expansion: keep the marker row anchored above its details.
+   The route grows downward when opened; its header must not be vertically centred
+   against the combined header + details height. */
+.campaign-location-route{
+  display:block;
+}
+.campaign-location-stop{
+  align-items:center;
+}
+.campaign-location-info{
+  margin-top:0;
+}

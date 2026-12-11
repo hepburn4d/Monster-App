@@ -1,3 +1,10 @@
+## Shared screen visibility regression — 11 December 2026
+
+- Fixed a malformed opening tag immediately before the Items screen in index.html: `<sec<section` is now the valid `<section`.
+- The malformed tag caused the browser to treat the Items screen as an ancestor of the subsequent screens. Since navigation hides Items when switching sections, this also hid Combat Encounters, Adventurers, Spells and Locations, including their back-to-home controls.
+- Corrected only the HTML section boundary. No feature scripts, CSS, storage keys, data formats or saved user data were changed.
+- GitHub Actions static regression checks and Pages deployment must be checked for the resulting commit. Owner verification in the live app and mobile Safari is still required; do not consider the issue fully resolved until tested.
+
 ### Spells and Locations screen cache refresh — 11 December 2026
 
 - Investigated the reported blank Spells and Locations screens. The current source files and screen IDs are present and pass JavaScript syntax checks; the issue is consistent with stale browser-cached section entrypoint scripts after recent workspace changes.

@@ -56,3 +56,8 @@ Do not change storage keys or record formats as part of routine stabilisation. P
 ## Lightweight regression checks
 
 Run `node scripts/check-project.mjs` from the repository root before publishing. It checks JavaScript syntax, local script references and critical load order, duplicate HTML IDs, inline event-handler attributes, and the home-menu navigation contracts. GitHub Actions runs the same checks on pushes and pull requests. See [REGRESSION_CHECKS.md](REGRESSION_CHECKS.md) for scope and limitations. These checks do not replace browser or mobile Safari testing.
+
+
+## Module contracts and event ownership
+
+The current cross-file function entry points, storage-key ownership, classic-script constraints and event-listener rules are recorded in [MODULE_CONTRACTS.md](MODULE_CONTRACTS.md). Update that document whenever a shared contract changes. Keep feature controls owned by their feature module and leave screen navigation to `navigation.js`.

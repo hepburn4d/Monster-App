@@ -1,3 +1,10 @@
+### Campaign location expansion alignment — 11 December 2026
+
+- Fixed the Campaign journal location marker layout so the dot, handwritten title and remove control remain anchored in the header row when location details are expanded.
+- The location route now grows downward and the details panel appears beneath the stable header, rather than vertically centring the header within the expanded combined height.
+- CSS-only change; campaign location records, event handlers, expand/collapse behaviour, storage keys and user data are unchanged. Refreshed the stylesheet cache token.
+- Static regression checks and owner verification in the live app, including mobile Safari and long wrapped location names, remain required.
+
 ### NPC workspace visual refinement — 11 December 2026
 
 - Aligned the NPC workspace accent palette with the forest-green NPC home-menu card, replacing the inherited warm Locations/brown accents across the NPC tabs, Discover cards, creation panels, saved-character details and related controls.

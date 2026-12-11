@@ -6,7 +6,8 @@ const magicItemRecords=Array.isArray(window.MAGIC_ITEMS)?window.MAGIC_ITEMS:[];
 const equipmentItemRecords=Array.isArray(window.PLAYER_MUNDANE_ITEMS)?window.PLAYER_MUNDANE_ITEMS:[];
 itemState.favourites=itemState.favourites.filter(name=>equipmentItemRecords.some(item=>item.name===name)||magicItemRecords.some(item=>item.name===name));
 function allItemRecords(){
- const equipment=equipmentItemRecords.map(item=>({...item,id:'equipment:'+item.name,kind:'equipment',type:item.category,category:item.category,rarity:'',attunement:null,source:"Player's Handbook (2024)"}));
+ const magicNames=new Set(magicItemRecords.map(item=>String(item.name||'').trim().toLowerCase()));
+ const equipment=equipmentItemRecords.filter(item=>!magicNames.has(String(item.name||'').trim().toLowerCase())).map(item=>({...item,id:'equipment:'+item.name,kind:'equipment',type:item.category,category:item.category,rarity:'',attunement:null,source:"Player's Handbook (2024)"}));
  const magic=magicItemRecords.map(item=>({...item,id:'magic:'+item.name,kind:'magic',category:item.type,type:item.type,cost:'',weight:'',meta:'',magic:true}));
  return [...equipment,...magic];
 }

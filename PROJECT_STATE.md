@@ -4,6 +4,12 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign atmosphere weather text contrast — 11 December 2026
+
+- Kept the weather title and period label fixed in dark ink on the parchment side of the atmosphere strip.
+- Only the time/date text on the changing colour side adapts between dark and light text for contrast. No campaign JavaScript, clock logic or saved data changed.
+- Updated the stylesheet cache token. Awaiting owner confirmation on the live app, including mobile Safari.
+
 ### Campaign session time-of-day atmosphere — 11 December 2026
 
 - Added a continuous in-game-time colour wash to the right side of the session weather/time strip, moving through twilight blue, dawn rose, morning light, midday sky blue, afternoon blue, sunset amber/orange and dusk purple.

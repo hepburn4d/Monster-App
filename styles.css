@@ -4315,3 +4315,17 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 @media(max-width:520px){
  .campaign-encounter-info,.campaign-rest-info{margin-left:calc(12% - 7px)!important}
 }
+
+
+/* Session journal route markers: left-align the decorative icons with the
+   inset used by the coloured event cards, rather than centring them in the row. */
+.campaign-location-trail{left:-4px!important}
+.campaign-location-dot{margin-left:10px!important}
+.campaign-encounter-symbol,.campaign-rest-symbol{margin-left:10px!important}
+.campaign-location-info,.campaign-encounter-info,.campaign-rest-info{margin-left:10px!important}
+@media(max-width:520px){
+ .campaign-location-trail{left:-4px!important}
+ .campaign-location-dot{margin-left:10px!important}
+ .campaign-encounter-symbol,.campaign-rest-symbol{margin-left:10px!important}
+ .campaign-location-info,.campaign-encounter-info,.campaign-rest-info{margin-left:10px!important}
+}

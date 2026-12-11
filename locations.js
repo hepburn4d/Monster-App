@@ -172,11 +172,21 @@ function renderDiscover(){
   return '<article class="location-reference-card"><div class="location-card-meta"><span>'+esc(typeLabel(item.type))+'</span><span>'+esc(item.source||'Reference library')+'</span></div><h4>'+esc(item.name)+'</h4>'+(searching?'<small class="location-hierarchy-path">'+esc(path)+'</small>':'')+'<p>'+esc(item.summary)+'</p><div class="location-reference-actions">'+(children.length?'<button type="button" class="location-explore-button" data-open-location="'+esc(item.id)+'">Explore '+children.length+' '+(children.length===1?'place':'places')+' <span aria-hidden="true">›</span></button>':'')+'<button type="button" class="location-add-button" data-import-location="'+esc(item.id)+'">＋ Add to campaign</button></div></article>';
  }).join(''):'<div class="location-empty">No matching places here. Try another search or go back a level.</div>';
 }
+function inventoryEligible(item){
+ return ['shop','tavern','inn'].includes(item.locationType)||(item.locationType==='reference'&&['shop','tavern','inn'].includes(item.referenceType));
+}
+function renderInventory(item){
+ const inventory=Array.isArray(item.inventory)?item.inventory:[];
+ const rows=inventory.length?inventory.map(entry=>'<div class="location-inventory-item"><div class="location-inventory-item-main"><strong>'+esc(entry.name)+'</strong><small>'+esc([entry.category,entry.price?entry.price:null].filter(Boolean).join(' · '))+'</small>'+(entry.description?'<p>'+esc(entry.description)+'</p>':'')+'</div><label class="location-inventory-quantity">Qty<input type="number" min="0" step="1" value="'+esc(entry.quantity??1)+'" data-inventory-quantity-location="'+esc(item.id)+'" data-inventory-quantity-id="'+esc(entry.id)+'" aria-label="Quantity of '+esc(entry.name)+'"></label><button type="button" class="location-inventory-remove" data-inventory-remove-location="'+esc(item.id)+'" data-inventory-remove-id="'+esc(entry.id)+'" aria-label="Remove '+esc(entry.name)+'">Remove</button></div>').join(''):'<p class="location-inventory-empty">Nothing in stock yet. Add the first item below.</p>';
+ return '<details class="location-inventory"><summary>Inventory <span>'+inventory.length+'</span></summary><div class="location-inventory-content"><div class="location-inventory-list">'+rows+'</div><form class="location-inventory-form" data-inventory-form="'+esc(item.id)+'"><div class="location-inventory-form-heading">Add an item</div><label>Item name<input type="text" maxlength="100" required list="locationInventoryMagicItems" data-inventory-name placeholder="e.g. Potion of Healing"></label><div class="location-inventory-form-row"><label>Category<input type="text" maxlength="60" data-inventory-category placeholder="e.g. Potion"></label><label>Price<input type="text" maxlength="40" data-inventory-price placeholder="e.g. 50 gp"></label><label>Quantity<input type="number" min="0" max="9999" step="1" value="1" data-inventory-new-quantity></label></div><label>Description<textarea rows="2" maxlength="800" data-inventory-description placeholder="Optional details, properties or notes"></textarea></label><button type="submit" class="location-inventory-add">＋ Add to inventory</button></form></div></details>';
+}
 function renderLibrary(){
  const q=($('locationLibrarySearch')?.value||'').trim().toLowerCase(),scope=$('locationLibraryScope')?.value||'current';
- const records=(Array.isArray(savedShops)?savedShops:[]).filter(x=>(scope==='all'||visible(x))&&(!q||(x.title+' '+(x.area||'')+' '+(x.summary||'')+' '+(x.notes||'')).toLowerCase().includes(q)));
+ const records=(Array.isArray(savedShops)?savedShops:[]).filter(x=>(scope==='all'||visible(x))&&(!q||(x.title+' '+(x.area||'')+' '+(x.summary||'')+' '+(x.notes||'')+' '+(Array.isArray(x.inventory)?x.inventory.map(i=>i.name).join(' '):'')).toLowerCase().includes(q)));
  $('locationLibraryCount').textContent=records.length;
- $('locationLibraryList').innerHTML=records.length?records.map(item=>'<article class="location-saved-card" data-location-card="'+esc(item.id)+'"><div class="location-card-meta"><span>'+esc(typeLabel(item.locationType==='shop'?'shop':item.locationType==='tavern'?'tavern':item.locationType==='settlement'?'settlement':item.locationType==='reference'?(item.referenceType||'landmark'):item.locationType==='poi'?'poi':item.locationType))+'</span><span>'+esc(item.area||'')+'</span></div><h4>'+esc(item.title)+'</h4><p>'+esc(item.summary||'No description yet.')+'</p>'+(item.source?'<small class="location-source-label">From '+esc(item.source)+'</small>':'')+'<details class="location-notes"><summary>Campaign notes</summary><textarea data-location-note="'+esc(item.id)+'" rows="2" placeholder="Add a note…">'+esc(item.notes||'')+'</textarea></details><div class="location-card-actions"><select data-location-scope="'+esc(item.id)+'" aria-label="Location campaign assignment">'+campaignOptions(item.campaignId||'all')+'</select><button type="button" data-delete-location="'+esc(item.id)+'" aria-label="Delete '+esc(item.title)+'">Delete</button></div></article>').join(''):'<div class="location-empty">No locations here yet. Discover a place from the reference library or create your own.</div>';
+ const cards=records.map(item=>'<article class="location-saved-card" data-location-card="'+esc(item.id)+'"><div class="location-card-meta"><span>'+esc(typeLabel(item.locationType==='shop'?'shop':item.locationType==='tavern'?'tavern':item.locationType==='settlement'?'settlement':item.locationType==='reference'?(item.referenceType||'landmark'):item.locationType==='poi'?'poi':item.locationType))+'</span><span>'+esc(item.area||'')+'</span></div><h4>'+esc(item.title)+'</h4><p>'+esc(item.summary||'No description yet.')+'</p>'+(item.source?'<small class="location-source-label">From '+esc(item.source)+'</small>':'')+(inventoryEligible(item)?renderInventory(item):'')+'<details class="location-notes"><summary>Campaign notes</summary><textarea data-location-note="'+esc(item.id)+'" rows="2" placeholder="Add a note…">'+esc(item.notes||'')+'</textarea></details><div class="location-card-actions"><select data-location-scope="'+esc(item.id)+'" aria-label="Location campaign assignment">'+campaignOptions(item.campaignId||'all')+'</select><button type="button" data-delete-location="'+esc(item.id)+'" aria-label="Delete '+esc(item.title)+'">Delete</button></div></article>').join('');
+ const magicOptions=(window.MAGIC_ITEMS||[]).map(item=>'<option value="'+esc(item.name)+'"></option>').join('');
+ $('locationLibraryList').innerHTML=cards?cards+'<datalist id="locationInventoryMagicItems">'+magicOptions+'</datalist>':'<div class="location-empty">No locations here yet. Discover a place from the reference library or create your own.</div>';
 }
 function campaignOptions(selected){
  let data=DMStorage.read('dm-companion-campaign-journal-v1',null),campaigns=Array.isArray(data?.campaigns)?data.campaigns:(data?.id?[data]:[]);
@@ -217,6 +227,42 @@ $('locationLibraryScope').addEventListener('change',renderLibrary);
 $('locationDiscoverList').addEventListener('click',e=>{const open=e.target.closest('[data-open-location]');if(open){currentNodeId=open.dataset.openLocation;$('locationSearch').value='';$('locationRegionFilter').value='';renderDiscover();return;}const b=e.target.closest('[data-import-location]');if(b)importReference(b.dataset.importLocation);});
 $('locationLibraryList').addEventListener('change',e=>{const s=e.target.closest('[data-location-scope]');if(!s)return;const item=savedShops.find(x=>x.id===s.dataset.locationScope);if(item){item.campaignId=s.value;DMStorage.write('dm-companion-saved-shops-v1',savedShops);renderLibrary();if(typeof refreshHomeBadges==='function')refreshHomeBadges();}});
 $('locationLibraryList').addEventListener('input',e=>{const t=e.target.closest('[data-location-note]');if(!t)return;const item=savedShops.find(x=>x.id===t.dataset.locationNote);if(item){item.notes=t.value;DMStorage.write('dm-companion-saved-shops-v1',savedShops);}});
+$('locationLibraryList').addEventListener('change',e=>{
+ const quantity=e.target.closest('[data-inventory-quantity-location]');
+ if(!quantity)return;
+ const location=savedShops.find(x=>x.id===quantity.dataset.inventoryQuantityLocation),entry=location?.inventory?.find(x=>x.id===quantity.dataset.inventoryQuantityId);
+ if(!entry)return;
+ const previous=entry.quantity;entry.quantity=Math.max(0,Math.min(9999,parseInt(quantity.value,10)||0));
+ if(!DMStorage.write('dm-companion-saved-shops-v1',savedShops)){entry.quantity=previous;quantity.value=previous;alert('Unable to save inventory in this browser. Check available storage.');}
+});
+$('locationLibraryList').addEventListener('change',e=>{
+ const name=e.target.closest('[data-inventory-name]');if(!name)return;
+ const magicItem=(window.MAGIC_ITEMS||[]).find(x=>x.name===name.value);if(!magicItem)return;
+ const form=name.closest('form');if(!form)return;
+ const category=form.querySelector('[data-inventory-category]'),description=form.querySelector('[data-inventory-description]');
+ if(category&&!category.value)category.value=[magicItem.rarity,magicItem.type].filter(Boolean).join(' · ');
+ if(description&&!description.value)description.value=magicItem.description||'';
+});
+$('locationLibraryList').addEventListener('submit',e=>{
+ const form=e.target.closest('[data-inventory-form]');if(!form)return;
+ e.preventDefault();
+ const name=form.querySelector('[data-inventory-name]').value.trim();if(!name)return;
+ const location=savedShops.find(x=>x.id===form.dataset.inventoryForm);if(!location)return;
+ const magicItem=(window.MAGIC_ITEMS||[]).find(x=>x.name===name);
+ const entry={id:Date.now()+'-'+Math.random().toString(36).slice(2,8),name,category:form.querySelector('[data-inventory-category]').value.trim()||(magicItem?[magicItem.rarity,magicItem.type].filter(Boolean).join(' · '):''),price:form.querySelector('[data-inventory-price]').value.trim(),quantity:Math.max(0,Math.min(9999,parseInt(form.querySelector('[data-inventory-new-quantity]').value,10)||0)),description:form.querySelector('[data-inventory-description]').value.trim()||(magicItem?.description||''),magicItemName:magicItem?.name||''};
+ const previous=Array.isArray(location.inventory)?location.inventory:null;
+ location.inventory=[...(previous||[]),entry];
+ if(!DMStorage.write('dm-companion-saved-shops-v1',savedShops)){if(previous)location.inventory=previous;else delete location.inventory;alert('Unable to save inventory in this browser. Check available storage.');return;}
+ renderLibrary();
+});
+$('locationLibraryList').addEventListener('click',e=>{
+ const button=e.target.closest('[data-inventory-remove-location]');if(!button)return;
+ const location=savedShops.find(x=>x.id===button.dataset.inventoryRemoveLocation);if(!location)return;
+ const previous=Array.isArray(location.inventory)?location.inventory:[];
+ location.inventory=previous.filter(x=>x.id!==button.dataset.inventoryRemoveId);
+ if(!DMStorage.write('dm-companion-saved-shops-v1',savedShops)){location.inventory=previous;alert('Unable to save inventory in this browser. Check available storage.');return;}
+ renderLibrary();
+});
 $('locationLibraryList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-location]');if(!b)return;if(!confirm('Delete this location?'))return;savedShops=savedShops.filter(x=>x.id!==b.dataset.deleteLocation);DMStorage.write('dm-companion-saved-shops-v1',savedShops);renderLibrary();if(typeof refreshHomeBadges==='function')refreshHomeBadges();});
 
 function mountSpecialistTools(){

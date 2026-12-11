@@ -4068,3 +4068,42 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   font:14px/1.65 system-ui,sans-serif;overflow:hidden;resize:vertical;
 }
 .campaign-composer textarea.campaign-note-details{min-height:150px;line-height:1.7}
+
+
+/* Campaign journal category ribbons: clearer, coordinated parchment-era palette. */
+.campaign-session .campaign-event[data-kind="weather"]{border-left-color:#52769e}
+.campaign-session .campaign-event[data-kind="weather"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="weather"][open] .campaign-event-icon{
+  color:#edf4ff!important;
+  background:linear-gradient(180deg,#7898bd,#52769e)!important;
+}
+.campaign-session .campaign-event[data-kind="note"]{border-left-color:#927451}
+.campaign-session .campaign-event[data-kind="note"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="note"][open] .campaign-event-icon{
+  color:#fff4df!important;
+  background:linear-gradient(180deg,#ad916b,#806344)!important;
+}
+.campaign-session .campaign-event[data-kind="loot"]{border-left-color:#c49a3e}
+.campaign-session .campaign-event[data-kind="loot"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="loot"][open] .campaign-event-icon{
+  color:#fff7df!important;
+  background:linear-gradient(180deg,#d6b34f,#ad8228)!important;
+}
+.campaign-session .campaign-event[data-kind="character"]{border-left-color:#355f3d}
+.campaign-session .campaign-event[data-kind="character"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="character"][open] .campaign-event-icon{
+  color:#f2f6df!important;
+  background:linear-gradient(180deg,#527d50,#315b39)!important;
+}
+.campaign-session .campaign-event[data-kind="npc"]{border-left-color:#83a879}
+.campaign-session .campaign-event[data-kind="npc"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="npc"][open] .campaign-event-icon{
+  color:#f4f8e9!important;
+  background:linear-gradient(180deg,#9fbd91,#75986b)!important;
+}
+.campaign-session .campaign-event[data-kind="shop"]{border-left-color:#a8875b}
+.campaign-session .campaign-event[data-kind="shop"] .campaign-event-icon,
+.campaign-session .campaign-event[data-kind="shop"][open] .campaign-event-icon{
+  color:#fff3df!important;
+  background:linear-gradient(180deg,#c2a477,#94744b)!important;
+}

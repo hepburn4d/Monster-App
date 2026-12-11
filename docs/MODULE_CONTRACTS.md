@@ -1,0 +1,66 @@
+# Module contracts and event ownership
+
+This document describes the current classic-script boundaries. It is a maintenance guide, not a conversion to ES modules. The functions and storage formats below are based on the current `main` source; preserve them unless a change updates every consumer in the same commit.
+
+## Runtime model and load order
+
+The app loads ordinary browser scripts in the order listed in `index.html`. They share the page's global lexical environment. Top-level function declarations and `const`/ `let` declarations can be referenced by later classic scripts, but top-level `const`/ `let` bindings are not properties of `window`.
+
+Do not add `type="module"`, move a script, wrap a module in an IIFE, or rename a shared declaration without checking its consumers and updating the load order/contracts. The Players module is already IIFE-scoped and deliberately publishes the functions it needs to share through `window`.
+
+## Shared services
+
+| Owner | Shared contract | Consumers / purpose |
+|---|---|---|
+| `core/storage.js` | `window.DMStorage`: `read`, `write`, `readRaw`, `writeRaw`, `remove`, `available` | All feature modules and backup/restore. Use this wrapper rather than direct `localStorage` access. |
+| `app.js` | `showAppScreen`, `refreshHomeBadges`, `campaignChoicesHtml`, `populateCampaignVisibilitySelects`, `activeCampaignIdForLibrary`, `isVisibleInActiveCampaign`, `esc`, `inline` | Navigation and feature modules. Shared UI, escaping, campaign-visibility and screen helpers. |
+| `navigation.js` | `showHome` and the central `[data-screen]` / back-home dispatcher | Owns home-menu and back-to-home navigation only. |
+| `encounters.js` | `SAVED_ENCOUNTERS_KEY`, `crValue`, `creatureType`, `setSelectionVisible` | Backup depends on the saved-encounter key; Loot reuses monster CR/type helpers; Navigation toggles monster selection visibility. |
+| `campaign.js` | `openCampaignScreen`, `campaignCurrentSession`, `addCampaignEvent` | Navigation opens Campaign; Loot and Random Generator can add entries to the current campaign session. |
+| `players.js` | `window.openPlayer`, `window.getCampaignCharacters`, `window.openCampaignCharacter`, `window.getCampaignCharacters` | Navigation and Campaign character linking. |
+| `npcs.js` | `openNpcScreen`, `openSavedNpcById` | Navigation and Campaign-linked NPC actions. |
+| `shops.js` | `openShopScreen`, `openSavedLocationById` | Navigation and Campaign-linked Location actions. |
+| `spells.js` | `openSpellScreen`, `spellDescription` | Navigation; Encounters reuses spell description formatting. |
+| `magic-items.js` | `openItemScreen` | Navigation. |
+| `loot.js` | `openLootScreen` | Navigation. |
+| `quick-reference.js` | `openQuickReference` | Navigation. |
+
+The table lists cross-file entry points observed in the current source, not every private function in each file. When adding a new cross-module call, add it here and keep its owner clear.
+
+## Persistent data ownership
+
+Feature modules own their normal read/write behaviour and must preserve the existing key and payload shape. `backup.js` is the deliberate exception: it coordinates export, restore and Clear All across these stores.
+
+| Feature | Existing key | Current payload shape |
+|---|---|---|
+| Campaign | `dm-companion-campaign-journal-v1` | `{campaigns, activeCampaignId}` (legacy single-campaign records are still read) |
+| Players | `dm-companion-player-library-v1` | `{players, activeId}` |
+| Encounters | `dm-companion-saved-encounters-v1` | Array of saved encounter records |
+| Encounter party | `dm-companion-party-config-v1` | `{members: [{name, level}]}` |
+| Recent monsters | `monster-manual-recent-v1` | Array of monster indexes |
+| NPCs | `dm-companion-npc-library-v1` | `{saved: [...]}` |
+| Locations / Shops | `dm-companion-saved-shops-v1` | Array of saved shop/location records |
+| Spells | `dm-companion-spell-library-v1` | `{favourites, groups}` |
+| Magical Items | `dm-companion-magic-item-library-v1` | `{favourites}` |
+
+Do not rename keys or reshape stored records as incidental cleanup. If a data migration becomes necessary, make it explicit, backward-compatible and independently testable. Keep `APP_STORAGE_KEYS` and backup validation/export/restore in `backup.js` aligned with every managed store.
+
+## Event ownership
+
+- `navigation.js` owns the document-level capture-phase click dispatcher for `[data-screen]`, `#menuToggle` and `[data-back-home]`. Keep it limited to screen navigation.
+- Each feature module owns its controls and delegated handlers. Prefer direct listeners on stable controls or delegation from that feature's own container (for example, Campaign session lists and Encounters result lists).
+- Do not add document-level click handlers for ordinary feature controls. Avoid placing secondary action buttons inside elements carrying `data-screen` or back-home attributes.
+- Document-level keyboard, visibility and touch listeners are exceptional shared behaviours; keep them narrowly filtered and document new ones. Existing examples include Escape handling for overlays and app-level visibility/touch handling.
+- Avoid using capture-phase propagation tricks to make a feature control work around another feature's handler. First establish which module owns the element and route the action through that owner.
+
+## Change checklist
+
+Before changing a shared function, storage key, script order or event listener:
+
+1. Search all project scripts for its declaration and every consumer.
+2. Update the owning module and all consumers together.
+3. Preserve storage keys and record shapes unless an explicit migration is included.
+4. Run `node scripts/check-project.mjs` and confirm GitHub Actions passes.
+5. Test the affected section and the neighbouring navigation/save flows in the live app, including mobile Safari.
+
+Static checks do not simulate user interactions. A passing workflow is necessary regression protection, not proof that a UI change works in the browser.

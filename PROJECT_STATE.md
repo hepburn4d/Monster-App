@@ -1,3 +1,10 @@
+### Campaign spacing and flatter oak-plank Quest Board controls — 11 December 2026
+
+- Standardised the vertical rhythm in the Campaign screen around the compact gap between the New session toolbar and session parchment: reduced the heading-to-content and Quest Board-to-session gaps, and removed the extra top margin on the session stack. Kept the mobile toolbar-to-session gap compact.
+- Flattened only the Quest Board title plaque and Add quest button. Both retain a warm oak-plank grain and colour, but no longer use bevel-like inset highlights, drop shadows or raised gradients. The surrounding noticeboard frame and pinned parchment quest cards remain unchanged.
+- CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, quest/session handlers, campaign data, storage keys or saved user data changed.
+- Checked CSS brace balance and confirmed the change is scoped to `#campaignScreen`. Awaiting owner visual testing on desktop and mobile Safari.
+
 ### Main-menu Combat encounters label — 11 December 2026
 
 - Renamed the main-menu card title from “Encounters” to “Combat encounters” to make the section’s purpose clearer.

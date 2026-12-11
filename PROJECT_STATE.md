@@ -1,3 +1,11 @@
+### Campaign encounter and long-rest popup alignment — 11 December 2026
+
+- Moved the Encounter information slip farther left to make better use of the available session parchment width. Applied the same left alignment to Long rest information slips on desktop and mobile.
+- Made the entire Long rest icon-and-label row clickable, matching Encounter; added keyboard Enter/Space activation and kept the nested remove control independent.
+- Removed button-style focus/active outlines from the Long rest marker interaction while retaining its visible hover/expanded feedback.
+- Existing encounter/rest event records, event IDs, durations, wake-up calculations, delete behaviour, storage keys and saved user data are unchanged.
+- Updated `campaign.js`, `styles.css` and the stylesheet cache token in `index.html`. Awaiting owner testing on the live app, including mobile Safari.
+
 ### Campaign encounter inline editing refinement — 11 December 2026
 
 - Keyboard activation for the whole encounter row ignores the nested delete button, so Enter/Space on the delete control continues to perform only its own action.

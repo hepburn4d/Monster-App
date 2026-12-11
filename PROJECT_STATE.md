@@ -1,3 +1,9 @@
+## Campaign journal hourglass alignment — 11 December 2026
+
+- Shifted only the time-passage hourglass glyph to the right (26px, 22px on narrow screens) to align its visual centre with the other journal event icons.
+- Kept the time-passage label and row layout in their existing positions; no event logic, controls, or campaign data changed.
+- CSS-only change with refreshed stylesheet cache token. Needs owner verification in live app, including mobile Safari.
+
 ## Campaign journal quill-engraving map art and route-line removal — 11 December 2026
 
 - Removed the dashed connector trail beneath location icons in the session journal; location markers and labels remain interactive and unchanged.

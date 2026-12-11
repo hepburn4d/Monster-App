@@ -5324,3 +5324,26 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 #campaignScreen .campaign-day-transition::after{
   border-top-color:rgba(80,53,29,.78)!important;
 }
+
+
+/* Expanded cartographer margin art: forests, river bends, ruins and ridgelines.
+   Kept beneath journal content and pinned to the paper edges as cards grow. */
+#campaignScreen .campaign-session:after{
+  opacity:.3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 150' fill='none' stroke='%23583d25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 47 24 24 36 47H30L42 68H34L49 91H39L55 119H7L23 91H15L30 68H22L34 47zM65 34 76 13 87 34H81L94 54H87L101 75H91L103 96H59L71 75H62L76 54H69zM28 119v17M82 96v28'/%3E%3Cpath d='m18 40 6 3 6-3m-1 25 7 4 7-4m-22 24 8 5 8-5m36-58 6 3 6-3m-9 29 7 4 7-4' stroke-width='1.1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 100' fill='none' stroke='%23583d25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 82 35 38l15 20 30-45 37 57 18-24 33 36M24 82l20-24 13 9 23-54M67 55l13 12 14-8m-61-8 8 5 8-2m50 30 10 4 10-4'/%3E%3Cpath d='m75 13 5-7 6 7m-54 32 6-7 5 7' stroke-width='1.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 130' fill='none' stroke='%23583d25' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 8c35 17-19 35 17 53s-20 38 19 61M20 14c25 14-14 29 14 44s-14 32 16 52'/%3E%3Cpath d='m12 34 8-4m-2 42 9-4m-2 40 9-4' stroke-dasharray='2 5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 120' fill='none' stroke='%23583d25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 103V54l20-17 19 17v49M9 103h52M25 54V28h29v26M35 28V13h12v15M25 69h10v13H25zM43 68h8v8h-8zM38 103V84h11v19M61 103l13-16 12 16M72 87V61l12-13 13 13v26M68 103h34'/%3E%3Cpath d='m21 37 14-12 15 12M77 60h7v8h-7' stroke-width='1.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 75' fill='none' stroke='%23583d25' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M2 58c17-12 24 8 39-2s22 5 36-4 25 4 41-7M4 66c17-12 24 8 39-2s22 5 36-4 25 4 41-7'/%3E%3Cpath d='M24 52 30 38l7 14m31 5 8-17 9 17m15-2 5-11 6 11'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90' fill='none' stroke='%23583d25' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='45' cy='45' r='31'/%3E%3Cpath d='M45 8 50 40 82 45 50 50 45 82 40 50 8 45 40 40zM45 8v74M8 45h74'/%3E%3C/svg%3E");
+  background-position:left 16%,right 34%,left 48%,right 74%,left 94%,right 8%;
+  background-size:76px 112px,145px 86px,48px 112px,76px 90px,112px 70px,52px 52px;
+  background-repeat:no-repeat;
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-session:after{
+    opacity:.23;
+    background-size:54px 82px,104px 62px,34px 80px,54px 66px,80px 50px,38px 38px;
+  }
+}

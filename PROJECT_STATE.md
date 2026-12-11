@@ -1,3 +1,11 @@
+### Party configuration backup and restore — 11 December 2026
+
+- Added party configuration to newly exported version-1 backups, using the same existing storage key and the party's established `{members:[{name,level}]}` data shape. A fresh installation with no saved party exports the existing four-character, level-5 default.
+- Restore now validates an optional party payload (up to 12 members, levels 1–20) and writes it through the existing transactional restore flow. The party key was already included in the rollback snapshot, so failed imports continue to restore its previous value.
+- Kept backup version 1. Older version-1 backups without a party field remain valid and leave the device's current party configuration untouched rather than replacing it with defaults.
+- Updated the import confirmation to make clear that party settings are restored when present. No storage keys, in-app party behaviour or existing saved data were changed.
+- Static syntax and backup-flow checks completed; live export/clear/restore testing and mobile Safari verification remain with the app owner.
+
 ### Codebase architecture audit — 11 December 2026
 
 - Reviewed the current `main` revision (`3b5bfc6`), application shell, feature scripts, storage helper, backup/restore flow, script load order and architecture notes.

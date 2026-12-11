@@ -197,6 +197,7 @@ document.getElementById('campaignComposer').addEventListener('click',event=>{
  addCampaignEvent(kind,sessionId,{title,summary,details,hours,linkedId,linkedType,linkedQuestId:kind==='quest'&&linkedType==='campaignQuest'?linkedId:null});const c=document.getElementById('campaignComposer');c.hidden=true;c.innerHTML='';
 });
 
+document.getElementById('campaignComposer').addEventListener('change',event=>{if(event.target.id==='campaignLinkedLocation'){const place=savedShops.find(item=>item.id===event.target.value),title=document.getElementById('campaignManualName');if(place&&title)title.value=place.title;}});
 document.getElementById('campaignComposer').addEventListener('input',event=>{
  if(event.target.matches('textarea.campaign-note-summary,textarea.campaign-note-details'))campaignResizeJournalTextarea(event.target);
 });

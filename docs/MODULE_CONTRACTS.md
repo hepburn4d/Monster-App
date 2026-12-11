@@ -18,7 +18,8 @@ Do not add `type="module"`, move a script, wrap a module in an IIFE, or rename a
 | `encounters.js` | `SAVED_ENCOUNTERS_KEY`, `crValue`, `creatureType`, `setSelectionVisible` | Backup depends on the saved-encounter key; Loot reuses monster CR/type helpers; Navigation toggles monster selection visibility. |
 | `campaign.js` | `openCampaignScreen`, `campaignCurrentSession`, `addCampaignEvent` | Navigation opens Campaign; Loot and Random Generator can add entries to the current campaign session. |
 | `players.js` | `window.openPlayer`, `window.getCampaignCharacters`, `window.openCampaignCharacter` | Navigation and Campaign character linking. |
-| `npcs.js` | `openNpcScreen`, `openSavedNpcById` | Navigation and Campaign-linked NPC actions. |
+| `npc-data.js` | `window.NPC_REFERENCE_DATA` | Source-attributed named character records, loaded before `npcs.js`. |
+| `npcs.js` | `openNpcScreen`, `openSavedNpcById`, `window.npcState.saved` | Navigation, Campaign-linked NPC actions, home badges and Location cross-links. |
 | `shops.js` | `openShopScreen`, `openSavedLocationById` | Navigation and Campaign-linked Location actions. |
 | `spells.js` | `openSpellScreen`, `spellDescription` | Navigation; Encounters reuses spell description formatting. |
 | `magic-items.js` | `openItemScreen` | Navigation. |
@@ -87,3 +88,12 @@ Static checks do not simulate user interactions. A passing workflow is necessary
 - Discover renders the current node's children, a breadcrumb path, cross-hierarchy search results and campaign import controls. Search results show their hierarchy path; importing any level preserves `referenceId`, `referenceParentId` and `referencePath` on the existing saved-location record.
 - The atlas currently uses material from *Forgotten Realms: Heroes of Faerûn* and *Forgotten Realms: Adventures in Faerûn*. Only add facts and parent-child relationships supported by the attached source material. Keep summaries concise and source-attributed.
 - Keep the existing `dm-companion-saved-shops-v1` storage key and `saveShop` record flow. The new reference metadata is additive; do not migrate or rewrite existing saved locations.
+
+## NPC Character Library — 11 December 2026
+
+- npc-data.js owns the source-attributed reference atlas. Add entries only when imported source material supports the character's name, role, location and summary. Do not fill gaps with invented canon.
+- npcs.js owns Discover / Create / My NPCs, generation, dossier editing, campaign assignment, relationship links and persistence. The shared store remains dm-companion-npc-library-v1 with {saved: [...]}.
+- window.npcState.saved remains the integration surface used by app.js home badges and campaign.js linked NPC selection. openNpcScreen and openSavedNpcById remain public entry points.
+- NPC records may include referenceId, referenceSource, referenceSummary, locationId, locationReferenceId, locationName, relationships, questLinks, faction, status and statBlock; all added fields are optional.
+- locations.js renders associated NPC links on saved location cards and delegates clicks to openSavedNpcById. NPC dossiers use openSavedLocationById for reverse navigation when a saved location is linked.
+- Keep feature controls inside their owning screen/modal. Preserve classic-script order: npc-data.js before npcs.js, and npcs.js before campaign.js.

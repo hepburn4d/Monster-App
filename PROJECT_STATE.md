@@ -1,3 +1,15 @@
+### NPC Character Library redesign — 11 December 2026
+
+- Replaced the legacy NPC Generator / Saved NPCs screen with a three-part workspace: Discover, Create and My NPCs.
+- Added a source-attributed D&D character atlas populated only with named characters and roles supported by existing imported location references: Cora Mulphoon, Roark, Karou Salafan, Jarthra Farzassh, Eglendar “Glen” Korr, Marigold Gambol, Alan Alyth, Lorroakan, Yvandre Rillyn and Mother Aramina. Unsupported biography and personality details are intentionally left unspecified.
+- Added Quick Generate, Guided Creation and Manual Creation, with independently rerollable personality, ideal, bond, flaw, goal, fear, secret, appearance, voice, first encounter and dialogue fields.
+- Added a searchable, campaign-aware NPC library and character dossiers for overview, personality, relationships, history, private notes and optional combat/stat-block references.
+- Added campaign-copy imports for lore characters, editable campaign assignment, status, faction, location and quest connections.
+- Connected saved NPCs to Locations in both directions. Saved location cards list associated characters; NPC dossiers can open a linked saved location. Existing Campaign-linked NPC actions continue to use npcState.saved, openNpcScreen and openSavedNpcById.
+- Retained dm-companion-npc-library-v1 with the {saved: [...]} payload contract. Existing records are loaded with defaults for new optional fields; the app home badge and Campaign continue to consume npcState.saved.
+- Added npc-data.js, replaced npcs.js and the NPC screen markup, added responsive styling and refreshed cache tokens. No framework or dependency changes.
+- Static regression checks and GitHub Actions must pass. The app owner must verify Discover, all creation modes, rerolls, saves, campaign isolation, relationships, Campaign links, Location links and mobile Safari in the live app before the build is considered tested.
+
 ### Location hierarchy creation and shared workspace gutters — 11 December 2026
 
 - Replaced the Create form's free-text “Where is it?” placement field with a structured “Place within” selector populated from existing saved locations in the selected campaign scope.

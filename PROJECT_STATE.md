@@ -1,3 +1,10 @@
+## Campaign journal expanded map-margin illustrations — 11 December 2026
+
+- Expanded the session-paper cartography with more visible hand-drawn pine clusters, mountain ridgelines, a winding river/path, a small ruined settlement/keep, low rolling terrain and a compass mark.
+- Decorations are lightweight inline SVG background layers on the existing session-card pseudo-element, pinned to varied positions around the margins and layered behind all journal content. They are not a fixed-size background image, so they stay at the edges as session content expands.
+- Added a quieter/smaller mobile Safari treatment. Existing parchment grain, square border, event cards, controls, session data and campaign storage are unchanged.
+- Refreshed stylesheet cache token. Requires owner visual verification in live app at different session lengths and on mobile Safari; not considered tested until confirmed.
+
 ## Campaign journal handwritten ink contrast refinement — 11 December 2026
 
 - Increased contrast and weight for journal annotations rendered directly on parchment: location names, long-rest labels and sublabels, time-passage labels, encounter labels, date-transition text and their associated map/route symbols.

@@ -4361,3 +4361,24 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 #campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button:disabled{opacity:.28;cursor:default}
 #campaignScreen .campaign-tabbar>.campaign-tab-navigation{display:none}
 @media(max-width:520px){#campaignScreen .campaign-heading>.campaign-tab-navigation{gap:5px}#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button{flex-basis:36px;width:36px;min-width:36px;min-height:40px}}
+
+
+/* Campaign selector in the header: centre the active banner between Home and paging controls. */
+#campaignScreen .campaign-heading{display:flex;align-items:center;gap:10px;min-width:0;margin-bottom:14px}
+#campaignScreen .campaign-heading>.back-home{flex:0 0 auto}
+#campaignScreen .campaign-heading>.campaign-tabs{display:flex;align-items:center;justify-content:flex-start;flex:1 1 0%;width:0;min-width:0;gap:8px;margin:0;padding:3px max(12px,calc(50% - 80px)) 8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+#campaignScreen .campaign-heading>.campaign-tabs::-webkit-scrollbar{display:none}
+#campaignScreen .campaign-heading>.campaign-tabs>.campaign-tab{flex:0 0 auto;opacity:.82;transition:opacity .18s ease,transform .18s ease}
+#campaignScreen .campaign-heading>.campaign-tabs>.campaign-tab.active{min-width:148px;opacity:1;transform:translateY(-1px);padding-left:22px;padding-right:22px}
+#campaignScreen .campaign-heading>.campaign-tab-navigation{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;min-width:0;margin:0}
+#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button{flex:0 0 36px;width:36px;min-width:36px;min-height:40px;padding:3px;border:1px solid #53677f;border-radius:12px;background:#28384a;color:#d7e0eb;font-size:23px;line-height:1}
+#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button:not(:disabled){border-color:#d0ad70;color:#fff0cc}
+#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button:disabled{opacity:.28;cursor:default}
+@media(max-width:520px){
+ #campaignScreen .campaign-heading{gap:6px}
+ #campaignScreen .campaign-heading>.campaign-tabs{gap:6px;padding-left:max(8px,calc(50% - 68px));padding-right:max(8px,calc(50% - 68px));mask-image:linear-gradient(to right,transparent 0,#000 13px,#000 calc(100% - 13px),transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 13px,#000 calc(100% - 13px),transparent 100%)}
+ #campaignScreen .campaign-heading>.campaign-tabs>.campaign-tab{padding-left:11px;padding-right:11px}
+ #campaignScreen .campaign-heading>.campaign-tabs>.campaign-tab.active{min-width:126px;padding-left:15px;padding-right:15px}
+ #campaignScreen .campaign-heading>.campaign-tab-navigation{gap:4px}
+ #campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button{flex-basis:32px;width:32px;min-width:32px;min-height:38px}
+}

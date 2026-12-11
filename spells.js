@@ -74,7 +74,7 @@ document.getElementById('spellFiltersToggle').addEventListener('click',()=>{
  const expanded=controls.hidden;
  controls.hidden=!expanded;
  document.getElementById('spellFiltersToggle').setAttribute('aria-expanded',String(expanded));
- document.getElementById('spellFiltersToggle').textContent=expanded?'Hide filters ▴':'Show filters ▾';
+ document.getElementById('spellFiltersToggle').setAttribute('aria-label',expanded?'Hide filters':'Show filters');
 });
 ['spellLevelFilter','spellClassFilter','spellSchoolFilter'].forEach(id=>document.getElementById(id).addEventListener('change',renderSpellList));
 document.getElementById('spellCollections').addEventListener('click',event=>{

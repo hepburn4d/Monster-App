@@ -34,13 +34,31 @@ function campaignLinkedRecordAction(event){
  if(['poi','tavern','shop','reference','settlement'].includes(event.linkedType)&&event.linkedId&&savedShops.some(p=>p.id===event.linkedId))return '<button type="button" class="campaign-linked-record" data-campaign-open-linked="location" data-linked-id="'+esc(event.linkedId)+'">⌖ View full location</button>';
  return '';
 }
+function campaignLocationCategory(place){
+ if(!place)return 'poi';
+ const type=place.locationType==='reference'?(place.referenceType||'poi'):place.locationType;
+ if(['region','realm','area','setting'].includes(type))return 'region';
+ if(['settlement','city'].includes(type))return 'settlement';
+ if(['building','shop','tavern','inn','temple'].includes(type))return 'building';
+ return 'poi';
+}
+function campaignLocationIcon(place){
+ const category=campaignLocationCategory(place);
+ const drawings={
+  region:'<path d="M5 34 16 18l7 9L34 10l12 24M9 34h34M12 34c5-5 8-5 12 0s8 5 12 0"/><path d="m12 18 4-6 4 6M34 23l4-5 4 5"/>',
+  settlement:'<path d="M5 38h39M8 38V23l9-7 9 7v15M26 38V19l8-7 8 7v19M13 27h5v6h-5zM31 24h5v6h-5zM18 38v-7h5v7M34 12V6h4v9"/><path d="M34 6c4 0 6 1 8 3-3 2-5 2-8 1"/>',
+  building:'<path d="m5 22 19-14 19 14M9 21v19h30V21M20 40V28h9v12M14 25h5v5h-5zM33 5v10M33 5h6"/><path d="M7 41h34"/>',
+  poi:'<path d="M12 39V18l12-10 12 10v21M8 40h32M18 22h12M18 28h12M18 34h12"/><path d="m24 3 2 4-2 3-2-3zM5 13l3 2M43 13l-3 2"/>'
+ };
+ return '<svg class="campaign-location-icon campaign-location-icon--'+category+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+drawings[category]+'</g></svg>';
+}
 function campaignLocationRouteMarkup(event,sessionId,eventDate,eventClock){
  const place=event.linkedId?savedShops.find(item=>item.id===event.linkedId):null;
  const type=place?(place.locationType==='poi'?(place.poiType||'Point of interest'):place.locationType==='tavern'?(place.kind||'Tavern & inn'):'Shop'):'';
  const details=place?[type,place.area,place.summary,place.notes?'Campaign notes: '+place.notes:''].filter(Boolean):[campaignEventDetails(event)].filter(Boolean);
  const info=details.length?details.map(value=>'<p>'+esc(value)+'</p>').join(''):'<p class="campaign-location-empty">No additional location details recorded.</p>';
  const title=event.title||place?.title||'Unnamed location';
- return '<div class="campaign-location-route" data-session-id="'+esc(sessionId)+'"><svg class="campaign-location-trail" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 0 C8 12 56 20 31 32 S8 55 32 78" /></svg><div class="campaign-location-stop"><button type="button" class="campaign-location-dot" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false"></button><button type="button" class="campaign-location-ink" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+esc(title)+'</button><button type="button" class="campaign-location-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(sessionId)+'" aria-label="Remove location">×</button></div><div class="campaign-location-info" hidden><strong>'+esc(place?.title||title)+'</strong>'+info+(place?'<button type="button" class="campaign-location-open" data-campaign-open-linked="location" data-linked-id="'+esc(place.id)+'">View in Locations</button>':'')+'</div></div>';
+ return '<div class="campaign-location-route" data-session-id="'+esc(sessionId)+'"><svg class="campaign-location-trail" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 0 C8 12 56 20 31 32 S8 55 32 78" /></svg><div class="campaign-location-stop"><button type="button" class="campaign-location-dot" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+campaignLocationIcon(place)+'</button><button type="button" class="campaign-location-ink" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+esc(title)+'</button><button type="button" class="campaign-location-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(sessionId)+'" aria-label="Remove location">×</button></div><div class="campaign-location-info" hidden><strong>'+esc(place?.title||title)+'</strong>'+info+(place?'<button type="button" class="campaign-location-open" data-campaign-open-linked="location" data-linked-id="'+esc(place.id)+'">View in Locations</button>':'')+'</div></div>';
 }
 
 function campaignEncounterRouteMarkup(event,sessionId,eventDate,eventClock){

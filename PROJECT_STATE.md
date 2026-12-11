@@ -1,3 +1,11 @@
+## Silver equipment styling; preserve purple magical items — 11 December 2026
+
+- Added a restrained silver/steel treatment to mundane equipment cards: cool grey-blue surface tint, silver border, title, expand marker and category tags. Expanded equipment cards receive a slightly clearer silver outline.
+- Scoped the treatment to the existing `.equipment-item` class emitted by the Items renderer. Magical-item cards retain their existing purple surfaces, borders, titles and accents.
+- Kept the overall Items workspace theme and filter/collection controls unchanged. Favourite state remains gold when active.
+- CSS-only presentation change; no JavaScript, catalogues, storage keys, favourites, inventories, campaign records or user data changed. Refreshed the stylesheet cache token.
+- Static regression checks and owner verification in the live app, including desktop and mobile Safari, remain required. The appearance is not considered confirmed until the app owner tests it.
+
 ## Items collection controls inside filters; restore blue Spells filter — 11 December 2026
 
 - Moved the Items collection buttons (All items, Equipment, Magic items, Favourites and Random item) into the expandable Filter panel, matching the existing Spells layout. The collection controls are now hidden whenever the filter panel is collapsed.

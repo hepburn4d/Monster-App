@@ -1,3 +1,13 @@
+## Compact Items and Spells search headers; remove Denizens sticky bar — 11 December 2026
+
+- Reworked Items and Spells into a shared compact sticky search row with the Home control, search field and Filter toggle aligned on one line. Removed the redundant section titles; Items also no longer shows its explanatory subtitle.
+- Filter controls remain expandable beneath the search row. The Filter control keeps a stable accessible label and uses a plus icon that rotates into an × when expanded.
+- Kept the Items collection chips, item count, search, category/rarity filters, random weighting, favourites and random-item behaviour intact. Kept Spells level/class/school filters and collection management intact.
+- Extended both sticky header backgrounds across the available workspace width and reduced their vertical footprint on mobile.
+- Removed sticky positioning and the opaque gradient background from the Denizens Home heading so it scrolls naturally and no longer overlays denizen cards.
+- Presentation and small filter-toggle accessibility updates only. No storage keys, saved records, campaign data, item/spell catalogues or user data were changed. Updated stylesheet and script cache tokens.
+- Static regression checks and owner verification in the live app, especially mobile Safari scrolling, search, filters, collections and Denizens cards, remain required. The change is not considered live-tested until the app owner verifies it.
+
 ## Class-coloured Adventurers tabs — 11 December 2026
 
 - Added restrained class-specific accents to Adventurers character tabs for all 13 standard classes, with a neutral fallback when a character has no class assigned.

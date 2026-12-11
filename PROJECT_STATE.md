@@ -1,3 +1,13 @@
+### Unified Items compendium — 11 December 2026
+
+- Renamed the home-menu Magical items destination to Items and updated its descriptor to cover equipment, supplies and magical treasures.
+- Rebuilt the Items workspace as one searchable compendium using the existing `PLAYER_MUNDANE_ITEMS` equipment catalogue and `MAGIC_ITEMS` reference dataset. Added collection views for All items, Equipment, Magic items and Favourites.
+- Added contextual category/type and rarity filters, item counts, equipment cost/weight metadata, equipment rules notes from the existing Player's Handbook equipment data, and the existing source-attributed magical-item descriptions with rarity, type and attunement metadata.
+- Retained the existing Random magic item action and rarity-weighting choices, and retained the `dm-companion-magic-item-library-v1` storage key and `{favourites:[...]}` payload. Existing magical-item favourites remain valid; the favourites view can also include mundane equipment.
+- Kept the existing `itemsScreen`, `openItemScreen`, navigation data-screen ID, item picker sources and all Location/Player inventory integrations. No saved inventory, character, location, campaign or user records were rewritten.
+- Added the Items section's purple accent treatment to match the home-menu card and refreshed the stylesheet/script cache tokens.
+- Static regression checks and owner verification in the live app, including search, collection switching, filters, expansion, favourites, random rarity weighting, inventory integrations and mobile Safari, remain required.
+
 ### Adventurers and Denizens naming refinement — 11 December 2026
 
 - Renamed the main-menu Characters destination to Adventurers, with a descriptor focused on managing the party's characters, abilities and progress.

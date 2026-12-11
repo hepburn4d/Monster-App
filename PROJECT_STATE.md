@@ -1,3 +1,10 @@
+## Campaign journal location map-ink icons — 11 December 2026
+
+- Replaced the plain circular location marker in Campaign session journal routes with four small hand-drawn cartographic SVG marks: terrain/mountains for Region, clustered buildings for Settlement, a simple roofline for Building, and a standing-stone landmark for Point of interest.
+- Category selection uses the linked location's existing locationType/referenceType. Region/realm/area, settlement/city, and building/shop/tavern/inn/temple values are grouped into the matching icon; other types use the point-of-interest mark. Unlinked/manual journal locations use the point-of-interest mark.
+- SVGs are inline, lightweight, resolution-independent and inherit the journal's dark sepia ink colour. The existing location title, expansion/tap targets, route trail, linked-location action, delete control, campaign records and storage schema are unchanged.
+- Updated Campaign JavaScript and stylesheet cache tokens. Static JavaScript/markup regression checks and owner verification in the live app, especially mobile Safari and all four location categories, remain required. The change is not considered live-tested until the app owner verifies it.
+
 ## Campaign location labels remain static on interaction — 11 December 2026
 
 - Removed hover, focus, active and expanded-state movement, scaling, font growth, animation and transition from Campaign location labels. The parchment-style label retains its existing typography and appearance; only the unwanted interaction animation is suppressed.

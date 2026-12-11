@@ -1,3 +1,10 @@
+### Campaign details Save action and divider removal — 11 December 2026
+
+- Removed the horizontal divider above the Campaign details editor so the form sits cleanly within its existing panel.
+- Added a **Save** button immediately to the left of **Delete campaign**. Save commits the current campaign state through the existing save routine, closes the editor and restores the separate Edit control to its closed state.
+- Kept the existing live-save behaviour for campaign name and calendar changes, and retained the existing delete confirmation/disabled behaviour. No campaign data model, storage keys or saved records changed.
+- Added compact two-column button styling for mobile. Updated `index.html`, `styles.css`, `campaign.js` and their cache tokens. Awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign tabs moved into the header — 11 December 2026
 
 - Moved the campaign banner strip into the top Campaign header, between the Back to menu control and the previous/next arrows, replacing the separate tab row.

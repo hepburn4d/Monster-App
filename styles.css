@@ -5437,22 +5437,27 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 }
 
 
-/* Rendered fantasy-cartography artwork, repeated down the parchment with
-   a small paper-coloured gap between each illustration. */
+/* Repeating fantasy-cartography artwork. The gap is cut out with a
+   repeating mask so the real parchment texture shows through, rather than
+   painting a flat yellow strip between tiles. */
 #campaignScreen .campaign-session:after{
    top:128px!important;
    right:0!important;
    bottom:auto!important;
    left:auto!important;
-   width:54%;
+   width:48.6%;
    height:calc(100% - 128px)!important;
    opacity:.78;
-   background-image:
-     linear-gradient(to bottom,transparent 0 560px,rgba(217,196,154,.68) 560px 590px),
-     url("assets/campaign-map-landscape-v2.png")!important;
-   background-position:right top,right top!important;
-   background-size:100% 590px,auto 590px!important;
-   background-repeat:repeat-y,repeat-y!important;
+   background-image:url("assets/campaign-map-landscape-v2.png")!important;
+   background-position:right top!important;
+   background-size:auto 660px!important;
+   background-repeat:repeat-y!important;
+   -webkit-mask-image:linear-gradient(to bottom,#000 0 560px,transparent 560px 660px);
+   -webkit-mask-size:100% 660px;
+   -webkit-mask-repeat:repeat-y;
+   mask-image:linear-gradient(to bottom,#000 0 560px,transparent 560px 660px);
+   mask-size:100% 660px;
+   mask-repeat:repeat-y;
    pointer-events:none;
 }
 @media(max-width:520px){
@@ -5461,15 +5466,16 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
      right:0!important;
      bottom:auto!important;
      left:auto!important;
-     width:66.6%;
+     width:60%;
      height:calc(100% - 118px)!important;
      opacity:.58;
-     background-image:
-       linear-gradient(to bottom,transparent 0 390px,rgba(217,196,154,.68) 390px 414px),
-       url("assets/campaign-map-landscape-v2.png")!important;
-     background-position:right top,right top!important;
-     background-size:100% 414px,auto 414px!important;
-     background-repeat:repeat-y,repeat-y!important;
+     background-size:auto 440px!important;
+     -webkit-mask-image:linear-gradient(to bottom,#000 0 390px,transparent 390px 440px);
+     -webkit-mask-size:100% 440px;
+     -webkit-mask-repeat:repeat-y;
+     mask-image:linear-gradient(to bottom,#000 0 390px,transparent 390px 440px);
+     mask-size:100% 440px;
+     mask-repeat:repeat-y;
    }
 }
 

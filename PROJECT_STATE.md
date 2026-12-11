@@ -1,3 +1,11 @@
+## Campaign parchment repeat seam and spacing refinement — 11 December 2026
+
+- Fixed the visible yellow rectangular seam between repeated map illustrations. The previous buffer was a semi-transparent parchment-coloured gradient; it appeared as a flat yellow box against the textured paper.
+- Replaced the painted strip with a repeating CSS mask, allowing the actual session parchment background and grain to show through in each gap. Added Safari-prefixed mask properties for mobile Safari compatibility.
+- Increased the vertical gap between repeats: desktop artwork shows 560px followed by a 100px transparent gap; mobile shows 390px followed by a 50px gap.
+- Narrowed the artwork another 10%: desktop width is now 48.6%; mobile is now 60%.
+- CSS-only presentation change. No campaign logic, event handlers, saved sessions, storage keys or user data changed. Refreshed the stylesheet cache token. Static checks and owner verification in live desktop/mobile Safari remain required; the change is not considered tested until confirmed.
+
 ## Campaign journal hourglass alignment — 11 December 2026
 
 - Shifted only the time-passage hourglass glyph to the right (26px, 22px on narrow screens) to align its visual centre with the other journal event icons.

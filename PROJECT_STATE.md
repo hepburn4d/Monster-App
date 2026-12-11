@@ -1,3 +1,13 @@
+### Codebase architecture audit — 11 December 2026
+
+- Reviewed the current `main` revision (`3b5bfc6`), application shell, feature scripts, storage helper, backup/restore flow, script load order and architecture notes.
+- Assessment: retain the current feature-oriented architecture; no wholesale refactor or framework migration is justified. Prioritise targeted stabilisation.
+- Identified a concrete backup omission: party configuration is included in the managed storage-key list and Clear All operation but is absent from backup export and restore. Flagged for the first remediation change, with backward compatibility for existing backups.
+- Recorded risks around classic-script global scope, script-order dependencies, mixed event-listener ownership and the lack of an evident automated regression suite.
+- Confirmed the current HTML scan found no duplicate element IDs or inline event-handler attributes. This was a static review only; browser/mobile Safari behaviour remains unverified.
+- Added `docs/CODEBASE_AUDIT.md` and updated `docs/ARCHITECTURE.md`. No application code, storage keys, record formats or user data changed in this audit.
+- Next step: fix and test party backup/restore, then add lightweight regression checks and document module/event contracts.
+
 ### Campaign encounter popup read-only consistency — 11 December 2026
 
 - Changed the expanded encounter route popup from editable title/details form controls to a locked, read-only parchment information panel, matching the Long rest popup interaction.

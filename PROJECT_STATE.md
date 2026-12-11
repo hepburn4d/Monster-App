@@ -1,3 +1,10 @@
+### Campaign location label layout and focus refinement — 11 December 2026
+
+- Fixed the handwritten location title being compressed by the application's global full-width button rule. The title now uses the available flex space, wraps at normal word boundaries and keeps the remove control separate.
+- Explicitly disabled transitions and transforms on the title in every interaction state so hovering or pressing it cannot nudge the text. Suppressed the pointer-focus outline on the title and marker while retaining the normal keyboard-visible focus treatment.
+- CSS-only layout/interaction refinement plus a stylesheet cache refresh. No Campaign JavaScript, event handlers, location records, linked IDs, storage keys or saved user data changed.
+- CSS brace balance checked; awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign location popup dispatch and quiet title styling — 11 December 2026
 
 - Moved location popup handling into the existing Campaign session click dispatcher instead of stopping propagation in a separate capture-phase listener. Both the marker dot and location name now use the same delegated toggle handler.

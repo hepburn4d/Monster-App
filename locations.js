@@ -203,7 +203,7 @@ const quickStockProfiles=[
 function quickStockSourceCategory(id){return ({armourer:'Armour',weaponsmith:'Weapons',bowyer:'Weapons',outfitter:'Adventuring Gear',alchemist:'Potions & Alchemy',arcane:'Magic Items',scrollwright:'Magic Items',temple:'Religious Goods',locksmith:'Tools & Security',tailor:'Clothing',blackmarket:'Specialist Goods',peddler:'General Goods',stable:'Mounts & Vehicles',bookseller:'Books & Maps',jeweller:'Jewellery',monsterhandler:'Specialist Goods'})[id]||'General Goods';}
 function quickStockShuffle(items){const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
 function quickStockCandidates(profile){
- const sources=(window.SHOP_TYPES||[]).filter(shop=>profile.sources.includes(shop.id)),items=[];
+ const sources=(typeof SHOP_TYPES!=='undefined'?SHOP_TYPES:[]).filter(shop=>profile.sources.includes(shop.id)),items=[];
  sources.forEach(shop=>{
   (shop.stock||[]).forEach(row=>items.push({name:row[0],price:row[1],description:row[2]||'',category:quickStockSourceCategory(shop.id),magicItemName:''}));
   if(profile.special)(shop.special||[]).forEach(row=>items.push({name:row[0],price:row[2],description:row[3]||'',category:'Magic Items · '+row[1],magicItemName:row[0]}));

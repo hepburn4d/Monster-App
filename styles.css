@@ -4546,3 +4546,10 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 /* Keep the manual NPC title field genuinely hidden when a saved NPC is linked. */
 #campaignScreen #campaignNpcManualTitle[hidden]{display:none!important}
+
+
+/* Quest overview: keep the status selector on the left and the remove action
+   on the right, making the status easy to find when editing a quest. */
+#campaignScreen .campaign-quest-card-head{
+  justify-content:space-between;
+}

@@ -5411,3 +5411,26 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 @media(max-width:520px){
   #campaignScreen .campaign-time-symbol{left:22px}
 }
+
+
+/* Continuous fantasy-atlas border for the Campaign session parchment.
+   A repeating engraved mountain ridge gives the open right margin a mapped,
+   geographical feel without creating a fixed-height canvas or covering controls. */
+#campaignScreen .campaign-session:after{
+  opacity:.58;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 620' fill='none' stroke='%23432b18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke-width='1.65'%3E%3Cpath d='M18 22 43 58 57 35 78 79 94 55 119 103 139 73 165 121 187 91M5 184 29 147 45 168 66 126 89 172 108 151 130 198 150 166 174 211 190 188M12 350 36 314 52 334 75 286 98 341 119 316 141 361 161 330 188 376M0 526 24 487 43 512 65 463 88 519 109 493 132 542 151 510 177 555 190 536'/%3E%3Cpath d='m43 58 8-14 8 14m20 21 8-16 8 16m30 24 8-17 9 17m-105 68 8-14 8 14m41-42 8-16 8 16m20 46 8-15 8 15m-94 168 8-16 8 16m39-48 8-17 9 17m28 39 8-15 8 15m-106 160 8-15 8 15m40-49 8-17 8 17m28 44 8-16 8 16' stroke-width='.85'/%3E%3Cpath d='M30 72 40 67m43 25 11-5m40 35 11-6M18 198l12-6m48-49 11-5m40 65 12-6M24 365l12-7m45-49 12-6m40 66 12-7M12 540l12-7m48-50 12-6m40 66 12-7' stroke-width='.8'/%3E%3C/g%3E%3Cg stroke-width='1.35'%3E%3Cpath d='M113 245 124 224 135 245h-6l13 20h-8l15 25h-31l15-25h-8l13-20zM150 280l9-18 9 18h-5l11 17h-7l12 20h-39l12-20h-7l11-17zM22 424l10-20 10 20h-6l12 18H24l12-18zM116 590l10-20 10 20h-6l12 18h-32l12-18z'/%3E%3Cpath d='M130 290v12m29 15v11M34 442v11m92 155v10' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 330' fill='none' stroke='%23432b18' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 8c34 28-18 47 21 77s-20 50 21 80-18 47 20 77-16 47 25 81'/%3E%3Cpath d='M18 16c26 23-13 39 17 65s-14 42 17 67-13 40 17 65-11 39 18 65' stroke-width='.9'/%3E%3Cpath d='m12 54 10-5m-2 61 11-6m-2 61 11-6m-1 60 11-6m-1 61 11-6' stroke-dasharray='2 5' stroke-width='1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90' fill='none' stroke='%23432b18' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='45' cy='45' r='32'/%3E%3Ccircle cx='45' cy='45' r='25' stroke-width='.8'/%3E%3Cpath d='M45 6 51 39 84 45 51 51 45 84 39 51 6 45 39 39zM45 6v78M6 45h78M17 17l56 56m0-56L17 73'/%3E%3Cpath d='m45 6 4 31-4 8-4-8z' fill='%23432b18'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' fill='none' stroke='%23432b18' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 43 22 17 36 43h-8l15 25H14l15-25zM45 61 61 30 77 61h-9l17 29H37l17-29zM8 91l11-20 11 20h-6l12 20H2l12-20z'/%3E%3Cpath d='M22 68v10m39 11v13m-42 7v8' stroke-width='1'/%3E%3C/svg%3E");
+  background-position:right 2px top,right 8px 39%,right 18px 24px,right 6px 76%;
+  background-size:174px 620px,78px 280px,58px 58px,76px 92px;
+  background-repeat:repeat-y,no-repeat,no-repeat,no-repeat;
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-session:after{
+    opacity:.34;
+    background-position:right 0 top,right 3px 42%,right 10px 22px,right 1px 78%;
+    background-size:126px 500px,56px 220px,42px 42px,56px 68px;
+  }
+}

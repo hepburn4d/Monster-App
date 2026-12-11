@@ -1,3 +1,9 @@
+## Campaign location labels remain static on interaction — 11 December 2026
+
+- Removed hover, focus, active and expanded-state movement, scaling, font growth, animation and transition from Campaign location labels. The parchment-style label retains its existing typography and appearance; only the unwanted interaction animation is suppressed.
+- Kept location entry structure, click/tap expansion, linked-location actions, delete controls, route trail and saved campaign data unchanged. Refreshed the stylesheet cache token.
+- Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Campaign Time passes left alignment and natural duration wording — 11 December 2026
 
 - Aligned the Time passes hourglass marker with the left edge of the other Campaign journal entries; removed its previous centre indentation.

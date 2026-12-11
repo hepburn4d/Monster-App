@@ -1,3 +1,9 @@
+### Campaign selector page-centering refinement — 11 December 2026
+
+- Adjusted active campaign tab auto-centering to use the centre of the full Campaign header, rather than the narrower scroll strip to the right of the Home control. This removes the small rightward visual offset while retaining the existing swipeable tab strip, paging controls and add-campaign behaviour.
+- Updated the campaign script cache token. No campaign records, session data, storage keys or selector markup changed.
+- JavaScript syntax/static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ### Campaign location inventories — 11 December 2026
 
 - Added an optional Inventory accordion to saved campaign locations that are shops, taverns or inns, including reference entries imported from Discover with those types.

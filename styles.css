@@ -4671,3 +4671,16 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  #shopsScreen .location-specialist-card{padding-left:10px;padding-right:10px}
  #shopsScreen .location-specialist-card .shop-control-row{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Locations screen: the section context is clear from the home-menu choice,
+   so keep only the back control and give the My Locations badge fixed space. */
+#shopsScreen .location-topbar{padding-top:4px;padding-bottom:8px}
+#shopsScreen .location-tabs{grid-template-columns:minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.3fr)}
+#shopsScreen .location-tabs button{gap:4px;padding-right:4px;padding-left:4px;white-space:nowrap;font-size:12px}
+#shopsScreen .location-tabs button span{flex:0 0 auto}
+#shopsScreen .location-tabs b{flex:0 0 auto;min-width:20px}
+@media(max-width:360px){
+ #shopsScreen .location-tabs{gap:4px;padding:4px}
+ #shopsScreen .location-tabs button{gap:3px;font-size:11px}
+}

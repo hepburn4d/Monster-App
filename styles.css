@@ -2492,7 +2492,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-session .campaign-event-edit input,
 .campaign-session .campaign-session-head input{
   color:#493820;
-  background:rgba(255,250,235,.52);
+  background:rgba(207,181,137,.28);
   border-color:rgba(112,79,43,.34);
 }
 .campaign-session .campaign-event-summary small,
@@ -4054,7 +4054,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-session .campaign-event-edit textarea.campaign-note-summary,
 .campaign-session .campaign-event-edit textarea.campaign-note-details{
   display:block;box-sizing:border-box;width:100%;min-height:42px;padding:10px 11px;
-  border:1px solid rgba(112,79,43,.34);border-radius:8px;background:rgba(255,250,235,.62);
+  border:1px solid rgba(112,79,43,.34);border-radius:8px;background:rgba(207,181,137,.28);
   color:#493820;font:14px/1.65 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;
   overflow:hidden;resize:none;-webkit-appearance:none;
 }

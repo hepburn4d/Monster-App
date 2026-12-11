@@ -285,7 +285,7 @@
     <label for="locationType">What kind of place?</label><select id="locationType"><option value="poi">Point of interest</option><option value="settlement">Settlement</option><option value="shop">Shop</option><option value="tavern">Tavern / inn</option></select>
     <label for="locationArea">Where is it? <span>Optional</span></label><input id="locationArea" maxlength="100" placeholder="Region, town or nearby landmark">
     <label for="locationDescription">A little about it <span>Optional</span></label><textarea id="locationDescription" rows="3" maxlength="1200" placeholder="What would the party notice?"></textarea>
-    <div class="location-form-footer"><div class="campaign-visibility-field"><label for="locationCampaignScope">Add to</label>${campaignChoicesHtml("active","locationCampaignScope")}</div><button type="submit" class="location-primary-button">＋ Save location</button></div>
+    <div class="location-form-footer"><div class="campaign-visibility-field"><label for="locationCampaignScope">Add to</label><select id="locationCampaignScope"><option value="all">All campaigns</option></select></div><button type="submit" class="location-primary-button">＋ Save location</button></div>
    </form>
    <div class="location-builder-tools"><button type="button" id="locationLegacyToggle" class="location-secondary-button">Shop stock &amp; location generators <span>＋</span></button><p>Use the specialist shop catalogue, stock generator and tavern creator when you need more detail.</p></div>
    <div id="locationLegacyTools" class="location-legacy-tools" hidden>

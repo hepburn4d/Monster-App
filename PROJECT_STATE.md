@@ -1,3 +1,11 @@
+### Campaign location trail, popup and editor Save flow — 11 December 2026
+
+- Shifted the hand-drawn dashed Location route line to the right so its path meets the previously shifted location dot again; applied the same alignment on narrow/mobile layouts.
+- Made the linked-location dot toggle its information slip through a dedicated capture-phase click handler on the session container. The handler updates the button's expanded state and avoids relying on the later general session click dispatcher.
+- Removed the redundant Done state from Campaign editing. Opening Edit hides the Edit trigger while the details editor is open; Save persists the campaign, closes the editor and restores the Edit trigger. New-campaign setup follows the same Save-to-close flow.
+- Preserved location records, linked IDs, event data, campaign storage, the Save/Delete controls and all other session interactions.
+- Updated `campaign.js`, `styles.css`, `index.html` and their cache tokens. Checked handler wiring, CSS brace balance and the editor visibility states. Awaiting owner testing on desktop and mobile Safari.
+ 
 ### Swipeable campaign selector and compact add control — 11 December 2026
 
 - Removed the previous/next campaign arrow controls from the Campaign header. Campaign tabs remain horizontally scrollable and can be swiped/dragged, with each campaign banner directly clickable to switch campaigns.

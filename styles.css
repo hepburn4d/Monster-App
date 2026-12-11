@@ -351,12 +351,6 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .campaign-session-atmosphere{display:flex;align-items:center;gap:9px;margin:10px 0 12px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--session-accent,#64748b) 48%,transparent);border-radius:9px;background:linear-gradient(100deg,color-mix(in srgb,var(--session-accent,#64748b) 19%,#111821),rgba(15,20,27,.58))}
 .campaign-session-atmosphere-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:8px;background:color-mix(in srgb,var(--session-accent,#64748b) 27%,#111821);color:#fff;font-size:21px}
 .campaign-session-atmosphere-copy{min-width:0;display:flex;flex-direction:column;line-height:1.25}.campaign-session-atmosphere-copy strong{font-size:12px;color:#f1e5cc}.campaign-session-atmosphere-copy small{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.07em;text-transform:uppercase}
-/* The time of day establishes the sky; weather then shifts its colour and mood. */
-.campaign-session--dawn{--sky-a:#b97949;--sky-b:#755044;--sky-c:#353747;--session-accent:#e2a66d}
-.campaign-session--day{--sky-a:#4d91c5;--sky-b:#326d9b;--sky-c:#24435d;--session-accent:#e4c36f}
-.campaign-session--dusk{--sky-a:#d17a4d;--sky-b:#92536a;--sky-c:#3c354e;--session-accent:#e5a06f}
-.campaign-session--night{--sky-a:#34385f;--sky-b:#202744;--sky-c:#111827;--session-accent:#829bd5}
-/* Weather accents remain consistent, while the actual sky palette adapts to the time. */
 .campaign-session[data-weather="clear"]{--session-accent:#e6bd55}
 .campaign-session[data-weather="cloudy"]{--session-accent:#9eabb8}
 .campaign-session[data-weather="rain"]{--session-accent:#65a9d6}
@@ -369,43 +363,6 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
 .campaign-session[data-weather="earthquake"]{--session-accent:#c58b70}
 .campaign-session[data-weather="flood"]{--session-accent:#5da9c7}
 .campaign-session[data-weather="wildfire"]{--session-accent:#e17c55}
-/* Dawn */
-.campaign-session--dawn[data-weather="cloudy"]{--sky-a:#887d78;--sky-b:#555766;--sky-c:#333747}
-.campaign-session--dawn[data-weather="rain"],.campaign-session--dawn[data-weather="storm"]{--sky-a:#625e70;--sky-b:#3c4055;--sky-c:#252d40}
-.campaign-session--dawn[data-weather="fog"]{--sky-a:#aaa9a1;--sky-b:#777d83;--sky-c:#414b59}
-.campaign-session--dawn[data-weather="snow"]{--sky-a:#a9b8c3;--sky-b:#75899d;--sky-c:#3b5068}
-.campaign-session--dawn[data-weather="wind"]{--sky-a:#a18a78;--sky-b:#6c6870;--sky-c:#394151}
-.campaign-session--dawn[data-weather="dust"]{--sky-a:#c08a58;--sky-b:#89644f;--sky-c:#4c4650}
-/* Daylight */
-.campaign-session--day[data-weather="clear"],.campaign-session--day[data-weather="heat"]{--sky-a:#58a9e4;--sky-b:#347fb8;--sky-c:#245276}
-.campaign-session--day[data-weather="cloudy"]{--sky-a:#718b9e;--sky-b:#526b80;--sky-c:#35485d}
-.campaign-session--day[data-weather="rain"],.campaign-session--day[data-weather="storm"]{--sky-a:#405d78;--sky-b:#30465f;--sky-c:#202e43}
-.campaign-session--day[data-weather="fog"]{--sky-a:#9aa8ad;--sky-b:#6f808a;--sky-c:#455564}
-.campaign-session--day[data-weather="snow"]{--sky-a:#a7c7d9;--sky-b:#6d94ae;--sky-c:#3b5c76}
-.campaign-session--day[data-weather="wind"]{--sky-a:#5d9baf;--sky-b:#3e778f;--sky-c:#2a4e65}
-.campaign-session--day[data-weather="dust"]{--sky-a:#b18b61;--sky-b:#806b58;--sky-c:#4b4650}
-.campaign-session--day[data-weather="flood"]{--sky-a:#477f99;--sky-b:#315d77;--sky-c:#213b52}
-.campaign-session--day[data-weather="wildfire"]{--sky-a:#a9684e;--sky-b:#754c4d;--sky-c:#443747}
-/* Sunset */
-.campaign-session--dusk[data-weather="clear"],.campaign-session--dusk[data-weather="heat"]{--sky-a:#ed9957;--sky-b:#c56c61;--sky-c:#59415b}
-.campaign-session--dusk[data-weather="cloudy"]{--sky-a:#987c79;--sky-b:#665b70;--sky-c:#39374d}
-.campaign-session--dusk[data-weather="rain"],.campaign-session--dusk[data-weather="storm"]{--sky-a:#514d69;--sky-b:#383b56;--sky-c:#222b42}
-.campaign-session--dusk[data-weather="fog"]{--sky-a:#b09a91;--sky-b:#7c7180;--sky-c:#45475b}
-.campaign-session--dusk[data-weather="snow"]{--sky-a:#9ba9bb;--sky-b:#687b98;--sky-c:#39445f}
-.campaign-session--dusk[data-weather="wind"]{--sky-a:#bd856b;--sky-b:#805d70;--sky-c:#403b55}
-.campaign-session--dusk[data-weather="dust"]{--sky-a:#c18b59;--sky-b:#8b6657;--sky-c:#4c4352}
-/* Night: clear skies retain a twilight-indigo glow; cloud and rain cover it almost completely. */
-.campaign-session--night[data-weather="clear"]{--sky-a:#454878;--sky-b:#292f58;--sky-c:#171d38}
-.campaign-session--night[data-weather="cloudy"]{--sky-a:#171d27;--sky-b:#10151f;--sky-c:#090d15}
-.campaign-session--night[data-weather="rain"],.campaign-session--night[data-weather="storm"]{--sky-a:#1c2639;--sky-b:#111a2a;--sky-c:#090f1b}
-.campaign-session--night[data-weather="fog"]{--sky-a:#424956;--sky-b:#2a3342;--sky-c:#171f2d}
-.campaign-session--night[data-weather="snow"]{--sky-a:#34475c;--sky-b:#233448;--sky-c:#131f31}
-.campaign-session--night[data-weather="wind"]{--sky-a:#263d4b;--sky-b:#1a2c3a;--sky-c:#0e1927}
-.campaign-session--night[data-weather="heat"]{--sky-a:#51404a;--sky-b:#302d43;--sky-c:#191d32}
-.campaign-session--night[data-weather="dust"]{--sky-a:#51433d;--sky-b:#332f36;--sky-c:#1a1d29}
-.campaign-session--night[data-weather="flood"]{--sky-a:#1c3546;--sky-b:#122536;--sky-c:#0a1422}
-.campaign-session--night[data-weather="wildfire"]{--sky-a:#573c37;--sky-b:#352b37;--sky-c:#1b1b2b}
-.campaign-session--night[data-weather="earthquake"]{--sky-a:#34313b;--sky-b:#222431;--sky-c:#111722}
 .campaign-session-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.campaign-session-main{min-width:0;flex:1}.campaign-session-head h3{font-size:19px;margin:0 0 3px}.campaign-session-meta{color:var(--muted);font-size:12px}.campaign-session-head-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}.campaign-session-created{display:block;margin-top:2px;color:var(--muted);font-size:11px}
 .campaign-session-head input{max-width:220px;background:#111821;color:var(--text);border:1px solid #46566b;border-radius:7px;padding:7px;font:inherit}
 .campaign-calendar-picker{display:grid;grid-template-columns:1fr 1.5fr .7fr;gap:9px;margin:12px 0}.campaign-optional-notes{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.campaign-optional-toggle{width:auto;min-height:34px;padding:6px 10px;font-size:12px;background:#202b38;border-color:#46566b;color:#d3dce7}.campaign-optional-saved{display:inline-flex;align-items:center;opacity:.7;cursor:default}.campaign-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}

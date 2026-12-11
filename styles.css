@@ -5347,3 +5347,36 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
     background-size:54px 82px,104px 62px,34px 80px,54px 66px,80px 50px,38px 38px;
   }
 }
+
+
+/* Richer, darker cartography concentrated along the open right-hand margin. */
+#campaignScreen .campaign-session:after{
+  opacity:.48;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 170' fill='none' stroke='%23412b19' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 54 20 29 33 54H27L40 77H32L49 105H39L57 137H3L21 105H13L30 77H22L35 54zM63 43 76 17 89 43H83L97 66H89L106 91H96L114 120H54L72 91H64L80 66H72L85 43zM28 137v19m58-36v22'/%3E%3Cpath d='m14 47 6 3 7-3m-9 25 8 4 8-4m-20 32 9 5 9-5m36-66 7 4 7-4m-9 31 8 5 8-5m-20 32 9 5 9-5' stroke-width='1.2'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 110' fill='none' stroke='%23412b19' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 92 35 48l18 23 32-53 39 63 20-28 42 39M21 92l26-30 17 13 21-57M82 68l13 12 16-8m-64-27 8-8 8 8m55 42 11 5 11-5'/%3E%3Cpath d='m85 18 7-9 7 9M32 55l5-7 6 7' stroke-width='1.3'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' fill='none' stroke='%23412b19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 120V66l22-18 21 18v54M5 120h58M25 66V35h31v31M35 35V16h13v19M23 82h12v14H23zM43 81h9v9h-9zM38 120V99h13v21M67 120l13-19 14 19M79 101V69l16-15 17 15v32M71 120h47'/%3E%3Cpath d='m17 49 17-14 17 14m33 27h9v10h-9' stroke-width='1.3'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95 150' fill='none' stroke='%23412b19' stroke-width='2.1' stroke-linecap='round'%3E%3Cpath d='M14 5c42 19-24 41 21 62s-25 42 31 76M27 12c30 16-17 32 17 49s-18 36 27 66'/%3E%3Cpath d='m16 35 9-5m-4 43 10-5m-3 43 10-5' stroke-dasharray='2 5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' fill='none' stroke='%23412b19' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M2 60c17-13 25 8 42-3s23 5 39-5 23 4 35-7M3 69c17-13 25 8 42-3s23 5 39-5 23 4 35-7'/%3E%3Cpath d='M22 55 29 39l8 16m29 3 9-19 9 19m13-3 6-13 7 13'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90' fill='none' stroke='%23412b19' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='45' cy='45' r='31'/%3E%3Cpath d='M45 8 50 40 82 45 50 50 45 82 40 50 8 45 40 40zM45 8v74M8 45h74'/%3E%3C/svg%3E");
+  background-position:right 18%,right 39%,right 64%,left 48%,right 89%,right 7%;
+  background-size:96px 126px,168px 98px,100px 116px,42px 112px,126px 76px,58px 58px;
+  background-repeat:no-repeat;
+}
+#campaignScreen .campaign-session-atmosphere-period,
+#campaignScreen .campaign-session-atmosphere-weekday{
+  color:#49351f!important;
+  font-weight:850!important;
+  text-shadow:0 1px 0 rgba(255,248,225,.72),0 0 1px rgba(64,39,18,.18);
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-session:after{
+    opacity:.38;
+    background-size:68px 90px,118px 70px,70px 82px,30px 80px,88px 54px,42px 42px;
+  }
+  #campaignScreen .campaign-session-atmosphere-period,
+  #campaignScreen .campaign-session-atmosphere-weekday{
+    color:#49351f!important;
+    font-weight:850!important;
+  }
+}

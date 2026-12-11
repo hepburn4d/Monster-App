@@ -1,3 +1,10 @@
+### Linked NPC and Character event title protection — 11 December 2026
+
+- When a saved NPC is selected in the session composer, the manual Minor NPC title field is explicitly hidden even if broader campaign form styles set a display value.
+- For saved NPC- and Character-linked events, removed the editable Title field from the event details editor. Their displayed event title remains the linked record's name, preventing accidental renaming while still allowing Details to be edited and the linked record to be opened.
+- Unlinked Minor NPC events retain their editable title field. Other event types and their title editing are unchanged. No campaign records, linked IDs, storage keys or saved data were modified.
+- Updated campaign.js, styles.css and cache tokens. JavaScript syntax and CSS brace balance checked; awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign selected-tab centring at both ends — 11 December 2026
 
 - Restored invisible scroll runway before and after the campaign strip so the active campaign banner can be centred even when it is the first or last tab.

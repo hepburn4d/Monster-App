@@ -1,3 +1,9 @@
+## Items favourite stars match card colours — 11 December 2026
+
+- Updated the active favourite-star treatment so mundane equipment uses a silver/steel star and magical items use a purple star, matching their respective card identities.
+- Kept inactive favourite controls, favourite toggling, the existing storage key and saved favourite records unchanged. CSS-only presentation change; refreshed the stylesheet cache token in index.html.
+- Static regression checks and owner verification in the live app, including desktop and mobile Safari, remain required. The appearance is not considered confirmed until the app owner tests it.
+
 ## Alphabetical Items catalogue — 11 December 2026
 
 - Sorts the visible Items results alphabetically by item name, case-insensitively, with numeric-aware comparison. Sorting applies consistently to All items, Equipment, Magic items and Favourites, and remains in effect after search and filter changes.

@@ -1,3 +1,10 @@
+## Campaign parchment repeat keeps full illustration — 11 December 2026
+
+- Corrected the repeat treatment after the CSS mask visibly clipped the bottom of each map illustration.
+- Replaced the mask with a dedicated SVG repeat tile that displays the complete original 1040×1791 PNG artwork, followed by a transparent buffer. The transparent area reveals the existing parchment texture; no yellow overlay or mask is used.
+- Desktop tile renders the full map at approximately 660px tall with a 100px transparent gap. Mobile tile renders it at approximately 392px tall with a 58px gap. Artwork widths remain at the requested 48.6% desktop / 60% mobile.
+- Added a small same-folder SVG wrapper asset referencing the original PNG. No source artwork, campaign logic, event handlers, saved sessions, storage keys or user data changed. Refreshed stylesheet cache token. Requires owner verification in live desktop/mobile Safari.
+
 ## Campaign parchment repeat seam and spacing refinement — 11 December 2026
 
 - Fixed the visible yellow rectangular seam between repeated map illustrations. The previous buffer was a semi-transparent parchment-coloured gradient; it appeared as a flat yellow box against the textured paper.

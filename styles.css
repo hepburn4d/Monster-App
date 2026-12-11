@@ -5437,9 +5437,9 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 }
 
 
-/* Repeating fantasy-cartography artwork. The gap is cut out with a
-   repeating mask so the real parchment texture shows through, rather than
-   painting a flat yellow strip between tiles. */
+/* Repeating fantasy-cartography artwork. The SVG tile contains the complete
+   original map image followed by transparent space, so no part of the artwork
+   is masked or cropped and the parchment texture shows through the gap. */
 #campaignScreen .campaign-session:after{
    top:128px!important;
    right:0!important;
@@ -5448,16 +5448,10 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
    width:48.6%;
    height:calc(100% - 128px)!important;
    opacity:.78;
-   background-image:url("assets/campaign-map-landscape-v2.png")!important;
+   background-image:url("assets/campaign-map-landscape-repeat.svg")!important;
    background-position:right top!important;
-   background-size:auto 660px!important;
+   background-size:auto 760px!important;
    background-repeat:repeat-y!important;
-   -webkit-mask-image:linear-gradient(to bottom,#000 0 560px,transparent 560px 660px);
-   -webkit-mask-size:100% 660px;
-   -webkit-mask-repeat:repeat-y;
-   mask-image:linear-gradient(to bottom,#000 0 560px,transparent 560px 660px);
-   mask-size:100% 660px;
-   mask-repeat:repeat-y;
    pointer-events:none;
 }
 @media(max-width:520px){
@@ -5469,13 +5463,7 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
      width:60%;
      height:calc(100% - 118px)!important;
      opacity:.58;
-     background-size:auto 440px!important;
-     -webkit-mask-image:linear-gradient(to bottom,#000 0 390px,transparent 390px 440px);
-     -webkit-mask-size:100% 440px;
-     -webkit-mask-repeat:repeat-y;
-     mask-image:linear-gradient(to bottom,#000 0 390px,transparent 390px 440px);
-     mask-size:100% 440px;
-     mask-repeat:repeat-y;
+     background-size:auto 450px!important;
    }
 }
 

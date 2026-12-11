@@ -1,3 +1,10 @@
+### Campaign journal Location and Long rest edit-field contrast — 11 December 2026
+
+- Follow-up to the earlier composer-only adjustment: the screenshot showed the bright fields were the expanded journal entry edit textareas, not the add-entry composer controls.
+- Reduced the opaque cream fill on expanded journal entry fields (including Location and Long rest) to a translucent warm parchment tint so the session paper texture/colour shows through and the fields sit closer to the other entry treatments.
+- Left text colour, border, sizing, autosizing, saved content, JavaScript and campaign behaviour unchanged. Refreshed the stylesheet cache token.
+- Awaiting owner confirmation on the live app, including mobile Safari.
+
 ### Campaign Location and Long rest composer field tone — 11 December 2026
 
 - Matched the background of controls in the session Location and Long rest composers to the softer parchment tint already used by other session journal fields, removing the noticeably bright cream/white appearance.

@@ -1,3 +1,11 @@
+### Swipeable campaign selector and compact add control — 11 December 2026
+
+- Removed the previous/next campaign arrow controls from the Campaign header. Campaign tabs remain horizontally scrollable and can be swiped/dragged, with each campaign banner directly clickable to switch campaigns.
+- Kept the active campaign automatically centred when the tab list is rendered or a campaign is selected. The campaign strip uses native overflow scrolling and touch handling for mobile Safari.
+- Moved the add-campaign action into a fixed control at the far right of the header. On a fresh, untouched default campaign it reads “＋ New campaign”; after the campaign is renamed, used, configured, or another campaign is created, it becomes a compact square “＋” control with an accessible label and tooltip.
+- Preserved campaign tab IDs, campaign switching/creation logic, active campaign persistence, saved records, storage keys and campaign data. Removed only the obsolete arrow markup and handlers.
+- Updated `index.html`, `campaign.js`, `styles.css` and their cache tokens. Checked unique add-button ID, removed arrow references, event-handler wiring and CSS brace balance. Awaiting owner testing on desktop and mobile Safari.
+ 
 ### Campaign details Save action and divider removal — 11 December 2026
 
 - Removed the horizontal divider above the Campaign details editor so the form sits cleanly within its existing panel.

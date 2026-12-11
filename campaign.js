@@ -25,7 +25,7 @@ function campaignAtmosphereStyle(minute){
  const rgb=from.map((value,index)=>Math.round(value+(to[index]-value)*amount));
  const hex='#'+rgb.map(value=>value.toString(16).padStart(2,'0')).join('');
  const brightness=(rgb[0]*299+rgb[1]*587+rgb[2]*114)/1000;
- const dark=brightness>145;
+ const dark=brightness>125;
  return '--campaign-atmo-colour:'+hex+';--campaign-atmo-text:'+(dark?'#30271c':'#fff1d8')+';--campaign-atmo-muted:'+(dark?'#62513b':'#e2d5c2')+';';
 }
 

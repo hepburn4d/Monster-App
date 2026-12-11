@@ -1,3 +1,12 @@
+### Campaign shop quick stock generator — 11 December 2026
+
+- Added a Quick stock generator to each eligible saved shop/tavern/inn inventory, alongside the existing manual item form and searchable item database.
+- Reuses the existing `SHOP_TYPES` catalogue from `shops-data.js`; it does not create a second stock database. Presets include Variety shop, Weapon shop, Armourer, Adventuring supplies, Alchemist, Magic shop, Bowyer and Locksmith.
+- Variety stock draws from several existing catalogue businesses; specialist presets use their matching business catalogue. The Magic shop preset can include the catalogue's special stock. Small, Standard and Large sizes generate up to 8, 14 or 20 suggestions.
+- Generation is preview-only. The user can untick unwanted entries and explicitly add selected items. Existing inventory items are excluded to avoid duplicate stock; new entries start at quantity 1 and retain catalogue prices/descriptions where available.
+- Existing saved inventory schema, campaign scoping, storage key, manual entry, item picker, quantity editing and removal remain unchanged. Added mobile-friendly styling and refreshed the Locations script cache token.
+- Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ### Shop inventory item database picker — 11 December 2026
 
 - Reused the Player sheet's existing mundane equipment catalogue (weapons, armour, adventuring gear, tools, mounts and vehicles) alongside the existing Magic Items database in each eligible campaign location's Inventory form.

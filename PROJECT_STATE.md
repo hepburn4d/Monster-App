@@ -1,5 +1,7 @@
 ### Campaign encounter inline editing refinement — 11 December 2026
 
+- Keyboard activation for the whole encounter row ignores the nested delete button, so Enter/Space on the delete control continues to perform only its own action.
+
 - Made the entire encounter icon/title row the click/tap target for opening its details, while keeping the delete control independent. Added Enter/Space keyboard activation and removed the icon's button focus/active outline behaviour.
 - Moved the encounter detail panel left to align with the start of the icon/title row on desktop and mobile.
 - Removed the repeated encounter heading and the separate “Edit encounter” button. The popup now opens directly into the editable Title and Details fields.

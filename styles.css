@@ -4351,3 +4351,13 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  #campaignScreen .campaign-new-session-button{padding:8px 12px}
  #campaignScreen .campaign-edit-details{min-height:40px;padding:7px 11px;font-size:13px}
 }
+
+
+/* Keep campaign paging arrows in the top-right header; campaign tabs stay on their own row. */
+#campaignScreen .campaign-heading{justify-content:space-between}
+#campaignScreen .campaign-heading>.campaign-tab-navigation{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 0 auto;min-width:0;margin:0 0 0 auto}
+#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button{flex:0 0 36px;width:36px;min-width:36px;min-height:40px;padding:3px;border:1px solid #53677f;border-radius:12px;background:#28384a;color:#d7e0eb;font-size:23px;line-height:1}
+#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button:not(:disabled){border-color:#d0ad70;color:#fff0cc}
+#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button:disabled{opacity:.28;cursor:default}
+#campaignScreen .campaign-tabbar>.campaign-tab-navigation{display:none}
+@media(max-width:520px){#campaignScreen .campaign-heading>.campaign-tab-navigation{gap:5px}#campaignScreen .campaign-heading>.campaign-tab-navigation>.tab-page-button{flex-basis:36px;width:36px;min-width:36px;min-height:40px}}

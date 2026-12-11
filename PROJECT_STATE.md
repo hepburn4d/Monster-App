@@ -1,3 +1,10 @@
+### Locations Discover label cleanup — 11 December 2026
+
+- Removed the redundant “Reference Atlas” eyebrow above the current Discover heading.
+- Removed the “End of reference entry” label from leaf cards; the Add to campaign action remains visible and unchanged.
+- Updated the Locations JavaScript cache token so browsers load the cleaned-up card markup.
+- Presentation-only change: hierarchy navigation, search, source attribution, import actions, saved locations, campaigns and storage formats are unchanged. Awaiting static checks and owner testing in the live app.
+
 ### Baldur's Gate gazetteer syntax correction — 11 December 2026
 
 - Corrected the placement of the new Baldur's Gate gazetteer records: they now belong to the Locations Discover reference array rather than the specialist-tools configuration.

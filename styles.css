@@ -5400,3 +5400,14 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 @media(max-width:520px){
  #campaignScreen .campaign-session:after{opacity:.52;background-size:66px 86px,118px 72px,76px 88px,27px 76px,86px 46px,38px 38px}
 }
+
+
+/* Align the time-passage hourglass with the other hand-drawn journal symbols.
+   Offset only the glyph, leaving its label and flex layout in place. */
+#campaignScreen .campaign-time-symbol{
+  position:relative;
+  left:26px;
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-time-symbol{left:22px}
+}

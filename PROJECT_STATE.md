@@ -1,3 +1,10 @@
+### Campaign arrows restored to top-right header — 11 December 2026
+
+- Moved the previous/next campaign arrows from the campaign-tab row back into the top header, aligned at the far right opposite the back-to-menu control.
+- Kept the campaign tabs on their own row and preserved the New session left / Edit right toolbar above the sessions.
+- Retained the gold enabled-arrow outline and text accent, with the disabled state muted.
+- Existing arrow IDs and campaign navigation handlers are unchanged; no campaign/session data or storage changed. Updated `index.html`, appended scoped responsive CSS and refreshed the stylesheet cache token. CSS brace balance and unique arrow IDs checked; awaiting live desktop/mobile Safari testing.
+
 ### Campaign header, tab navigation and session action layout — 11 December 2026
 
 - Simplified the top Campaign header to the back-to-menu control only.

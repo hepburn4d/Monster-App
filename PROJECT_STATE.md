@@ -1,3 +1,10 @@
+### Campaign location marker delete alignment — 11 December 2026
+
+- Anchored the Location marker remove (×) control to the far right of the marker row, independent of the location title length or wrapping. The title now flexes to occupy the available space while the remove control retains a fixed-width, non-shrinking position.
+- Removed the extra right-side inset from the route row so the control aligns consistently with the session content edge on desktop and narrow mobile layouts.
+- CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, marker click/delete behaviour, campaign event data, storage keys or saved user data changed.
+- Awaiting owner visual testing on the live app, especially long location names and mobile Safari.
+
 ### Campaign NPC and Character event identity fields — 11 December 2026
 
 - Removed the editable Title field from the Character event composer. The selected saved character's name is now always used as the event title, preventing a manually entered title from replacing the character's identity.

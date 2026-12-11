@@ -1,3 +1,10 @@
+### Baldur's Gate Discover gazetteer — 11 December 2026
+
+- Expanded the existing Baldur’s Gate city reference into a drill-down hierarchy for the Upper City, Lower City and Outer City, with their named neighbourhoods, gates and major landmarks.
+- Added source-supported taverns, inns, shops, temples, civic sites, schools, theatres, stables and other points of interest from the uploaded *Baldur's Gate: Descent into Avernus* material. Entries are concise paraphrases and retain the sourcebook attribution.
+- All entries use the existing Discover reference model and import action, so they can be added to the active campaign through the existing saved-location store. No storage keys, saved user locations, campaign records or generator behaviour were changed.
+- Static syntax and regression checks plus live desktop/mobile Safari testing remain to be completed; the owner must verify the deployed build in the live app.
+
 ### Locations Discover hierarchy explorer — 11 December 2026
 
 - Replaced the flat reference-card browser with a source-attributed, drill-down atlas. The initial hierarchy starts at Faerûn and branches into the ten regional groupings described in *Forgotten Realms: Heroes of Faerûn*, then into supported realms, areas, settlements and named places.

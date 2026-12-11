@@ -4923,3 +4923,83 @@ main>section:not(#homeScreen){
     scroll-padding-inline:max(8px,calc(50% - 68px));
   }
 }
+
+/* NPC workspace uses the same forest-green accent as its home menu card. */
+#npcScreen{
+  --npc-accent:#85bd91;
+  --npc-accent-strong:#79ad87;
+  --npc-accent-soft:rgba(70,127,83,.18);
+  --npc-accent-border:rgba(133,189,145,.48);
+}
+#npcScreen .npc-workspace-title h2,
+#npcScreen .npc-view-intro h3,
+#npcScreen .npc-create-panel-heading h3,
+#npcScreen .npc-library-title-row h3,
+#npcScreen .npc-profile-header h2{color:#dcefe0}
+#npcScreen .npc-eyebrow,
+#npcScreen .npc-intro-mark,
+#npcScreen .npc-view-intro .npc-intro-mark,
+#npcScreen .npc-results-heading{color:var(--npc-accent)}
+#npcScreen .npc-workspace-tabs button.active{
+  background:linear-gradient(110deg,rgba(70,127,83,.28),rgba(38,72,48,.42));
+  border-color:#5f936a;
+  color:#dcefe0;
+}
+#npcScreen .npc-view-intro{
+  border-color:rgba(112,170,122,.38);
+  background:linear-gradient(110deg,rgba(70,127,83,.22),rgba(28,36,47,.88) 68%);
+}
+#npcScreen .npc-reference-card{border-color:#405b49;border-left-color:#79ad87}
+#npcScreen .npc-reference-card-top,
+#npcScreen .npc-reference-location{color:#a9d2ae}
+#npcScreen .npc-reference-card h3{color:#dcefe0}
+#npcScreen .npc-reference-add,
+#npcScreen .npc-primary{
+  border-color:#5f936a!important;
+  background:linear-gradient(110deg,#315b3b,#24432e)!important;
+  color:#e2f1e3!important;
+}
+#npcScreen .npc-create-launchers button{
+  min-height:58px;
+  justify-content:center;
+  padding:10px 12px;
+  border-color:#45634c;
+  background:linear-gradient(145deg,rgba(70,127,83,.22),#1a222c 78%);
+}
+#npcScreen .npc-create-launchers button strong{
+  color:#dcefe0;
+  font-size:14px;
+}
+#npcScreen .npc-create-launchers button:hover{
+  border-color:#79ad87;
+  background:linear-gradient(145deg,rgba(70,127,83,.32),#1a222c 78%);
+}
+#npcScreen .npc-create-panel{border-color:#45634c}
+#npcScreen .npc-create-seal{color:#85bd91}
+#npcScreen .npc-form-section h4,
+#npcScreen .npc-dossier-fact>span{color:#a9d2ae}
+#npcScreen .npc-reroll-field button,
+#npcScreen .npc-template-row>button{
+  border-color:#52775a;
+  background:#22372a;
+  color:#c6e3ca;
+}
+#npcScreen .npc-library-avatar,
+#npcScreen .npc-dossier-monogram{
+  border-color:#5f936a;
+  background:#20372a;
+  color:#c6e3ca;
+}
+#npcScreen .npc-profile-tabs button.active{
+  background:rgba(70,127,83,.28);
+  color:#dcefe0;
+}
+#npcScreen .npc-source-box{
+  border-color:#52775a;
+  background:#202f26;
+}
+#npcScreen .location-associated-npcs{
+  border-color:#52775a;
+  background:rgba(70,127,83,.12);
+}
+#npcScreen .location-associated-npcs>strong{color:#a9d2ae}

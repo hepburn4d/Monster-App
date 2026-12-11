@@ -79,3 +79,11 @@ Static checks do not simulate user interactions. A passing workflow is necessary
 - `locations.js` mounts the existing `shopCatalogue`, `shopGenerator` and `shopTavernPanel` nodes into optional accordions in the Create view. The IDs and event handlers remain owned by `shops.js`; do not clone these nodes or duplicate their IDs.
 - The old `locationLegacyTools` wrapper remains hidden as a compatibility host for legacy-only controls. It must not be made visible as a separate navigation surface.
 - Save actions from the mounted catalogue/shop/tavern tools take their campaign assignment from `locationCampaignScope` at click time and continue to write the existing `dm-companion-saved-shops-v1` record format.
+
+
+## Locations Discover hierarchy explorer — 11 December 2026
+
+- `locations.js` owns the reference atlas dataset and drill-down state. Each reference entry has a stable `id`, `parentId`, type, concise source-derived summary and sourcebook label; child relationships are explicit rather than inferred from names.
+- Discover renders the current node's children, a breadcrumb path, cross-hierarchy search results and campaign import controls. Search results show their hierarchy path; importing any level preserves `referenceId`, `referenceParentId` and `referencePath` on the existing saved-location record.
+- The atlas currently uses material from *Forgotten Realms: Heroes of Faerûn* and *Forgotten Realms: Adventures in Faerûn*. Only add facts and parent-child relationships supported by the attached source material. Keep summaries concise and source-attributed.
+- Keep the existing `dm-companion-saved-shops-v1` storage key and `saveShop` record flow. The new reference metadata is additive; do not migrate or rewrite existing saved locations.

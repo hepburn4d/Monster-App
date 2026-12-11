@@ -4,6 +4,7 @@ const itemSavedState=DMStorage.read(itemStoreKey,{});
 itemState.favourites=Array.isArray(itemSavedState.favourites)?itemSavedState.favourites:[];
 const magicItemRecords=Array.isArray(window.MAGIC_ITEMS)?window.MAGIC_ITEMS:[];
 const equipmentItemRecords=Array.isArray(window.PLAYER_MUNDANE_ITEMS)?window.PLAYER_MUNDANE_ITEMS:[];
+itemState.favourites=itemState.favourites.filter(name=>equipmentItemRecords.some(item=>item.name===name)||magicItemRecords.some(item=>item.name===name));
 function allItemRecords(){
  const equipment=equipmentItemRecords.map(item=>({...item,id:'equipment:'+item.name,kind:'equipment',type:item.category,category:item.category,rarity:'',attunement:null,source:"Player's Handbook (2024)"}));
  const magic=magicItemRecords.map(item=>({...item,id:'magic:'+item.name,kind:'magic',category:item.type,type:item.type,cost:'',weight:'',meta:'',magic:true}));
@@ -23,7 +24,9 @@ function updateItemTypeOptions(){
  else types=[...new Set([...equipmentItemRecords.map(x=>x.category),...magicItemRecords.map(x=>x.type)])].sort();
  select.innerHTML='<option value="">All categories / types</option>'+types.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
  if(types.includes(previous))select.value=previous;
- document.getElementById('itemRarityFilterWrap').hidden=itemState.collection==='equipment';
+ const rarityWrap=document.getElementById('itemRarityFilterWrap');
+ rarityWrap.hidden=itemState.collection==='equipment';
+ if(itemState.collection==='equipment')document.getElementById('itemRarityFilter').value='';
 }
 function openItemScreen(){populateItemFilters();renderMagicItems();showAppScreen('itemsScreen');}
 function formatMagicItemDescription(value){
@@ -80,7 +83,8 @@ document.querySelector('.item-collections').addEventListener('click',event=>{
 });
 document.getElementById('randomMagicItem').addEventListener('click',()=>{
  const q=document.getElementById('itemSearch').value.trim().toLowerCase(),rarity=document.getElementById('itemRarityFilter').value,type=document.getElementById('itemTypeFilter').value;
- const pool=magicItemRecords.filter(item=>(!rarity||item.rarity===rarity)&&(!type||item.type===type)&&(!q||[item.name,item.rarity,item.type,item.description,item.attunement?'requires attunement':'no attunement'].join(' ').toLowerCase().includes(q)));
+ const magicTypeExists=magicItemRecords.some(item=>item.type===type),effectiveType=magicTypeExists?type:'';
+ const pool=magicItemRecords.filter(item=>(!rarity||item.rarity===rarity)&&(!effectiveType||item.type===effectiveType)&&(!q||[item.name,item.rarity,item.type,item.description,item.attunement?'requires attunement':'no attunement'].join(' ').toLowerCase().includes(q)));
  if(!pool.length){document.getElementById('itemList').innerHTML='<div class="item-empty"><strong>No magic items match your current filters</strong><p>Clear a filter or search to widen the random selection.</p></div>';return;}
  const bias=Number(document.getElementById('itemRandomBias')?.value)||0;
  const base={Common:50,Uncommon:30,Rare:15,'Very Rare':4,Legendary:1,Artifact:.2,Varies:8};

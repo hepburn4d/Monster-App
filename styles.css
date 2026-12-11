@@ -4190,3 +4190,15 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session-atmosphere-weekday{font-size:9px}
   .campaign-session-atmosphere-period{font-size:10px}
 }
+
+
+/* Align the weather label and in-world time row to the same top edge. */
+.campaign-session .campaign-session-atmosphere{
+  align-items:flex-start;
+}
+.campaign-session .campaign-session-atmosphere-weather{
+  align-items:flex-start;
+}
+.campaign-session .campaign-session-atmosphere-datetime{
+  justify-content:flex-start;
+}

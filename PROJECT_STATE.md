@@ -1,3 +1,10 @@
+## Campaign time and weather panel uses standard styling — 11 December 2026
+
+- Removed the time-of-day colour interpolation and its dynamic text-colour selection from the Campaign session atmosphere panel.
+- The Time and Weather panel now uses the standard dark Campaign surface and its normal text colours, regardless of in-world time. Removed time-of-day colour classes from session cards so the card background no longer changes between dawn, day, dusk and night.
+- Kept the displayed period, clock, date, weekday, weather label and weather icon, along with all session/event data and clock calculations. Weather-specific icon accents and journal category colours remain intact.
+- Refreshed Campaign script and stylesheet cache tokens. Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Campaign Time passes hourglass journal entries — 11 December 2026
 
 - Replaced the generic expandable Time passes row with a parchment-style journal marker matching the existing ink-and-icon entries. The marker shows an hourglass and a compact elapsed duration (hours and/or minutes).

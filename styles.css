@@ -5131,3 +5131,36 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 /* Keep the Items collection actions inside its expandable filter panel. */
 .item-controls .item-collections{padding-top:11px}
 @media(max-width:760px){.item-controls .item-collections{gap:6px}.item-controls .item-collection-chip{padding:7px 10px;font-size:11px}}
+
+
+/* Distinguish mundane equipment with a quiet silver finish; magical items retain purple. */
+#itemsScreen .magic-item.equipment-item{
+  border-color:rgba(183,195,209,.28);
+  background:linear-gradient(145deg,rgba(111,126,144,.13),#1a2029 76%);
+}
+#itemsScreen .magic-item.equipment-item[open]{
+  border-color:rgba(190,204,220,.62);
+  box-shadow:0 8px 24px rgba(0,0,0,.18),inset 2px 0 0 rgba(190,204,220,.24);
+}
+#itemsScreen .magic-item.equipment-item .magic-item-name{color:#e0e6ed}
+#itemsScreen .magic-item.equipment-item .magic-item-main:after{color:#b8c3d0}
+#itemsScreen .magic-item.equipment-item .magic-item-tag{
+  border-color:rgba(167,181,197,.34);
+  background:rgba(125,141,160,.09);
+  color:#cbd4df;
+}
+#itemsScreen .magic-item.equipment-item .magic-item-tag.item-kind-equipment{
+  border-color:rgba(183,195,209,.48);
+  background:rgba(125,141,160,.16);
+  color:#d9e1ea;
+}
+#itemsScreen .magic-item.equipment-item .magic-item-favourite{
+  border-color:rgba(167,181,197,.34);
+  background:#252d38;
+  color:#c3ccd7;
+}
+#itemsScreen .magic-item.equipment-item .magic-item-favourite.active{
+  color:#f4cf79;
+  border-color:#c49a4e;
+  background:#4b3d27;
+}

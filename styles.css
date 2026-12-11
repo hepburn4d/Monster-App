@@ -5164,3 +5164,16 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   border-color:#c49a4e;
   background:#4b3d27;
 }
+
+
+/* Favourite stars follow the visual identity of each Items card type. */
+#itemsScreen .magic-item:not(.equipment-item) .magic-item-favourite.active{
+  color:#e5d3fa;
+  border-color:#a98bd2;
+  background:rgba(116,77,160,.34);
+}
+#itemsScreen .magic-item.equipment-item .magic-item-favourite.active{
+  color:#edf2f7;
+  border-color:#aebdce;
+  background:rgba(125,141,160,.28);
+}

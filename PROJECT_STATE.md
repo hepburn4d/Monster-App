@@ -1,3 +1,10 @@
+## Consistent full-page section backgrounds — 11 December 2026
+
+- Moved the workspace atmosphere from individual, content-sized section backgrounds to a shared full-page body gradient. This fills the viewport horizontally and continues vertically with the page content.
+- Applied one consistent gradient structure to Campaign, Quick Reference, Encounters, Loot, Spells, Items, NPCs, Locations and Adventurers, tinting it with each section's existing menu colour family. The Home screen retains the neutral blue-grey atmosphere.
+- Made workspace containers transparent so their bounded dimensions no longer clip the page-wide colour treatment. No content panels, feature logic, navigation, storage keys or saved user data were changed.
+- Updated the stylesheet cache token. Static regression checks and live desktop/mobile Safari visual verification remain required; the appearance is not considered confirmed until tested in the live app.
+
 ## Shared screen visibility regression — 11 December 2026
 
 - Fixed a malformed opening tag immediately before the Items screen in index.html: `<sec<section` is now the valid `<section`.

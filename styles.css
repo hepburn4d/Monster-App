@@ -4303,3 +4303,15 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-encounter-editor label{display:block;color:#79594b;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
 .campaign-encounter-editor textarea,.campaign-encounter-editor input{width:100%;background:rgba(255,250,238,.72);color:#49372d;border:1px solid rgba(133,86,67,.4);border-radius:7px;padding:8px;font:13px/1.45 system-ui,sans-serif;min-height:38px}
 @media(max-width:520px){.campaign-encounter-symbol{flex-basis:38px;width:38px;height:38px;min-height:38px;margin-left:calc(17% - 7px)}.campaign-encounter-ink{font-size:16px}.campaign-encounter-info{margin-left:calc(17% - 7px);margin-right:2px}}
+
+
+/* Session journal ink markers: align both pop-ups with the marker's left edge
+   and keep the full long-rest icon/title row as a clean, outline-free target. */
+.campaign-encounter-info{margin-left:calc(14% - 7px)!important}
+.campaign-rest-info{margin-left:calc(14% - 7px)!important}
+.campaign-rest-stop{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.campaign-rest-stop:focus,.campaign-rest-stop:focus-visible{outline:none;box-shadow:none}
+.campaign-rest-symbol{cursor:inherit}
+@media(max-width:520px){
+ .campaign-encounter-info,.campaign-rest-info{margin-left:calc(12% - 7px)!important}
+}

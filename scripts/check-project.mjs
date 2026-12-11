@@ -37,17 +37,17 @@ if (!errors.length) {
   const navigation = fs.readFileSync(navigationPath, 'utf8');
 
   // Check every locally loaded external script and retain the authored load order.
-  const scriptSources = [...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)]
+  const scriptSources = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
     .map(match => match[1]);
   for (const source of scriptSources) {
-    if (/^(?:https?:)?\\/\\//i.test(source) || source.startsWith('data:')) continue;
+    if (/^(?:https?:)?\/\//i.test(source) || source.startsWith('data:')) continue;
     const localPath = path.resolve(root, decodeURIComponent(source.split(/[?#]/, 1)[0]));
     if (!localPath.startsWith(root + path.sep) || !fs.existsSync(localPath)) {
-      fail(`Local script source is missing or outside the project: ${source}`);
+      fail('Local script source is missing or outside the project: ' + source);
     }
   }
 
-  const normalisedSources = scriptSources.map(source => source.split(/[?#]/, 1)[0].replace(/\\\\/g, '/'));
+  const normalisedSources = scriptSources.map(source => source.split(/[?#]/, 1)[0].replace(/\\/g, '/'));
   const indexOf = source => normalisedSources.indexOf(source);
   if (indexOf('core/storage.js') < 0 || indexOf('app.js') < 0 ||
       indexOf('core/storage.js') > indexOf('app.js')) {
@@ -60,8 +60,8 @@ if (!errors.length) {
   }
 
   // Exclude script bodies (notably the embedded monster JSON) from markup checks.
-  const markup = html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script\\s*>/gi, '');
-  const ids = [...markup.matchAll(/\\bid\\s*=\\s*["']([^"']+)["']/gi)].map(match => match[1]);
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '');
+  const ids = [...markup.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]);
   const seen = new Set();
   const duplicates = new Set();
   for (const id of ids) {
@@ -69,9 +69,9 @@ if (!errors.length) {
     seen.add(id);
   }
   if (duplicates.size) fail('Duplicate HTML IDs: ' + [...duplicates].join(', '));
-  else pass(`HTML IDs are unique (${ids.length} IDs checked).`);
+  else pass('HTML IDs are unique (' + ids.length + ' IDs checked).');
 
-  if (/\\son[a-z]+\\s*=\\s*["']/i.test(markup)) {
+  if (/\son[a-z]+\s*=\s*["']/i.test(markup)) {
     fail('Inline HTML event-handler attributes were found; use JavaScript listeners instead.');
   } else {
     pass('No inline HTML event-handler attributes found.');
@@ -89,46 +89,51 @@ if (!errors.length) {
     campaign: { screen: 'campaignScreen', call: 'window.openCampaignScreen()' },
     players: { screen: 'playersScreen', call: 'window.openPlayer()' }
   };
-  const menuRoutes = [...new Set([...markup.matchAll(/\\bdata-screen\\s*=\\s*["']([^"']+)["']/gi)].map(match => match[1]))];
+  const menuRoutes = [...new Set([...markup.matchAll(/\bdata-screen\s*=\s*["']([^"']+)["']/gi)].map(match => match[1]))];
   const markupIds = new Set(ids);
+  let routeFailures = 0;
   for (const route of menuRoutes) {
     const contract = routeContracts[route];
     if (!contract) {
-      fail(`Menu route "${route}" has no navigation contract in this check.`);
+      fail('Menu route "' + route + '" has no navigation contract in this check.');
+      routeFailures++;
       continue;
     }
-    if (!markupIds.has(contract.screen)) fail(`Menu route "${route}" targets missing screen #${contract.screen}.`);
-    if (!navigation.includes(`case '${route}':`) || !navigation.includes(contract.call)) {
-      fail(`Navigation handler for "${route}" no longer matches its expected action.`);
+    if (!markupIds.has(contract.screen)) {
+      fail('Menu route "' + route + '" targets missing screen #' + contract.screen + '.');
+      routeFailures++;
+    }
+    if (!navigation.includes("case '" + route + "':") || !navigation.includes(contract.call)) {
+      fail('Navigation handler for "' + route + '" no longer matches its expected action.');
+      routeFailures++;
     }
   }
   for (const route of Object.keys(routeContracts)) {
-    if (!menuRoutes.includes(route)) fail(`Expected home-menu route "${route}" is missing from index.html.`);
+    if (!menuRoutes.includes(route)) {
+      fail('Expected home-menu route "' + route + '" is missing from index.html.');
+      routeFailures++;
+    }
   }
-  if (!errors.some(error => error.includes('route') || error.includes('screen') || error.includes('Navigation'))) {
-    pass(`Home-menu navigation contracts are present (${menuRoutes.length} routes checked).`);
-  }
+  if (!routeFailures) pass('Home-menu navigation contracts are present (' + menuRoutes.length + ' routes checked).');
 }
 
 // Syntax-check project JavaScript with the installed Node runtime.
-const jsFiles = walk(root).filter(file =>
-  file.endsWith('.js') || file.endsWith('.mjs')
-);
+const jsFiles = walk(root).filter(file => file.endsWith('.js') || file.endsWith('.mjs'));
 let syntaxFailures = 0;
 for (const file of jsFiles) {
   const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
   if (result.status !== 0) {
     syntaxFailures++;
-    fail(`JavaScript syntax error in ${path.relative(root, file)}:\\n${result.stderr || result.stdout}`);
+    fail('JavaScript syntax error in ' + path.relative(root, file) + ':\n' + (result.stderr || result.stdout));
   }
 }
-if (!syntaxFailures) pass(`JavaScript syntax is valid (${jsFiles.length} files checked).`);
+if (!syntaxFailures) pass('JavaScript syntax is valid (' + jsFiles.length + ' files checked).');
 
 for (const note of notes) console.log('PASS  ' + note);
 for (const error of errors) console.error('FAIL  ' + error);
 if (errors.length) {
-  console.error(`\\n${errors.length} regression check(s) failed.`);
+  console.error('\n' + errors.length + ' regression check(s) failed.');
   process.exitCode = 1;
 } else {
-  console.log('\\nAll static regression checks passed.');
+  console.log('\nAll static regression checks passed.');
 }

@@ -1,3 +1,9 @@
+### Main-menu Combat encounters label — 11 December 2026
+
+- Renamed the main-menu card title from “Encounters” to “Combat encounters” to make the section’s purpose clearer.
+- Updated the badge's accessible label to use the same wording. Kept the existing navigation target, badge data key, card description, section content, JavaScript and saved encounter data unchanged.
+- No cache token change was needed because this is static HTML text. Awaiting owner testing on the live app.
+
 ### Campaign location trail, popup and editor Save flow — 11 December 2026
 
 - Shifted the hand-drawn dashed Location route line to the right so its path meets the previously shifted location dot again; applied the same alignment on narrow/mobile layouts.

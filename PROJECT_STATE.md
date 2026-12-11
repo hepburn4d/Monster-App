@@ -1,3 +1,10 @@
+### Campaign Location and Long rest composer field tone — 11 December 2026
+
+- Matched the background of controls in the session Location and Long rest composers to the softer parchment tint already used by other session journal fields, removing the noticeably bright cream/white appearance.
+- Applied the same treatment to all controls in the session composer slot, keeping text contrast, borders, sizing, layout and existing behaviour unchanged.
+- CSS-only change in `styles.css`; refreshed the stylesheet cache token in `index.html`. No JavaScript, campaign/session data, storage keys or saved user data changed.
+- Awaiting owner visual testing on the live app, especially Location details and Long rest selectors on mobile Safari.
+
 # Dungeon Master's Toolkit — Project State
 
 Last updated: 11 December 2026  

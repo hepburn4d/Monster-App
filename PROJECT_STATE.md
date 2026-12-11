@@ -1,3 +1,10 @@
+### Campaign long-rest campfire markers — 11 December 2026
+
+- Replaced standard Long rest journal cards with a parchment-style ink campfire marker, positioned to match the right-shifted Location and Encounter markers. The marker displays the rest duration and calculated wake-up time; the delete control remains right-aligned.
+- Clicking the campfire opens a compact parchment slip showing the in-world date, rest duration, wake-up time and any recorded details. The existing long-rest composer now includes an optional Details field so the DM can record dreams, watches, interruptions or other events.
+- Wake-up time is calculated from the event's existing `atMinute` and `advanceMinutes` values. Existing rest events and their duration/time data are preserved; no storage keys or event formats changed. Older entries without notes show a neutral empty-state message.
+- Updated `campaign.js`, `styles.css` and the campaign script cache token. JavaScript syntax and CSS brace balance checked; awaiting owner testing on the live app, including mobile Safari and older long-rest entries.
+
 ### Campaign crossed-swords icon correction — 11 December 2026
 
 - Replaced the previous abstract crossed-chevron silhouette after owner feedback that it did not read clearly as two swords.

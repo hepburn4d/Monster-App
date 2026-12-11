@@ -5140,3 +5140,46 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  .campaign-time-ink{font-size:16px}
  .campaign-time-info{margin-left:10px;margin-right:2px}
 }
+
+
+/* Hand-inked cartographer marks for Campaign journal locations. */
+#campaignScreen .campaign-location-dot,
+#campaignScreen .campaign-location-dot:hover,
+#campaignScreen .campaign-location-dot:active,
+#campaignScreen .campaign-location-dot[aria-expanded="true"]{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex:0 0 38px;
+ width:38px;
+ height:38px;
+ min-height:38px;
+ margin-left:16px!important;
+ padding:2px;
+ border:0;
+ border-radius:0;
+ background:transparent!important;
+ color:#765238;
+ box-shadow:none!important;
+ filter:none!important;
+}
+#campaignScreen .campaign-location-icon{
+ display:block;
+ width:100%;
+ height:100%;
+ overflow:visible;
+ color:currentColor;
+}
+#campaignScreen .campaign-location-dot:focus-visible{
+ outline:2px solid rgba(118,82,56,.55);
+ outline-offset:3px;
+ border-radius:5px;
+}
+@media(max-width:520px){
+ #campaignScreen .campaign-location-dot,
+ #campaignScreen .campaign-location-dot:hover,
+ #campaignScreen .campaign-location-dot:active,
+ #campaignScreen .campaign-location-dot[aria-expanded="true"]{
+  flex-basis:36px;width:36px;height:36px;margin-left:16px!important;
+ }
+}

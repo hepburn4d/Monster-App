@@ -1,3 +1,10 @@
+### Campaign location popup below-marker alignment — 11 December 2026
+
+- Corrected the location route container from a horizontal flex layout to a block layout so its information slip stacks beneath the marker/title row, matching the Long rest popup rather than appearing alongside it.
+- Matched the location slip's padding, border radius, parchment background, shadow, typography and vertical spacing to the Long rest information panel, retaining a subtle warm location accent.
+- Kept the marker/title click dispatcher, independent remove control, linked-location action, event records, storage keys and saved campaign data unchanged. CSS-only behaviour/layout change; no JavaScript changes.
+- Updated the stylesheet cache token. CSS brace balance checked; awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign location label layout and focus refinement — 11 December 2026
 
 - Fixed the handwritten location title being compressed by the application's global full-width button rule. The title now uses the available flex space, wraps at normal word boundaries and keeps the remove control separate.

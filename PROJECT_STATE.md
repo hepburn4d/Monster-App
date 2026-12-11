@@ -4,6 +4,12 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign atmosphere top alignment — 11 December 2026
+
+- Top-aligned the weather status/icon group with the in-world period and time row, so the three elements begin at a consistent vertical position in the session atmosphere strip.
+- Kept the existing two-row time/date layout, colour transitions, typography, responsive sizing and campaign data unchanged. CSS-only adjustment; refreshed the stylesheet cache token.
+- Awaiting owner visual testing on the live app, especially on mobile Safari.
+
 ### Campaign atmosphere period and tenday labels — 11 December 2026
 
 - Moved the in-world period label (Dawn, Daylight, Dusk or Night) out from beneath the weather description and placed it immediately to the left of the displayed in-world time.

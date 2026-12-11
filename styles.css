@@ -4526,3 +4526,19 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
     font-size:23px;
   }
 }
+
+
+/* Give the active campaign banner enough scroll runway to centre even at
+   either end of the strip, while keeping New campaign after the final tab. */
+#campaignScreen #campaignTabs::before,
+#campaignScreen #campaignTabs::after{
+  content:"";
+  display:block;
+  flex:0 0 50%;
+  height:1px;
+  pointer-events:none;
+  scroll-snap-align:none;
+}
+#campaignScreen #campaignTabs::after{
+  flex-basis:calc(50% + 60px);
+}

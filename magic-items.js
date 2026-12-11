@@ -54,7 +54,7 @@ function renderMagicItems(){
   if(rarity&&item.rarity!==rarity)return false;
   if(q&&![item.name,item.category,item.type,item.rarity,item.description,item.cost,item.weight,item.source,item.attunement?'requires attunement':'no attunement'].join(' ').toLowerCase().includes(q))return false;
   return true;
- });
+ }).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true}));
  document.getElementById('itemResultCount').textContent=list.length+' '+(list.length===1?'item':'items');
  document.getElementById('itemFavouriteCount').textContent=itemState.favourites.length;
  document.querySelectorAll('[data-item-collection]').forEach(button=>button.classList.toggle('active',button.dataset.itemCollection===itemState.collection));

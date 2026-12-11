@@ -4154,3 +4154,39 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   clip-path:none;
   border-radius:7px;
 }
+
+
+/* Campaign atmosphere: put the in-world period and tenday name beside their values. */
+.campaign-session-atmosphere-datetime{
+  gap:4px;
+}
+.campaign-session-atmosphere-time-row,
+.campaign-session-atmosphere-date-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:flex-end;
+  gap:8px;
+  white-space:nowrap;
+}
+.campaign-session-atmosphere-period,
+.campaign-session-atmosphere-weekday{
+  color:var(--campaign-atmo-muted,#62513b);
+  font-size:10px;
+  line-height:1.2;
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.campaign-session-atmosphere-period{
+  font-size:11px;
+}
+.campaign-session-atmosphere-date-row small{
+  text-align:right;
+}
+@media(max-width:520px){
+  .campaign-session-atmosphere-time-row,
+  .campaign-session-atmosphere-date-row{gap:6px}
+  .campaign-session-atmosphere-period,
+  .campaign-session-atmosphere-weekday{font-size:9px}
+  .campaign-session-atmosphere-period{font-size:10px}
+}

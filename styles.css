@@ -4274,11 +4274,11 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 /* Encounter journal markers: crossed-sword ink on the session parchment. */
 .campaign-encounter-route{position:relative;margin:5px 0 7px;color:#713a36}
 .campaign-encounter-stop{display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:5px 0}
-.campaign-encounter-symbol{flex:0 0 42px;width:42px;height:42px;min-height:42px;padding:3px;border:0;background:transparent;color:#a6423f;filter:drop-shadow(0 1px rgba(255,244,220,.65));cursor:pointer;transform:rotate(-5deg);transition:transform .16s ease,color .16s ease}
+.campaign-encounter-symbol{flex:0 0 42px;width:42px;height:42px;min-height:42px;margin-left:calc(20% - 7px);padding:3px;border:0;background:transparent;color:#a6423f;filter:drop-shadow(0 1px rgba(255,244,220,.65));cursor:pointer;transform:rotate(-5deg);transition:transform .16s ease,color .16s ease}
 .campaign-encounter-symbol svg{display:block;width:100%;height:100%;overflow:visible}
 .campaign-encounter-symbol:hover,.campaign-encounter-symbol[aria-expanded="true"]{color:#842d2b;transform:rotate(0) scale(1.06)}
 .campaign-encounter-ink{flex:1 1 auto;min-width:0;color:#853b36;font:italic 600 18px/1.2 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;letter-spacing:.01em;text-shadow:0 1px rgba(255,245,215,.65);overflow-wrap:anywhere}
-.campaign-encounter-info{position:relative;margin:2px 8px 10px 54px;padding:10px 12px;border:1px solid rgba(150,67,59,.38);border-radius:8px;background:rgba(255,239,220,.82);box-shadow:0 3px 9px rgba(75,35,20,.12);color:#59402f;font:12px/1.5 Georgia,serif}
+.campaign-encounter-info{position:relative;margin:2px 8px 10px calc(20% + 47px);padding:10px 12px;border:1px solid rgba(150,67,59,.38);border-radius:8px;background:rgba(255,239,220,.82);box-shadow:0 3px 9px rgba(75,35,20,.12);color:#59402f;font:12px/1.5 Georgia,serif}
 .campaign-encounter-info[hidden],.campaign-encounter-editor[hidden]{display:none}
 .campaign-encounter-info strong{display:block;margin-bottom:3px;color:#79332f;font:700 14px Georgia,serif}
 .campaign-encounter-info>small{display:block;margin-bottom:6px;color:#98715d;font-size:10px}
@@ -4288,4 +4288,4 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-encounter-editor{display:grid;gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(150,67,59,.35)}
 .campaign-encounter-editor label{display:block;color:#79594b;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
 .campaign-encounter-editor textarea,.campaign-encounter-editor input{width:100%;background:rgba(255,250,238,.72);color:#49372d;border:1px solid rgba(133,86,67,.4);border-radius:7px;padding:8px;font:13px/1.45 system-ui,sans-serif;min-height:38px}
-@media(max-width:520px){.campaign-encounter-symbol{flex-basis:38px;width:38px;height:38px;min-height:38px}.campaign-encounter-ink{font-size:16px}.campaign-encounter-info{margin-left:48px;margin-right:2px}}
+@media(max-width:520px){.campaign-encounter-symbol{flex-basis:38px;width:38px;height:38px;min-height:38px;margin-left:calc(17% - 7px)}.campaign-encounter-ink{font-size:16px}.campaign-encounter-info{margin-left:calc(17% + 43px);margin-right:2px}}

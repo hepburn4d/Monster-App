@@ -1,3 +1,10 @@
+### Campaign journal duplicate timestamp reduction — 11 December 2026
+
+- Session journal events now display their in-world date/time only once across a run of consecutive timed events that share the same in-world minute. The timestamp appears on the newest visible event in that group; subsequent entries at the same time omit it.
+- Location route markers remain untimestamped and are ignored when determining whether a timed event needs a timestamp, so a location marker does not suppress the timestamp for the next ordinary event.
+- A timestamp reappears as soon as the in-world minute changes. This is a render-only presentation change: event order, `atMinute` values, clock calculations, saved records, storage keys and backup data are unchanged.
+- Updated `campaign.js` and its cache token in `index.html`. JavaScript syntax checked successfully; awaiting owner testing on the live app, including mobile Safari.
+
 ### Campaign session location marker spacing — 11 December 2026
 
 - Removed the in-world time/date stamp from the decorative session location route markers; the session chronology remains represented by their position in the journal.

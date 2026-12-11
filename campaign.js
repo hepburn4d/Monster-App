@@ -219,7 +219,7 @@ document.getElementById('campaignComposer').addEventListener('change',event=>{if
 document.getElementById('campaignComposer').addEventListener('input',event=>{
  if(event.target.matches('textarea.campaign-note-summary,textarea.campaign-note-details'))campaignResizeJournalTextarea(event.target);
 });
-document.getElementById('campaignSessions').addEventListener('keydown',event=>{const stop=event.target.closest('.campaign-encounter-stop[data-campaign-encounter-toggle]');if(stop&&(event.key==='Enter'||event.key===' ')){event.preventDefault();stop.click();}});
+document.getElementById('campaignSessions').addEventListener('keydown',event=>{const stop=event.target.closest('.campaign-encounter-stop[data-campaign-encounter-toggle]');if(stop&&!event.target.closest('[data-campaign-delete-event]')&&(event.key==='Enter'||event.key===' ')){event.preventDefault();stop.click();}});
 document.getElementById('campaignSessions').addEventListener('toggle',event=>{
  if(event.target.matches('.campaign-event')&&event.target.open)event.target.querySelectorAll('.campaign-event-edit textarea').forEach(campaignResizeJournalTextarea);
 },true);

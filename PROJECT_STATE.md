@@ -1,3 +1,10 @@
+## Campaign journal quill-engraving map art and route-line removal — 11 December 2026
+
+- Removed the dashed connector trail beneath location icons in the session journal; location markers and labels remain interactive and unchanged.
+- Replaced the simple geometric margin doodles with more detailed quill/engraving-style line illustrations: layered conifer forest, mountain ridges with hatch marks, an architectural walled settlement/keep with masonry and roof detail, winding river/path, terrain marks and compass.
+- Illustrations remain separate inline SVG background layers pinned to paper margins, behind content and independent of session height. Dark sepia ink is stronger; mobile uses proportionally smaller drawings.
+- Presentation-only CSS change. No campaign data, location entries, journal event handlers, or storage changed. Refreshed stylesheet cache token. Needs owner live verification on mobile Safari and long sessions; not considered tested until confirmed.
+
 ## Campaign journal darker right-margin cartography and date-label contrast — 11 December 2026
 
 - Increased visibility of the decorative map artwork, especially on the open right margin: denser pine forest, stronger mountain ridgeline, a small settlement/ruin, winding river/path and terrain marks. The artwork uses dark brown ink and remains behind journal content, edge-anchored and independent of session height.

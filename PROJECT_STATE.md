@@ -4,6 +4,14 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign atmosphere period and tenday labels — 11 December 2026
+
+- Moved the in-world period label (Dawn, Daylight, Dusk or Night) out from beneath the weather description and placed it immediately to the left of the displayed in-world time.
+- Added the Forgotten Realms-style tenday weekday to the left of the campaign date: Firstday through Tenthday.
+- The weekday advances with the session's in-game day counter and uses the campaign's chosen start date as Firstday, so time passed and long rests continue the sequence. This is a campaign-relative weekday because the app does not store a canonical weekday for the selected start date.
+- Kept the existing weather title, date, clock, dynamic atmosphere colours and saved campaign data. Updated only the session display markup/CSS and the campaign script cache token.
+- Awaiting owner visual testing on the live app, especially the compact layout on mobile Safari.
+
 ### Campaign session straight parchment edges — 11 December 2026
 
 - Removed the irregular polygon clipping from the outer session paper and its inner texture layer, replacing it with consistent, straight edges and a subtle uniform corner radius.

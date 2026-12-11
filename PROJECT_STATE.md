@@ -1,3 +1,10 @@
+### Home button outlines and scrollable campaign creation — 11 December 2026
+
+- Removed the section-theme inset accent stripe from all workspace Home buttons and explicitly normalised the left border to one pixel, matching the other outline edges. Applies consistently across Campaign, Quick Reference, Encounters, Roll Engine, Spells, Magical Items, NPCs and Locations.
+- Moved the existing New campaign control into the horizontally scrollable Campaign tab strip. Campaign tabs render in their existing creation order and the Add control is appended after the latest campaign, so it can be reached by scrolling/swiping to the end instead of taking fixed header space.
+- Preserved the existing create button ID and click handler, campaign order, active-campaign centring, campaign records and storage. Updated the campaign render function only to reattach the same button after rendering tabs. Updated HTML/CSS/JS cache tokens.
+- CSS brace balance and JavaScript syntax checks completed; awaiting live desktop and mobile Safari testing.
+
 ### Campaign spacing and flatter oak-plank Quest Board controls — 11 December 2026
 
 - Standardised the vertical rhythm in the Campaign screen around the compact gap between the New session toolbar and session parchment: reduced the heading-to-content and Quest Board-to-session gaps, and removed the extra top margin on the session stack. Kept the mobile toolbar-to-session gap compact.

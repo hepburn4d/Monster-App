@@ -1,3 +1,10 @@
+## Campaign journal handwritten ink contrast refinement — 11 December 2026
+
+- Increased contrast and weight for journal annotations rendered directly on parchment: location names, long-rest labels and sublabels, time-passage labels, encounter labels, date-transition text and their associated map/route symbols.
+- Darkened and strengthened location SVG strokes, route dashes and delete marks. Kept each event category's distinct ink hue (sepia/brown for locations and rests/time, deep red for encounters).
+- Left the pale event cards (NPC, character, weather and other structured cards), their text, controls, layout, paper texture, border illustrations and saved campaign data unchanged.
+- CSS-only presentation refinement; refreshed stylesheet cache token. Requires owner verification in live app, including mobile Safari contrast and tap targets.
+
 ## Campaign session journal mapmaker parchment treatment — 11 December 2026
 
 - Introduced a first visual pass inspired by the supplied antique fantasy map: warm mottled parchment grain, subtle edge darkening and dirt variation, a crisp square ink border and fine inset frame.

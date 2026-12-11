@@ -97,3 +97,5 @@ Static checks do not simulate user interactions. A passing workflow is necessary
 - NPC records may include referenceId, referenceSource, referenceSummary, locationId, locationReferenceId, locationName, relationships, questLinks, faction, status and statBlock; all added fields are optional.
 - locations.js renders associated NPC links on saved location cards and delegates clicks to openSavedNpcById. NPC dossiers use openSavedLocationById for reverse navigation when a saved location is linked.
 - Keep feature controls inside their owning screen/modal. Preserve classic-script order: npc-data.js before npcs.js, and npcs.js before campaign.js.
+
+- NPC creation templates and encounter-preparation prompts are owned by npcs.js; keep their fields optional and campaign-editable.

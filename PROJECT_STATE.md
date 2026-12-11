@@ -2,7 +2,8 @@
 
 - Replaced the legacy NPC Generator / Saved NPCs screen with a three-part workspace: Discover, Create and My NPCs.
 - Added a source-attributed D&D character atlas populated only with named characters and roles supported by existing imported location references: Cora Mulphoon, Roark, Karou Salafan, Jarthra Farzassh, Eglendar “Glen” Korr, Marigold Gambol, Alan Alyth, Lorroakan, Yvandre Rillyn and Mother Aramina. Unsupported biography and personality details are intentionally left unspecified.
-- Added Quick Generate, Guided Creation and Manual Creation, with independently rerollable personality, ideal, bond, flaw, goal, fear, secret, appearance, voice, first encounter and dialogue fields.
+- Added Quick Generate, Guided Creation and Manual Creation, ten role templates, and independently rerollable personality, ideal, bond, flaw, goal, fear, secret, appearance, voice, first encounter and dialogue fields.
+- Added an At the table dossier tab and Prepare for encounter action, covering what an NPC knows, what they reveal, what they hide, how they react under pressure and conversation starters.
 - Added a searchable, campaign-aware NPC library and character dossiers for overview, personality, relationships, history, private notes and optional combat/stat-block references. The tab badge and filtered-result count use distinct element IDs.
 - Added campaign-copy imports for lore characters, editable campaign assignment, status, faction, location and quest connections.
 - Connected saved NPCs to Locations in both directions. Saved location cards list associated characters; NPC dossiers can open a linked saved location. Existing Campaign-linked NPC actions continue to use npcState.saved, openNpcScreen and openSavedNpcById.

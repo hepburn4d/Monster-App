@@ -1,3 +1,9 @@
+### Quest overview status selector alignment — 11 December 2026
+
+- Left-aligned the status dropdown in each expanded Quest Board overview card, while keeping the Remove quest action on the right for a clear two-sided layout.
+- CSS-only change scoped to the Campaign screen. Quest status values, change handlers, quest records and saved data are unchanged.
+- Refreshed the stylesheet cache token and checked CSS brace balance. Awaiting owner testing on desktop and mobile Safari.
+
 ### Linked NPC and Character event title protection — 11 December 2026
 
 - When a saved NPC is selected in the session composer, the manual Minor NPC title field is explicitly hidden even if broader campaign form styles set a display value.

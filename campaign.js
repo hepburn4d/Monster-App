@@ -176,6 +176,7 @@ function campaignAdvanceTime(hours,note,kind='time',sessionId=null){
  addCampaignEvent(kind,session.id,{title:kind==='rest'?'Long rest':'Time passes',summary:'',details:note||((minutes/60)+' hours pass'),hours:minutes/60});
 }
 document.getElementById('campaignEditDetails').addEventListener('click',()=>{const editor=document.getElementById('campaignDetailsEditor'),button=document.getElementById('campaignEditDetails'),opening=editor.hidden;editor.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'✓ Done':'✎ Edit';if(opening)document.getElementById('campaignName').focus();});
+document.getElementById('saveCampaignDetails').addEventListener('click',()=>{saveCampaign();const editor=document.getElementById('campaignDetailsEditor'),button=document.getElementById('campaignEditDetails');editor.hidden=true;button.setAttribute('aria-expanded','false');button.textContent='✎ Edit';});
 document.getElementById('campaignName').addEventListener('input',event=>{campaignState.name=event.target.value;saveCampaign();renderCampaignTabs();refreshHomeBadges();});
 document.getElementById('campaignTabs').addEventListener('click',event=>{const tab=event.target.closest('[data-campaign-switch]');if(tab)switchCampaign(tab.dataset.campaignSwitch);if(event.target.closest('#createCampaign'))createCampaign();});
 document.getElementById('campaignTabs').addEventListener('scroll',()=>updateCampaignTabNavigation(),{passive:true});

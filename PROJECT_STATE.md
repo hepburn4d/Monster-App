@@ -392,3 +392,11 @@
 - Added a reduced-scale, lower-opacity treatment for narrow mobile screens to preserve the journal's readable central column and controls.
 - CSS-only presentation change. No Campaign JavaScript, event handlers, session records, storage keys or saved user data changed. Refreshed the stylesheet cache token in index.html.
 - Static source review completed; live GitHub Pages appearance and mobile Safari behaviour still require owner verification. This build is not considered tested until confirmed in the live app.
+
+
+## Rendered fantasy-cartography artwork — 11 December 2026
+
+- Added a transparent-background, sepia engraved-map PNG at `assets/campaign-map-landscape.png`, featuring a continuous mountain ridge, evergreen forests, winding river and fortified settlement.
+- Replaced the earlier low-detail CSS/SVG doodle composition in the Campaign session card with the rendered image. It is layered behind the journal content, anchored to the right margin, and scaled down with reduced opacity on narrow/mobile layouts.
+- No Campaign JavaScript, event handlers, session data, storage keys or saved user data changed. Updated the stylesheet cache token in index.html.
+- Static regression checks should be run after commit; live appearance and mobile Safari behaviour still require owner verification. Do not treat the UI as tested until confirmed in the live app.

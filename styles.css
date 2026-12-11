@@ -4407,3 +4407,10 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  #campaignScreen .campaign-heading>.campaign-tab-add{min-width:38px;min-height:38px;padding:0 8px;font-size:10px}
  #campaignScreen .campaign-heading>.campaign-tab-add.is-compact{width:36px;min-width:36px;padding:0;font-size:23px}
 }
+
+
+/* Reconnect the location route's dashed trail to the shifted stop dot. */
+#campaignScreen .campaign-location-trail{left:6px!important}
+
+/* The Save action now closes the editor; hide the redundant Done/Edit trigger while editing. */
+#campaignScreen .campaign-edit-details[hidden]{display:none!important}

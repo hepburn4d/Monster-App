@@ -5262,3 +5262,65 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
     background-size:100% 100%,220px 220px,100% 100%,100% 100%,100% 100%!important;
   }
 }
+
+
+/* Increase contrast for hand-written journal annotations printed directly on parchment. */
+#campaignScreen .campaign-location-ink,
+#campaignScreen .campaign-location-ink:hover,
+#campaignScreen .campaign-location-ink:focus,
+#campaignScreen .campaign-location-ink:focus-visible,
+#campaignScreen .campaign-location-ink:active,
+#campaignScreen .campaign-location-ink[aria-expanded="true"]{
+  color:#3f2917!important;
+  font-weight:750!important;
+  text-shadow:0 1px 0 rgba(255,248,225,.72),0 0 1px rgba(64,39,18,.22)!important;
+}
+#campaignScreen .campaign-location-dot{
+  color:#4b321c!important;
+}
+#campaignScreen .campaign-location-icon g{
+  stroke-width:2.55!important;
+}
+#campaignScreen .campaign-location-trail path{
+  stroke:#56391e!important;
+  stroke-width:2.25!important;
+  opacity:.9!important;
+}
+#campaignScreen .campaign-location-delete{
+  color:rgba(70,43,20,.78)!important;
+  font-weight:800!important;
+  text-shadow:0 1px rgba(255,246,220,.55);
+}
+#campaignScreen .campaign-rest-ink,
+#campaignScreen .campaign-time-ink{
+  color:#452b18!important;
+  font-weight:750!important;
+  text-shadow:0 1px 0 rgba(255,248,225,.78),0 0 1px rgba(64,39,18,.2)!important;
+}
+#campaignScreen .campaign-rest-ink small{
+  color:#59391f!important;
+  font-weight:650!important;
+  text-shadow:0 1px rgba(255,248,225,.7);
+}
+#campaignScreen .campaign-rest-symbol,
+#campaignScreen .campaign-time-symbol{
+  color:#70401f!important;
+  filter:drop-shadow(0 1px 0 rgba(255,248,225,.72)) drop-shadow(0 0 1px rgba(64,39,18,.3))!important;
+}
+#campaignScreen .campaign-encounter-ink{
+  color:#702622!important;
+  font-weight:750!important;
+  text-shadow:0 1px 0 rgba(255,248,225,.76),0 0 1px rgba(64,24,18,.24)!important;
+}
+#campaignScreen .campaign-encounter-symbol{
+  color:#842e29!important;
+  filter:drop-shadow(0 1px 0 rgba(255,248,225,.72)) drop-shadow(0 0 1px rgba(64,24,18,.28))!important;
+}
+#campaignScreen .campaign-day-transition{
+  color:#50351d!important;
+  font-weight:700!important;
+}
+#campaignScreen .campaign-day-transition::before,
+#campaignScreen .campaign-day-transition::after{
+  border-top-color:rgba(80,53,29,.78)!important;
+}

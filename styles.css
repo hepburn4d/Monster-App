@@ -4202,3 +4202,28 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-session .campaign-session-atmosphere-datetime{
   justify-content:flex-start;
 }
+
+/* Location and Long rest journal entries: give both states the same category-tinted
+   parchment surface as the other journal cards (not the default pale ivory panel). */
+.campaign-session .campaign-event[data-kind="location"]{
+  border-left-color:#a8875b!important;
+  background:linear-gradient(90deg,rgba(168,135,91,.17),rgba(221,201,164,.48) 28%,rgba(221,201,164,.34) 100%)!important;
+}
+.campaign-session .campaign-event[data-kind="location"]>summary{
+  background:transparent!important;
+}
+.campaign-session .campaign-event[data-kind="location"] .campaign-event-icon{
+  color:#fff3df!important;
+  background:linear-gradient(180deg,#c2a477,#94744b)!important;
+}
+.campaign-session .campaign-event[data-kind="rest"]{
+  border-left-color:#8060a5!important;
+  background:linear-gradient(90deg,rgba(128,96,165,.17),rgba(213,199,228,.48) 28%,rgba(213,199,228,.34) 100%)!important;
+}
+.campaign-session .campaign-event[data-kind="rest"]>summary{
+  background:transparent!important;
+}
+.campaign-session .campaign-event[data-kind="rest"] .campaign-event-icon{
+  color:#f5edff!important;
+  background:linear-gradient(180deg,#a28abc,#80659f)!important;
+}

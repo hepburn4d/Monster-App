@@ -1,3 +1,10 @@
+## Class-coloured Adventurers tabs — 11 December 2026
+
+- Added restrained class-specific accents to Adventurers character tabs for all 13 standard classes, with a neutral fallback when a character has no class assigned.
+- Separated health from class identity: removed the full-tab green/red health fill and added a slim bottom health bar. Health remains green above 50%, amber at 26–50%, and crimson at 25% or below.
+- The active tab uses a slightly stronger class-tinted surface and border. Character names, close controls, tab selection, horizontal scrolling, HP values and saved character records are unchanged. No new storage fields or data migrations.
+- Updated the stylesheet cache token. Static checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Consistent full-page section backgrounds — 11 December 2026
 
 - Moved the workspace atmosphere from individual, content-sized section backgrounds to a shared full-page body gradient. This fills the viewport horizontally and continues vertically with the page content.

@@ -155,6 +155,24 @@ function setTab(tab){
  if(tab==='library')renderLibrary();
 }
 function typeLabel(type){return ({setting:'Setting',region:'Region',realm:'Realm',area:'Area',city:'City',settlement:'Settlement',landmark:'Landmark',shop:'Shop',inn:'Inn / tavern',tavern:'Tavern',temple:'Temple',poi:'Point of interest'})[type]||'Location';}
+function locationPathParts(item,seen=new Set()){
+ if(!item||seen.has(item.id))return [];
+ seen.add(item.id);
+ if(Array.isArray(item.referencePath)&&item.referencePath.length)return item.referencePath.slice();
+ const parent=item.parentLocationId?savedShops.find(x=>x.id===item.parentLocationId):null;
+ return parent?[...locationPathParts(parent,seen),item.title]:[item.title];
+}
+function locationParentLabel(item){return locationPathParts(item).slice(0,-1).join(' › ');}
+function locationParentOptions(selected=''){
+ const scope=scopeForNew();
+ const available=(Array.isArray(savedShops)?savedShops:[]).filter(item=>scope==='all'||item.campaignId==='all'||item.campaignId===scope);
+ available.sort((a,b)=>locationPathParts(a).join(' › ').localeCompare(locationPathParts(b).join(' › ')));
+ return '<option value="">No parent · top level</option>'+available.map(item=>'<option value="'+esc(item.id)+'"'+(item.id===selected?' selected':'')+'>'+esc(locationPathParts(item).join(' › '))+'</option>').join('');
+}
+function refreshLocationParentOptions(){
+ const parent=$('locationParent');
+ if(parent){const value=parent.value;parent.innerHTML=locationParentOptions(value);}
+}
 function childrenOf(id){return references.filter(x=>x.parentId===id);}
 function nodePath(item){const path=[];let current=item;while(current){path.unshift(current);current=current.parentId?references.find(x=>x.id===current.parentId):null;}return path;}
 function regionOf(item){let current=item;while(current&&current.type!=='region')current=current.parentId?references.find(x=>x.id===current.parentId):null;return current?.id||'';}
@@ -235,9 +253,9 @@ function renderInventory(item){
 }
 function renderLibrary(){
  const q=($('locationLibrarySearch')?.value||'').trim().toLowerCase(),scope=$('locationLibraryScope')?.value||'current';
- const records=(Array.isArray(savedShops)?savedShops:[]).filter(x=>(scope==='all'||visible(x))&&(!q||(x.title+' '+(x.area||'')+' '+(x.summary||'')+' '+(x.notes||'')+' '+(Array.isArray(x.inventory)?x.inventory.map(i=>i.name).join(' '):'')).toLowerCase().includes(q)));
+ const records=(Array.isArray(savedShops)?savedShops:[]).filter(x=>(scope==='all'||visible(x))&&(!q||(x.title+' '+(x.area||'')+' '+locationPathParts(x).join(' ')+' '+(x.summary||'')+' '+(x.notes||'')+' '+(Array.isArray(x.inventory)?x.inventory.map(i=>i.name).join(' '):'')).toLowerCase().includes(q)));
  $('locationLibraryCount').textContent=records.length;
- const cards=records.map(item=>'<article class="location-saved-card" data-location-card="'+esc(item.id)+'"><div class="location-card-meta"><span>'+esc(typeLabel(item.locationType==='shop'?'shop':item.locationType==='tavern'?'tavern':item.locationType==='settlement'?'settlement':item.locationType==='reference'?(item.referenceType||'landmark'):item.locationType==='poi'?'poi':item.locationType))+'</span><span>'+esc(item.area||'')+'</span></div><h4>'+esc(item.title)+'</h4><p>'+esc(item.summary||'No description yet.')+'</p>'+(item.source?'<small class="location-source-label">From '+esc(item.source)+'</small>':'')+(inventoryEligible(item)?renderInventory(item):'')+'<details class="location-notes"><summary>Campaign notes</summary><textarea data-location-note="'+esc(item.id)+'" rows="2" placeholder="Add a note…">'+esc(item.notes||'')+'</textarea></details><div class="location-card-actions"><select data-location-scope="'+esc(item.id)+'" aria-label="Location campaign assignment">'+campaignOptions(item.campaignId||'all')+'</select><button type="button" data-delete-location="'+esc(item.id)+'" aria-label="Delete '+esc(item.title)+'">Delete</button></div></article>').join('');
+ const cards=records.map(item=>'<article class="location-saved-card" data-location-card="'+esc(item.id)+'"><div class="location-card-meta"><span>'+esc(typeLabel(item.locationType==='shop'?'shop':item.locationType==='tavern'?'tavern':item.locationType==='settlement'?'settlement':item.locationType==='reference'?(item.referenceType||'landmark'):item.locationType==='poi'?'poi':item.locationType))+'</span><span>'+esc(item.area||'')+'</span></div><h4>'+esc(item.title)+'</h4>'+(locationParentLabel(item)?'<small class="location-hierarchy-path">'+esc(locationParentLabel(item))+'</small>':'')+'<p>'+esc(item.summary||'No description yet.')+'</p>'+(item.source?'<small class="location-source-label">From '+esc(item.source)+'</small>':'')+(inventoryEligible(item)?renderInventory(item):'')+'<details class="location-notes"><summary>Campaign notes</summary><textarea data-location-note="'+esc(item.id)+'" rows="2" placeholder="Add a note…">'+esc(item.notes||'')+'</textarea></details><div class="location-card-actions"><select data-location-scope="'+esc(item.id)+'" aria-label="Location campaign assignment">'+campaignOptions(item.campaignId||'all')+'</select><button type="button" data-delete-location="'+esc(item.id)+'" aria-label="Delete '+esc(item.title)+'">Delete</button></div></article>').join('');
  $('locationLibraryList').innerHTML=cards||'<div class="location-empty">No locations here yet. Discover a place from the reference library or create your own.</div>';
 }
 function campaignOptions(selected){
@@ -245,9 +263,10 @@ function campaignOptions(selected){
  return '<option value="all"'+(selected==='all'?' selected':'')+'>All campaigns</option>'+campaigns.map(c=>'<option value="'+esc(c.id)+'"'+(selected===c.id?' selected':'')+'>'+esc(c.name||'Untitled Campaign')+'</option>').join('');
 }
 function addRecord(record){
- if(typeof saveShop!=='function'){alert('Location storage is unavailable.');return;}
+ if(typeof saveShop!=='function'){alert('Location storage is unavailable.');return null;}
  saveShop({...record,campaignId:record.campaignId||scopeForNew()});
  if(typeof refreshHomeBadges==='function')refreshHomeBadges();
+ return Array.isArray(savedShops)?savedShops[0]||null:null;
 }
 function importReference(id){
  const item=references.find(x=>x.id===id);if(!item)return;
@@ -260,9 +279,16 @@ function importReference(id){
 function createLocation(event){
  event.preventDefault();
  const title=$('locationName').value.trim();if(!title)return;
- addRecord({title,locationType:$('locationType').value,area:$('locationArea').value.trim(),summary:$('locationDescription').value.trim(),campaignId:scopeForNew(),notes:''});
+ let parentLocationId=$('locationParent')?.value||'';
+ const newParentName=$('locationParentName')?.value.trim()||'';
+ if(newParentName){
+  const parent=addRecord({title:newParentName,locationType:$('locationParentType').value,area:'',summary:'',campaignId:scopeForNew(),notes:'',parentLocationId});
+  parentLocationId=parent?.id||'';
+ }
+ addRecord({title,locationType:$('locationType').value,area:$('locationArea').value.trim(),summary:$('locationDescription').value.trim(),campaignId:scopeForNew(),notes:'',parentLocationId});
  $('locationCreateForm').reset();
  const scope=$('locationCampaignScope');if(scope)scope.value=activeId()||'all';
+ refreshLocationParentOptions();
  setTab('library');
 }
 function openShopScreen(){if(typeof populateShopSelects==='function')populateShopSelects();if(typeof renderShopCatalogue==='function')renderShopCatalogue();if(typeof populateCampaignVisibilitySelects==='function')populateCampaignVisibilitySelects();setTab('discover');renderDiscover();renderLibrary();showAppScreen('shopsScreen');}
@@ -274,6 +300,7 @@ $('locationRegionFilter').innerHTML='<option value="">All regions</option>'+refe
 $('locationRegionFilter').addEventListener('change',renderDiscover);
 $('locationBreadcrumb').addEventListener('click',e=>{const b=e.target.closest('[data-location-breadcrumb]');if(b){currentNodeId=b.dataset.locationBreadcrumb;$('locationSearch').value='';renderDiscover();}});
 $('locationCreateForm').addEventListener('submit',createLocation);
+$('locationCampaignScope').addEventListener('change',refreshLocationParentOptions);
 $('locationLibrarySearch').addEventListener('input',renderLibrary);
 $('locationLibraryScope').addEventListener('change',renderLibrary);
 $('locationDiscoverList').addEventListener('click',e=>{const open=e.target.closest('[data-open-location]');if(open){currentNodeId=open.dataset.openLocation;$('locationSearch').value='';$('locationRegionFilter').value='';renderDiscover();return;}const b=e.target.closest('[data-import-location]');if(b)importReference(b.dataset.importLocation);});

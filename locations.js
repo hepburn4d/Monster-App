@@ -167,7 +167,7 @@ function locationParentOptions(selected=''){
  const scope=scopeForNew();
  const available=(Array.isArray(savedShops)?savedShops:[]).filter(item=>scope==='all'||item.campaignId==='all'||item.campaignId===scope);
  available.sort((a,b)=>locationPathParts(a).join(' › ').localeCompare(locationPathParts(b).join(' › ')));
- return '<option value="">No parent · top level</option>'+available.map(item=>'<option value="'+esc(item.id)+'"'+(item.id===selected?' selected':'')+'>'+esc(locationPathParts(item).join(' › '))+'</option>').join('');
+ return '<option value="">No parent · top level</option>'+available.map(item=>'<option value="'+esc(item.id)+'"'+(item.id===selected?' selected':'')+'>'+esc(locationPathParts(item).join(' › ')+' · '+typeLabel(item.locationType==='reference'?(item.referenceType||'landmark'):item.locationType))+'</option>').join('');
 }
 function refreshLocationParentOptions(){
  const parent=$('locationParent');

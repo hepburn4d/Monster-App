@@ -1,3 +1,9 @@
+### Shop Discover gold outline — 11 December 2026
+
+- Gave Discover reference cards whose type is `shop` a warm gold/yellow border, left accent and subtle background tint, with a matching gold type label. Other location types retain the existing brown outline.
+- Scoped the treatment to Discover shop cards only; saved-location cards, campaign data, storage keys, inventory and navigation behaviour are unchanged. Refreshed the Locations script and stylesheet cache tokens.
+- Static checks and owner verification in the live app, including mobile Safari, remain required.
+
 ### Campaign selector page-centering refinement — 11 December 2026
 
 - Adjusted active campaign tab auto-centering to use the centre of the full Campaign header, rather than the narrower scroll strip to the right of the Home control. This removes the small rightward visual offset while retaining the existing swipeable tab strip, paging controls and add-campaign behaviour.

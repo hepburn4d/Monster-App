@@ -1,3 +1,10 @@
+### Module contracts and event ownership — 11 December 2026
+
+- Added `docs/MODULE_CONTRACTS.md` to record the current classic-script runtime constraints, cross-file entry points, storage-key ownership and payload shapes, and event-listener ownership rules.
+- Documented the Navigation module's capture-phase home/back dispatcher separately from feature-owned controls, plus the narrow exceptions for document-level keyboard, visibility and touch listeners.
+- Recorded cross-feature dependencies used by Campaign, Encounters, Players, NPCs, Locations, Spells, Loot and Random Generator. This is documentation only: no JavaScript, HTML, CSS, storage keys, data formats or user data changed.
+- Added a change checklist requiring consumer searches, static checks, a passing Actions run and owner testing in the live app/mobile Safari before considering UI changes complete.
+
 ### Lightweight static regression checks — 11 December 2026
 
 - Added `scripts/check-project.mjs`, a dependency-free Node.js check that scans project JavaScript syntax, local script references, critical script load order, duplicate HTML IDs, inline event-handler attributes and home-menu navigation contracts.

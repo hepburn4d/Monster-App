@@ -1,3 +1,9 @@
+### Long-rest text contrast and Time passed timestamp cleanup — 11 December 2026
+
+- Darkened the Long rest handwritten label, its duration/wake-time text and the expanded rest details so they remain readable against the pale parchment surface.
+- Removed the date tag from **Time passed** event timestamps. Those entries now show only the in-world clock time on the right; the handwritten date-transition annotation above the event remains the date reference. Other event types retain their existing date tags.
+- Updated Campaign JS/CSS cache tokens. JavaScript syntax and CSS brace balance checked; no event data, handlers, or storage keys changed. Awaiting owner testing on desktop and mobile Safari.
+
 ### Session day transitions and new-session weather continuity — 11 December 2026
 
 - Added a subtle, hand-inked horizontal date annotation in the session journal whenever a **Time passed** entry advances the in-world calendar to a later day. It shows the date before and after the passage; jumps longer than one day also state how many days passed. It is rendered as a parchment annotation, not a separate event card.

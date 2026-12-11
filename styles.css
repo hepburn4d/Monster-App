@@ -2693,7 +2693,7 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-session .campaign-session-composer-slot select,
 .campaign-session .campaign-session-composer-slot textarea{
   color:#493820;
-  background:rgba(238,222,192,.78);
+  background:rgba(255,250,235,.52);
   border:1px solid rgba(128,94,53,.52);
   box-shadow:inset 0 1px 2px rgba(116,83,43,.08);
   border-radius:7px;

@@ -266,6 +266,7 @@ function addRecord(record){
  if(typeof saveShop!=='function'){alert('Location storage is unavailable.');return null;}
  saveShop({...record,campaignId:record.campaignId||scopeForNew()});
  if(typeof refreshHomeBadges==='function')refreshHomeBadges();
+ refreshLocationParentOptions();
  return Array.isArray(savedShops)?savedShops[0]||null:null;
 }
 function importReference(id){
@@ -398,6 +399,7 @@ function mountSpecialistTools(){
 }
 
 $('locationCampaignScope').innerHTML=campaignOptions(activeId()||'all');
+refreshLocationParentOptions();
 mountSpecialistTools();
 renderDiscover();renderLibrary();
 })();

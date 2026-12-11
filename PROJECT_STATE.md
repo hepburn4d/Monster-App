@@ -1,3 +1,10 @@
+### Campaign location marker and fixed route trail — 11 December 2026
+
+- Shifted the location dot 4px left so its centre sits more closely over the dashed route line, on both desktop and narrow/mobile layouts.
+- Fixed the decorative dashed route SVG to the marker row's original height (82px desktop / 76px mobile). Opening the location information slip can now expand the route container without stretching or shifting the dashed line.
+- Kept the location popup stacking beneath the marker, and preserved the click dispatcher, linked-location action, independent remove control, event records, storage keys and saved user data. CSS-only change; no JavaScript changes.
+- Updated the stylesheet cache token and checked CSS brace balance. Awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign location popup below-marker alignment — 11 December 2026
 
 - Corrected the location route container from a horizontal flex layout to a block layout so its information slip stacks beneath the marker/title row, matching the Long rest popup rather than appearing alongside it.

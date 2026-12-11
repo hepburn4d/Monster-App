@@ -1,3 +1,10 @@
+### Campaign selected-tab centring at both ends — 11 December 2026
+
+- Restored invisible scroll runway before and after the campaign strip so the active campaign banner can be centred even when it is the first or last tab.
+- Kept the New campaign control as the final visible item after the newest campaign. The extra space is non-interactive and does not alter campaign ordering, creation, switching or saved data.
+- Reused the existing active-tab centring calculation; no JavaScript or storage changes were needed. Updated the stylesheet cache token and checked CSS brace balance.
+- Awaiting owner testing on desktop and mobile Safari, especially when the first and last campaigns are selected.
+
 ### Home button outlines and scrollable campaign creation — 11 December 2026
 
 - Removed the section-theme inset accent stripe from all workspace Home buttons and explicitly normalised the left border to one pixel, matching the other outline edges. Applies consistently across Campaign, Quick Reference, Encounters, Roll Engine, Spells, Magical Items, NPCs and Locations.

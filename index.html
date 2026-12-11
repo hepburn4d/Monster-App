@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=section-header-rhythm-20261211">
+<link rel="stylesheet" href="styles.css?v=workspace-padding-hierarchy-20261211">
 </head>
 <body>
 <main>
@@ -284,7 +284,11 @@
    <form id="locationCreateForm" class="location-create-form">
     <label for="locationName">Name</label><input id="locationName" maxlength="100" placeholder="e.g. The Broken Crown" required>
     <label for="locationType">What kind of place?</label><select id="locationType"><option value="poi">Point of interest</option><option value="settlement">Settlement</option><option value="shop">Shop</option><option value="tavern">Tavern / inn</option></select>
-    <label for="locationArea">Where is it? <span>Optional</span></label><input id="locationArea" maxlength="100" placeholder="Region, town or nearby landmark">
+    <label for="locationParent">Place within <span>Optional</span></label><select id="locationParent"><option value="">No parent · top level</option></select>
+    <details class="location-new-parent"><summary>＋ Create a new parent place</summary><p>For example, add a region or town first, then save this location inside it.</p><label for="locationParentName">New parent name</label><input id="locationParentName" maxlength="100" placeholder="e.g. Waterdeep or Dock Ward">
+     <label for="locationParentType">What kind of place?</label><select id="locationParentType"><option value="region">Region</option><option value="realm">Realm</option><option value="area">Area / district</option><option value="city">City</option><option value="settlement">Town / settlement</option><option value="landmark">Landmark</option><option value="poi">Point of interest</option></select>
+    </details>
+    <label for="locationArea">Nearby / directions <span>Optional</span></label><input id="locationArea" maxlength="100" placeholder="e.g. Just outside the northern gate">
     <label for="locationDescription">A little about it <span>Optional</span></label><textarea id="locationDescription" rows="3" maxlength="1200" placeholder="What would the party notice?"></textarea>
     <div class="location-form-footer"><div class="campaign-visibility-field"><label for="locationCampaignScope">Add to</label><select id="locationCampaignScope"><option value="all">All campaigns</option></select></div><button type="submit" class="location-primary-button">＋ Save location</button></div>
    </form>

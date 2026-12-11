@@ -46,7 +46,7 @@ function addCampaignQuest(title,details,sourceSessionId=null,sourceEventId=null)
 function campaignLinkedRecordAction(event){
  if(event.linkedType==='character'&&event.linkedId)return '<button type="button" class="campaign-linked-record" data-campaign-open-linked="character" data-linked-id="'+esc(event.linkedId)+'">♙ View character</button>';
  if(event.linkedType==='npc'&&event.linkedId&&npcState.saved.some(n=>n.id===event.linkedId))return '<button type="button" class="campaign-linked-record" data-campaign-open-linked="npc" data-linked-id="'+esc(event.linkedId)+'">♟ View full NPC profile</button>';
- if(['poi','tavern','shop'].includes(event.linkedType)&&event.linkedId&&savedShops.some(p=>p.id===event.linkedId))return '<button type="button" class="campaign-linked-record" data-campaign-open-linked="location" data-linked-id="'+esc(event.linkedId)+'">⌖ View full location</button>';
+ if(['poi','tavern','shop','reference','settlement'].includes(event.linkedType)&&event.linkedId&&savedShops.some(p=>p.id===event.linkedId))return '<button type="button" class="campaign-linked-record" data-campaign-open-linked="location" data-linked-id="'+esc(event.linkedId)+'">⌖ View full location</button>';
  return '';
 }
 function campaignLocationRouteMarkup(event,sessionId,eventDate,eventClock){

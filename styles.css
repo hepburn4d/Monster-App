@@ -5403,14 +5403,14 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 }
 
 
-/* Align the time-passage hourglass with the other hand-drawn journal symbols.
-   Offset only the glyph, leaving its label and flex layout in place. */
+/* Align the hourglass with the other hand-drawn journal symbols. */
 #campaignScreen .campaign-time-symbol{
-  position:relative;
-  left:26px;
+  position:static;
+  left:auto;
+  margin-left:10px!important;
 }
 @media(max-width:520px){
-  #campaignScreen .campaign-time-symbol{left:22px}
+  #campaignScreen .campaign-time-symbol{margin-left:10px!important}
 }
 
 
@@ -5437,32 +5437,83 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 }
 
 
-/* Rendered fantasy-cartography artwork for the Campaign session journal.
-   Keep the illustration at a fixed scale and pin it to the right edge so it
-   neither gets cropped on the left nor shifts/resizes as journal entries open. */
+/* Rendered fantasy-cartography artwork, repeated down the parchment with
+   a small paper-coloured gap between each illustration. */
 #campaignScreen .campaign-session:after{
-  top:128px!important;
-  right:0!important;
-  bottom:auto!important;
-  left:auto!important;
-  width:60%;
-  height:640px!important;
-  opacity:.78;
-  background-image:url("assets/campaign-map-landscape-v2.png")!important;
-  background-position:right top!important;
-  background-size:auto 100%!important;
-  background-repeat:no-repeat!important;
-  pointer-events:none;
+   top:128px!important;
+   right:0!important;
+   bottom:auto!important;
+   left:auto!important;
+   width:54%;
+   height:calc(100% - 128px)!important;
+   opacity:.78;
+   background-image:
+     linear-gradient(to bottom,transparent 0 560px,rgba(217,196,154,.68) 560px 590px),
+     url("assets/campaign-map-landscape-v2.png")!important;
+   background-position:right top,right top!important;
+   background-size:100% 590px,auto 590px!important;
+   background-repeat:repeat-y,repeat-y!important;
+   pointer-events:none;
 }
 @media(max-width:520px){
-  #campaignScreen .campaign-session:after{
-    top:118px!important;
-    right:0!important;
-    bottom:auto!important;
-    left:auto!important;
-    width:74%;
-    height:430px!important;
-    opacity:.58;
-    background-size:auto 100%!important;
+   #campaignScreen .campaign-session:after{
+     top:118px!important;
+     right:0!important;
+     bottom:auto!important;
+     left:auto!important;
+     width:66.6%;
+     height:calc(100% - 118px)!important;
+     opacity:.58;
+     background-image:
+       linear-gradient(to bottom,transparent 0 390px,rgba(217,196,154,.68) 390px 414px),
+       url("assets/campaign-map-landscape-v2.png")!important;
+     background-position:right top,right top!important;
+     background-size:100% 414px,auto 414px!important;
+     background-repeat:repeat-y,repeat-y!important;
+   }
+}
+
+
+/* Campaign journal parchment refinements: repeat the map art with breathing
+   room, align the hourglass with the other hand-drawn symbols, and improve
+   readability of all free-standing ink annotations. */
+#campaignScreen .campaign-time-stop{gap:12px!important}
+#campaignScreen .campaign-time-symbol{flex:0 0 42px!important;width:42px!important;height:42px!important}
+#campaignScreen .campaign-time-ink,
+#campaignScreen .campaign-rest-ink,
+#campaignScreen .campaign-encounter-ink,
+#campaignScreen .campaign-location-ink,
+#campaignScreen .campaign-location-ink:hover,
+#campaignScreen .campaign-location-ink:focus,
+#campaignScreen .campaign-location-ink:focus-visible,
+#campaignScreen .campaign-location-ink:active,
+#campaignScreen .campaign-location-ink[aria-expanded="true"]{
+  font-size:20px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+}
+#campaignScreen .campaign-rest-ink small{
+  font-size:14px!important;
+  font-weight:700!important;
+}
+#campaignScreen .campaign-day-transition{
+  font-weight:800!important;
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-time-symbol{
+    flex-basis:38px!important;width:38px!important;height:38px!important;
   }
+  #campaignScreen .campaign-time-ink,
+  #campaignScreen .campaign-rest-ink,
+  #campaignScreen .campaign-encounter-ink,
+  #campaignScreen .campaign-location-ink,
+  #campaignScreen .campaign-location-ink:hover,
+  #campaignScreen .campaign-location-ink:focus,
+  #campaignScreen .campaign-location-ink:focus-visible,
+  #campaignScreen .campaign-location-ink:active,
+  #campaignScreen .campaign-location-ink[aria-expanded="true"]{
+    font-size:18px!important;
+    line-height:1.25!important;
+  }
+  #campaignScreen .campaign-rest-ink small{font-size:12px!important}
 }

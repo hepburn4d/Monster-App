@@ -427,3 +427,13 @@
 - Increased the marker display area to 52px on desktop and 46px on narrow screens so the engraved details remain legible while preserving the journal row layout. Images are resolution-independent at their 160px source size and have transparent backgrounds.
 - Added four small optimized PNG assets under `assets/`; updated Campaign renderer, scoped CSS and cache tokens. No saved location/session records, storage keys, event handlers or user data changed.
 - Static JavaScript/markup checks and GitHub Pages deployment must be checked. Owner visual verification on desktop and mobile Safari remains required; the change is not considered live-tested until confirmed in the app.
+
+
+## Campaign journal map repeat, hourglass spacing and handwritten text size — 11 December 2026
+
+- Reduced the rendered map illustration area by 10% (desktop 60% to 54%; narrow-screen 74% to 66.6%). The map now repeats vertically down the available session-paper height instead of stopping after one fixed-height image.
+- Added a soft parchment-coloured band that masks the bottom 30px desktop / 24px mobile of each repeated tile, leaving a visible buffer gap while allowing some paper texture to show through.
+- Repositioned the Time passes hourglass using the same 10px left inset as the Long rest and Encounter symbols, removing the previous relative-position offset. The label now follows the icon's actual flex position with the existing 12px gap.
+- Increased handwritten journal labels for locations, encounters, long rests and time passage from 18px to 20px on desktop, and from 16px to 18px on narrow screens. Increased weight to 800 and line height slightly; strengthened the small rest sublabel and date-transition weight.
+- CSS and stylesheet cache token only. No JavaScript, event handlers, campaign/session records, storage keys or saved user data changed.
+- Static regression checks and GitHub Pages deployment must be checked. Owner visual verification remains required on desktop and mobile Safari; do not treat visual changes as tested until confirmed in the live app.

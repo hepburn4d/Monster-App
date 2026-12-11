@@ -4853,3 +4853,26 @@ main>section:not(#homeScreen){
   padding-right:0!important;
 }
 #shopsScreen .location-topbar{padding-left:0;padding-right:0}
+
+
+/* Create-location hierarchy controls */
+#shopsScreen .location-new-parent{
+  display:grid;
+  gap:8px;
+  margin:2px 0 4px;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--panel);
+}
+#shopsScreen .location-new-parent>summary{
+  color:var(--section-accent);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  list-style:none;
+}
+#shopsScreen .location-new-parent>summary::-webkit-details-marker{display:none}
+#shopsScreen .location-new-parent>p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+#shopsScreen .location-new-parent>label{margin:0;color:var(--muted);font-size:10px;font-weight:700}
+#shopsScreen .location-new-parent input,#shopsScreen .location-new-parent select{width:100%;min-width:0;min-height:40px;padding:8px;font-size:12px}

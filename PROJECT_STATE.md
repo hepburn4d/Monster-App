@@ -1,3 +1,10 @@
+### Campaign session location marker spacing — 11 December 2026
+
+- Removed the in-world time/date stamp from the decorative session location route markers; the session chronology remains represented by their position in the journal.
+- Shifted the wavy trail and dot from the centre to the left (20% on wider layouts, 17% on narrow screens), giving long handwritten location names substantially more horizontal room.
+- Moved the linked-location information slip to align with the new marker position. Existing saved location details, title selection, click behaviour, delete action, and event data remain unchanged.
+- Refreshed the campaign script cache token. JavaScript syntax and CSS brace balance checked; awaiting owner testing on the live app, including mobile Safari.
+
 ### Campaign session location journey markers — 11 December 2026
 
 - Replaced newly rendered session journal Location cards with slim hand-drawn route annotations: a vertical irregular dashed ink trail, central clickable dot for linked saved locations, handwritten-style location title and compact in-world timestamp.

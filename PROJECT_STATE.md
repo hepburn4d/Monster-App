@@ -1,3 +1,10 @@
+### Spells and Locations screen cache refresh — 11 December 2026
+
+- Investigated the reported blank Spells and Locations screens. The current source files and screen IDs are present and pass JavaScript syntax checks; the issue is consistent with stale browser-cached section entrypoint scripts after recent workspace changes.
+- Forced fresh browser requests for the Shops support script, Locations workspace script and Spells workspace script by refreshing their versioned script URLs in index.html. This also refreshes the legacy shop catalogue dependency used by the Locations workspace.
+- No feature logic, navigation contracts, saved data, storage keys or user records were changed.
+- Static regression checks and owner verification in the live app, including opening Spells and Locations on mobile Safari, remain required.
+
 ### Spell and Location navigation recovery — 11 December 2026
 
 - Made the Spell screen launcher an explicit window.openSpellScreen entry point for the central delegated navigation handler.

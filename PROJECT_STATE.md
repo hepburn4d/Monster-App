@@ -1,3 +1,12 @@
+
+
+### Campaign banner centring — 11 December 2026
+
+- Reworked the Campaign header into a three-track layout with equal left and right space around the horizontally scrolling campaign tabs. The active campaign banner now centres against the full workspace content width rather than the remaining width after the Home control.
+- Restored responsive scroll-padding at the ends of the tab strip so the first and last campaign banners can centre as well as campaigns in the middle. The layout remains swipeable on mobile Safari.
+- CSS-only presentation change; campaign selection, navigation, add-campaign behaviour, saved campaign records and storage formats are unchanged. Refreshed the stylesheet cache token.
+- Static regression checks and owner verification in the live app, including narrow mobile Safari widths and multiple campaigns, remain required.
+
 ### NPC Character Library redesign — 11 December 2026
 
 - Replaced the legacy NPC Generator / Saved NPCs screen with a three-part workspace: Discover, Create and My NPCs.

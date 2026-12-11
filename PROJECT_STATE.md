@@ -1,3 +1,10 @@
+## Campaign journal darker right-margin cartography and date-label contrast — 11 December 2026
+
+- Increased visibility of the decorative map artwork, especially on the open right margin: denser pine forest, stronger mountain ridgeline, a small settlement/ruin, winding river/path and terrain marks. The artwork uses dark brown ink and remains behind journal content, edge-anchored and independent of session height.
+- Retained a quieter treatment on the left and reduced the right-margin art opacity slightly on narrow mobile screens to protect content readability.
+- Changed in-world time-of-day (e.g. Dawn) and tenday/weekday labels (e.g. Fifthday) from pale muted lettering to the same dark brown ink family as the other parchment text, with heavier weight and subtle light edge for legibility.
+- CSS-only presentation change; no campaign data, event logic, or controls altered. Updated stylesheet cache token. Needs live visual verification on desktop and mobile Safari; not considered tested until owner confirms.
+
 ## Campaign journal expanded map-margin illustrations — 11 December 2026
 
 - Expanded the session-paper cartography with more visible hand-drawn pine clusters, mountain ridgelines, a winding river/path, a small ruined settlement/keep, low rolling terrain and a compass mark.

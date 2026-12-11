@@ -1,3 +1,12 @@
+### Campaign header, tab navigation and session action layout — 11 December 2026
+
+- Simplified the top Campaign header to the back-to-menu control only.
+- Moved the previous/next campaign arrows to the right side of the campaign tab strip, keeping the tab strip flexible and horizontally scrollable.
+- Rebalanced the session toolbar: **New session** is left-aligned and the existing **Edit** button is right-aligned immediately above the session list.
+- Changed the enabled campaign-arrow outline and text accent from green to gold; disabled arrows retain their muted treatment.
+- Preserved existing element IDs and event handlers for campaign switching, session creation and campaign editing. No campaign/session records, storage keys or saved user data changed.
+- Updated `index.html` and `styles.css`, refreshed the stylesheet cache token and checked CSS brace balance and unique Edit button ID. Awaiting owner visual testing on desktop and mobile Safari.
+
 ### Campaign location marker horizontal refinement — 11 December 2026
 
 - Shifted only the Location marker dot and its associated information slip 10px farther right, refining their alignment with the handwritten location title.

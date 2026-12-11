@@ -4,6 +4,13 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign session straight parchment edges — 11 December 2026
+
+- Removed the irregular polygon clipping from the outer session paper and its inner texture layer, replacing it with consistent, straight edges and a subtle uniform corner radius.
+- Retained the existing parchment texture, warm shading, borders, shadows, session content, responsive layout and all campaign behaviour.
+- CSS-only change; no JavaScript, campaign/session records, storage keys or saved user data changed. Refreshed the stylesheet cache token in `index.html`.
+- Awaiting owner visual testing on the live app, especially long sessions and mobile Safari.
+
 ### Campaign atmosphere weather text contrast — 11 December 2026
 
 - Kept the weather title and period label fixed in dark ink on the parchment side of the atmosphere strip.

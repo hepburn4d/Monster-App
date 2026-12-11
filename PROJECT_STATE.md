@@ -1,3 +1,8 @@
+### Manual end-to-end regression checklist — 11 December 2026
+
+- Expanded `docs/REGRESSION_CHECKS.md` with a manual browser checklist covering home navigation and badges, feature controls and persistence, campaign-linked records, backup/restore including legacy version-1 files, and mobile Safari.
+- The checklist asks the owner to record the tested build SHA and exact failing control. It is a test guide only; no application behaviour or stored data changed.
+
 ### Module contracts and event ownership — 11 December 2026
 
 - Added `docs/MODULE_CONTRACTS.md` to record the current classic-script runtime constraints, cross-file entry points, storage-key ownership and payload shapes, and event-listener ownership rules.

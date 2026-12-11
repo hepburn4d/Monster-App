@@ -1,3 +1,11 @@
+### Campaign encounter inline editing refinement — 11 December 2026
+
+- Made the entire encounter icon/title row the click/tap target for opening its details, while keeping the delete control independent. Added Enter/Space keyboard activation and removed the icon's button focus/active outline behaviour.
+- Moved the encounter detail panel left to align with the start of the icon/title row on desktop and mobile.
+- Removed the repeated encounter heading and the separate “Edit encounter” button. The popup now opens directly into the editable Title and Details fields.
+- Title edits update the handwritten label beside the swords immediately while persisting through the existing campaign save flow. Details continue to save through the existing event-field handler.
+- Existing event IDs, saved encounter data and delete behaviour are unchanged. Updated `campaign.js`, scoped CSS and its cache token in `index.html`; awaiting owner testing on live app and mobile Safari.
+
 ### Campaign long-rest campfire markers — 11 December 2026
 
 - Replaced standard Long rest journal cards with a parchment-style ink campfire marker, positioned to match the right-shifted Location and Encounter markers. The marker displays the rest duration and calculated wake-up time; the delete control remains right-aligned.

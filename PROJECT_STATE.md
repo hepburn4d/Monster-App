@@ -4,6 +4,16 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign journal entry simplification — 11 December 2026
+
+- Standardised the session journal's expanded event editor around two descriptive fields: **Title** and **Details**. The old separate Summary field is no longer shown.
+- Updated all ordinary Add entry composers (Encounter, Location, NPC, Character, Magical item, Loot, Weather, Quest and Note) to use Title and Details. Saved-record selectors and weather selection remain as linking/title controls; quest status, timestamps, event category, and the separate time-advance/long-rest controls are preserved.
+- Removed the optional elapsed-hours field from ordinary event composers; elapsed time continues to be recorded through the dedicated Time passed and Long rest actions.
+- Collapsed journal previews now derive solely from Details, showing up to 12 words followed by an ellipsis when more text exists.
+- Existing events are backward-compatible: legacy Summary and Details values are combined for display in the new Details field; legacy Note summaries become their titles. Legacy weather category and encounter roster/outcome information are retained in the combined Details text.
+- New and edited events write to the existing title/details properties; legacy summary data is cleared when Details is edited. Quest-board and session-event synchronisation remains in place. No storage keys or backup formats changed.
+- Updated `campaign.js` and refreshed its script cache token in `index.html`. JavaScript syntax checked successfully. Awaiting owner testing on the live app, particularly older entries of each category, saved-record links, quest synchronisation, and time/rest actions on mobile Safari.
+
 
 ### Campaign Quest Board simplification — 11 December 2026
 

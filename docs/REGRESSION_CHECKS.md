@@ -73,3 +73,13 @@ Record any failure with the build SHA and the exact section/control so it can be
 - Edit campaign assignment and notes, delete a test location, and verify the home badge and Campaign linked-location picker update.
 - Expand Shop stock & location generators and test the existing shop catalogue, shop generator, tavern generator and points-of-interest save flow.
 - Verify existing dummy saved locations remain readable; reload and confirm new records persist. Test on mobile Safari.
+
+
+### Locations Create specialist tools
+
+- Open Create and confirm the old “Shop stock & location generators” toggle, secondary Locations heading and nested Back to menu button are no longer visible.
+- Expand Shop catalogue & stock, search stock, save a catalogue shop and confirm it appears in My Locations under the campaign selected in the main Create form.
+- Expand Generate a shop, generate and save a shop, and verify its proprietor, lore, stock and unusual finds are retained.
+- Expand Create a tavern or inn, generate and save an establishment, and confirm its campaign assignment.
+- Confirm the three specialist accordions can be opened independently, the basic location form still works, and My Locations remains the only saved-location list.
+- Repeat the flows on mobile Safari and reload to verify persistence.

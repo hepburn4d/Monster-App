@@ -42,3 +42,12 @@ Existing localStorage keys and record formats are intentionally preserved. The r
 ## Working approach
 
 Keep feature changes incremental, prefer small cohesive modules, and run JavaScript syntax and script-order checks before browser testing. Avoid introducing a framework or changing the existing data model as part of routine modularisation.
+
+
+## Codebase audit baseline — 11 December 2026
+
+A static audit of main at `3b5bfc6` recommends retaining the current feature-oriented, classic-script architecture and carrying out a targeted stabilisation pass rather than another wholesale refactor.
+
+The main risks are shared global state and script-order coupling, mixed event-listener ownership, and the absence of evident automated regression checks. A concrete data-protection defect was also identified: party configuration is listed among managed storage keys but is omitted from backup export and restore. See [CODEBASE_AUDIT.md](CODEBASE_AUDIT.md) for evidence, limitations and the prioritised remediation plan.
+
+Do not change storage keys or record formats as part of routine stabilisation. Preserve the current script load order until explicit module contracts and regression checks are in place. Browser and mobile Safari testing remains required; static checks do not establish that the live app works.

@@ -4132,3 +4132,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   .campaign-session .campaign-session-atmosphere-copy small,
   .campaign-session .campaign-session-atmosphere-datetime small{transition:none}
 }
+
+
+/* Weather stays on the parchment side, so keep its typography dark.
+   Only the time/date text on the coloured side adapts to the light level. */
+.campaign-session .campaign-session-atmosphere-copy strong{
+  color:#30271c!important;
+  text-shadow:none!important;
+}
+.campaign-session .campaign-session-atmosphere-copy small{
+  color:#62513b!important;
+}

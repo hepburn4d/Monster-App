@@ -400,3 +400,12 @@
 - Replaced the earlier low-detail CSS/SVG doodle composition in the Campaign session card with the rendered image. It is layered behind the journal content, anchored to the right margin, and scaled down with reduced opacity on narrow/mobile layouts.
 - No Campaign JavaScript, event handlers, session data, storage keys or saved user data changed. Updated the stylesheet cache token in index.html.
 - Static regression checks should be run after commit; live appearance and mobile Safari behaviour still require owner verification. Do not treat the UI as tested until confirmed in the live app.
+
+
+## Rendered map asset transfer correction — 11 December 2026
+
+- Corrected the Campaign journal map image deployment. The previous asset blob was not the generated PNG, despite the CSS reference being committed; this caused the browser image request to fail.
+- Added the actual transparent sepia map illustration as `assets/campaign-map-landscape-v2.png`. The image is a compact 260 × 447 PNG with alpha transparency, suitable for the right-margin overlay and mobile scaling.
+- Updated the CSS asset URL and stylesheet cache token so browsers request the corrected file rather than retaining a failed/stale asset response.
+- No Campaign JavaScript, event handlers, session records, storage keys or saved user data changed.
+- GitHub static regression checks and Pages deployment must be checked for this commit. Live appearance and mobile Safari behaviour still require owner verification; do not consider the change tested until confirmed in the live app.

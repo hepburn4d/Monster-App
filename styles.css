@@ -5444,7 +5444,7 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   width:66%;
   height:78%;
   opacity:.78;
-  background-image:url("assets/campaign-map-landscape.png")!important;
+  background-image:url("assets/campaign-map-landscape-v2.png")!important;
   background-position:right top!important;
   background-size:auto 100%!important;
   background-repeat:no-repeat!important;

@@ -4684,3 +4684,22 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  #shopsScreen .location-tabs{gap:4px;padding:4px}
  #shopsScreen .location-tabs button{gap:3px;font-size:11px}
 }
+
+
+/* Locations Discover hierarchy explorer */
+#shopsScreen .location-breadcrumb{display:flex;align-items:center;gap:6px;min-width:0;margin:10px 1px 13px;padding:8px 10px;overflow-x:auto;border:1px solid var(--line);border-radius:9px;background:var(--panel);white-space:nowrap;scrollbar-width:thin}
+#shopsScreen .location-breadcrumb button{flex:0 0 auto;width:auto;min-height:28px;padding:3px 5px;border:0;background:transparent;color:var(--muted);font-size:11px}
+#shopsScreen .location-breadcrumb button[aria-current="location"]{color:var(--text);font-weight:800}
+#shopsScreen .location-breadcrumb>span{color:var(--section-accent);font-size:13px}
+#shopsScreen .location-reference-card{display:grid;gap:4px}
+#shopsScreen .location-hierarchy-path{display:block;color:var(--muted);font-size:10px;line-height:1.4}
+#shopsScreen .location-reference-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px}
+#shopsScreen .location-explore-button{display:inline-flex;align-items:center;gap:8px;width:auto;min-height:36px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--section-glow);color:var(--text);font-size:12px;font-weight:750}
+#shopsScreen .location-explore-button span{color:var(--section-accent);font-size:18px;line-height:1}
+#shopsScreen .location-reference-actions .location-add-button{margin:0}
+#shopsScreen .location-leaf-label{color:var(--muted);font-size:11px}
+@media(max-width:560px){
+ #shopsScreen .location-breadcrumb{margin-top:8px;padding:7px 8px}
+ #shopsScreen .location-reference-actions{align-items:stretch}
+ #shopsScreen .location-reference-actions button{flex:1;justify-content:center}
+}

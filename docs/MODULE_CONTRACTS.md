@@ -17,7 +17,7 @@ Do not add `type="module"`, move a script, wrap a module in an IIFE, or rename a
 | `navigation.js` | `showHome` and the central `[data-screen]` / back-home dispatcher | Owns home-menu and back-to-home navigation only. |
 | `encounters.js` | `SAVED_ENCOUNTERS_KEY`, `crValue`, `creatureType`, `setSelectionVisible` | Backup depends on the saved-encounter key; Loot reuses monster CR/type helpers; Navigation toggles monster selection visibility. |
 | `campaign.js` | `openCampaignScreen`, `campaignCurrentSession`, `addCampaignEvent` | Navigation opens Campaign; Loot and Random Generator can add entries to the current campaign session. |
-| `players.js` | `window.openPlayer`, `window.getCampaignCharacters`, `window.openCampaignCharacter`, `window.getCampaignCharacters` | Navigation and Campaign character linking. |
+| `players.js` | `window.openPlayer`, `window.getCampaignCharacters`, `window.openCampaignCharacter` | Navigation and Campaign character linking. |
 | `npcs.js` | `openNpcScreen`, `openSavedNpcById` | Navigation and Campaign-linked NPC actions. |
 | `shops.js` | `openShopScreen`, `openSavedLocationById` | Navigation and Campaign-linked Location actions. |
 | `spells.js` | `openSpellScreen`, `spellDescription` | Navigation; Encounters reuses spell description formatting. |

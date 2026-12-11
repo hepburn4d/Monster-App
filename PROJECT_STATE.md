@@ -4,6 +4,14 @@ Last updated: 11 December 2026
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+### Campaign journal composer parchment tone — 11 December 2026
+
+- Reduced the bright cream background on controls inside Campaign session entry composers, including the Location and Long rest forms, to a warmer, slightly deeper parchment tone.
+- Added a very subtle inset shading to distinguish the fields from the surrounding parchment panel while retaining dark readable text, existing borders, placeholders, sizing and mobile layout.
+- Applied the shared composer-control treatment consistently across session entry forms; no JavaScript, event handling, saved campaign data, storage keys or backup formats changed.
+- Updated `styles.css``, refreshed the stylesheet cache token in `index.html`, and committed directly to `main`. Awaiting owner visual testing on the live app, especially on mobile Safari.
+
+
 ### Campaign journal entry simplification — 11 December 2026
 
 - Standardised the session journal's expanded event editor around two descriptive fields: **Title** and **Details**. The old separate Summary field is no longer shown.

@@ -90,7 +90,47 @@ $('locationDiscoverList').addEventListener('click',e=>{const b=e.target.closest(
 $('locationLibraryList').addEventListener('change',e=>{const s=e.target.closest('[data-location-scope]');if(!s)return;const item=savedShops.find(x=>x.id===s.dataset.locationScope);if(item){item.campaignId=s.value;DMStorage.write('dm-companion-saved-shops-v1',savedShops);renderLibrary();if(typeof refreshHomeBadges==='function')refreshHomeBadges();}});
 $('locationLibraryList').addEventListener('input',e=>{const t=e.target.closest('[data-location-note]');if(!t)return;const item=savedShops.find(x=>x.id===t.dataset.locationNote);if(item){item.notes=t.value;DMStorage.write('dm-companion-saved-shops-v1',savedShops);}});
 $('locationLibraryList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-location]');if(!b)return;if(!confirm('Delete this location?'))return;savedShops=savedShops.filter(x=>x.id!==b.dataset.deleteLocation);DMStorage.write('dm-companion-saved-shops-v1',savedShops);renderLibrary();if(typeof refreshHomeBadges==='function')refreshHomeBadges();});
-$('locationLegacyToggle').addEventListener('click',()=>{const panel=$('locationLegacyTools');panel.hidden=!panel.hidden;$('locationLegacyToggle').querySelector('span').textContent=panel.hidden?'＋':'−';});
+
+function mountSpecialistTools(){
+ const mount=$('locationSpecialistTools');
+ if(!mount)return;
+ const tools=[
+  ['shopCatalogue','Shop catalogue & stock','Browse standard stock, search items and save a shop to this campaign.'],
+  ['shopGenerator','Generate a shop','Create a shop with a business type, proprietor, local lore, featured stock and unusual finds.'],
+  ['shopTavernPanel','Create a tavern or inn','Generate an atmosphere, proprietor, food, drink and a memorable feature.']
+ ];
+ tools.forEach(([id,title,description])=>{
+  const panel=$(id);if(!panel)return;
+  panel.hidden=false;
+  const details=document.createElement('details');
+  details.className='location-specialist-card';
+  const summary=document.createElement('summary');
+  summary.textContent=title;
+  const intro=document.createElement('p');
+  intro.className='location-specialist-description';
+  intro.textContent=description;
+  details.append(summary,intro,panel);
+  mount.appendChild(details);
+ });
+ const legacy=$('locationLegacyTools');
+ if(legacy)legacy.hidden=true;
+ mount.addEventListener('click',event=>{
+  const button=event.target.closest('#saveCatalogueShop,#saveGeneratedShop,#saveTavern');
+  if(!button)return;
+  const scope=$('locationCampaignScope')?.value||activeId()||'all';
+  ['catalogueCampaignVisibility','tavernCampaignVisibility','generatedShopCampaignVisibility'].forEach(id=>{
+   const select=$(id);if(select)select.value=scope;
+  });
+ },true);
+ mount.addEventListener('click',event=>{
+  if(event.target.closest('#saveCatalogueShop,#saveGeneratedShop,#saveTavern')){
+   renderLibrary();
+   if(typeof refreshHomeBadges==='function')refreshHomeBadges();
+  }
+ });
+}
+
 $('locationCampaignScope').innerHTML=campaignOptions(activeId()||'all');
+mountSpecialistTools();
 renderDiscover();renderLibrary();
 })();

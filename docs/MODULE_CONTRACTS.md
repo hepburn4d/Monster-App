@@ -72,3 +72,10 @@ Static checks do not simulate user interactions. A passing workflow is necessary
 - `locations.js` owns the Locations screen presentation: Discover / Create / My Locations tabs, reference search and import, concise location creation, campaign assignment and saved-location management. It uses the existing `savedShops`, `saveShop`, `DMStorage`, campaign helpers and screen navigation contracts.
 - The reference browser currently contains concise, source-attributed entries from the uploaded *Forgotten Realms: Heroes of Faerûn* material. Extend the reference array only with verified source details; do not infer book facts.
 - The previous shop catalogue and generators remain in the Locations screen under the expandable “Shop stock & location generators” area. Keep their existing element IDs and event owners intact.
+
+
+## Locations creation tools consolidation — 11 December 2026
+
+- `locations.js` mounts the existing `shopCatalogue`, `shopGenerator` and `shopTavernPanel` nodes into optional accordions in the Create view. The IDs and event handlers remain owned by `shops.js`; do not clone these nodes or duplicate their IDs.
+- The old `locationLegacyTools` wrapper remains hidden as a compatibility host for legacy-only controls. It must not be made visible as a separate navigation surface.
+- Save actions from the mounted catalogue/shop/tavern tools take their campaign assignment from `locationCampaignScope` at click time and continue to write the existing `dm-companion-saved-shops-v1` record format.

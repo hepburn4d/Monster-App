@@ -1,3 +1,10 @@
+### Campaign location popup click targets — 11 December 2026
+
+- Made both the location marker dot and its handwritten location name independent, accessible button targets for opening the same parchment information slip. Clicking either now opens or closes the details; both controls keep their expanded state in sync.
+- Enlarged the dot's invisible/tappable area while keeping its visual marker centred on the dashed route, including the narrow-screen layout. Added clear hover/expanded feedback to the handwritten title.
+- Kept the remove (×) control independent, retained the existing location details and “View in Locations” action, and made no changes to location records, linked IDs, campaign event data or storage keys.
+- Updated `campaign.js`, `styles.css` and their cache tokens. JavaScript syntax and CSS brace balance checked; awaiting owner testing on desktop and mobile Safari.
+
 ### Long-rest text contrast and Time passed timestamp cleanup — 11 December 2026
 
 - Darkened the Long rest handwritten label, its duration/wake-time text and the expanded rest details so they remain readable against the pale parchment surface.

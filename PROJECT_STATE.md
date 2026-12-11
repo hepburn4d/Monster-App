@@ -1,3 +1,10 @@
+### Campaign location marker horizontal refinement — 11 December 2026
+
+- Shifted only the Location marker dot and its associated information slip 10px farther right, refining their alignment with the handwritten location title.
+- Left the vertical route trail, Encounter swords, Long rest campfire, their information slips, delete control, event interactions and saved campaign data unchanged.
+- Applied the adjustment on desktop and mobile. CSS-only update in `styles.css`; refreshed the stylesheet cache token in `index.html`.
+- Awaiting owner visual testing in the live app, including mobile Safari.
+
 ### Campaign session journal marker left alignment — 11 December 2026
 
 - Shifted the Location route marker, Encounter crossed swords and Long rest campfire from their previous centred/right-offset positions to a consistent left inset, visually matching the icon position inside the coloured session event cards.

@@ -1,3 +1,11 @@
+## Campaign Time passes left alignment and natural duration wording — 11 December 2026
+
+- Aligned the Time passes hourglass marker with the left edge of the other Campaign journal entries; removed its previous centre indentation.
+- Moved the expanded Time passes detail panel directly beneath the marker and aligned its left edge with the journal content, matching the other expandable entries on desktop and mobile.
+- Replaced the compact duration label with natural wording such as “8 hours and 15 mins pass”, with singular/plural grammar for shorter or exact-hour durations. The expanded panel repeats the same passage wording and shows the in-world date/time beneath it.
+- Preserved the existing time advancement, event data, optional notes, delete action and keyboard activation. Refreshed Campaign script and stylesheet cache tokens.
+- Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Campaign time and weather panel uses standard styling — 11 December 2026
 
 - Removed the time-of-day colour interpolation and its dynamic text-colour selection from the Campaign session atmosphere panel.

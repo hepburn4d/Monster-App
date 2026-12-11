@@ -4606,3 +4606,10 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 #campaignScreen .campaign-location-info strong{display:block;margin-bottom:3px;color:#80502f;font:700 14px Georgia,serif}
 #campaignScreen .campaign-location-info p{margin:4px 0;color:#654b3c;white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:520px){#campaignScreen .campaign-location-info{margin:2px 2px 10px 10px}}
+
+
+/* Keep the location route artwork anchored to the marker row when its
+   information slip expands; the SVG must not stretch with the taller route. */
+#campaignScreen .campaign-location-trail{height:82px!important;max-height:82px;top:0;}
+#campaignScreen .campaign-location-dot{margin-left:16px!important;}
+@media(max-width:520px){#campaignScreen .campaign-location-trail{height:76px!important;max-height:76px;}#campaignScreen .campaign-location-dot{margin-left:16px!important;}}

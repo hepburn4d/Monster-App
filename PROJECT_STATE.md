@@ -1,3 +1,10 @@
+## Remove reference-source notes from Locations and Denizens — 11 December 2026
+
+- Removed the explanatory source-attribution paragraph beneath the reference location list in Locations.
+- Removed the explanatory source-attribution paragraph beneath the reference denizens list in Denizens.
+- Removed only the two visible note elements; reference entries, source metadata, attribution within individual records, search, filtering and all saved data remain unchanged.
+- HTML-only presentation change. GitHub Actions static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Items favourite stars match card colours — 11 December 2026
 
 - Updated the active favourite-star treatment so mundane equipment uses a silver/steel star and magical items use a purple star, matching their respective card identities.

@@ -1,3 +1,10 @@
+### Campaign crossed-swords icon correction — 11 December 2026
+
+- Replaced the previous abstract crossed-chevron silhouette after owner feedback that it did not read clearly as two swords.
+- Redrew the icon as two complete crossed swords, each with a pointed blade, visible crossguard, wrapped grip and pommel. Retained the crimson ink colour, parchment treatment, responsive right-shifted placement and existing click target.
+- No encounter popup, edit/delete behaviour, event records, storage keys or saved user data changed. Updated `campaign.js` and its cache token in `index.html`.
+- JavaScript syntax checked successfully; awaiting owner visual testing on the live app, including mobile Safari.
+
 ### Campaign encounter symbol artwork and alignment — 11 December 2026
 
 - Replaced the thin crossed-line encounter glyph with a solid crossed-swords silhouette, closer to the supplied reference image and retaining the restrained crimson ink colour.

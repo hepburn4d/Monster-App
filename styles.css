@@ -4747,3 +4747,29 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 #shopsScreen .location-inventory-picker-result strong{font-size:11px}
 #shopsScreen .location-inventory-picker-result small{color:var(--muted);font-size:9px;line-height:1.3}
 #shopsScreen .location-inventory-picker-result b{color:var(--section-accent);font-size:17px}
+
+
+/* Quick stock generator inside campaign shop inventories */
+#shopsScreen .location-quick-stock{padding:9px;border:1px solid var(--section-accent);border-radius:8px;background:var(--section-glow)}
+#shopsScreen .location-quick-stock>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;color:var(--section-accent);font-size:11px;font-weight:800;list-style:none}
+#shopsScreen .location-quick-stock>summary::-webkit-details-marker{display:none}
+#shopsScreen .location-quick-stock>summary small{color:var(--muted);font-size:10px;font-weight:600;text-align:right}
+#shopsScreen .location-quick-stock-content{display:grid;gap:10px;margin-top:10px}
+#shopsScreen .location-quick-stock-profiles{display:flex;flex-wrap:wrap;gap:6px}
+#shopsScreen .location-quick-stock-profiles button{min-height:34px;padding:6px 9px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--muted);font-size:10px;font-weight:700}
+#shopsScreen .location-quick-stock-profiles button.active{border-color:var(--section-accent);background:var(--section-accent);color:#fff}
+#shopsScreen .location-quick-stock-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,.8fr);align-items:end;gap:8px}
+#shopsScreen .location-quick-stock-controls label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:700}
+#shopsScreen .location-quick-stock-controls select{width:100%;min-height:38px;padding:7px;font-size:12px}
+#shopsScreen .location-quick-stock-preview{display:grid;gap:6px}
+#shopsScreen .location-quick-stock-preview-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;color:var(--text);font-size:10px}
+#shopsScreen .location-quick-stock-preview-heading span{color:var(--muted);font-weight:500}
+#shopsScreen .location-quick-stock-option{display:flex!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px!important;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer}
+#shopsScreen .location-quick-stock-option input{width:16px!important;min-width:16px!important;min-height:16px!important;margin:0}
+#shopsScreen .location-quick-stock-option span{display:grid;gap:3px;min-width:0}
+#shopsScreen .location-quick-stock-option strong{color:var(--text);font-size:11px}
+#shopsScreen .location-quick-stock-option small{color:var(--muted);font-size:9px;font-weight:500}
+@media(max-width:600px){
+ #shopsScreen .location-quick-stock-controls{grid-template-columns:1fr}
+ #shopsScreen .location-quick-stock-profiles button{flex:1 1 calc(50% - 6px)}
+}

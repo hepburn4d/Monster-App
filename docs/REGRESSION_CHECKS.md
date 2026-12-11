@@ -22,3 +22,44 @@ A GitHub Actions workflow runs the same command on pushes to `main` and pull req
 ## What it does not prove
 
 These checks are static safeguards. They do not execute the app in a browser, simulate clicks, validate localStorage behaviour, test backup files end-to-end, or establish compatibility with iOS Safari. Continue to test the live app after deployment, especially navigation, forms, dialogs, save/restore and campaign linking.
+
+## Manual browser regression checklist
+
+Use this after a change that affects the relevant area. Test the live deployed app rather than assuming a successful static check proves the interaction works.
+
+### Core navigation
+
+- [ ] Open every home-menu section and return using its Back to menu control.
+- [ ] Confirm each section opens the correct screen and the home badges still display the expected counts.
+- [ ] Check menu and back controls on desktop and mobile Safari.
+
+### Feature controls and persistence
+
+- [ ] Exercise the main tabs, search, filters, expand/collapse controls, dialogs and close buttons in the changed section.
+- [ ] Create, edit, save and delete a representative record.
+- [ ] Reload the app and confirm the saved record and relevant UI state persist.
+- [ ] Check that controls in neighbouring sections still work after navigating between them.
+
+### Campaign links
+
+- [ ] Switch between at least two campaigns.
+- [ ] Create or edit a session and add representative linked NPC, character, Location and encounter entries where applicable.
+- [ ] Open linked records from the Campaign journal and verify they lead to the correct saved record.
+- [ ] Confirm campaign-scoped NPCs, characters and Locations remain associated with the intended campaign.
+
+### Backup and restore
+
+- [ ] Export a backup and keep a copy outside the browser.
+- [ ] Confirm the exported JSON contains the expected data, including party settings.
+- [ ] Restore the backup on a test browser/device or after deliberately changing test records.
+- [ ] Confirm campaigns, sessions, characters, encounters, party members, NPCs, Locations, spell groups/favourites, magical-item favourites and recent monsters are restored.
+- [ ] Import an older version-1 backup without a `party` field and confirm the current party configuration is preserved.
+- [ ] Try a malformed backup and confirm it is rejected without replacing existing data.
+
+### Mobile Safari
+
+- [ ] Repeat the critical navigation, modal, form, save and restore flows on iPhone Safari.
+- [ ] Check keyboard focus, page scrolling, touch targets, horizontal tabs and dialogs at narrow widths.
+- [ ] Background and restore Safari, then confirm the app and saved data remain available.
+
+Record any failure with the build SHA and the exact section/control so it can be reproduced.

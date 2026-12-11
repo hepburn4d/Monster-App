@@ -45,7 +45,7 @@ function campaignEventDetails(event){
  const summary=String(event.summary||'').trim(),details=String(event.details||'').trim();
  if(event.kind==='note')return details;
  if(!summary)return details;
- if(!details)return summary;
+ if(!details||summary===details)return summary;
  if(event.kind==='weather')return [details,summary].filter(Boolean).join('\n\n');
  if(event.kind==='encounter')return [details,summary].filter(Boolean).join('\n\n');
  return [summary,details].filter(Boolean).join('\n\n');

@@ -5177,3 +5177,45 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   border-color:#aebdce;
   background:rgba(125,141,160,.28);
 }
+
+
+/* Time-passed journal markers: hourglass ink with the same quiet parchment treatment. */
+.campaign-time-passage{position:relative;margin:5px 0 7px;color:#76533a}
+.campaign-time-stop{
+ display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:5px 0;
+ cursor:pointer;outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.campaign-time-stop:hover,.campaign-time-stop:active,.campaign-time-stop:focus,.campaign-time-stop:focus-visible{
+ outline:none!important;box-shadow:none!important;
+}
+.campaign-time-symbol{
+ flex:0 0 42px;width:42px;height:42px;min-height:42px;margin-left:calc(20% - 7px);
+ padding:3px;border:0;background:transparent;color:#a66a3f;
+ filter:drop-shadow(0 1px rgba(255,244,220,.65));transform:rotate(-3deg);
+ transition:transform .16s ease,color .16s ease;
+}
+.campaign-time-symbol svg{display:block;width:100%;height:100%;overflow:visible}
+.campaign-time-stop:hover .campaign-time-symbol,.campaign-time-stop[aria-expanded="true"] .campaign-time-symbol{
+ color:#854b2e;transform:rotate(0) scale(1.06)
+}
+.campaign-time-ink{
+ flex:1 1 auto;min-width:0;color:#80563b;
+ font:italic 600 18px/1.2 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+ text-shadow:0 1px rgba(255,245,215,.65);overflow-wrap:anywhere;
+}
+.campaign-time-info{
+ position:relative;margin:2px 8px 10px calc(20% + 47px);padding:10px 12px;
+ border:1px solid rgba(150,105,67,.38);border-radius:8px;
+ background:rgba(255,242,218,.82);box-shadow:0 3px 9px rgba(75,48,20,.12);
+ color:#59402f;font:12px/1.5 Georgia,serif;
+}
+.campaign-time-info[hidden]{display:none}
+.campaign-time-info strong{display:block;margin-bottom:3px;color:#80502f;font:700 14px Georgia,serif}
+.campaign-time-info>small{display:block;margin-bottom:6px;color:#98785c;font-size:10px}
+.campaign-time-info p{margin:4px 0;color:#654b3c;white-space:pre-line;overflow-wrap:anywhere}
+.campaign-time-empty{font-style:italic;opacity:.8}
+@media(max-width:520px){
+ .campaign-time-symbol{flex-basis:38px;width:38px;height:38px;min-height:38px;margin-left:calc(17% - 7px)}
+ .campaign-time-ink{font-size:16px}
+ .campaign-time-info{margin-left:calc(17% + 43px);margin-right:2px}
+}

@@ -60,6 +60,8 @@ The result is that the party configuration is not round-tripped by an exported b
 
 **Recommendation:** before adding more features, make party configuration part of the backup payload and restore path, with backward-compatible handling for existing version-1 backups that do not contain it. Test export, clear, restore and verification of party members. Do not change the backup version unless the compatibility design requires it.
 
+**Remediation status (11 December 2026):** implemented in `backup.js`. New version-1 backups include party members; restore validates and writes the optional party payload. Older version-1 backups without the field remain supported and preserve the device's current party configuration. The backup version and storage key are unchanged. Automated local checks cover export data, validation, invalid party rejection, current-format restore and legacy restore preservation; live browser testing remains outstanding.
+
 ### 4. Application shell remains large — medium priority, not urgent
 
 The current `index.html` is approximately 1.06 MB. It contains the application shell and screen markup, as well as a large embedded monster dataset. The line count is small because much of the content is densely embedded.

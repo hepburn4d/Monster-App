@@ -409,3 +409,12 @@
 - Updated the CSS asset URL and stylesheet cache token so browsers request the corrected file rather than retaining a failed/stale asset response.
 - No Campaign JavaScript, event handlers, session records, storage keys or saved user data changed.
 - GitHub static regression checks and Pages deployment must be checked for this commit. Live appearance and mobile Safari behaviour still require owner verification; do not consider the change tested until confirmed in the live app.
+
+
+## Campaign map positioning and expansion stability — 11 December 2026
+
+- Adjusted the rendered map overlay to fit within the session card's right-hand margin instead of cropping its left side.
+- Replaced percentage-based height/positioning with a fixed illustration height and top/right anchoring. Expanding or collapsing journal entries no longer changes the map's scale or vertical position.
+- Tuned the narrow-screen size separately so the complete artwork remains within the parchment width on mobile Safari.
+- CSS and stylesheet cache token only. No JavaScript, event handlers, session records, storage keys or saved user data changed.
+- Static regression checks and GitHub Pages deployment must be checked. The owner still needs to verify the final appearance and expansion behaviour in the live app; this is not considered tested until confirmed.

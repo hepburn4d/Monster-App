@@ -1,7 +1,7 @@
 ### Campaign session location journey markers — 11 December 2026
 
 - Replaced newly rendered session journal Location cards with slim hand-drawn route annotations: a vertical irregular dashed ink trail, central clickable dot for linked saved locations, handwritten-style location title and compact in-world timestamp.
-- Simplified the Location composer to a saved-location selector plus a single Location title field. New location events store no separate details text.
+- Simplified the Location composer to a saved-location selector plus a single Location title field. Selecting a saved location auto-fills that title; it can still be edited. New location events store no separate details text.
 - Clicking a linked location dot expands a parchment information slip using the saved Locations record (type, area, summary and notes), with a link to open the full saved record. Manually typed locations remain decorative route markers without a details pop-up.
 - Existing event records, linked IDs, campaign/session storage keys and other event categories are preserved. Legacy Location events render as route markers and retain their stored details without exposing a details editor.
 - Added responsive styling and a new campaign.js cache token. JavaScript syntax checked successfully. Awaiting owner testing on the live app, especially location selection, linked details, deleting a route marker and mobile Safari.

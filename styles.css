@@ -3975,6 +3975,26 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 }
 
 
+
+/* Keep the first campaign banner rich crimson in every state.
+   This overrides the earlier nth-child palette rule, which used !important. */
+#campaignScreen #campaignTabs>.campaign-tab:first-child{
+  background:linear-gradient(180deg,#a52f38 0%,#84232d 58%,#641923 100%)!important;
+  border-color:#bd6267!important;
+  color:#fff0e8!important;
+}
+#campaignScreen #campaignTabs>.campaign-tab:first-child:hover{
+  background:linear-gradient(180deg,#b83c45 0%,#96303a 100%)!important;
+  border-color:#d47c7e!important;
+}
+#campaignScreen #campaignTabs>.campaign-tab:first-child.active{
+  background:linear-gradient(180deg,#bd454d 0%,#96313b 55%,#70202a 100%)!important;
+  border-color:#e1bd72!important;
+  color:#fff5e9!important;
+}
+#campaignScreen #campaignTabs>.campaign-tab:first-child.active .campaign-tab-name{color:#fff5e9!important}
+#campaignScreen #campaignTabs>.campaign-tab:first-child.active .campaign-tab-current{color:#f2d59a!important}
+
 /* Character campaign assignment picker. */
 .player-campaign-picker{
   position:relative;

@@ -1,3 +1,10 @@
+### Campaign tabs moved into the header — 11 December 2026
+
+- Moved the campaign banner strip into the top Campaign header, between the Back to menu control and the previous/next arrows, replacing the separate tab row.
+- The active campaign banner is wider and is brought towards the centre of the available strip when campaigns render or switch. Existing arrow buttons continue to scroll through the campaign list.
+- Added soft left/right edge fades so banner tabs blend away before reaching the home and arrow controls; tuned spacing and active-banner sizing for narrow screens.
+- Preserved the campaign tab container ID, arrow IDs, click handlers, campaign switching/creation, saved campaign data and storage. Updated `index.html`, `styles.css`, `campaign.js` and their cache tokens. Awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign arrows restored to top-right header — 11 December 2026
 
 - Moved the previous/next campaign arrows from the campaign-tab row back into the top header, aligned at the far right opposite the back-to-menu control.

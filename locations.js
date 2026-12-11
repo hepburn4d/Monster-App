@@ -55,7 +55,26 @@ const references=[
  {id:'chondalwood',name:'Chondalwood',type:'landmark',parentId:'vilhon-reach',summary:'A forest associated with rumours of the hidden wood-elf city-state of Rucien-Xan.',source:'Forgotten Realms: Heroes of Faerûn'},
  {id:'ilighon',name:'Ilighôn',type:'landmark',parentId:'vilhon-reach',summary:'A mystic island at the entrance to the Vilhon Reach.',source:'Forgotten Realms: Heroes of Faerûn'},
  {id:'calimshan-realm',name:'Calimshan',type:'realm',parentId:'lands-intrigue',summary:'A high-magic realm where desert genies contrast with the sophisticated wonders of Calimport.',source:'Forgotten Realms: Heroes of Faerûn'},
- {id:'calimport',name:'Calimport',type:'city',parentId:'calimshan-realm',summary:'A city thousands of years old, known for the sophisticated wonders of Calimshan.',source:'Forgotten Realms: Heroes of Faerûn'}
+ {id:'calimport',name:'Calimport',type:'city',parentId:'calimshan-realm',summary:'A city thousands of years old, known for the sophisticated wonders of Calimshan.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'cormyr',name:'Cormyr',type:'realm',parentId:'heartlands',summary:'One of the rich and powerful realms of the Heartlands.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'sembia',name:'Sembia',type:'realm',parentId:'heartlands',summary:'One of the rich and powerful realms of the Heartlands.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'dalelands',name:'Dalelands',type:'area',parentId:'heartlands',summary:'Frontier settlements lie among the powerful Heartlands realms of Cormyr and Sembia.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'amn',name:'Amn',type:'realm',parentId:'lands-intrigue',summary:'A realm of the Lands of Intrigue, whose long political history sits beneath centuries without war between its neighbours.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'tethyr',name:'Tethyr',type:'realm',parentId:'lands-intrigue',summary:'A realm of the Lands of Intrigue, alongside Amn and Calimshan.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'rashemen',name:'Rashemen',type:'realm',parentId:'arcane-empires',summary:'An eastern realm ruled by masked witches.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'aglarond',name:'Aglarond',type:'realm',parentId:'arcane-empires',summary:'An eastern realm ruled by sorcerers.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'thay',name:'Thay',type:'realm',parentId:'arcane-empires',summary:'An eastern realm ruled by the infamous Red Wizards.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'chessenta',name:'Chessenta',type:'realm',parentId:'old-empires',summary:'One of the ancient realms of the Old Empires.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'mulhorand',name:'Mulhorand',type:'realm',parentId:'old-empires',summary:'One of the ancient realms of the Old Empires, ruled by living gods.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'unther',name:'Unther',type:'realm',parentId:'old-empires',summary:'One of the ancient realms of the Old Empires, ruled by living gods.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'menzoberranzan',name:'Menzoberranzan',type:'city',parentId:'north',summary:'A named place associated with the North in the reference library.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'high-moor',name:'High Moor',type:'landmark',parentId:'sword-coast',summary:'A named wilderness landmark associated with the Sword Coast reference.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'undermountain',name:'Undermountain',type:'landmark',parentId:'sword-coast',summary:'A named landmark associated with the Sword Coast reference.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'alaghoon',name:'Alaghôn',type:'city',parentId:'vilhon-reach',summary:'A named place in the Vilhon Reach.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'gulthmere',name:'Gulthmere',type:'landmark',parentId:'vilhon-reach',summary:'A named place in the Vilhon Reach.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'ormpetarr',name:'Ormpetarr',type:'settlement',parentId:'vilhon-reach',summary:'A named place in the Vilhon Reach.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'orsraun-mountains',name:'Orsraun Mountains',type:'landmark',parentId:'vilhon-reach',summary:'A named mountain range in the Vilhon Reach.',source:'Forgotten Realms: Heroes of Faerûn'},
+ {id:'moonshea-isles',name:'Moonshae Isles',type:'area',parentId:'trackless-sea',summary:'An island setting for fairy tales and adventure at sea, threatened by a corrupting magical curse.',source:'Forgotten Realms: Heroes of Faerûn'}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

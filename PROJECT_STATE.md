@@ -1,3 +1,11 @@
+### Spell and Location navigation recovery — 11 December 2026
+
+- Made the Spell screen launcher an explicit window.openSpellScreen entry point for the central delegated navigation handler.
+- Made the legacy Shops launcher an explicit window.openShopScreen fallback; the Locations workspace continues to replace it with its own campaign-aware launcher when that module loads successfully.
+- Refreshed cache tokens for spells.js, shops.js and locations.js so browsers fetch the current launchers and workspace code rather than retaining stale script copies.
+- No spell favourites, collections, saved locations, shops, campaign links or user data were modified.
+- JavaScript syntax checks and GitHub Actions static regression checks are required; owner verification in the live app, including mobile Safari, remains outstanding.
+
 ### Unified Items count and random selection — 11 December 2026
 
 - Updated the Items home-menu badge to count the unique combined set of mundane equipment and magical items, using the same name-based de-duplication principle as the Items compendium.

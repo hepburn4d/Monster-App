@@ -1,9 +1,19 @@
 # Dungeon Master's Toolkit — Project State
 
-Last updated: 10 December 2026  
+Last updated: 11 December 2026  
 Repository: https://github.com/hepburn4d/Monster-App  
 Live app: https://hepburn4d.github.io/Monster-App/  
 Primary branch: `main`
+
+### Campaign Quest Board simplification — 11 December 2026
+
+- Simplified creating and editing Quest Board entries to two text fields: **Title** and **Details**.
+- Kept the existing quest status selector and remove action; these remain separate management controls rather than extra quest-description fields.
+- Simplified the session **Add entry → Quest** composer to a title and details field. The optional link to an existing quest remains available.
+- Existing quests are preserved. Older Objective, Reward and Clues/notes values are displayed together in the new Details field; new edits save to an additive `details` property without deleting legacy values.
+- Kept quest/session links and status synchronisation intact. No storage keys or backup formats changed.
+- Updated `campaign.js` and `index.html`; refreshed the stylesheet cache token. JavaScript syntax checked successfully. Awaiting owner testing on the live app, especially editing older quests and adding quests from both the Quest Board and session timeline.
+
 
 This document is the handover point for future development conversations. Read it before making code changes, then update it whenever a feature, important design decision, known issue, or development convention changes.
 

@@ -1,3 +1,10 @@
+### Campaign session journal marker left alignment — 11 December 2026
+
+- Shifted the Location route marker, Encounter crossed swords and Long rest campfire from their previous centred/right-offset positions to a consistent left inset, visually matching the icon position inside the coloured session event cards.
+- Aligned the associated detail slips to the same left inset so the expanded content follows the marker position. Kept the location delete control right-aligned.
+- Applied the same layout on narrow/mobile screens; no event rendering logic, click targets, campaign data or storage formats changed.
+- CSS-only layout update in `styles.css`; refreshed the stylesheet cache token in `index.html`. Awaiting owner visual testing in the live app, including mobile Safari.
+
 ### Campaign encounter and long-rest popup alignment — 11 December 2026
 
 - Moved the Encounter information slip farther left to make better use of the available session parchment width. Applied the same left alignment to Long rest information slips on desktop and mobile.

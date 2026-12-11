@@ -5380,3 +5380,23 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
     font-weight:850!important;
   }
 }
+
+
+/* Quill-engraved cartography: detailed linework replaces the simple map doodles. */
+#campaignScreen .campaign-location-trail{display:none!important}
+#campaignScreen .campaign-session:after{
+ opacity:.66;
+ background-image:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 170' fill='none' stroke='%23432b18' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 155 22 119 14 122 34 86 27 89 49 42 70 89 63 86 83 122 75 119 94 155zM53 155l17-34-8 3 20-36-8 3 18-40 19 40-8-3 20 36-8-3 17 34z'/%3E%3Cpath d='m49 42-5 20 9-7 8 14-12-4-7 15m-14 9-8 18 11-6 7 13-12-4-7 13m39-35-4 14 10-7 9 13-12-4-7 14m28-48-5 18 11-7 9 15-13-5-7 14' stroke-width='1'/%3E%3Cpath d='M8 155h88M50 155v12m53-12v10m-79-36 7 4m-2-10 8 4m32 11 7 4m-3-11 8 4' stroke-width='.8'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 115' fill='none' stroke='%23432b18' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 96 35 52l16 20 33-58 39 61 18-25 46 46M22 96l25-32 16 15 21-65m10 48 13 12 15-8'/%3E%3Cpath d='m84 14 5-8 6 8M35 52l6-8 6 8m82 40 7-8 8 8M14 90l8-8m-1 14 9-7m17-26 7 5m-2 9 8 5m20-47 8-8m-3 16 9-6m21 47 9 6m-2 9 10 4m17-29 8-7m-1 14 9-6' stroke-width='.9'/%3E%3Cpath d='M3 105c39-8 70 5 105-1s54 0 78-6' stroke-width='.8'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 175' fill='none' stroke='%23432b18' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 154V73l24-18 24 18v81M3 154h62M17 73V39h32v34M25 39V21h15v18M55 154V97l29-23 31 23v57M49 154h73M65 99v21h13V99zm25 0v21h13V99zM79 154v-27h16v27M116 154V56h24v98M112 56h32l-8-13h-17zM122 43V24h12v19'/%3E%3Cpath d='M4 73 33 51l29 22m-6 24 27-25 31 25M119 74h18m-18 12h18m-18 12h18m-18 12h18m-18 12h18m-18 12h18' stroke-width='1'/%3E%3Cpath d='M18 88h10v13H18zm26 0h10v13H44zm28 20h8m17-1h8M21 154l4-7m14 7 4-7m30 7 4-7m17 7 4-7m26-72h5m-5 12h5m-5 12h5m-5 12h5' stroke-width='.8'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' fill='none' stroke='%23432b18' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M10 5c35 22-19 39 20 61s-18 41 26 78M24 9c26 19-13 35 18 54s-14 36 24 70'/%3E%3Cpath d='m12 34 9-5m-1 44 10-5m-2 42 10-5' stroke-dasharray='1 4'/%3E%3Cpath d='M67 138c10-8 18-5 28-12m-29 20c12-7 20-4 31-10' stroke-width='1'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 80' fill='none' stroke='%23432b18' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2 61c20-12 27 7 44-3s24 5 41-5 32 4 60-10M3 70c20-12 27 7 44-3s24 5 41-5 32 4 60-10M18 57l8-17 9 17m33 5 9-20 9 20m25-6 7-15 8 15'/%3E%3C/svg%3E"),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90' fill='none' stroke='%23432b18' stroke-width='1.5'%3E%3Ccircle cx='45' cy='45' r='31'/%3E%3Cpath d='M45 8 50 40 82 45 50 50 45 82 40 50 8 45 40 40zM45 8v74M8 45h74'/%3E%3C/svg%3E");
+ background-position:right 17%,right 39%,right 66%,left 47%,right 89%,right 7%;
+ background-size:92px 120px,165px 100px,105px 122px,36px 106px,120px 64px,50px 50px;
+ background-repeat:no-repeat;
+}
+@media(max-width:520px){
+ #campaignScreen .campaign-session:after{opacity:.52;background-size:66px 86px,118px 72px,76px 88px,27px 76px,86px 46px,38px 38px}
+}

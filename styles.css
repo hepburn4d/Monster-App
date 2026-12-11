@@ -4393,3 +4393,17 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
  #campaignScreen .campaign-top-actions button:last-child{grid-column:auto}
  #campaignScreen .campaign-top-actions button{width:100%;min-width:0}
 }
+
+
+/* Campaign tabs: native horizontal swiping with a fixed, compact add control. */
+#campaignScreen .campaign-heading{gap:10px}
+#campaignScreen .campaign-heading>.campaign-tabs{flex:1 1 0%;width:0;min-width:0;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+#campaignScreen .campaign-heading>.campaign-tabs>.campaign-tab{scroll-snap-align:center}
+#campaignScreen .campaign-heading>.campaign-tab-add{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-width:40px;min-height:40px;padding:0 11px;clip-path:none;border:1px solid #a48758;border-radius:10px;background:linear-gradient(180deg,#2d3945,#202a34);color:#e9d4aa;font:700 12px Georgia,serif;white-space:nowrap}
+#campaignScreen .campaign-heading>.campaign-tab-add:hover{border-color:#d0ad70;background:linear-gradient(180deg,#3b4650,#28313b);color:#fff0cc}
+#campaignScreen .campaign-heading>.campaign-tab-add.is-compact{width:40px;min-width:40px;padding:0;font:700 25px/1 Arial,sans-serif}
+@media(max-width:520px){
+ #campaignScreen .campaign-heading{gap:6px}
+ #campaignScreen .campaign-heading>.campaign-tab-add{min-width:38px;min-height:38px;padding:0 8px;font-size:10px}
+ #campaignScreen .campaign-heading>.campaign-tab-add.is-compact{width:36px;min-width:36px;padding:0;font-size:23px}
+}

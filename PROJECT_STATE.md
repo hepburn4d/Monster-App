@@ -1,3 +1,11 @@
+## Campaign Time passes hourglass journal entries — 11 December 2026
+
+- Replaced the generic expandable Time passes row with a parchment-style journal marker matching the existing ink-and-icon entries. The marker shows an hourglass and a compact elapsed duration (hours and/or minutes).
+- The hourglass and duration text both expand the entry to show its in-world date/time, duration and optional note. Added keyboard activation and retained the existing delete control.
+- Duration is derived from the event's existing advanceMinutes value (with a fallback for older hour-based records). Campaign clock advancement, event ordering, existing session data and storage schema remain unchanged.
+- Removed default generated prose from newly created Time passes entries so the expanded note area stays clean when no optional details are supplied. Existing event notes remain visible.
+- Refreshed campaign.js and styles.css cache tokens. Static regression checks and owner verification in the live app, especially mobile Safari tap/keyboard behaviour and campaign clock progression, remain required.
+
 ## Remove reference-source notes from Locations and Denizens — 11 December 2026
 
 - Removed the explanatory source-attribution paragraph beneath the reference location list in Locations.

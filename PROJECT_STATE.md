@@ -1,3 +1,12 @@
+### Unified Items count and random selection — 11 December 2026
+
+- Updated the Items home-menu badge to count the unique combined set of mundane equipment and magical items, using the same name-based de-duplication principle as the Items compendium.
+- Renamed the Items workspace action from “Random magic item” to “Random item”.
+- Random selection now draws from the full combined catalogue, not just magical items. Existing search and category/type filters remain active; a selected rarity naturally limits the pool to magical items because equipment has no rarity.
+- Preserved rarity-weighted selection for magical items and treat mundane equipment as the common baseline. The selected result opens in the appropriate Equipment or Magic items collection.
+- Refreshed the app and Items script cache tokens. No storage keys, saved favourites, inventories, campaign records or user data were changed.
+- Static regression checks and owner verification in the live app, including both item types, filters, random rarity weighting and mobile Safari, remain required.
+
 ### Unified Items compendium — 11 December 2026
 
 - Renamed the home-menu Magical items destination to Items and updated its descriptor to cover equipment, supplies and magical treasures.

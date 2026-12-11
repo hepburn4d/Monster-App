@@ -1,3 +1,10 @@
+### Campaign encounter popup read-only consistency — 11 December 2026
+
+- Changed the expanded encounter route popup from editable title/details form controls to a locked, read-only parchment information panel, matching the Long rest popup interaction.
+- The panel displays the encounter title, in-world date/time and saved narrative details; when no details exist it shows “No additional details recorded.”
+- The encounter marker/title still opens and closes the popup, and the separate remove control remains available. Other event types retain their existing editing controls and behaviour.
+- No encounter/session records, linked IDs, storage keys or saved user data changed. Updated campaign.js and its cache token in index.html; checked JavaScript brace balance. Awaiting owner testing on desktop and mobile Safari.
+
 ### Campaign location marker and fixed route trail — 11 December 2026
 
 - Shifted the location dot 4px left so its centre sits more closely over the dashed route line, on both desktop and narrow/mobile layouts.

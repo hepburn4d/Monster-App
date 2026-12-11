@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=class-coloured-player-tabs-20261211">
+<link rel="stylesheet" href="styles.css?v=compact-search-headers-20261211">
 </head>
 <body>
 <main>
@@ -179,15 +179,11 @@
 
 <section id="itemsScreen" class="items-screen" hidden>
  <div class="item-toolbar">
-  <div class="item-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div><h2>Items</h2><p>Equipment, supplies and magical treasures for your adventures.</p></div></div>
-  <div class="item-search-row"><input id="itemSearch" type="search" placeholder="Search equipment, items or magical effects…" aria-label="Search all items"><button type="button" class="item-filter-toggle" id="itemFiltersToggle" aria-expanded="false" aria-controls="itemControls">Filters ▾</button></div>
-  <nav class="item-collections" aria-label="Item collection">
-   <button type="button" class="item-collection-chip active" data-item-collection="all">All items</button>
-   <button type="button" class="item-collection-chip" data-item-collection="equipment">Equipment</button>
-   <button type="button" class="item-collection-chip" data-item-collection="magic">Magic items</button>
-   <button type="button" class="item-collection-chip" data-item-collection="favourites">★ Favourites <span id="itemFavouriteCount">0</span></button>
-   <button type="button" class="item-collection-chip item-random-button" id="randomMagicItem">Random item</button>
-  </nav>
+  <div class="item-search-row">
+   <button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button>
+   <input id="itemSearch" type="search" placeholder="Search items…" aria-label="Search all items">
+   <button type="button" class="item-filter-toggle" id="itemFiltersToggle" aria-expanded="false" aria-controls="itemControls"><span class="filter-toggle-icon" aria-hidden="true">+</span><span>Filter</span></button>
+  </div>
   <div class="item-controls" id="itemControls" hidden>
    <div class="item-filter-row">
     <label id="itemCategoryFilterWrap"><span>Category / type</span><select id="itemTypeFilter" aria-label="Filter by category or item type"><option value="">All categories</option></select></label>
@@ -196,16 +192,23 @@
    </div>
   </div>
  </div>
+ <nav class="item-collections" aria-label="Item collection">
+  <button type="button" class="item-collection-chip active" data-item-collection="all">All items</button>
+  <button type="button" class="item-collection-chip" data-item-collection="equipment">Equipment</button>
+  <button type="button" class="item-collection-chip" data-item-collection="magic">Magic items</button>
+  <button type="button" class="item-collection-chip" data-item-collection="favourites">★ Favourites <span id="itemFavouriteCount">0</span></button>
+  <button type="button" class="item-collection-chip item-random-button" id="randomMagicItem">Random item</button>
+ </nav>
  <div class="item-count"><span id="itemResultCount">Items</span><span>Tap an item to view its details</span></div>
  <div id="itemList" class="item-list" aria-live="polite"></div>
 </section>
 
 <section id="spellScreen" class="spell-screen" hidden>
  <div class="spell-toolbar">
-  <div class="spell-heading"><button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button><div><h2 id="spellHeadingTitle">Spells</h2></div></div>
   <div class="spell-search-row">
-   <input id="spellSearch" type="search" placeholder="Search spells, effects or classes…" aria-label="Search spells">
-   <button type="button" class="spell-filter-toggle" id="spellFiltersToggle" aria-expanded="false" aria-controls="spellControls">Show filters ▾</button>
+   <button class="back-home back-home--icon" type="button" data-back-home aria-label="Back to main menu" title="Back to main menu"></button>
+   <input id="spellSearch" type="search" placeholder="Search spells…" aria-label="Search spells">
+   <button type="button" class="spell-filter-toggle" id="spellFiltersToggle" aria-expanded="false" aria-controls="spellControls"><span class="filter-toggle-icon" aria-hidden="true">+</span><span>Filter</span></button>
   </div>
   <div class="spell-controls" id="spellControls" hidden>
    <div class="spell-filter-row">
@@ -406,8 +409,8 @@
 <script src="loot.js?v=loot-add-campaign-direct-20261210"></script>
 <script src="random-generator.js"></script>
 <script src="npcs.js?v=denizen-language-20261211b"></script>
-<script src="spells.js?v=spell-screen-cache-refresh-20261211"></script>
-<script src="magic-items.js?v=random-item-full-catalogue-20261211"></script>
+<script src="spells.js?v=compact-search-headers-20261211"></script>
+<script src="magic-items.js?v=compact-search-headers-20261211"></script>
 <script src="campaign.js?v=campaign-tab-page-centering-20261211"></script>
 <script src="backup.js"></script>
 <script src="navigation.js"></script></body></html>

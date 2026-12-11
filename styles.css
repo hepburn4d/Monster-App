@@ -4838,3 +4838,18 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   min-height:40px;
   margin:0;
 }
+
+
+/* Shared workspace frame: align the outer edges and Home control across every
+   section. The app shell supplies the single horizontal gutter; section-specific
+   inner padding is removed without changing panel spacing or colour themes. */
+main{padding-left:clamp(12px,2vw,22px);padding-right:clamp(12px,2vw,22px)}
+main>section:not(#homeScreen){
+  width:100%;
+  max-width:1080px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+#shopsScreen .location-topbar{padding-left:0;padding-right:0}

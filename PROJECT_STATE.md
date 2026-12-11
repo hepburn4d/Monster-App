@@ -1,3 +1,9 @@
+### Session day transitions and new-session weather continuity — 11 December 2026
+
+- Added a subtle, hand-inked horizontal date annotation in the session journal whenever a **Time passed** entry advances the in-world calendar to a later day. It shows the date before and after the passage; jumps longer than one day also state how many days passed. It is rendered as a parchment annotation, not a separate event card.
+- New sessions now begin at the calculated end of the most recently created session and inherit that session’s latest recorded weather. The existing weather/time overview therefore appears immediately with the inherited weather and the correct in-world date/time. Later weather entries in the new session continue to take precedence.
+- Preserved existing event records, campaign storage keys, session ordering and event handlers. Updated the Campaign JS/CSS cache tokens. JavaScript syntax and CSS brace balance checked; awaiting owner testing on desktop and mobile Safari.
+
 ### Quest overview status selector alignment — 11 December 2026
 
 - Left-aligned the status dropdown in each expanded Quest Board overview card, while keeping the Remove quest action on the right for a clear two-sided layout.

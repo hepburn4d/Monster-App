@@ -4414,3 +4414,53 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 
 /* The Save action now closes the editor; hide the redundant Done/Edit trigger while editing. */
 #campaignScreen .campaign-edit-details[hidden]{display:none!important}
+
+
+/* Campaign spacing and flatter oak-plank Quest Board controls — 11 December 2026.
+   Use the compact New session-to-parchment gap as the consistent vertical rhythm. */
+#campaignScreen .campaign-heading{
+  margin-bottom:12px;
+}
+#campaignScreen .campaign-quest-board{
+  margin:8px 0 12px;
+}
+#campaignScreen .campaign-session-stack{
+  margin-top:0;
+}
+#campaignScreen .campaign-sessions-toolbar{
+  margin-bottom:12px;
+}
+
+/* Flatten the Quest Board title plaque: keep the oak grain, lose the bevelled/raised look. */
+#campaignScreen .campaign-quest-board>.campaign-collapsible-summary{
+  border:1px solid #57371f;
+  border-radius:4px;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,218,166,.055) 0 1px,transparent 1px 5px),
+    linear-gradient(90deg,#81532f 0%,#895a34 24%,#79502e 52%,#895a34 78%,#7c4d2b 100%);
+  box-shadow:none;
+}
+#campaignScreen .campaign-quest-board>.campaign-collapsible-summary strong{
+  color:#f2dfbd;
+  text-shadow:none;
+}
+
+/* Match Add quest to the same flat timber finish, without inset or drop shadows. */
+#campaignScreen .campaign-quest-toolbar button{
+  border:1px solid #5a3921;
+  border-radius:5px;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,224,174,.055) 0 1px,transparent 1px 5px),
+    linear-gradient(90deg,#895a34,#98643a 48%,#80502e);
+  box-shadow:none;
+  color:#f7e5c6;
+  text-shadow:none;
+}
+#campaignScreen .campaign-quest-toolbar button:hover{
+  background:
+    repeating-linear-gradient(0deg,rgba(255,224,174,.065) 0 1px,transparent 1px 5px),
+    linear-gradient(90deg,#98643a,#a16b3e 48%,#8a5732);
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-sessions-toolbar{margin-bottom:10px}
+}

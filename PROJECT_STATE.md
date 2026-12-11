@@ -1,3 +1,10 @@
+### First campaign tab banner — 11 December 2026
+
+- Changed the first campaign tab banner to a rich crimson red in its normal, hover and active states.
+- Added a higher-specificity override to beat the earlier nth-child palette rule that was forcing the first tab back to a muted purple tone.
+- Preserved the gold active outline, tab labels, other tab colours, layout and campaign behaviour. CSS-only; no campaign data or storage changed.
+- Refreshed the stylesheet cache token. Awaiting owner visual testing on the live app, including mobile Safari.
+
 ### Campaign Location and Long rest journal card styling — 11 December 2026
 
 - Added dedicated category styling for `location` and `rest` journal entries, addressing the actual entry cards rather than only their text inputs.

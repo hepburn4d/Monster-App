@@ -1,3 +1,12 @@
+### Location hierarchy creation and shared workspace gutters — 11 December 2026
+
+- Replaced the Create form's free-text “Where is it?” placement field with a structured “Place within” selector populated from existing saved locations in the selected campaign scope.
+- Added an optional “Create a new parent place” flow. Saving a child with a new parent creates both records and links them with parentLocationId, allowing multi-level breadcrumbs such as Region → City → District → Tavern.
+- Kept “Nearby / directions” as a separate optional free-text field. Existing area, referencePath, reference import records, campaign assignments, inventory and storage key remain compatible; no migration or rewriting of existing records is performed.
+- Added hierarchy paths to saved-location cards and search matching. Parent options include existing campaign-visible locations and imported reference entries.
+- Standardised the workspace outer frame across Campaign, Quick Reference, Encounters, Roll Engine, Characters, Magical Items, Spells, Locations and NPCs. The app shell now supplies one responsive horizontal gutter and each workspace uses the same 1080px frame; section colours and internal panel spacing remain intact.
+- Refreshed the stylesheet cache token. Static syntax/regression checks and owner testing in the live app, including mobile Safari, remain required. Existing data and feature behaviour have not yet been owner-verified after deployment.
+
 ### Shared section header and Home button alignment — 11 December 2026
 
 - Completed a CSS-only consistency pass across Campaign, Quick Reference, Encounters, Roll Engine, NPCs, Magical Items, Spells, Characters and Locations.

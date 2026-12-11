@@ -1,3 +1,10 @@
+### Campaign Location and Long rest journal card styling — 11 December 2026
+
+- Added dedicated category styling for `location` and `rest` journal entries, addressing the actual entry cards rather than only their text inputs.
+- Both collapsed and expanded cards now retain a muted category-tinted parchment surface: map/parchment brown for Location and soft purple for Long rest. Their summary headers are transparent so the bright ivory overlay no longer washes out the card colour.
+- Matched the left icon tile to each category palette in both states. Existing typography, entry content, layout, JavaScript, campaign data and storage are unchanged.
+- Refreshed the stylesheet cache token. Awaiting owner visual testing on the live app, including mobile Safari.
+
 ### Campaign journal Location and Long rest edit-field contrast — 11 December 2026
 
 - Follow-up to the earlier composer-only adjustment: the screenshot showed the bright fields were the expanded journal entry edit textareas, not the add-entry composer controls.

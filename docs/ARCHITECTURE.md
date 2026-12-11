@@ -51,3 +51,8 @@ A static audit of main at `3b5bfc6` recommends retaining the current feature-ori
 The main risks are shared global state and script-order coupling, mixed event-listener ownership, and the absence of evident automated regression checks. A concrete data-protection defect was also identified: party configuration is listed among managed storage keys but is omitted from backup export and restore. See [CODEBASE_AUDIT.md](CODEBASE_AUDIT.md) for evidence, limitations and the prioritised remediation plan.
 
 Do not change storage keys or record formats as part of routine stabilisation. Preserve the current script load order until explicit module contracts and regression checks are in place. Browser and mobile Safari testing remains required; static checks do not establish that the live app works.
+
+
+## Lightweight regression checks
+
+Run `node scripts/check-project.mjs` from the repository root before publishing. It checks JavaScript syntax, local script references and critical load order, duplicate HTML IDs, inline event-handler attributes, and the home-menu navigation contracts. GitHub Actions runs the same checks on pushes and pull requests. See [REGRESSION_CHECKS.md](REGRESSION_CHECKS.md) for scope and limitations. These checks do not replace browser or mobile Safari testing.

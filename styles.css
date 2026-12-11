@@ -4143,3 +4143,14 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .campaign-session .campaign-session-atmosphere-copy small{
   color:#62513b!important;
 }
+
+
+/* Keep Campaign session parchment edges straight as journal entries grow. */
+.campaign-session{
+  clip-path:none;
+  border-radius:10px;
+}
+.campaign-session:before{
+  clip-path:none;
+  border-radius:7px;
+}

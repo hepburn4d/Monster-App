@@ -1,4 +1,10 @@
+### NPC workspace visual refinement — 11 December 2026
 
+- Aligned the NPC workspace accent palette with the forest-green NPC home-menu card, replacing the inherited warm Locations/brown accents across the NPC tabs, Discover cards, creation panels, saved-character details and related controls.
+- Removed the redundant “THE CHARACTER LIBRARY” eyebrow, “Characters & Personalities” title and explanatory paragraph from the workspace header; the Home control remains.
+- Simplified Quick generate, Guided creation and Start from scratch into compact text-only actions by removing their decorative symbols and descriptions.
+- Changed the Create workspace tab marker to a plus sign. Creation handlers, tab navigation, saved NPC data, campaign/location links and storage contracts are unchanged.
+- Refreshed the stylesheet cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required.
 
 ### Campaign banner centring — 11 December 2026
 

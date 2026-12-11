@@ -1,3 +1,11 @@
+### Shared section header and Home button alignment — 11 December 2026
+
+- Completed a CSS-only consistency pass across Campaign, Quick Reference, Encounters, Roll Engine, NPCs, Magical Items, Spells, Characters and Locations.
+- Standardised the section header row to a 42px alignment rhythm with a fixed 40px Home control, vertically centred in each header. This specifically overrides mobile rules that had pushed some Home controls towards the top edge.
+- Normalised the top starting position of the section headers to 12px while retaining each section's existing colour theme, sticky search behaviour, campaign/player tabs, encounter CR control and location navigation.
+- No HTML structure, JavaScript, event handlers, storage keys, saved records or user data changed. Updated the stylesheet cache token.
+- Static regression checks and owner verification in the live app, including mobile Safari and navigation from every section, remain required.
+
 ### Campaign shop quick stock generator — 11 December 2026
 
 - Added a Quick stock generator to each eligible saved shop/tavern/inn inventory, alongside the existing manual item form and searchable item database.

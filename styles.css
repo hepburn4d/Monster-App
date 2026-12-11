@@ -4596,3 +4596,13 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
   outline:none!important;
   box-shadow:none!important;
 }
+
+
+/* Campaign location details: stack the parchment slip beneath its marker,
+   matching the long-rest popup layout and proportions. */
+#campaignScreen .campaign-location-route{display:block}
+#campaignScreen .campaign-location-info{position:relative;margin:2px 8px 10px 10px;padding:10px 12px;border:1px solid rgba(150,105,67,.38);border-radius:8px;background:rgba(255,242,218,.82);box-shadow:0 3px 9px rgba(75,48,20,.12);color:#59402f;font:12px/1.5 Georgia,serif}
+#campaignScreen .campaign-location-info[hidden]{display:none}
+#campaignScreen .campaign-location-info strong{display:block;margin-bottom:3px;color:#80502f;font:700 14px Georgia,serif}
+#campaignScreen .campaign-location-info p{margin:4px 0;color:#654b3c;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:520px){#campaignScreen .campaign-location-info{margin:2px 2px 10px 10px}}

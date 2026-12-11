@@ -1,3 +1,10 @@
+### Items compendium data integration
+
+- `magic-items.js` owns the unified Items screen and combines `window.PLAYER_MUNDANE_ITEMS` (exported by `players.js`) with `window.MAGIC_ITEMS` (loaded from `magic-items-data.js`).
+- The collection view and contextual filters are presentation state only. Player and Location inventory pickers continue to use their existing source arrays and schemas.
+- Magical-item favourites remain stored under `dm-companion-magic-item-library-v1` with the existing `{favourites:[...]}` payload. Do not rename or reshape this key as part of Items UI changes.
+- `openItemScreen` and `itemsScreen` remain the navigation entry points; the home-menu `data-screen="items"` contract is unchanged.
+
 # Module contracts and event ownership
 
 This document describes the current classic-script boundaries. It is a maintenance guide, not a conversion to ES modules. The functions and storage formats below are based on the current `main` source; preserve them unless a change updates every consumer in the same commit.

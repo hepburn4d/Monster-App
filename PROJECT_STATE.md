@@ -1,3 +1,10 @@
+### Baldur's Gate gazetteer syntax correction — 11 December 2026
+
+- Corrected the placement of the new Baldur's Gate gazetteer records: they now belong to the Locations Discover reference array rather than the specialist-tools configuration.
+- Restored the specialist-tools array to its original three entries and retained the existing gazetteer IDs, hierarchy, descriptions and source attribution.
+- The failed static regression run identified a JavaScript parse error at the first gazetteer record. The correction is committed as `c68ad15`; the Pages deployment for the preceding commit had succeeded, but the corrected build still requires a passing static check and owner testing in the live app.
+- No saved-location records, campaign data, storage keys or user data were changed.
+
 ### Baldur's Gate deployment cache refresh — 11 December 2026
 
 - Updated the Locations script cache token in the application shell so browsers request the new Baldur's Gate reference data rather than a cached copy.

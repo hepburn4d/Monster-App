@@ -1,3 +1,11 @@
+### Campaign NPC and Character event identity fields — 11 December 2026
+
+- Removed the editable Title field from the Character event composer. The selected saved character's name is now always used as the event title, preventing a manually entered title from replacing the character's identity.
+- In the NPC event composer, the optional free-text title is now labelled **Minor NPC** and is intended for an NPC who is not in the saved NPC list. Selecting a saved NPC hides that field immediately; clearing the selection shows it again.
+- Saving a linked NPC always uses the saved NPC's name as the event title. Saving without a selected NPC uses the entered Minor NPC name, or the fallback label “Minor NPC”.
+- Existing event records and saved NPC/character data are unchanged. Updated only the session composer and event title selection logic, plus the campaign script cache token.
+- JavaScript syntax checked successfully. Awaiting owner testing on the live app, including mobile Safari and both selected/unselected NPC paths.
+
 ### Campaign journal duplicate timestamp reduction — 11 December 2026
 
 - Session journal events now display their in-world date/time only once across a run of consecutive timed events that share the same in-world minute. The timestamp appears on the newest visible event in that group; subsequent entries at the same time omit it.

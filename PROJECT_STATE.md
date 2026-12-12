@@ -1,3 +1,10 @@
+## Campaign Adventurer name synchronisation — 12 December 2026
+
+- Campaign journal entries linked to an Adventurer now resolve the latest name from the Adventurer library using the saved character ID whenever the Campaign screen renders.
+- Renaming an Adventurer therefore updates their title in every linked session entry across the campaign, including historical entries, while preserving each entry's notes, details, timestamps, IDs and links.
+- Added a read-only character-name lookup to the existing Players API. No storage keys, record formats or saved user data changed.
+- Updated Players and Campaign script cache tokens. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Campaign Quest Board title editing — 12 December 2026
 
 - Replaced the rounded quest-status badge in each collapsed Quest Board notice with a compact Edit button.

@@ -6508,3 +6508,20 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
 #lootScreen .rng-chevron{color:#d8b66e}
 #lootScreen .loot-panel-body{padding:0 16px 16px}
 @media(max-width:520px){#lootScreen .loot-panel-body{padding:0 12px 12px}}
+
+
+/* Quick Reference: keep rule groups in one full-width vertical reading column at every viewport size. */
+#quickReferenceScreen.quickref-screen{
+ padding-left:14px;
+ padding-right:14px;
+}
+#quickReferenceScreen .quickref-groups{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ width:100%;
+}
+#quickReferenceScreen .quickref-group{
+ width:100%;
+ min-width:0;
+ box-sizing:border-box;
+}

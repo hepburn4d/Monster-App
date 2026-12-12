@@ -1,3 +1,8 @@
+## Campaign Add quest hover texture — 12 December 2026
+
+- Removed the visual texture shift on the Add quest button by keeping its timber background image, overlay, position and sizing identical across normal, hover, focus and active states.
+- Button functionality and the existing timber appearance are unchanged. Updated the stylesheet cache token. Static and live-browser verification remain required; not considered tested until confirmed in the live app.
+
 ## Campaign journal entry icons, title-only previews and consistent parchment popups — 12 December 2026
 
 - Replaced the CSS/SVG glyphs used by structured session entries (notes, Denizens, Adventurers, treasure, weather, magical items, quests and shops) with a shared transparent fantasy illustration sprite, displayed as individual image icons.

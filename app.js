@@ -108,3 +108,38 @@ window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-
   },{passive:false,capture:true});
  });
 })();
+
+
+/* Keep the home menu stationary when it genuinely fits the viewport.
+   Re-check after layout changes so Settings, smaller screens and hidden/visible
+   menu cards can still make the page scroll naturally when needed. */
+(function(){
+ const home=document.getElementById('homeScreen');
+ if(!home)return;
+ let scheduled=false;
+ function updateHomeScrollLock(){
+  scheduled=false;
+  const isHome=!home.hidden;
+  const doc=document.documentElement;
+  const body=document.body;
+  if(!isHome){doc.classList.remove('home-screen-fits');return;}
+  doc.classList.remove('home-screen-fits');
+  const pageHeight=Math.max(doc.scrollHeight,body.scrollHeight);
+  const viewportHeight=window.innerHeight||doc.clientHeight;
+  doc.classList.toggle('home-screen-fits',pageHeight<=viewportHeight+2);
+ }
+ function scheduleUpdate(){
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(updateHomeScrollLock);
+ }
+ window.addEventListener('resize',scheduleUpdate,{passive:true});
+ window.addEventListener('orientationchange',scheduleUpdate,{passive:true});
+ window.addEventListener('pageshow',scheduleUpdate);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleUpdate();});
+ if(typeof MutationObserver!=='undefined'){
+  const observer=new MutationObserver(scheduleUpdate);
+  observer.observe(home,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class','style','aria-expanded']});
+ }
+ scheduleUpdate();
+})();

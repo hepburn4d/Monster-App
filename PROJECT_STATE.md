@@ -1,3 +1,10 @@
+## Adventurer faction reputation feature removed — 12 December 2026
+
+- Removed the Faction reputation panel from the Adventurer Edit section, including its faction selector, add action and per-faction score controls.
+- Removed the associated rendering logic, event handling and scoped CSS. No other Adventurer sections or character-sheet behaviours were changed.
+- Existing character records are preserved. Any previously stored `reputation` property is left untouched in the saved record but is no longer read, displayed or modified by the Adventurer interface; new characters no longer initialise that property.
+- Updated the Players script cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Denizen species dropdown — 12 December 2026
 
 - Replaced the free-text Species field in Denizen creation with a dropdown populated from the species list already used by the Denizen generator: Human, Elf, Dwarf, Halfling, Dragonborn, Gnome, Tiefling, Orc, Goblin, Tabaxi, Goliath, Aasimar, Firbolg, Triton, Genasi and Kenku.

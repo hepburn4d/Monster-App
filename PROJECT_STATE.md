@@ -1,3 +1,9 @@
+## Denizen species dropdown — 12 December 2026
+
+- Replaced the free-text Species field in Denizen creation with a dropdown populated from the species list already used by the Denizen generator: Human, Elf, Dwarf, Halfling, Dragonborn, Gnome, Tiefling, Orc, Goblin, Tabaxi, Goliath, Aasimar, Firbolg, Triton, Genasi and Kenku.
+- The same dropdown is used when editing an existing Denizen. Existing reference entries marked “Not specified” and any previously saved species outside the standard list remain visible and preserved as selectable values; no existing records are rewritten.
+- The generator now uses the shared species list. No storage keys or record formats changed. Updated the Denizens script cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the owner.
+
 ## Campaign Adventurer name synchronisation — 12 December 2026
 
 - Campaign journal entries linked to an Adventurer now resolve the latest name from the Adventurer library using the saved character ID whenever the Campaign screen renders.

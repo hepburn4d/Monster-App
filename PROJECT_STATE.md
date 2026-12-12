@@ -1,3 +1,10 @@
+## Adventurer coins-only panel — 12 December 2026
+
+- Renamed the Adventurer wealth panel to “Coins” and reduced its visible fields to CP, SP, GP and PP. Electrum (EP) and carried weight are no longer displayed.
+- Applied copper, silver, gold and platinum text colours to the respective denomination labels and entered values, with a four-column desktop layout and two-column mobile layout.
+- Preserved existing `ep` and `weight` properties and their data bindings in the character model; hiding those controls does not erase or rewrite saved character data. No storage keys or record formats changed.
+- Updated stylesheet and player-script cache tokens. Static syntax/regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed in the live app.
+
 ## Adventurer short and long rest controls — 12 December 2026
 
 - Added Short Rest and Long Rest buttons beneath the existing combat overview controls, using the Adventurer section's established button styling.

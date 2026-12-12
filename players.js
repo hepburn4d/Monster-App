@@ -45,7 +45,11 @@ function playerHitDieSides(p){
  const classDice={Barbarian:12,Fighter:10,Paladin:10,Ranger:10,Artificer:8,Bard:8,Cleric:8,Druid:8,Monk:8,Rogue:8,Warlock:8,Sorcerer:6,Wizard:6};
  return classDice[p.class]||8;
 }
-function playerHitDiceTotal(p){const match=String(p.hitDice||'').match(/^(\\d+)\\s*d\\s*(?:4|6|8|10|12)\\b/i);return match?Math.max(1,Number(match[1])):Math.max(1,num(p.level));}\nfunction playerHitDiceRemaining(p){return Math.max(0,playerHitDiceTotal(p)-Math.max(0,num(p.hitDiceSpent)));}
+function playerHitDiceTotal(p){
+ const count=Number(String(p.hitDice||'').split('d')[0].trim());
+ return Number.isFinite(count)&&count>0?Math.floor(count):Math.max(1,num(p.level));
+}
+function playerHitDiceRemaining(p){return Math.max(0,playerHitDiceTotal(p)-Math.max(0,num(p.hitDiceSpent)));}
 function renderPlayerRestControls(p){
  const summary=$('playerRestSummary'),panel=$('playerRestPanel');
  if(!summary||!panel)return;

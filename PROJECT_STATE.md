@@ -1,3 +1,9 @@
+## iPadOS 15 Safari colour fallback pass — 12 December 2026
+
+- Added explicit fallback styling for home-menu card outlines and numeric badges, plus monster-tab borders and health fill. These declarations avoid relying solely on CSS `color-mix()`, which is unsupported by Safari 15.8; newer browsers continue to use the existing richer colour-mix declarations where supported.
+- Encounter-tab health fill continues to use the existing `--tab-hp-percent` width and per-monster `--tab-group-color`; only its fallback paint is changed. No encounter JavaScript, tab state, calculations, storage keys or saved user data changed.
+- Updated the stylesheet cache token. This is a targeted compatibility improvement, not confirmation of iPadOS 15 support: live testing on the iPad mini 4 and regression testing on current browsers remain required.
+
 ## Denizen creation panel header and template button layout — 12 December 2026
 
 - Simplified the Create a Denizen panel heading to “Your Denizen”; hid the redundant mode eyebrow, decorative seal symbol and introductory sentence while retaining their underlying DOM hooks so the existing creation flow can continue updating them without JavaScript errors.

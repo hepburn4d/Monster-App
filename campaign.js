@@ -96,14 +96,6 @@ function campaignWeatherIcon(title){
 function campaignEventIconMarkup(kind,title){
  const icons={note:'note',npc:'denizen',character:'adventurer',weather:'weather',loot:'treasure',shop:'shop',magicItem:'magic-item',quest:'quest'};
  const icon=icons[kind]||'note';
- const artwork={
-  note:'<path d="M9 4.5h10l5 5v15H9z"/><path d="M19 4.5v5h5M13 14h7M13 18h7"/>',
-  denizen:'<circle cx="16" cy="10" r="4.2"/><path d="M7 25c.7-5.1 4-7.7 9-7.7s8.3 2.6 9 7.7z"/>',
-  adventurer:'<path d="M7 12c.4-6 3.5-9 9-9s8.6 3 9 9l-4 2-1.4-3.1h-7.2L11 14z"/><path d="M10 14l-3 11h18l-3-11M13 16h6M16 14v11"/>',
-  weather:'<path d="M8 19h15a4.5 4.5 0 0 0 .2-9 7 7 0 0 0-13.4-1.2A5.2 5.2 0 0 0 8 19z"/><path d="M11 22l-1 2M17 22l-1 2M23 22l-1 2"/>',
-  treasure:'<path d="M5 12h22v12H5z"/><path d="M4 12l2-7h20l2 7zM5 16h22M16 12v5M14 17h4"/>'
- };
- if(artwork[icon])return '<span class="campaign-journal-image campaign-journal-image--'+icon+'" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">'+artwork[icon]+'</svg></span>';
  return '<span class="campaign-journal-image campaign-journal-image--'+icon+'"><img src="assets/session-entry-icons.svg" alt="" aria-hidden="true" width="240" height="240" decoding="async" draggable="false"></span>';
 }
 function campaignKindLabel(kind){return {encounter:'Encounter',shop:'Shop visited',location:'Location visited',npc:'Denizen',character:'Adventurer',note:'Campaign note',time:'Time passed',rest:'Long rest',magicItem:'Magical item found',loot:'Treasure recovered',quest:'Quest',weather:'Weather'}[kind]||'Campaign event';}

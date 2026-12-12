@@ -1,3 +1,9 @@
+## Denizen character template removal — 12 December 2026
+
+- Removed the non-functional character-template selector and Apply template button from the Denizen creator, along with their unused template data and click handler.
+- Kept Quick generate, Guided creation and Start from scratch unchanged. Existing saved Denizens, creator fields, storage keys and record formats are preserved.
+- Updated the Denizens script cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Denizen creator reset, library refresh and monogram removal — 12 December 2026
 
 - Removed the initial-letter circles from saved Denizen library cards and from the Denizen dossier overview. Denizen names and all other card/profile details remain unchanged.

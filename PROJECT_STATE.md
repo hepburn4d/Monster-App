@@ -1,3 +1,10 @@
+## Combat encounter CR indicator returned to the top control row — 12 December 2026
+
+- Replaced the oversized three-column grid and mobile second-row treatment with a single non-wrapping flex row. The CR indicator remains between the Home button and monster-tab arrows on desktop and mobile.
+- Narrowed the CR indicator to a 140px preferred width (82px minimum), reduced its height and text size to the original compact control scale, and retained flexible shrinking for narrow screens. Home and tab controls keep their existing intrinsic sizes and remain anchored to opposite sides.
+- Presentation-only CSS and stylesheet cache-token change. No encounter calculations, button IDs/handlers, monster tabs, saved encounters, storage keys or user data changed.
+- Static source checks completed; live GitHub Pages and mobile Safari visual/tap verification remain with the app owner. The change is not considered tested until confirmed in the live app.
+
 ## Combat encounter CR indicator widened and centred — 12 December 2026
 
 - Removed the previous 104px width cap on the encounter CR/difficulty button. On desktop and wider screens it now sits in a dedicated centre column, with the Home control anchored left and monster-tab controls anchored right.

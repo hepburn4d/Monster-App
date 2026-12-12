@@ -1,3 +1,10 @@
+## Roll Engine antique-gold panel unification — 12 December 2026
+
+- Applied the Wild Magic Surge panel's dark parchment, warm antique-gold border, gold heading and chevron treatment consistently to every collapsible Roll Engine panel: Dice values, Encounter loot, Random loot, Random encounters, Rumours and secrets, Traps and dungeon features, and Puzzles and complications. Wild Magic Surge retains its existing appearance.
+- Removed the small descriptive subheadings from all Roll Engine panel summaries and removed the two redundant introductory helper paragraphs above the encounter-loot and random-loot controls. Functional controls, labels, result areas, dice behaviour, generators and accessibility labels remain unchanged.
+- Added narrowly scoped Roll Engine CSS overrides and refreshed the stylesheet cache token. No JavaScript, storage keys, generated content, saved records or user data changed.
+- Static markup/CSS checks and GitHub Actions should be checked after commit. Live desktop/mobile Safari appearance and interaction verification remain with the owner; this change is not considered tested until confirmed in the live app.
+
 ## Coin of Life & Death magical item — 12 December 2026
 
 - Added the gifted *Coin of Life & Death* to `magic-items-data.js`, so it appears in the existing magical-item library, search, filters, favourites and random selection without changing the item renderer or saved-item preferences.

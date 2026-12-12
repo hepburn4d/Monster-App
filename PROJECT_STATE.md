@@ -1,3 +1,11 @@
+## Coin of Life & Death magical item — 12 December 2026
+
+- Added the gifted *Coin of Life & Death* to `magic-items-data.js`, so it appears in the existing magical-item library, search, filters, favourites and random selection without changing the item renderer or saved-item preferences.
+- Recorded it as a Legendary Wondrous Item. Attunement is recommended because it is a powerful, repeatable magical effect, although the supplied print does not specify attunement; this is a balancing recommendation rather than a printed rule.
+- Condensed the lore and mechanics for the app's item-detail layout while retaining both coin faces, the Life healing and Charisma bonus, the Death necrotic resistance/advantage/extra damage, the 1d4-day recharge and the optional Death Saving Throw rule.
+- Source credited to Gametee (2024), art and content by AJ Hateley. Refreshed the item-data, item-script and stylesheet cache tokens. No existing item records, favourites, storage keys or user data were changed.
+- Static syntax/data checks and GitHub Actions should be checked after commit. Live app and mobile Safari verification remain with the owner; this addition is not considered tested until confirmed in the live app.
+
 ## Wild Magic Surge panel refinement — 12 December 2026
 
 - Converted the Wild Magic Surge d100 roller into the same native collapsible panel pattern used elsewhere in the Roll Engine. It is collapsed by default on launch and uses the existing plus-to-cross expansion indicator.

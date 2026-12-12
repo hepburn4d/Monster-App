@@ -1,3 +1,10 @@
+## Campaign journal consistent handwriting and mobile map proportions — 12 December 2026
+
+- Standardised the free-standing handwritten session-journal annotations (time, long rest, encounter, location and day transition) on the Caveat web font. The font is loaded from Google Fonts so desktop and mobile use the same typeface rather than OS-specific cursive fallbacks.
+- Reduced the mobile parchment map illustration container from 60% to the same 48.6% width used on desktop, keeping it anchored to the right edge. This brings the map art closer to the desktop proportions while leaving its artwork, repeat spacing and vertical scale unchanged.
+- CSS/HTML presentation-only change. No campaign rendering logic, journal entries, event handlers, storage keys or user data changed. Updated stylesheet cache token.
+- Static source checks completed; requires owner verification in the live desktop browser and mobile Safari. Not considered tested until confirmed.
+
 ## Campaign parchment repeat image loading fix — 11 December 2026
 
 - Corrected the repeat-tile asset so the original map PNG is embedded directly inside the SVG as a data URI, rather than relying on a nested relative image reference. This avoids browsers failing to resolve the PNG when the SVG is loaded as a CSS background.

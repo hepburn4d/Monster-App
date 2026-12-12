@@ -5714,3 +5714,46 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   .campaign-quest-card textarea{font-size:14px}
   .campaign-new-session-button{min-height:46px;padding:9px 12px;font-size:13px}
 }
+
+
+/* Campaign Quest Board polish — single pin, compact collapsed plaque, plain session label. */
+.campaign-quest-card:before{
+  content:none!important;
+  display:none!important;
+}
+.campaign-quest-card:after{
+  content:""!important;
+  display:block!important;
+}
+.campaign-quest-board:not([open]){
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+}
+.campaign-quest-board:not([open])>.campaign-collapsible-summary{
+  min-height:0!important;
+  height:auto!important;
+  margin:0!important;
+  padding:7px 13px!important;
+  line-height:1.15!important;
+}
+.campaign-quest-board:not([open])>.campaign-collapsible-summary strong{
+  line-height:1.15!important;
+}
+.campaign-quest-board:not([open])>.campaign-collapsible-summary:after{
+  line-height:1!important;
+}
+.campaign-new-session-button{
+  gap:0!important;
+}
+.campaign-new-session-button>span{
+  display:none!important;
+}
+@media(max-width:520px){
+  .campaign-quest-board:not([open]){
+    padding-top:4px!important;
+    padding-bottom:4px!important;
+  }
+  .campaign-quest-board:not([open])>.campaign-collapsible-summary{
+    padding:7px 10px!important;
+  }
+}

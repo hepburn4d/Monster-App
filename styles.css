@@ -6268,3 +6268,15 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  }
  .campaign-session .campaign-journal-stop .campaign-event-summary strong{font-size:22px!important}
 }
+
+/* Denizen dossier: keep the mobile profile anchored at the top as tabs change. */
+#npcProfileModal{align-items:flex-start!important;justify-content:center!important}
+#npcProfileModal .npc-profile-dialog{flex:0 0 auto!important;margin-top:16px!important;margin-bottom:16px!important}
+#npcProfileModal .npc-profile-header{display:flex!important;align-items:flex-start!important;width:100%!important;box-sizing:border-box!important}
+#npcProfileModal .npc-profile-header>div{flex:1 1 auto!important;min-width:0!important}
+#npcProfileModal .npc-profile-header>button{flex:0 0 34px!important;margin-left:auto!important;margin-right:0!important;align-self:flex-start!important}
+@media(max-width:700px){
+ #npcProfileModal{align-items:flex-start!important;padding: max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))!important}
+ #npcProfileModal .npc-profile-dialog{width:100%!important;max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)))!important;margin:0!important;border-radius:16px!important}
+ #npcProfileModal .npc-profile-header{padding:14px 15px 10px!important}
+}

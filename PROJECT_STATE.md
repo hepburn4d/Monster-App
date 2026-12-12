@@ -1,3 +1,11 @@
+## Campaign time-passage destination controls — 12 December 2026
+
+- Reworked the Campaign “Time passed” composer to show the current in-world date/time and a separate destination date/time.
+- Added four adjustment controls: −1 hour, −10 minutes, +10 minutes and +1 hour. Decrementing is clamped to the current campaign clock, so the destination cannot move time backwards.
+- The destination display updates immediately, including when adjustments cross midnight or an in-world date boundary. “Advance clock” stays disabled until the destination is later than the current time.
+- Saving advances by the exact selected minute difference and retains the optional event-details field. Existing time-passage records, event format, clock calculations and campaign storage are unchanged.
+- Updated Campaign JavaScript, scoped composer styling and cache tokens only. Static source checks passed, including JavaScript brace balance and checks for all four adjustment steps, lower-bound protection and exact-difference saving. GitHub Actions and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed.
+
 ## Campaign Rest menu with short and long rest options — 12 December 2026
 
 - Renamed the Campaign session journal's “Long rest” add-entry action to “Rest”. Choosing it now opens a simple choice between Long rest and Short rest.

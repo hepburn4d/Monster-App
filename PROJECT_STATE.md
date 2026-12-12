@@ -1,3 +1,9 @@
+## Denizen creation panel header and template button layout — 12 December 2026
+
+- Simplified the Create a Denizen panel heading to “Your Denizen”; hid the redundant mode eyebrow, decorative seal symbol and introductory sentence while retaining their underlying DOM hooks so the existing creation flow can continue updating them without JavaScript errors.
+- Reworked the template selector and Apply template button into a constrained grid row. The button now has explicit box sizing, no inherited offset/transform/pseudo-element protrusion, and stacks cleanly on narrow mobile screens.
+- No JavaScript, creation behaviour, templates, saved Denizens or storage data changed. Updated scoped CSS and stylesheet cache token. Static checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Denizen editor tab layout and footer save workflow — 12 December 2026
 
 - Kept the dossier header and tab navigation in fixed flex rows above the scrollable edit form, with explicit stacking, sizing and overflow rules so form fields cannot cover or push over the tab labels.

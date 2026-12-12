@@ -648,3 +648,10 @@
 - The journal now resolves the saved location type, including reference records, to readable labels such as City, Settlement, Region, Landmark, Building, Temple, Shop and Tavern. Unknown types fall back to a capitalised type label or generic Location rather than Shop.
 - Existing location title, area, summary, notes, linked-record IDs, campaign/session records and storage data are unchanged. Updated only the Campaign location renderer and its script cache token.
 - Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
+## Campaign session row alignment and location hover stability — 12 December 2026
+
+- Added a final, consistently scoped layout rule for every session journal entry type. All entry icons use the same fixed first column, all titles begin at the same second-column position, and trailing controls use a dedicated third column.
+- Applied matching desktop and mobile geometry while retaining responsive sizing. Location title buttons now explicitly keep identical positioning, dimensions, typography flow and transform/transition behaviour across hover, focus, active and expanded states, preventing the text from shifting.
+- Presentation-only CSS plus stylesheet cache-token refresh. No Campaign JavaScript, event handlers, session/event records, IDs, storage keys or saved user data changed.
+- Static source review confirms the new rules are appended after earlier conflicting overrides and scoped to Campaign session journals. Live desktop and mobile Safari verification remains required; this change is not considered tested until confirmed by the app owner.

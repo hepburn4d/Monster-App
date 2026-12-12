@@ -13,12 +13,12 @@ function playerEquipmentDescription(item){if(!item)return '';const saved=String(
 function playerEquippedCategory(item){if(!item)return 'other';const meta=String(item.meta||'').toLowerCase(),name=String(item.name||'').toLowerCase();if(item.magic||/magic items|\b(magical|common|uncommon|rare|very rare|legendary|artifact)\b/.test(meta))return 'magic';if(/\barmou?r\b/.test(meta)||/^(?:padded|leather|studded leather|hide|chain shirt|scale mail|breastplate|half plate|ring mail|chain mail|splint|plate|shield)(?:\b|\s)/.test(name))return 'armour';if(/\bweapons?\b/.test(meta)||playerWeaponDamage(item))return 'weapon';return 'other';}
 function playerWeaponDamage(item){if(!item)return '';const name=String(item.name||'');const desc=playerEquipmentDescription(item);const combined=[name,item.meta||'',desc].join(' ');const baseName=name.toLowerCase().replace(/\s*\+\s*[1-3]\b/g,'').replace(/\b[+][1-3]\s*/g,'').trim();const aliases={'crossbow, light':'light crossbow','crossbow, hand':'hand crossbow','crossbow, heavy':'heavy crossbow'};const baseDesc=window.PLAYER_EQUIPMENT_DATA?.[aliases[baseName]||baseName]||desc;const match=String(baseDesc).match(/Damage\s+([0-9]+d[0-9]+(?:\s*\+\s*[0-9]+)?)\s+(bludgeoning|piercing|slashing)/i);if(!match)return '';const bonusMatch=combined.match(/\+\s*([1-3])\b/);const bonus=bonusMatch?Number(bonusMatch[1]):0;const dice=match[1].replace(/\s+/g,'');const damage=bonus&&!/\+/.test(dice)?dice+'+'+bonus:dice;return 'Damage '+damage+' '+match[2].toLowerCase();}
 const classes=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk','Paladin','Ranger','Rogue','Sorcerer','Warlock','Wizard'];
-let players=[],activeId=null,activeSection='overview';
+let players=[],activeId=null,activeSection='overview',restSession={playerId:null,rolls:[]};
 const $=id=>document.getElementById(id),num=v=>Number(v)||0,mod=v=>Math.floor((num(v)-10)/2),bonus=level=>Math.ceil(num(level)/4)+1,uid=()=>Math.random().toString(36).slice(2,10);
 const escp=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fresh(name='New character'){return{id:uid(),name,owner:'',campaignIds:'all',class:'',species:'',background:'',subclass:'',feats:[],level:1,xp:0,abilities:{STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10},saves:[],skills:[],expertise:[],hp:8,maxHp:8,tempHp:0,tempHpMax:0,speed:30,hitDice:'1d8',initiativeBonus:0,armour:'unarmoured',shield:false,itemAcBonus:0,inventory:[],spells:[],cp:0,sp:0,ep:0,gp:0,pp:0,weight:0,alignment:'',languages:'Common',size:'Medium',notes:''};}
+function fresh(name='New character'){return{id:uid(),name,owner:'',campaignIds:'all',class:'',species:'',background:'',subclass:'',feats:[],level:1,hitDiceSpent:0,xp:0,abilities:{STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10},saves:[],skills:[],expertise:[],hp:8,maxHp:8,tempHp:0,tempHpMax:0,speed:30,hitDice:'1d8',initiativeBonus:0,armour:'unarmoured',shield:false,itemAcBonus:0,inventory:[],spells:[],cp:0,sp:0,ep:0,gp:0,pp:0,weight:0,alignment:'',languages:'Common',size:'Medium',notes:''};}
 function save(){const saved=window.DMStorage?.write(STORE,{players,activeId})??false;$('playerSaveStatus').textContent=saved?'Saved locally':'Unable to save';}
-function normalizePlayer(record){const source=record&&typeof record==='object'?record:{};const defaults=fresh(typeof source.name==='string'&&source.name?source.name:'New character');const objectValue=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};const arrayValue=value=>Array.isArray(value)?value:[];return{...defaults,...source,id:source.id||defaults.id,campaignIds:source.campaignIds==='all'||source.campaignIds===undefined?'all':Array.isArray(source.campaignIds)&&source.campaignIds.length?source.campaignIds.filter(x=>typeof x==='string'):'all',abilities:{...defaults.abilities,...objectValue(source.abilities)},saves:arrayValue(source.saves),skills:arrayValue(source.skills),expertise:arrayValue(source.expertise),feats:arrayValue(source.feats).filter(x=>typeof x==='string'),inventory:arrayValue(source.inventory).filter(item=>item&&typeof item==='object'),spells:arrayValue(source.spells).filter(spell=>spell&&typeof spell==='object'),tempHpMax:Math.max(Math.max(0,num(source.tempHp)),num(source.tempHpMax))};}
+function normalizePlayer(record){const source=record&&typeof record==='object'?record:{};const defaults=fresh(typeof source.name==='string'&&source.name?source.name:'New character');const objectValue=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};const arrayValue=value=>Array.isArray(value)?value:[];return{...defaults,...source,id:source.id||defaults.id,campaignIds:source.campaignIds==='all'||source.campaignIds===undefined?'all':Array.isArray(source.campaignIds)&&source.campaignIds.length?source.campaignIds.filter(x=>typeof x==='string'):'all',abilities:{...defaults.abilities,...objectValue(source.abilities)},saves:arrayValue(source.saves),skills:arrayValue(source.skills),expertise:arrayValue(source.expertise),feats:arrayValue(source.feats).filter(x=>typeof x==='string'),inventory:arrayValue(source.inventory).filter(item=>item&&typeof item==='object'),spells:arrayValue(source.spells).filter(spell=>spell&&typeof spell==='object'),tempHpMax:Math.max(Math.max(0,num(source.tempHp)),num(source.tempHpMax)),hitDiceSpent:Math.max(0,Math.min(Math.max(1,num(source.level)||defaults.level),num(source.hitDiceSpent)))};}
 function load(){const d=window.DMStorage?.read(STORE,{})??{};players=Array.isArray(d.players)?d.players.filter(p=>p&&typeof p==='object').map(normalizePlayer):[];const selected=players.find(p=>p.id===d.activeId);activeId=selected?.id||players[0]?.id||null;if(window.DMStorage)window.DMStorage.write(STORE,{players,activeId});}
 function active(){return players.find(p=>p.id===activeId)||null;}
 function visiblePlayers(){return players.filter(p=>isVisibleInActiveCampaign({campaignIds:p.campaignIds??'all'}));}
@@ -35,8 +35,56 @@ const passive=10+wis+(p.skills.includes('perception')?prof:0)+(p.expertise.inclu
 const initiative=dex+num(p.initiativeBonus);
 const tempHpCurrent=Math.max(0,num(p.tempHp)),tempHpMax=Math.max(tempHpCurrent,num(p.tempHpMax)),tempHpPercent=tempHpMax?Math.min(100,tempHpCurrent/tempHpMax*100):0;
 const hpPercent=p.maxHp>0?Math.max(0,Math.min(100,p.hp/p.maxHp*100)):0;$('playerHeaderAc').textContent=ac;$('playerCombatStats').innerHTML='<div class="player-stat player-hp-stat" style="--player-hp-percent:'+hpPercent+'%"><span>HIT POINTS</span><strong id="playerHpValue">'+p.hp+' / '+p.maxHp+'</strong><div class="player-hp-buttons"><button type="button" data-hp-change="-10" aria-label="Take 10 damage">−10</button><button type="button" data-hp-change="-1" aria-label="Take 1 damage">−</button><button type="button" data-hp-change="1" aria-label="Restore 1 hit point">＋</button><button type="button" data-hp-change="10" aria-label="Restore 10 hit points">＋10</button></div></div><div class="player-stat player-temp-hp-stat '+(num(p.tempHp)>0?'has-temp-hp':'')+'" style="--player-temp-hp-percent:'+tempHpPercent+'%"><span>TEMPORARY HP</span><strong id="playerTempHpValue">'+Math.max(0,num(p.tempHp))+'</strong><div class="player-hp-buttons"><button type="button" data-temp-hp-change="-10" aria-label="Remove 10 temporary hit points">−10</button><button type="button" data-temp-hp-change="-1" aria-label="Remove 1 temporary hit point">−</button><button type="button" data-temp-hp-change="1" aria-label="Add 1 temporary hit point">＋</button><button type="button" data-temp-hp-change="10" aria-label="Add 10 temporary hit points">＋10</button></div></div>'+[['INITIATIVE',signed(initiative),'Dexterity based'],['PROFICIENCY',signed(prof),'Level '+p.level],['SPEED',p.speed+' ft.','Walking speed'],['PASSIVE PERCEPTION',passive,'Wisdom (Perception)'],['SPELL SAVE DC',8+prof+mod(p.abilities[spellAbility(p.class)]||10),'Based on '+spellAbility(p.class)],['SPELL ATTACK',signed(prof+mod(p.abilities[spellAbility(p.class)]||10)),'Spellcasting modifier']].map(([label,value,note])=>'<div class="player-stat"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>').join('');
+renderPlayerRestControls(p);
 $('playerDerivedStats').innerHTML='<span class="player-derived-pill">AC '+ac+'</span><span class="player-derived-pill">Dexterity '+signed(dex)+'</span><span class="player-derived-pill">Passive Perception '+passive+'</span><span class="player-derived-pill">Proficiency '+signed(prof)+'</span>';
 renderInventory(p);renderSpells(p);renderActions(p);renderPlayerFeats(p);populateItemChoices();populateCharacterOptions(p);renderPlayerCampaignScope(p);
+}
+function playerHitDieSides(p){
+ const stored=String(p.hitDice||'').match(/d(4|6|8|10|12)\b/i);
+ if(stored)return Number(stored[1]);
+ const classDice={Barbarian:12,Fighter:10,Paladin:10,Ranger:10,Artificer:8,Bard:8,Cleric:8,Druid:8,Monk:8,Rogue:8,Warlock:8,Sorcerer:6,Wizard:6};
+ return classDice[p.class]||8;
+}
+function playerHitDiceRemaining(p){return Math.max(0,Math.max(1,num(p.level))-Math.max(0,num(p.hitDiceSpent)));}
+function renderPlayerRestControls(p){
+ const summary=$('playerRestSummary'),panel=$('playerRestPanel');
+ if(!summary||!panel)return;
+ const total=Math.max(1,num(p.level)),spent=Math.min(total,Math.max(0,num(p.hitDiceSpent))),remaining=total-spent;
+ summary.textContent='Hit Dice '+remaining+' / '+total+' remaining';
+ const open=restSession.playerId===p.id;
+ panel.hidden=!open;
+ if(!open)return;
+ const sides=playerHitDieSides(p),con=mod(p.abilities.CON),canSpend=remaining>0&&num(p.hp)<num(p.maxHp)&&num(p.hp)>0;
+ const rolls=restSession.rolls.map((r,i)=>'<div class="player-rest-roll"><span>Die '+(i+1)+': d'+r.sides+' rolled '+r.roll+(r.con>=0?' + ':' − ')+Math.abs(r.con)+'</span><strong>+'+r.healing+' HP</strong></div>').join('');
+ panel.innerHTML='<div class="player-rest-panel-heading"><strong>Short Rest</strong><span>1 hour</span></div><p>Spend Hit Dice one at a time. Each roll adds your Constitution modifier, with a minimum of 1 HP regained. You can stop whenever you choose.</p><div class="player-rest-panel-meta">'+remaining+' of '+total+' Hit Dice remaining · Constitution '+signed(con)+'</div><div class="player-rest-panel-actions"><button type="button" class="player-primary" data-player-spend-hit-die '+(!canSpend?'disabled':'')+'>Roll 1 Hit Die (d'+sides+')</button><button type="button" class="player-rest-finish" data-player-finish-rest>Finish rest</button></div>'+(num(p.hp)>=num(p.maxHp)?'<p class="player-rest-note">Already at maximum Hit Points.</p>':remaining===0?'<p class="player-rest-note">No Hit Dice remain to spend.</p>':num(p.hp)<=0?'<p class="player-rest-note">A character must have at least 1 Hit Point to start a Short Rest.</p>':'')+(rolls?'<div class="player-rest-rolls" aria-live="polite">'+rolls+'</div>':'');
+}
+function startPlayerShortRest(p){
+ if(num(p.hp)<1){$('playerSaveStatus').textContent='A character must have at least 1 HP to start a Short Rest';return;}
+ restSession={playerId:p.id,rolls:[]};
+ const profile=getSpellSlotProfile(p);
+ if(profile?.label==='Pact Magic')p.spellSlotUsed={};
+ render();save();
+}
+function spendPlayerHitDie(p){
+ if(restSession.playerId!==p.id||num(p.hp)<1||num(p.hp)>=num(p.maxHp))return;
+ const remaining=playerHitDiceRemaining(p);if(!remaining)return;
+ const sides=playerHitDieSides(p),roll=Math.floor(Math.random()*sides)+1,con=mod(p.abilities.CON),healing=Math.max(1,roll+con);
+ const before=num(p.hp),actual=Math.min(healing,Math.max(0,num(p.maxHp)-before));
+ p.hp=Math.min(num(p.maxHp),before+healing);
+ p.hitDiceSpent=Math.min(Math.max(1,num(p.level)),num(p.hitDiceSpent)+1);
+ restSession.rolls.push({sides,roll,con,healing:actual});
+ render();save();
+}
+function finishPlayerLongRest(p){
+ if(num(p.hp)<1){$('playerSaveStatus').textContent='A character must have at least 1 HP to finish a Long Rest';return;}
+ if(!window.confirm('Finish a Long Rest for '+(p.name||'this character')+'? This restores all Hit Points, spent Hit Dice and spell slots.'))return;
+ p.hp=Math.max(0,num(p.maxHp));
+ p.hitDiceSpent=0;
+ p.tempHp=0;p.tempHpMax=0;
+ p.spellSlotUsed={};
+ restSession={playerId:null,rolls:[]};
+ render();save();
+ $('playerSaveStatus').textContent='Long Rest complete · HP, Hit Dice and spell slots restored';
 }
 function calculatePlayerAC(p){const dex=mod(p.abilities.DEX),wis=mod(p.abilities.WIS);let ac=10+dex;if(p.armour==='light')ac=11+dex;if(p.armour==='studded')ac=12+dex;if(p.armour==='medium')ac=13+Math.min(2,dex);if(p.armour==='halfplate')ac=15+Math.min(2,dex);if(p.armour==='heavy')ac=16;if(p.armour==='plate')ac=18;if(p.armour==='mage')ac=13+dex;if(p.armour==='monk')ac=10+dex+wis;return ac+(p.shield?2:0)+num(p.itemAcBonus);}
 function signed(n){return(n>=0?'+':'')+n;}
@@ -184,7 +232,7 @@ $('playerSpellPickerResults').addEventListener('click',e=>{
  addSpell(name);
  renderPlayerSpellPicker();
 });
-$('playerWorkspace').addEventListener('click',e=>{const slot=e.target.closest('[data-spell-slot]');if(slot){const p=active();if(!p)return;if(!p.spellSlotUsed||typeof p.spellSlotUsed!=='object')p.spellSlotUsed={};const key=slot.dataset.spellSlot,index=num(slot.dataset.slotIndex),used=num(p.spellSlotUsed[key]);p.spellSlotUsed[key]=index<used?index:index+1;renderSpellSlots(p);save();return;}const tempBtn=e.target.closest('[data-temp-hp-change]');const p=active();if(tempBtn&&p&&$('playerCombatStats').contains(tempBtn)){const previousTempHp=Math.max(0,num(p.tempHp)),nextTempHp=Math.max(0,previousTempHp+num(tempBtn.dataset.tempHpChange));p.tempHp=nextTempHp;if(nextTempHp>previousTempHp)p.tempHpMax=nextTempHp;else if(nextTempHp===0)p.tempHpMax=0;render();save();return;}const btn=e.target.closest('[data-hp-change]');if(!btn||!p||!$('playerCombatStats').contains(btn))return;const change=num(btn.dataset.hpChange);if(change<0){let damage=-change;const absorbed=Math.min(num(p.tempHp),damage);p.tempHp-=absorbed;if(p.tempHp<=0)p.tempHpMax=0;damage-=absorbed;p.hp=Math.max(0,num(p.hp)-damage);}else p.hp=Math.min(num(p.maxHp),num(p.hp)+change);render();save();});
+$('playerWorkspace').addEventListener('click',e=>{const p=active();const shortRest=e.target.closest('[data-player-short-rest]');if(shortRest&&p){startPlayerShortRest(p);return;}const longRest=e.target.closest('[data-player-long-rest]');if(longRest&&p){finishPlayerLongRest(p);return;}const spendDie=e.target.closest('[data-player-spend-hit-die]');if(spendDie&&p){spendPlayerHitDie(p);return;}const finishRest=e.target.closest('[data-player-finish-rest]');if(finishRest&&p){restSession={playerId:null,rolls:[]};renderPlayerRestControls(p);return;}const slot=e.target.closest('[data-spell-slot]');if(slot){const p=active();if(!p)return;if(!p.spellSlotUsed||typeof p.spellSlotUsed!=='object')p.spellSlotUsed={};const key=slot.dataset.spellSlot,index=num(slot.dataset.slotIndex),used=num(p.spellSlotUsed[key]);p.spellSlotUsed[key]=index<used?index:index+1;renderSpellSlots(p);save();return;}const tempBtn=e.target.closest('[data-temp-hp-change]');const p=active();if(tempBtn&&p&&$('playerCombatStats').contains(tempBtn)){const previousTempHp=Math.max(0,num(p.tempHp)),nextTempHp=Math.max(0,previousTempHp+num(tempBtn.dataset.tempHpChange));p.tempHp=nextTempHp;if(nextTempHp>previousTempHp)p.tempHpMax=nextTempHp;else if(nextTempHp===0)p.tempHpMax=0;render();save();return;}const btn=e.target.closest('[data-hp-change]');if(!btn||!p||!$('playerCombatStats').contains(btn))return;const change=num(btn.dataset.hpChange);if(change<0){let damage=-change;const absorbed=Math.min(num(p.tempHp),damage);p.tempHp-=absorbed;if(p.tempHp<=0)p.tempHpMax=0;damage-=absorbed;p.hp=Math.max(0,num(p.hp)-damage);}else p.hp=Math.min(num(p.maxHp),num(p.hp)+change);render();save();});
 $('resetPlayerSpellSlots').addEventListener('click',()=>{const p=active();if(!p)return;p.spellSlotUsed={};renderSpellSlots(p);save();});
 $('playerActions').addEventListener('click',e=>{const card=e.target.closest('[data-player-action-title]');if(card)info(card.dataset.playerActionTitle,'Available character action',card.dataset.playerActionDesc);});
 $('playerInventoryList').addEventListener('change',e=>{const p=active(),i=num(e.target.dataset.playerQuantity);if(p&&e.target.dataset.playerQuantity!==undefined){p.inventory[i].quantity=Math.max(1,num(e.target.value));save();}});

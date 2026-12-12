@@ -1,3 +1,10 @@
+## Adventurer short and long rest controls — 12 December 2026
+
+- Added Short Rest and Long Rest buttons beneath the existing combat overview controls, using the Adventurer section's established button styling.
+- Short Rest follows the 2024 Player's Handbook: requires at least 1 HP, opens an interactive one-Hit-Die-at-a-time healing panel, rolls the character's Hit Die and adds the Constitution modifier (minimum 1 HP regained per die), caps healing at maximum HP, and lets the player choose whether to spend another die after each roll. A Short Rest refreshes Pact Magic slots for Warlocks.
+- Added persistent spent-Hit-Dice tracking (total Hit Dice equals character level). Long Rest restores all lost HP, all spent Hit Dice and tracked spell slots, and clears temporary HP. Existing character records are normalised with zero spent Hit Dice; no existing saved fields, IDs or storage keys are removed.
+- Added responsive, touch-friendly rest controls and refreshed player script and stylesheet cache tokens. Static JavaScript syntax and project regression checks plus live desktop/mobile Safari verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Live monster condition header refresh — 12 December 2026
 
 - Fixed the condition-toggle click path: after updating the active encounter instance and refreshing its tab badge, the monster stat block is now rerendered so the active condition names appear immediately in the hero header.

@@ -1,3 +1,9 @@
+## Equipment favourite star colour correction — 12 December 2026
+
+- Corrected the equipment favourite-star colour targeting. The star button is a sibling of the equipment details element, so selectors nested under the details element did not reach it.
+- Added an equipment marker class to the equipment card shell and scoped the neutral silver star styling to that shell. Both unselected and selected equipment stars now follow the grey/silver equipment palette; magical-item stars retain the purple palette.
+- No item data, favourite state, storage keys, search, filters or interactions changed. Refreshed the Items script and stylesheet cache tokens. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed in the live app.
+
 ## Item attunement tag simplification — 12 December 2026
 
 - Removed the “No attunement” tag from magical-item cards. Items that require attunement now show the concise label “Attunement” instead of “Requires attunement”.

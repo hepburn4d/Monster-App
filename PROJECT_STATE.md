@@ -1,3 +1,9 @@
+## Campaign Quest Board overall status indicator removed — 12 December 2026
+
+- Hid the overall “X active” count beside the Quest Board heading to reduce duplicate status information.
+- Kept each quest's individual status dropdown, status label and coloured pin treatment unchanged. Quest creation, editing, filtering-independent counts and saved campaign data remain intact; the existing count element and renderer are retained for compatibility.
+- Updated the stylesheet cache token. Requires owner verification in the live app, including mobile Safari; not considered tested until confirmed.
+
 ## Campaign Add quest hover texture — 12 December 2026
 
 - Removed the visual texture shift on the Add quest button by keeping its timber background image, overlay, position and sizing identical across normal, hover, focus and active states.

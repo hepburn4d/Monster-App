@@ -1,3 +1,11 @@
+## Campaign Rest menu with short and long rest options — 12 December 2026
+
+- Renamed the Campaign session journal's “Long rest” add-entry action to “Rest”. Choosing it now opens a simple choice between Long rest and Short rest.
+- Long rest continues to use the existing 6/7/8-hour duration and optional wake-up-time workflow, with its existing minimum-six-hour validation.
+- Short rest immediately records a distinct “Short rest” journal entry and advances the campaign clock by exactly 10 minutes. The journal marker identifies it as a short rest and displays its elapsed duration and wake time.
+- Existing rest events remain compatible and continue to display as Long rest. The event kind, campaign storage key and saved campaign/session data shape are unchanged; no existing records are migrated or overwritten.
+- Updated only Campaign JavaScript and its script cache token. Static source checks (including brace balance and preservation of the long-rest form) completed. GitHub Actions and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed.
+
 ## Campaign session landscape artwork softened to 50% — 12 December 2026
 
 - Reduced the opacity of the repeating trees-and-mountains fantasy-cartography artwork on session journal cards to 50% on both desktop and mobile. This replaces the previous desktop 78% and mobile 58% treatments, making the illustration less prominent while preserving its position, scale, repeat behaviour and underlying parchment.

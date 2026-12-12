@@ -48,7 +48,9 @@ function campaignLocationIcon(place){
 }
 function campaignLocationRouteMarkup(event,sessionId,eventDate,eventClock){
  const place=event.linkedId?savedShops.find(item=>item.id===event.linkedId):null;
- const type=place?(place.locationType==='poi'?(place.poiType||'Point of interest'):place.locationType==='tavern'?(place.kind||'Tavern & inn'):'Shop'):'';
+ const locationTypeLabels={setting:'Setting',region:'Region',realm:'Realm',area:'Area',city:'City',settlement:'Settlement',landmark:'Landmark',building:'Building',shop:'Shop',inn:'Inn / tavern',tavern:'Tavern',temple:'Temple',poi:'Point of interest'};
+ const rawType=place?(place.locationType==='reference'?(place.referenceType||'landmark'):place.locationType):'';
+ const type=place?(locationTypeLabels[rawType]||(rawType?rawType.charAt(0).toUpperCase()+rawType.slice(1):'Location')):'';
  const details=place?[type,place.area,place.summary,place.notes?'Campaign notes: '+place.notes:''].filter(Boolean):[campaignEventDetails(event)].filter(Boolean);
  const info=details.length?details.map(value=>'<p>'+esc(value)+'</p>').join(''):'<p class="campaign-location-empty">No additional location details recorded.</p>';
  const title=event.title||place?.title||'Unnamed location';

@@ -6213,3 +6213,58 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  #npcProfileModal .npc-profile-tabs{padding:0 12px 9px}
  #npcProfileModal .npc-profile-actions{padding:10px 13px calc(10px + env(safe-area-inset-bottom))}
 }
+
+
+/* Campaign session paper: one icon column for every journal entry type. */
+.campaign-session .campaign-journal-stop,
+.campaign-session .campaign-time-stop,
+.campaign-session .campaign-rest-stop,
+.campaign-session .campaign-encounter-stop,
+.campaign-session .campaign-location-stop{
+ display:grid!important;grid-template-columns:42px minmax(0,1fr) 22px!important;
+ align-items:center!important;column-gap:10px!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:5px 0!important;
+}
+.campaign-session .campaign-journal-symbol,
+.campaign-session .campaign-time-symbol,
+.campaign-session .campaign-rest-symbol,
+.campaign-session .campaign-encounter-symbol,
+.campaign-session .campaign-location-dot{
+ grid-column:1!important;justify-self:start!important;align-self:center!important;flex:none!important;
+ width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;
+ min-height:42px!important;margin:0!important;padding:2px!important;box-sizing:border-box!important;
+}
+.campaign-session .campaign-journal-stop .campaign-event-summary,
+.campaign-session .campaign-time-ink,.campaign-session .campaign-rest-ink,
+.campaign-session .campaign-encounter-ink,.campaign-session .campaign-location-ink{
+ grid-column:2!important;min-width:0!important;width:100%!important;margin:0!important;
+}
+.campaign-session .campaign-journal-chevron,.campaign-session .campaign-location-delete{
+ grid-column:3!important;justify-self:end!important;margin:0!important;
+}
+.campaign-session .campaign-journal-image{width:100%;height:100%}
+.campaign-session .campaign-location-dot{display:grid!important;place-items:center!important}
+.campaign-session .campaign-location-stop{padding-left:0!important}
+.campaign-session .campaign-location-route,.campaign-session .campaign-time-passage,
+.campaign-session .campaign-rest-route,.campaign-session .campaign-encounter-route{margin-left:0!important}
+.campaign-session .campaign-time-stop,.campaign-session .campaign-rest-stop,
+.campaign-session .campaign-encounter-stop{gap:10px!important}
+.campaign-session .campaign-time-symbol,.campaign-session .campaign-rest-symbol,
+.campaign-session .campaign-encounter-symbol{transform:none!important;transition:none!important}
+.campaign-session .campaign-time-symbol:hover,.campaign-session .campaign-rest-symbol:hover,
+.campaign-session .campaign-encounter-symbol:hover{transform:none!important}
+@media(max-width:520px){
+ .campaign-session .campaign-journal-stop,.campaign-session .campaign-time-stop,
+ .campaign-session .campaign-rest-stop,.campaign-session .campaign-encounter-stop,
+ .campaign-session .campaign-location-stop{
+  grid-template-columns:38px minmax(0,1fr) 18px!important;column-gap:8px!important;
+  min-height:44px!important;height:auto!important;
+ }
+ .campaign-session .campaign-journal-symbol,.campaign-session .campaign-time-symbol,
+ .campaign-session .campaign-rest-symbol,.campaign-session .campaign-encounter-symbol,
+ .campaign-session .campaign-location-dot{
+  width:38px!important;min-width:38px!important;max-width:38px!important;
+  height:38px!important;min-height:38px!important;
+ }
+ .campaign-session .campaign-journal-stop .campaign-event-summary strong{font-size:22px!important}
+}

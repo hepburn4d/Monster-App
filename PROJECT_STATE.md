@@ -1,3 +1,12 @@
+
+
+## Wild Magic Surge d100 roller — 12 December 2026
+
+- Added a Wild Magic Surge block to the Roll Engine using all 100 effects transcribed from the two supplied reference images.
+- Added a Roll d100 action and a separate number-entry lookup (1–100), both displaying the numbered effect in an accessible live-result area. The lookup does not roll dice or alter existing dice results/history.
+- Kept the feature self-contained in the existing Roll Engine module, with scoped responsive styling and no new storage keys or saved data changes.
+- Updated Roll Engine and stylesheet cache tokens. Static JavaScript syntax, data-count and project regression checks are required; live desktop/mobile Safari verification remains with the app owner. This change is not considered tested until confirmed in the live app.
+
 ## Home-screen scroll behaviour — 12 December 2026
 
 - Removed the generic bottom padding from the home screen so the menu no longer creates an artificial scroll area on larger displays.

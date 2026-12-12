@@ -6280,3 +6280,9 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  #npcProfileModal .npc-profile-dialog{width:100%!important;max-height:calc(100dvh - max(24px,env(safe-area-inset-top) + env(safe-area-inset-bottom)))!important;margin:0!important;border-radius:16px!important}
  #npcProfileModal .npc-profile-header{padding:14px 15px 10px!important}
 }
+
+/* Denizens: make the complete saved-character card the open target. */
+#npcScreen .npc-library-card[role="button"]{cursor:pointer;transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
+#npcScreen .npc-library-card[role="button"]:hover,
+#npcScreen .npc-library-card[role="button"]:focus-visible{border-color:#9a805d;background:linear-gradient(145deg,#293541,#202b36);box-shadow:0 0 0 2px rgba(190,153,103,.16);outline:none}
+#npcScreen .npc-library-card[role="button"]:active{background:#202a34}

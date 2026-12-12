@@ -42,7 +42,7 @@ function campaignLocationCategory(place){
  if(['building','shop','tavern','inn','temple'].includes(type))return 'building';
  return 'poi';
 }
-function campaignLocationIcon(place||{locationType:rawType}){
+function campaignLocationIcon(place){
  const category=campaignLocationCategory(place);
  return '<img class="campaign-location-icon campaign-location-icon--'+category+'" src="assets/location-'+category+'-ink.png" alt="" aria-hidden="true" width="160" height="160" decoding="async" draggable="false">';
 }
@@ -54,7 +54,7 @@ function campaignLocationRouteMarkup(event,sessionId,eventDate,eventClock){
  const details=place?[type,place.area,place.summary,place.notes?'Campaign notes: '+place.notes:''].filter(Boolean):[type,campaignEventDetails(event)].filter(Boolean);
  const info=details.length?details.map(value=>'<p>'+esc(value)+'</p>').join(''):'<p class="campaign-location-empty">No additional location details recorded.</p>';
  const title=event.title||place?.title||'Unnamed location';
- return '<div class="campaign-location-route" data-session-id="'+esc(sessionId)+'"><svg class="campaign-location-trail" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 0 C8 12 56 20 31 32 S8 55 32 78" /></svg><div class="campaign-location-stop"><button type="button" class="campaign-location-dot" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+campaignLocationIcon(place)+'</button><button type="button" class="campaign-location-ink" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+esc(title)+'</button><button type="button" class="campaign-location-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(sessionId)+'" aria-label="Remove location">×</button></div><div class="campaign-location-info" hidden><strong>'+esc(place?.title||title)+'</strong>'+info+(place?'<button type="button" class="campaign-location-open" data-campaign-open-linked="location" data-linked-id="'+esc(place.id)+'">View in Locations</button>':'')+'</div></div>';
+ return '<div class="campaign-location-route" data-session-id="'+esc(sessionId)+'"><svg class="campaign-location-trail" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 0 C8 12 56 20 31 32 S8 55 32 78" /></svg><div class="campaign-location-stop"><button type="button" class="campaign-location-dot" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+campaignLocationIcon(place||{locationType:rawType})+'</button><button type="button" class="campaign-location-ink" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+esc(title)+'</button><button type="button" class="campaign-location-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(sessionId)+'" aria-label="Remove location">×</button></div><div class="campaign-location-info" hidden><strong>'+esc(place?.title||title)+'</strong>'+info+(place?'<button type="button" class="campaign-location-open" data-campaign-open-linked="location" data-linked-id="'+esc(place.id)+'">View in Locations</button>':'')+'</div></div>';
 }
 
 function campaignEncounterRouteMarkup(event,sessionId,eventDate,eventClock){

@@ -747,3 +747,11 @@
 - Applied matching desktop and mobile geometry while retaining responsive sizing. Location title buttons now explicitly keep identical positioning, dimensions, typography flow and transform/transition behaviour across hover, focus, active and expanded states, preventing the text from shifting.
 - Presentation-only CSS plus stylesheet cache-token refresh. No Campaign JavaScript, event handlers, session/event records, IDs, storage keys or saved user data changed.
 - Static source review confirms the new rules are appended after earlier conflicting overrides and scoped to Campaign session journals. Live desktop and mobile Safari verification remains required; this change is not considered tested until confirmed by the app owner.
+
+
+## Adventurer section tab width consistency — 12 December 2026
+
+- Standardised every character-sheet section tab (Overview, Actions, Abilities, Inventory, Spells and Edit) to a fixed width of 10ch, with centred labels and consistent horizontal padding.
+- Kept the existing horizontal scrolling behaviour for narrow screens, so all six tabs remain reachable on mobile without wrapping or compressing into uneven widths.
+- CSS-only presentation change scoped to the Players/Adventurer screen. No JavaScript, tab navigation, character records, storage keys or saved user data changed. Refreshed the stylesheet cache token in index.html.
+- Static source review confirms the rule is appended after existing player-navigation styles. Live desktop and mobile Safari verification remain required; this change is not considered tested until confirmed by the app owner.

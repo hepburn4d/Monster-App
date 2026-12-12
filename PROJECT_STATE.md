@@ -481,7 +481,7 @@
 
 ## Campaign journal black-ink readability pass — 12 December 2026
 
-- Changed the free-standing journal annotations (time passage, long rest, encounters and locations) to near-black ink with larger typography: 24px desktop and 21px on narrow screens.
-- Increased long-rest sublabels to 16px desktop / 15px mobile, and strengthened the date-transition line in black for clearer reading.
+- Changed the free-standing journal annotations (time passage, long rest, encounters and locations) to solid black ink (#000) with larger typography: 24px desktop and 21px on narrow screens.
+- Increased long-rest sublabels to 16px desktop / 15px mobile, and strengthened the date-transition line in solid black for clearer reading.
 - Retained the existing handwritten font stack for now. The suggested Ballpoint Letter font is listed as personal-use-only and its licence restricts redistribution; it has not been embedded in the public repository. A separately licensed or open-licensed font can be considered in a later pass.
 - CSS-only presentation change plus stylesheet cache token. No Campaign JavaScript, journal events, saved session records, storage keys or user data changed. Requires owner verification in the live app, especially mobile Safari.

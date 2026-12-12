@@ -14,7 +14,7 @@
 <link rel="icon" type="image/svg+xml" href="dm-icon.svg">
 <link rel="apple-touch-icon" href="dm-icon.svg">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=wild-magic-surge-20261212">
+<link rel="stylesheet" href="styles.css?v=wild-magic-collapse-20261212">
 </head>
 <body>
 <main>
@@ -96,11 +96,13 @@
    <div id="diceResults" class="dice-results" aria-live="polite"></div>
   </div>
  </details>
- <section class="loot-panel wild-magic-panel" id="wildMagicSurge" aria-labelledby="wildMagicSurgeTitle">
-  <div class="wild-magic-heading"><div><h3 id="wildMagicSurgeTitle">Wild Magic Surge</h3><p>Roll on the d100 table or look up a result from a physical die.</p></div></div>
-  <div class="wild-magic-controls"><button type="button" class="loot-primary" id="rollWildMagicSurge">🎲 Roll d100</button><label for="wildMagicSurgeNumber">Result number</label><input id="wildMagicSurgeNumber" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="1–100"><button type="button" id="lookupWildMagicSurge">Look up</button></div>
-  <div id="wildMagicSurgeResult" class="wild-magic-result" aria-live="polite"><p class="loot-muted">Roll the table or enter a number to reveal its effect.</p></div>
- </section>
+ <details class="loot-panel rng-panel loot-collapsible wild-magic-panel" id="wildMagicSurge">
+  <summary class="rng-summary dm-expand-trigger"><span><strong>Wild Magic Surge</strong></span><span class="rng-chevron">＋</span></summary>
+  <div class="loot-panel-body">
+   <div class="wild-magic-controls"><button type="button" class="loot-primary" id="rollWildMagicSurge">Roll D100</button><button type="button" id="lookupWildMagicSurge">Look up</button><input id="wildMagicSurgeNumber" type="number" inputmode="numeric" min="1" max="100" step="1" placeholder="1–100" aria-label="Wild Magic Surge number"></div>
+   <div id="wildMagicSurgeResult" class="wild-magic-result" aria-live="polite"><p class="loot-muted">Roll D100 or enter a number to reveal its effect.</p></div>
+  </div>
+ </details>
  <details class="loot-panel rng-panel loot-collapsible">
   <summary class="rng-summary dm-expand-trigger"><span><strong>Encounter loot</strong><small>Treasure for the currently selected encounter.</small></span><span class="rng-chevron">＋</span></summary>
   <div class="loot-panel-body">

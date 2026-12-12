@@ -1,3 +1,11 @@
+## Campaign journal icon alignment and desktop hover correction — 12 December 2026
+
+- Retained the five self-contained vector illustrations for Notes, Denizens, Adventurers, Weather and Treasure; no icon artwork or rendering logic was reverted.
+- Standardised the journal entry row into a fixed icon/text/chevron column layout. Icons now share a common left edge and titles begin after the same consistent gap, including on narrow screens.
+- Replaced the previous forced fixed-height treatment with desktop-only stable row geometry. Mobile keeps its original natural-height behaviour and narrow-screen sizing, while the desktop browser hover/focus states retain consistent padding and dimensions.
+- No Campaign JavaScript, event handlers, session/event records, storage keys or saved user data changed. Updated the stylesheet and cache tokens only.
+- Static CSS brace-balance check passed. Live desktop-browser and mobile Safari visual/interaction verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Campaign journal entry artwork and hover layout stability — 12 December 2026
 
 - Replaced the missing image-sprite crops for Loot, Notes, Adventurers, Denizens and Weather with self-contained inline vector illustrations. These no longer depend on sprite-sheet cell positioning or external image decoding; the other entry categories continue using the existing sprite asset.

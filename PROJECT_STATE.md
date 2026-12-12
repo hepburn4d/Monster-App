@@ -485,3 +485,12 @@
 - Increased long-rest sublabels to 16px desktop / 15px mobile, and strengthened the date-transition line in solid black for clearer reading.
 - Retained the existing handwritten font stack for now. The suggested Ballpoint Letter font is listed as personal-use-only and its licence restricts redistribution; it has not been embedded in the public repository. A separately licensed or open-licensed font can be considered in a later pass.
 - CSS-only presentation change plus stylesheet cache token. No Campaign JavaScript, journal events, saved session records, storage keys or user data changed. Requires owner verification in the live app, especially mobile Safari.
+
+
+## Campaign journal day-transition layout — 12 December 2026
+
+- Simplified the day-change marker to show only the destination in-world date; the previous date and arrow are no longer displayed.
+- Moved the elapsed day count onto a second line beneath the date, using a smaller, quieter italic style. The count now uses correct singular/plural wording, including “1 day passed”.
+- Kept the horizontal ink rules alongside the destination date. Updated the accessible label to announce the new date and elapsed day count.
+- Updated Campaign renderer, scoped CSS and stylesheet cache token. Existing event timestamps, time advancement, session records, storage keys and saved user data are unchanged.
+- Requires static regression checks and owner verification in the live app, especially mobile Safari. Not considered tested until confirmed by the app owner.

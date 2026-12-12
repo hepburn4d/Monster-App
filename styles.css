@@ -6544,3 +6544,13 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
 #playersScreen .player-tabs .player-tab{box-sizing:border-box;display:flex;flex:0 0 14ch;width:14ch;min-width:14ch;align-items:center;gap:4px;padding-left:9px;padding-right:9px}
 #playersScreen .player-tabs .player-tab-name{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #playersScreen .player-tabs .player-tab-remove{flex:0 0 auto;margin-left:0}
+
+/* Show the actual active condition names beneath each encounter tab's monster name. */
+#monsterScreen .tab-select{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+#monsterScreen .tab-monster-name{display:block;width:100%;font-weight:750;line-height:1.15}
+#monsterScreen .tab-monster-conditions{display:block;width:100%;max-width:100%;overflow:hidden;color:#f0b8bd;font-size:9px;font-weight:650;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+#monsterScreen .monster-tab.active .tab-monster-conditions{color:#ffd0ce}
+@media(max-width:760px){
+ #monsterScreen .tab-select{gap:3px}
+ #monsterScreen .tab-monster-conditions{font-size:8px;line-height:1.15}
+}

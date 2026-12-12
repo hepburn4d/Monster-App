@@ -97,6 +97,16 @@ document.getElementById('randomMagicItem').addEventListener('click',()=>{
  const card=document.querySelector('[data-item-id="'+CSS.escape(chosen.id)+'"]');if(card)requestAnimationFrame(()=>card.scrollIntoView({behavior:'smooth',block:'center'}));
 });
 document.getElementById('itemList').addEventListener('click',event=>{
+ const summary=event.target.closest('.magic-item-main');
+ if(summary){
+  const details=summary.closest('[data-item-id]');
+  if(details){
+   event.preventDefault();
+   itemState.expanded=itemState.expanded===details.dataset.itemId?null:details.dataset.itemId;
+   renderMagicItems();
+  }
+  return;
+ }
  const favourite=event.target.closest('[data-item-favourite]');if(!favourite)return;
  event.preventDefault();event.stopPropagation();const name=favourite.dataset.itemFavourite;
  itemState.favourites=itemState.favourites.includes(name)?itemState.favourites.filter(x=>x!==name):[...itemState.favourites,name];

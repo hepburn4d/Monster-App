@@ -1,3 +1,9 @@
+## Items expansion now matches Spells — 12 December 2026
+
+- Changed item-card expansion to use the same explicit state-driven interaction as the Spells catalogue. Selecting an item now updates the expanded item ID and rerenders its outer shell with the `expanded` class, allowing the existing full-row grid styling to take effect instead of relying on native `details` expansion alone.
+- Kept single-card expansion, random-item auto-expansion, favourites, filters, item descriptions, storage keys and saved item preferences intact. No item records or user data changed.
+- Refreshed the Items JavaScript cache token. Static source checks completed; live desktop and mobile Safari verification remains with the owner. This change is not considered tested until confirmed in the live app.
+
 ## Legacy iPad home-screen icon support — 12 December 2026
 
 - Added dedicated PNG Apple touch icons at 180×180, 152×152 and 76×76, matching the existing dark navy, antique-gold and “DM 5.5e” identity. These sizes cover modern iPad/iPhone and older non-Retina iPad home-screen icon selection.

@@ -5926,3 +5926,40 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  .campaign-time-adjust-controls{gap:5px}
  .campaign-time-adjust-controls button{min-height:42px;font-size:11px}
 }
+
+
+/* Campaign journal entries: shared parchment treatment for structured notes. */
+.campaign-session .campaign-journal-entry{position:relative;margin:2px 0 7px 17px;padding:0 0 0 27px;border-left:1px solid rgba(105,78,48,.25)}
+.campaign-session .campaign-journal-stop{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:42px;padding:3px 30px 5px 0;border:0;background:transparent;color:#493820;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.campaign-session .campaign-journal-symbol{flex:none;width:34px;height:34px;display:grid;place-items:center;color:#59432d;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55))}
+.campaign-session .campaign-journal-symbol svg{display:block;width:31px;height:31px;overflow:visible}
+.campaign-session .campaign-journal-weather-icon{font:25px/1 system-ui,sans-serif;filter:grayscale(.12)}
+.campaign-session .campaign-journal-stop .campaign-event-summary{min-width:0;flex:1;padding-top:1px}
+.campaign-session .campaign-journal-stop .campaign-event-summary strong{color:#332719;font:700 23px/1.05 Caveat,"Segoe Print",cursive;letter-spacing:.01em}
+.campaign-session .campaign-journal-stop .campaign-event-summary small{display:block;margin-top:2px;color:#55432f;font:600 16px/1.2 Caveat,"Segoe Print",cursive;white-space:normal;overflow-wrap:anywhere}
+.campaign-session .campaign-journal-stop .campaign-event-summary .campaign-journal-time{margin-top:2px;color:#77634a;font:600 13px/1.2 Caveat,"Segoe Print",cursive}
+.campaign-session .campaign-journal-chevron{flex:none;margin:7px 0 0 3px;color:#80694c;font:700 17px/1 Georgia,serif;transition:transform .16s ease}
+.campaign-session .campaign-journal-stop[aria-expanded="true"] .campaign-journal-chevron{transform:rotate(180deg)}
+.campaign-session .campaign-journal-info{position:relative;margin:4px 0 9px 43px;padding:12px 14px 13px;border:1px solid rgba(112,79,43,.25);border-radius:3px 8px 7px 8px;background:linear-gradient(135deg,rgba(255,250,235,.84),rgba(232,216,185,.72));box-shadow:0 2px 5px rgba(66,45,23,.09);color:#493820}
+.campaign-session .campaign-journal-info:before{content:"";position:absolute;left:-7px;top:13px;width:12px;height:12px;border-left:1px solid rgba(112,79,43,.25);border-bottom:1px solid rgba(112,79,43,.25);background:#f4e9d2;transform:rotate(45deg)}
+.campaign-session .campaign-journal-info>strong{display:block;color:#38291a;font:700 23px/1.1 Caveat,"Segoe Print",cursive}
+.campaign-session .campaign-journal-info>small{display:block;margin:3px 0 9px;color:#806b51;font:600 14px/1.2 Caveat,"Segoe Print",cursive}
+.campaign-session .campaign-journal-edit{display:grid;gap:8px;position:relative}
+.campaign-session .campaign-journal-edit label{display:block;color:#755f43;font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.campaign-session .campaign-journal-edit input,.campaign-session .campaign-journal-edit textarea,.campaign-session .campaign-journal-edit select{box-sizing:border-box;width:100%;margin-top:4px;padding:9px 10px;border:1px solid rgba(112,79,43,.3);border-radius:6px;background:rgba(255,252,242,.76);color:#493820;font:14px/1.55 system-ui,sans-serif}
+.campaign-session .campaign-journal-edit textarea{min-height:105px;resize:vertical}
+.campaign-session .campaign-journal-edit .campaign-linked-record{justify-self:start}
+.campaign-session .campaign-journal-edit .campaign-event-delete{justify-self:end}
+.campaign-session .campaign-journal-entry[data-kind="weather"] .campaign-journal-symbol{color:#496b86}
+.campaign-session .campaign-journal-entry[data-kind="loot"] .campaign-journal-symbol{color:#96702f}
+.campaign-session .campaign-journal-entry[data-kind="npc"] .campaign-journal-symbol,.campaign-session .campaign-journal-entry[data-kind="character"] .campaign-journal-symbol{color:#52744c}
+@media(max-width:520px){
+ .campaign-session .campaign-journal-entry{margin-left:9px;padding-left:17px}
+ .campaign-session .campaign-journal-stop{gap:7px;min-height:40px;padding-right:23px}
+ .campaign-session .campaign-journal-symbol{width:30px;height:32px}
+ .campaign-session .campaign-journal-symbol svg{width:28px;height:28px}
+ .campaign-session .campaign-journal-stop .campaign-event-summary strong{font-size:22px}
+ .campaign-session .campaign-journal-stop .campaign-event-summary small{font-size:15px}
+ .campaign-session .campaign-journal-info{margin-left:36px;padding:11px 11px 12px}
+ .campaign-session .campaign-journal-info>strong{font-size:22px}
+}

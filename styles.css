@@ -6554,4 +6554,3 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
  line-height:1.35;
  letter-spacing:.025em;
 }
-#monsterScreen #monster .hero-conditions:before{content:"Conditions: ";color:#d99ba0;font-weight:800}

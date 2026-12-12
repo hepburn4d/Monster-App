@@ -1,3 +1,10 @@
+## Campaign quick custom location types — 12 December 2026
+
+- Added a Location type selector to the Campaign session “Location visited” composer when the user enters a quick custom location title. Options use the existing location taxonomy: Point of interest, Building, Landmark, Settlement, City, Area / district, Region, Realm, Shop, Tavern, Inn, Temple and Setting.
+- Selecting a saved location continues to use its stored type and hides the custom type selector; clearing the saved-location selection reveals the selector again.
+- Stored the selected type on the session event itself, without creating a Locations library record or changing existing saved locations, campaigns, sessions, event IDs or storage keys. The journal now uses the event type for its expanded type label and matching location illustration.
+- Updated the Campaign script cache token. Static checks and live desktop/mobile Safari verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Items expansion now matches Spells — 12 December 2026
 
 - Changed item-card expansion to use the same explicit state-driven interaction as the Spells catalogue. Selecting an item now updates the expanded item ID and rerenders its outer shell with the `expanded` class, allowing the existing full-row grid styling to take effect instead of relying on native `details` expansion alone.

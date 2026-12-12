@@ -755,3 +755,11 @@
 - Kept the existing horizontal scrolling behaviour for narrow screens, so all six tabs remain reachable on mobile without wrapping or compressing into uneven widths.
 - CSS-only presentation change scoped to the Players/Adventurer screen. No JavaScript, tab navigation, character records, storage keys or saved user data changed. Refreshed the stylesheet cache token in index.html.
 - Static source review confirms the rule is appended after existing player-navigation styles. Live desktop and mobile Safari verification remain required; this change is not considered tested until confirmed by the app owner.
+
+
+## Adventurer character tab width correction — 12 December 2026
+
+- Corrected the intended tabs: the character tabs across the top of the Adventurer workspace (character names such as Oaklead Strongjaw), not the Overview/Actions/Abilities section navigation.
+- Set each character tab to a fixed 14ch footprint, with a flexible name area that truncates longer names with an ellipsis and a close control that remains visible. Existing health indicator, class accent, active state and horizontal scrolling are preserved.
+- CSS-only, scoped to #playersScreen .player-tabs. No JavaScript, character data, storage keys or saved user data changed. Refreshed the stylesheet cache token in index.html.
+- Static source review confirms the rules are appended after existing character-tab styling. Live desktop and mobile Safari verification remain required; this change is not considered tested until confirmed by the app owner.

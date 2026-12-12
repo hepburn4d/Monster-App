@@ -1,3 +1,10 @@
+## Denizen creator reset, library refresh and monogram removal — 12 December 2026
+
+- Removed the initial-letter circles from saved Denizen library cards and from the Denizen dossier overview. Denizen names and all other card/profile details remain unchanged.
+- After saving a Denizen from the creator, the form now resets, the saved record is refreshed in the library, and the creator returns to its three starting options with the detail panel hidden. Choosing Quick generate, Guided creation or Start from scratch opens the form again.
+- Saving edits in a Denizen dossier now refreshes the My denizens overview immediately, so changed names and other overview fields appear without leaving the section or returning to the main menu.
+- Preserved existing Denizen records, IDs, relationships, campaign links, storage keys and data formats. Updated the Denizens script and stylesheet cache tokens. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Adventurer faction reputation feature removed — 12 December 2026
 
 - Removed the Faction reputation panel from the Adventurer Edit section, including its faction selector, add action and per-faction score controls.

@@ -63,7 +63,7 @@ function renderMagicItems(){
   const fav=itemState.favourites.includes(item.name),expanded=itemState.expanded===item.id;
   const rarityClass=item.rarity?'rarity-'+item.rarity.toLowerCase().replace(/\s+/g,'-'):'';
   const metadata=item.kind==='magic'
-   ?'<span class="magic-item-tag '+rarityClass+'">'+esc(item.rarity||'Rarity unspecified')+'</span><span class="magic-item-tag">'+esc(item.type||'Magic item')+'</span>'+(item.attunement===true?'<span class="magic-item-tag">Requires attunement</span>':item.attunement===false?'<span class="magic-item-tag">No attunement</span>':'')
+   ?'<span class="magic-item-tag '+rarityClass+'">'+esc(item.rarity||'Rarity unspecified')+'</span><span class="magic-item-tag">'+esc(item.type||'Magic item')+'</span>'+(item.attunement===true?'<span class="magic-item-tag">Attunement</span>':'')
    :'<span class="magic-item-tag item-kind-equipment">'+esc(item.category)+'</span>'+(item.cost?'<span class="magic-item-tag">Cost '+esc(item.cost)+'</span>':'')+(item.weight&&item.weight!=='—'?'<span class="magic-item-tag">Weight '+esc(item.weight)+'</span>':'');
   const detail=item.kind==='magic'
    ?'<p class="magic-item-source">Source: '+esc(item.source||'Unspecified')+'</p><div class="magic-item-description-text">'+formatMagicItemDescription(item.description||'No description is available for this item.')+'</div>'

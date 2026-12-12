@@ -1,3 +1,11 @@
+## Denizens overview and profile control layout — 12 December 2026
+
+- Removed the repeated introductory overview panels from Discover denizens, Create a denizen and My denizens. The workspace tabs and all section content remain in place.
+- Corrected the Denizen dossier close control so it stays a compact square button rather than inheriting full-width button sizing.
+- Constrained dossier navigation tabs to their natural content width with horizontal scrolling when needed. Kept profile action buttons and relationship remove controls compact, and added min-width/overflow protections to the dossier content for narrow screens.
+- Updated scoped Denizens CSS and the stylesheet cache token only. No Denizen JavaScript, profile fields, saved records, relationships, storage keys or user data changed.
+- Static CSS brace-balance check passed. Live desktop-browser and mobile Safari verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Campaign journal icon alignment and desktop hover correction — 12 December 2026
 
 - Retained the five self-contained vector illustrations for Notes, Denizens, Adventurers, Weather and Treasure; no icon artwork or rendering logic was reverted.

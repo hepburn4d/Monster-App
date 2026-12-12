@@ -5511,3 +5511,206 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   }
   #campaignScreen .campaign-rest-ink small{font-size:12px!important}
 }
+
+
+/* Campaign journal: pinned parchment quest notices and leather session action */
+.campaign-quest-board{
+  border-color:#4b2e1b;
+  box-shadow:
+    inset 0 0 0 2px rgba(221,177,116,.34),
+    inset 0 0 0 7px rgba(45,25,13,.34),
+    inset 0 0 22px rgba(31,17,9,.42),
+    0 5px 13px rgba(0,0,0,.3);
+}
+.campaign-quest-board>.campaign-collapsible-summary{
+  min-height:54px;
+  padding:9px 13px;
+  border:1px solid rgba(225,185,128,.48);
+  border-radius:6px;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,220,168,.045) 0 2px,transparent 2px 7px),
+    linear-gradient(180deg,#98613a 0%,#754526 100%);
+  box-shadow:inset 0 1px 0 rgba(255,225,177,.2),0 2px 5px rgba(25,13,7,.28);
+}
+.campaign-quest-board>.campaign-collapsible-summary strong{
+  color:#f3dfb8;
+  font:700 clamp(19px,3vw,25px)/1.15 Georgia,serif;
+  letter-spacing:.015em;
+}
+.campaign-quest-board>.campaign-collapsible-summary span{
+  color:#f0d5a7;
+  font-size:13px;
+  font-weight:750;
+}
+.campaign-quest-board>.campaign-collapsible-summary:after{
+  color:#f0d28e;
+  font-size:25px;
+}
+.campaign-quest-toolbar{
+  margin:12px 0 15px;
+}
+.campaign-quest-toolbar .campaign-primary{
+  width:100%;
+  min-height:48px;
+  border:1px solid rgba(231,194,143,.45);
+  border-radius:7px;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,225,180,.045) 0 2px,transparent 2px 8px),
+    linear-gradient(180deg,#98613a,#774827);
+  color:#f8e8ca;
+  font-size:16px;
+  font-weight:750;
+  box-shadow:inset 0 1px 0 rgba(255,230,190,.18),0 3px 7px rgba(25,13,7,.25);
+}
+.campaign-quest-list{
+  gap:13px;
+  padding:7px 3px 5px;
+}
+.campaign-quest-card{
+  overflow:visible;
+  padding:0;
+  border:1px solid #b18a52;
+  border-radius:3px;
+  background:linear-gradient(135deg,#f1e2bd 0%,#e8d2a3 48%,#dfc28b 100%);
+  box-shadow:0 3px 7px rgba(29,16,8,.34),inset 0 0 0 1px rgba(255,250,224,.58);
+}
+.campaign-quest-card:before{
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:-9px;
+  left:50%;
+  width:17px;
+  height:17px;
+  border:1px solid #78532c;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:radial-gradient(circle at 34% 28%,#f8e4b6 0 10%,#c99b58 35%,#76502b 78%,#4a301b 100%);
+  box-shadow:0 2px 4px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,245,215,.75);
+}
+.campaign-quest-details{
+  padding:8px 9px 6px!important;
+}
+.campaign-quest-details>summary,
+.campaign-quest-details>summary.campaign-quest-summary{
+  min-height:65px;
+  padding:13px 13px 10px!important;
+  color:#3d2a18!important;
+}
+.campaign-quest-summary>strong{
+  color:#3b2918!important;
+  font:700 clamp(17px,2.5vw,22px)/1.2 Georgia,serif!important;
+  letter-spacing:.005em;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.campaign-quest-summary-meta{
+  gap:8px;
+}
+.campaign-quest-summary-meta em{
+  padding:5px 8px;
+  border:1px solid #987345;
+  border-radius:999px;
+  background:#fff3d5;
+  color:#49331c;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.07em;
+}
+.campaign-quest-status.active{color:#315b3e}
+.campaign-quest-status.completed{color:#71501d}
+.campaign-quest-status.failed{color:#873c32}
+.campaign-quest-status.paused{color:#4d5661}
+.campaign-quest-expand{
+  color:#75552b!important;
+  font-size:21px;
+  font-weight:800;
+}
+.campaign-quest-details[open] .campaign-quest-expand{
+  color:#51391d!important;
+}
+.campaign-quest-expanded{
+  padding:0 13px 13px;
+  color:#392716;
+}
+.campaign-quest-card-head select{
+  border-color:#9c7b4d;
+  background:#f7e9c9;
+  color:#382717;
+  font-size:12px;
+  font-weight:700;
+}
+.campaign-quest-card label{
+  color:#594127;
+  font-size:11px;
+  font-weight:800;
+}
+.campaign-quest-card textarea{
+  min-height:78px;
+  border:1px solid #b69a6c;
+  background:rgba(255,249,231,.86);
+  color:#302216;
+  font:14px/1.5 system-ui,sans-serif;
+}
+.campaign-quest-card textarea::placeholder{
+  color:#78664e;
+  opacity:1;
+}
+.campaign-quest-remove{
+  border-color:#a66a5e;
+  background:#f5ded4;
+  color:#71372e;
+  font-size:11px;
+  font-weight:750;
+}
+.campaign-quest-empty{
+  border-color:#c6a36c;
+  background:rgba(245,228,192,.9);
+  color:#49351f;
+  font-size:14px;
+}
+.campaign-new-session-button{
+  min-height:48px;
+  padding:10px 17px;
+  gap:9px;
+  border:1px solid #c6a35b;
+  border-radius:10px;
+  background:
+    linear-gradient(135deg,rgba(255,230,177,.08),transparent 48%),
+    linear-gradient(180deg,#57442b 0%,#382b1d 100%);
+  color:#f6e5c2;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.015em;
+  box-shadow:inset 0 1px 0 rgba(255,225,174,.18),0 3px 8px rgba(0,0,0,.3);
+  -webkit-tap-highlight-color:transparent;
+}
+.campaign-new-session-button>span{
+  color:#f1d28e;
+  font-size:21px;
+  line-height:1;
+}
+.campaign-new-session-button:active{
+  transform:translateY(1px);
+  background:linear-gradient(180deg,#493821,#302417);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.28);
+}
+@media(max-width:520px){
+  .campaign-quest-board{padding:8px 7px 10px;border-width:5px}
+  .campaign-quest-board>.campaign-collapsible-summary{min-height:49px;padding:8px 10px}
+  .campaign-quest-board>.campaign-collapsible-summary strong{font-size:19px}
+  .campaign-quest-board>.campaign-collapsible-summary span{font-size:12px}
+  .campaign-quest-toolbar .campaign-primary{min-height:46px;font-size:15px}
+  .campaign-quest-list{gap:12px;padding:7px 3px 5px}
+  .campaign-quest-details{padding:7px 7px 5px!important}
+  .campaign-quest-details>summary,
+  .campaign-quest-details>summary.campaign-quest-summary{min-height:60px;padding:12px 9px 9px!important;gap:7px}
+  .campaign-quest-summary>strong{font-size:17px!important}
+  .campaign-quest-summary-meta{gap:6px}
+  .campaign-quest-summary-meta em{padding:4px 6px;font-size:9px}
+  .campaign-quest-expand{font-size:19px}
+  .campaign-quest-expanded{padding:0 9px 11px}
+  .campaign-quest-card-head select{min-width:110px}
+  .campaign-quest-card textarea{font-size:14px}
+  .campaign-new-session-button{min-height:46px;padding:9px 12px;font-size:13px}
+}

@@ -16,9 +16,9 @@ const classes=['Artificer','Barbarian','Bard','Cleric','Druid','Fighter','Monk',
 let players=[],activeId=null,activeSection='overview';
 const $=id=>document.getElementById(id),num=v=>Number(v)||0,mod=v=>Math.floor((num(v)-10)/2),bonus=level=>Math.ceil(num(level)/4)+1,uid=()=>Math.random().toString(36).slice(2,10);
 const escp=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function fresh(name='New character'){return{id:uid(),name,owner:'',campaignIds:'all',class:'',species:'',background:'',subclass:'',feats:[],level:1,xp:0,abilities:{STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10},saves:[],skills:[],expertise:[],hp:8,maxHp:8,tempHp:0,tempHpMax:0,speed:30,hitDice:'1d8',initiativeBonus:0,armour:'unarmoured',shield:false,itemAcBonus:0,inventory:[],spells:[],cp:0,sp:0,ep:0,gp:0,pp:0,weight:0,alignment:'',languages:'Common',size:'Medium',notes:''};}
+function fresh(name='New character'){return{id:uid(),name,owner:'',campaignIds:'all',class:'',species:'',background:'',subclass:'',feats:[],level:1,xp:0,abilities:{STR:10,DEX:10,CON:10,INT:10,WIS:10,CHA:10},saves:[],skills:[],expertise:[],hp:8,maxHp:8,tempHp:0,tempHpMax:0,speed:30,hitDice:'1d8',initiativeBonus:0,armour:'unarmoured',shield:false,itemAcBonus:0,inventory:[],spells:[],cp:0,sp:0,ep:0,gp:0,pp:0,weight:0,alignment:'',languages:'Common',size:'Medium',notes:'',reputation:{}};}
 function save(){const saved=window.DMStorage?.write(STORE,{players,activeId})??false;$('playerSaveStatus').textContent=saved?'Saved locally':'Unable to save';}
-function normalizePlayer(record){const source=record&&typeof record==='object'?record:{};const defaults=fresh(typeof source.name==='string'&&source.name?source.name:'New character');const objectValue=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};const arrayValue=value=>Array.isArray(value)?value:[];return{...defaults,...source,id:source.id||defaults.id,campaignIds:source.campaignIds==='all'||source.campaignIds===undefined?'all':Array.isArray(source.campaignIds)&&source.campaignIds.length?source.campaignIds.filter(x=>typeof x==='string'):'all',abilities:{...defaults.abilities,...objectValue(source.abilities)},saves:arrayValue(source.saves),skills:arrayValue(source.skills),expertise:arrayValue(source.expertise),feats:arrayValue(source.feats).filter(x=>typeof x==='string'),inventory:arrayValue(source.inventory).filter(item=>item&&typeof item==='object'),spells:arrayValue(source.spells).filter(spell=>spell&&typeof spell==='object'),tempHpMax:Math.max(Math.max(0,num(source.tempHp)),num(source.tempHpMax))};}
+function normalizePlayer(record){const source=record&&typeof record==='object'?record:{};const defaults=fresh(typeof source.name==='string'&&source.name?source.name:'New character');const objectValue=value=>value&&typeof value==='object'&&!Array.isArray(value)?value:{};const arrayValue=value=>Array.isArray(value)?value:[];return{...defaults,...source,id:source.id||defaults.id,campaignIds:source.campaignIds==='all'||source.campaignIds===undefined?'all':Array.isArray(source.campaignIds)&&source.campaignIds.length?source.campaignIds.filter(x=>typeof x==='string'):'all',abilities:{...defaults.abilities,...objectValue(source.abilities)},saves:arrayValue(source.saves),skills:arrayValue(source.skills),expertise:arrayValue(source.expertise),feats:arrayValue(source.feats).filter(x=>typeof x==='string'),reputation:Object.fromEntries(Object.entries(objectValue(source.reputation)).map(([name,value])=>[name,Math.max(-5,Math.min(5,num(value)))])),inventory:arrayValue(source.inventory).filter(item=>item&&typeof item==='object'),spells:arrayValue(source.spells).filter(spell=>spell&&typeof spell==='object'),tempHpMax:Math.max(Math.max(0,num(source.tempHp)),num(source.tempHpMax))};}
 function load(){const d=window.DMStorage?.read(STORE,{})??{};players=Array.isArray(d.players)?d.players.filter(p=>p&&typeof p==='object').map(normalizePlayer):[];const selected=players.find(p=>p.id===d.activeId);activeId=selected?.id||players[0]?.id||null;if(window.DMStorage)window.DMStorage.write(STORE,{players,activeId});}
 function active(){return players.find(p=>p.id===activeId)||null;}
 function visiblePlayers(){return players.filter(p=>isVisibleInActiveCampaign({campaignIds:p.campaignIds??'all'}));}
@@ -36,7 +36,7 @@ const initiative=dex+num(p.initiativeBonus);
 const tempHpCurrent=Math.max(0,num(p.tempHp)),tempHpMax=Math.max(tempHpCurrent,num(p.tempHpMax)),tempHpPercent=tempHpMax?Math.min(100,tempHpCurrent/tempHpMax*100):0;
 const hpPercent=p.maxHp>0?Math.max(0,Math.min(100,p.hp/p.maxHp*100)):0;$('playerHeaderAc').textContent=ac;$('playerCombatStats').innerHTML='<div class="player-stat player-hp-stat" style="--player-hp-percent:'+hpPercent+'%"><span>HIT POINTS</span><strong id="playerHpValue">'+p.hp+' / '+p.maxHp+'</strong><div class="player-hp-buttons"><button type="button" data-hp-change="-10" aria-label="Take 10 damage">−10</button><button type="button" data-hp-change="-1" aria-label="Take 1 damage">−</button><button type="button" data-hp-change="1" aria-label="Restore 1 hit point">＋</button><button type="button" data-hp-change="10" aria-label="Restore 10 hit points">＋10</button></div></div><div class="player-stat player-temp-hp-stat '+(num(p.tempHp)>0?'has-temp-hp':'')+'" style="--player-temp-hp-percent:'+tempHpPercent+'%"><span>TEMPORARY HP</span><strong id="playerTempHpValue">'+Math.max(0,num(p.tempHp))+'</strong><div class="player-hp-buttons"><button type="button" data-temp-hp-change="-10" aria-label="Remove 10 temporary hit points">−10</button><button type="button" data-temp-hp-change="-1" aria-label="Remove 1 temporary hit point">−</button><button type="button" data-temp-hp-change="1" aria-label="Add 1 temporary hit point">＋</button><button type="button" data-temp-hp-change="10" aria-label="Add 10 temporary hit points">＋10</button></div></div>'+[['INITIATIVE',signed(initiative),'Dexterity based'],['PROFICIENCY',signed(prof),'Level '+p.level],['SPEED',p.speed+' ft.','Walking speed'],['PASSIVE PERCEPTION',passive,'Wisdom (Perception)'],['SPELL SAVE DC',8+prof+mod(p.abilities[spellAbility(p.class)]||10),'Based on '+spellAbility(p.class)],['SPELL ATTACK',signed(prof+mod(p.abilities[spellAbility(p.class)]||10)),'Spellcasting modifier']].map(([label,value,note])=>'<div class="player-stat"><span>'+label+'</span><strong>'+value+'</strong><small>'+note+'</small></div>').join('');
 $('playerDerivedStats').innerHTML='<span class="player-derived-pill">AC '+ac+'</span><span class="player-derived-pill">Dexterity '+signed(dex)+'</span><span class="player-derived-pill">Passive Perception '+passive+'</span><span class="player-derived-pill">Proficiency '+signed(prof)+'</span>';
-renderInventory(p);renderSpells(p);renderActions(p);renderPlayerFeats(p);populateItemChoices();populateCharacterOptions(p);renderPlayerCampaignScope(p);
+renderInventory(p);renderSpells(p);renderActions(p);renderPlayerFeats(p);renderPlayerReputation(p);populateItemChoices();populateCharacterOptions(p);renderPlayerCampaignScope(p);
 }
 function calculatePlayerAC(p){const dex=mod(p.abilities.DEX),wis=mod(p.abilities.WIS);let ac=10+dex;if(p.armour==='light')ac=11+dex;if(p.armour==='studded')ac=12+dex;if(p.armour==='medium')ac=13+Math.min(2,dex);if(p.armour==='halfplate')ac=15+Math.min(2,dex);if(p.armour==='heavy')ac=16;if(p.armour==='plate')ac=18;if(p.armour==='mage')ac=13+dex;if(p.armour==='monk')ac=10+dex+wis;return ac+(p.shield?2:0)+num(p.itemAcBonus);}
 function signed(n){return(n>=0?'+':'')+n;}
@@ -58,6 +58,18 @@ function renderPlayerFeatPicker(){
 function openPlayerFeatPicker(){const p=active();if(!p){$('playerSaveStatus').textContent='Select a character first';return;}selectedPlayerFeat=null;$('playerFeatSearch').value='';renderPlayerFeatPicker();$('playerFeatPicker').hidden=false;}
 function addSelectedPlayerFeat(){const p=active(),feat=(window.FAERUN_DATA?.feats||[]).find(f=>f.name===selectedPlayerFeat);if(!p||!feat)return;if(!p.feats.includes(feat.name))p.feats.push(feat.name);$('playerFeatPicker').hidden=true;render();save();}
 function renderPlayerFeats(p){const el=$('playerFeatList');if(!el)return;el.innerHTML=p.feats.length?p.feats.map((x,i)=>{const feat=(window.FAERUN_DATA?.feats||[]).find(f=>f.name===x);return '<span class="player-feat-chip" data-player-feat-info="'+i+'" title="Tap for feat details">'+escp(x)+(feat?'<small>'+escp(feat.category)+'</small>':'')+'<button type="button" class="player-feat-remove" data-player-feat-remove="'+i+'" aria-label="Remove '+escp(x)+'">×</button></span>';}).join(''):'<span class="player-item-empty">No feats added yet.</span>';}
+function renderPlayerReputation(p){
+ const select=$('playerReputationFaction'),list=$('playerReputationList');
+ const factions=window.FAERUN_DATA?.factions||[],tracked=p.reputation&&typeof p.reputation==='object'&&!Array.isArray(p.reputation)?p.reputation:{};
+ const available=factions.filter(f=>!Object.prototype.hasOwnProperty.call(tracked,f.name));
+ select.innerHTML='<option value="">Choose a faction…</option>'+available.map(f=>'<option value="'+escp(f.name)+'">'+escp(f.name)+'</option>').join('');
+ $('addPlayerReputationFaction').disabled=!available.length;
+ const names=Object.keys(tracked);
+ list.innerHTML=names.length?names.map(name=>{
+  const score=Math.max(-5,Math.min(5,num(tracked[name])));
+  return '<div class="player-reputation-row"><div class="player-reputation-name"><strong>'+escp(name)+'</strong><span>Reputation</span></div><div class="player-reputation-controls"><button type="button" data-faction-change="-1" data-faction-name="'+escp(name)+'" aria-label="Decrease '+escp(name)+' reputation" '+(score<=-5?'disabled':'')+'>−</button><strong aria-live="polite">'+score+'</strong><button type="button" data-faction-change="1" data-faction-name="'+escp(name)+'" aria-label="Increase '+escp(name)+' reputation" '+(score>=5?'disabled':'')+'>＋</button></div></div>';
+ }).join(''):'<p class="player-reputation-empty">Choose a faction above to start tracking your standing. Reputation ranges from −5 to +5.</p>';
+}
 function populatePlayerSpellFilters(){
  const levels=Array.from({length:10},(_,i)=>i);
  const levelFilter=$('playerSpellLevelFilter'),classFilter=$('playerSpellClassFilter'),schoolFilter=$('playerSpellSchoolFilter');
@@ -182,6 +194,24 @@ $('playerSpellPickerResults').addEventListener('click',e=>{
  if(!p||!name)return;
  addSpell(name);
  renderPlayerSpellPicker();
+});
+$('playerWorkspace').addEventListener('click',e=>{
+ const add=e.target.closest('#addPlayerReputationFaction');
+ if(add){
+  const p=active(),name=$('playerReputationFaction').value;
+  if(!p||!name)return;
+  if(!p.reputation||typeof p.reputation!=='object'||Array.isArray(p.reputation))p.reputation={};
+  if(!Object.prototype.hasOwnProperty.call(p.reputation,name))p.reputation[name]=0;
+  render();save();return;
+ }
+ const change=e.target.closest('[data-faction-change]');
+ if(change){
+  const p=active(),name=change.dataset.factionName;
+  if(!p||!name)return;
+  if(!p.reputation||typeof p.reputation!=='object'||Array.isArray(p.reputation))p.reputation={};
+  p.reputation[name]=Math.max(-5,Math.min(5,num(p.reputation[name])+num(change.dataset.factionChange)));
+  render();save();
+ }
 });
 $('playerWorkspace').addEventListener('click',e=>{const slot=e.target.closest('[data-spell-slot]');if(slot){const p=active();if(!p)return;if(!p.spellSlotUsed||typeof p.spellSlotUsed!=='object')p.spellSlotUsed={};const key=slot.dataset.spellSlot,index=num(slot.dataset.slotIndex),used=num(p.spellSlotUsed[key]);p.spellSlotUsed[key]=index<used?index:index+1;renderSpellSlots(p);save();return;}const tempBtn=e.target.closest('[data-temp-hp-change]');const p=active();if(tempBtn&&p&&$('playerCombatStats').contains(tempBtn)){const previousTempHp=Math.max(0,num(p.tempHp)),nextTempHp=Math.max(0,previousTempHp+num(tempBtn.dataset.tempHpChange));p.tempHp=nextTempHp;if(nextTempHp>previousTempHp)p.tempHpMax=nextTempHp;else if(nextTempHp===0)p.tempHpMax=0;render();save();return;}const btn=e.target.closest('[data-hp-change]');if(!btn||!p||!$('playerCombatStats').contains(btn))return;const change=num(btn.dataset.hpChange);if(change<0){let damage=-change;const absorbed=Math.min(num(p.tempHp),damage);p.tempHp-=absorbed;if(p.tempHp<=0)p.tempHpMax=0;damage-=absorbed;p.hp=Math.max(0,num(p.hp)-damage);}else p.hp=Math.min(num(p.maxHp),num(p.hp)+change);render();save();});
 $('resetPlayerSpellSlots').addEventListener('click',()=>{const p=active();if(!p)return;p.spellSlotUsed={};renderSpellSlots(p);save();});

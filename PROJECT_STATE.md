@@ -1,3 +1,10 @@
+## Denizen library card click target and single close action — 12 December 2026
+
+- Removed the trailing chevron button from saved Denizen cards. The complete card is now the open target, with pointer and keyboard (Enter/Space) activation and a visible focus treatment.
+- Removed the duplicate X control from the Denizen dossier header. The existing footer Close action remains, as does backdrop dismissal.
+- Preserved the saved-card content, profile actions, all event delegation for other Denizens controls, and every saved record/storage key. Updated the Denizens script and stylesheet cache tokens.
+- No saved Denizen data or profile fields changed. Static source checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed.
+
 ## Denizen dossier top alignment and close-button placement — 12 December 2026
 
 - Anchored the dossier modal to the top of the viewport on mobile instead of bottom-aligning it. Switching between tabs with different content heights now keeps the dialog's top edge in a stable position; the body remains the scrollable content area within the viewport.

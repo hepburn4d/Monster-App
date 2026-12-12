@@ -1,3 +1,10 @@
+## Denizen dossier top alignment and close-button placement — 12 December 2026
+
+- Anchored the dossier modal to the top of the viewport on mobile instead of bottom-aligning it. Switching between tabs with different content heights now keeps the dialog's top edge in a stable position; the body remains the scrollable content area within the viewport.
+- Explicitly placed the compact close button at the far right of the full-width dossier header, independent of the title block.
+- Added mobile safe-area-aware spacing and a dynamic viewport-height cap for Safari. No Denizen JavaScript, saved profiles, relationships, storage keys or user data changed.
+- CSS-only presentation update with a refreshed stylesheet cache token. Static CSS checks completed; live desktop and mobile Safari verification remains with the app owner.
+
 ## Campaign session paper icon artwork and alignment correction — 12 December 2026
 
 - Restored the detailed illustrated sprite artwork for Notes, Denizens, Adventurers, Weather and Treasure instead of the simplified outline SVG substitutes. Existing sprite-sheet positions and the other category illustrations are retained.

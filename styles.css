@@ -1393,6 +1393,9 @@ details[open]>.dm-expand-trigger .dm-expand-icon,details[open] .dm-expand-icon{t
 .spell-fav.dm-favourite-button.is-fav{color:#ffd36e;border-color:#c49a4e;background:#4b3d27}
 .magic-item-shell{position:relative;min-width:0}
 .magic-item-shell.expanded{grid-column:1/-1}
+/* Expanded item cards span the complete catalogue row, matching expanded spell cards. */
+.item-list>.magic-item-shell.expanded{grid-column:1 / -1;width:100%;min-width:0}
+.item-list>.magic-item-shell.expanded>.magic-item{width:100%;min-width:0}
 .magic-item-main.dm-expand-trigger{padding-right:118px!important}
 .magic-item-favourite.dm-favourite-button{position:absolute;top:10px;right:10px;z-index:2;transform:none}
 .magic-item-favourite.dm-favourite-button.active{color:#ffd36e;border-color:#c49a4e;background:#4b3d27}

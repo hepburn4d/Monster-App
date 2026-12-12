@@ -1,3 +1,9 @@
+## Adventurer coin fields on one row — 12 December 2026
+
+- Kept CP, SP, GP and PP in a single four-column row at all viewport widths, including mobile. Tightened the inter-field gap and input padding/font sizing so the four fields fit within narrow screens while remaining touch-friendly.
+- Preserved the copper, silver, gold and platinum denomination colours. No JavaScript, character data, storage keys or record formats changed.
+- Refreshed the stylesheet cache token. Static regression checks and owner verification in the live app, including narrow mobile Safari, remain required; this change is not considered tested until confirmed in the live app.
+
 ## Adventurer coins-only panel — 12 December 2026
 
 - Renamed the Adventurer wealth panel to “Coins” and reduced its visible fields to CP, SP, GP and PP. Electrum (EP) and carried weight are no longer displayed.

@@ -1,3 +1,9 @@
+## Expanded item cards use full catalogue width — 12 December 2026
+
+- Corrected the Items catalogue grid so an expanded equipment or magical-item card explicitly spans the full row, matching the expanded Spell card layout on desktop and mobile.
+- Scoped the width rule to expanded item shells and their details panel. Collapsed items retain the existing two-column desktop grid and single-column mobile layout; favourites, expansion behaviour, filters, saved preferences and item data are unchanged.
+- CSS-only presentation change; refreshed the stylesheet cache token in index.html. Static regression checks and live desktop/mobile Safari verification remain required. This change is not considered tested until confirmed by the owner in the live app.
+
 ## Character faction reputation controls — 12 December 2026
 
 - Added the eight factions listed in *Forgotten Realms: Heroes of Faerûn* to a faction selector in the character Edit section. Factions can be added to an individual character's reputation tracker.

@@ -1,3 +1,10 @@
+## Campaign Quest Board timber texture and tighter spacing — 12 December 2026
+
+- Tightened the vertical gap between the Quest Board heading and Add quest control. Reduced the heading's bottom margin, removed the body's extra top padding, and removed the toolbar's top margin while retaining a small consistent breathing space beneath the action.
+- Replaced the simulated CSS plank/grain backgrounds on the board, title plaque and Add quest action with a generated 320 × 320 WebP timber texture at assets/quest-board-wood.webp. Kept subtle dark overlays for readable text, plus the existing inset frame and shadow treatment.
+- Kept the parchment quest notices, pins/status styling, collapse behaviour, quest count, Add quest button ID/handler, campaign data, storage keys and saved records unchanged. No JavaScript changes.
+- Updated the stylesheet cache token. Static source checks completed; GitHub Actions and live desktop/mobile Safari visual and interaction verification remain required. This build is not considered tested until confirmed in the live app.
+
 ## Combat encounter CR indicator returned to the top control row — 12 December 2026
 
 - Replaced the oversized three-column grid and mobile second-row treatment with a single non-wrapping flex row. The CR indicator remains between the Home button and monster-tab arrows on desktop and mobile.

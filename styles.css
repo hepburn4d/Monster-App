@@ -5875,3 +5875,30 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   }
 }
 
+
+/* Campaign Quest Board finishing pass: real timber texture and tighter title/action spacing. */
+#campaignScreen .campaign-quest-board{
+  background-color:#633a23;
+  background-image:linear-gradient(180deg,rgba(27,14,8,.16),rgba(27,14,8,.3)),url("assets/quest-board-wood.webp");
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+}
+#campaignScreen .campaign-quest-board>.campaign-collapsible-summary{
+  margin-bottom:4px;
+  background-image:linear-gradient(180deg,rgba(24,12,6,.28),rgba(24,12,6,.48)),url("assets/quest-board-wood.webp");
+  background-position:center 34%;background-size:cover;background-repeat:no-repeat;
+  border-color:rgba(54,31,17,.9);
+  box-shadow:inset 0 1px 0 rgba(255,224,177,.18),0 2px 4px rgba(20,10,5,.3);
+}
+#campaignScreen .campaign-quest-board>.campaign-collapsible-summary strong{color:#fff0cf;text-shadow:0 1px 3px rgba(0,0,0,.72)}
+#campaignScreen .campaign-quest-body{padding-top:0}
+#campaignScreen .campaign-quest-toolbar{margin:0 0 10px}
+#campaignScreen .campaign-quest-toolbar .campaign-primary{
+  background-image:linear-gradient(180deg,rgba(24,12,6,.2),rgba(24,12,6,.42)),url("assets/quest-board-wood.webp");
+  background-position:center 48%;background-size:cover;background-repeat:no-repeat;
+  border-color:rgba(54,31,17,.9);
+  box-shadow:inset 0 1px 0 rgba(255,224,177,.16),0 2px 4px rgba(20,10,5,.28);
+  color:#fff0d2;text-shadow:0 1px 2px rgba(0,0,0,.65);
+}
+#campaignScreen .campaign-quest-toolbar .campaign-primary:hover{
+  background-image:linear-gradient(180deg,rgba(24,12,6,.12),rgba(24,12,6,.32)),url("assets/quest-board-wood.webp");
+}

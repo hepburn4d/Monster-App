@@ -1,3 +1,10 @@
+## Campaign session paper icon artwork and alignment correction — 12 December 2026
+
+- Restored the detailed illustrated sprite artwork for Notes, Denizens, Adventurers, Weather and Treasure instead of the simplified outline SVG substitutes. Existing sprite-sheet positions and the other category illustrations are retained.
+- Standardised all session-paper entry rows (including time passage, rests, encounters and locations) onto one fixed icon / title / action column layout. Icon boxes share a common left edge and title text begins after the same consistent gap on desktop and mobile.
+- Kept the parchment background, handwritten labels, category-specific artwork, expansion controls, delete controls and entry interactions. No session event records, IDs, storage keys or saved user data changed.
+- Updated Campaign icon rendering, scoped session CSS and cache tokens. Static JavaScript/CSS checks and live desktop/mobile Safari verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Denizens overview and profile control layout — 12 December 2026
 
 - Removed the repeated introductory overview panels from Discover denizens, Create a denizen and My denizens. The workspace tabs and all section content remain in place.

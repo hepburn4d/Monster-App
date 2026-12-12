@@ -1,3 +1,10 @@
+## Corrected condition summary placement — 12 December 2026
+
+- Corrected the previous implementation after clarification: active condition names now appear in small text beneath the monster name inside the monster stat-block hero/header banner, not on the encounter tab.
+- Multiple active conditions are separated by a centred dot and the line is hidden when no conditions are active. It updates whenever a condition is toggled and follows the active monster instance.
+- Reverted the unintended condition-name addition to encounter tabs; the existing numeric condition badge remains unchanged. Existing saved encounter data, condition state, IDs and storage keys are preserved.
+- Added scoped responsive header styling and refreshed the stylesheet cache token. JavaScript syntax and static regression checks are required; live desktop and mobile Safari verification remains with the owner.
+
 ## Encounter tab condition names — 12 December 2026
 
 - Kept the existing numeric active-condition badge and added the actual condition names in a compact second line beneath each monster name in the combat encounter tabs. Multiple conditions are separated by a centred dot; the line is omitted when no conditions are active.

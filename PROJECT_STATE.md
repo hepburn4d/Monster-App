@@ -1,3 +1,10 @@
+## Home-screen scroll behaviour — 12 December 2026
+
+- Removed the generic bottom padding from the home screen so the menu no longer creates an artificial scroll area on larger displays.
+- Added a measured home-only scroll lock: when the visible home content fits within the viewport, document scrolling is disabled; when content exceeds the viewport (including expanded Settings, narrower screens or resized windows), normal scrolling remains available.
+- The check is refreshed after viewport/orientation changes, page restoration, visibility changes and home-menu content/visibility updates. Other app sections retain their existing scrolling behaviour. No saved data or storage formats changed.
+- Static JavaScript syntax and project regression checks, plus live verification on iPadOS 15 and current browsers, remain required.
+
 ## iPadOS 15 Safari colour fallback pass — 12 December 2026
 
 - Added explicit fallback styling for home-menu card outlines and numeric badges, plus monster-tab borders and health fill. These declarations avoid relying solely on CSS `color-mix()`, which is unsupported by Safari 15.8; newer browsers continue to use the existing richer colour-mix declarations where supported.

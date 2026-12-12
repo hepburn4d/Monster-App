@@ -5807,3 +5807,43 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   #campaignScreen .campaign-rest-ink small{font-size:15px!important}
   #campaignScreen .campaign-day-transition{font-size:16px!important}
 }
+
+
+/* Campaign journal day change: show only the destination date, with the
+   elapsed day count on its own quieter line beneath. */
+#campaignScreen .campaign-day-transition{
+  display:block!important;
+  text-align:center!important;
+}
+#campaignScreen .campaign-day-transition-date-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+#campaignScreen .campaign-day-transition-date-row:before,
+#campaignScreen .campaign-day-transition-date-row:after{
+  content:"";
+  flex:1 1 auto;
+  min-width:12px;
+  border-top:1px solid #000;
+}
+#campaignScreen .campaign-day-transition-date{
+  flex:0 1 auto;
+  color:#000!important;
+  font-size:18px!important;
+  font-weight:850!important;
+  line-height:1.25!important;
+}
+#campaignScreen .campaign-day-transition-count{
+  display:block;
+  margin-top:2px;
+  color:#514331!important;
+  font:italic 12px/1.25 Georgia,serif!important;
+  font-weight:600!important;
+  text-shadow:none!important;
+}
+@media(max-width:520px){
+  #campaignScreen .campaign-day-transition-date-row{gap:7px}
+  #campaignScreen .campaign-day-transition-date{font-size:16px!important}
+  #campaignScreen .campaign-day-transition-count{font-size:11px!important}
+}

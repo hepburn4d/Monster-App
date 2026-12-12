@@ -5090,12 +5090,12 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   background:rgba(125,141,160,.16);
   color:#d9e1ea;
 }
-#itemsScreen .magic-item.equipment-item .magic-item-favourite{
+#itemsScreen .magic-item-shell.equipment-item .magic-item-favourite{
   border-color:rgba(167,181,197,.34);
   background:#252d38;
   color:#c3ccd7;
 }
-#itemsScreen .magic-item.equipment-item .magic-item-favourite.active{
+#itemsScreen .magic-item-shell.equipment-item .magic-item-favourite.active{
   color:#f4cf79;
   border-color:#c49a4e;
   background:#4b3d27;
@@ -5108,7 +5108,7 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   border-color:#a98bd2;
   background:rgba(116,77,160,.34);
 }
-#itemsScreen .magic-item.equipment-item .magic-item-favourite.active{
+#itemsScreen .magic-item-shell.equipment-item .magic-item-favourite.active{
   color:#edf2f7;
   border-color:#aebdce;
   background:rgba(125,141,160,.28);

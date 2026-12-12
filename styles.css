@@ -6563,3 +6563,9 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
 
 /* Adventurer sheet navigation — keep every section tab the same ten-character width. */
 #playersScreen .player-jumpbar button{box-sizing:border-box;flex:0 0 10ch;width:10ch;min-width:10ch;padding-left:4px;padding-right:4px;text-align:center;white-space:nowrap}
+
+
+/* Adventurer character tabs — fixed footprint with ellipsis for long character names. */
+#playersScreen .player-tabs .player-tab{box-sizing:border-box;display:flex;flex:0 0 14ch;width:14ch;min-width:14ch;align-items:center;gap:4px;padding-left:9px;padding-right:9px}
+#playersScreen .player-tabs .player-tab-name{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#playersScreen .player-tabs .player-tab-remove{flex:0 0 auto;margin-left:0}

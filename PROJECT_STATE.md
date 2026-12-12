@@ -1,3 +1,9 @@
+## Fix visible escaped newlines at page top — 12 December 2026
+
+- Replaced the three literal backslash-n sequences between the document head's font/resource link elements with real HTML line breaks. These escaped characters were being interpreted as stray text by the browser and could appear at the top of the page.
+- Kept the manifest, Google Fonts preconnects, Caveat stylesheet, resource order and all page content unchanged. No JavaScript, navigation, storage keys or user data changed.
+- Static source check confirms the document head no longer contains the malformed sequences. Live GitHub Pages and mobile Safari verification remains with the app owner.
+
 ## Roll Engine moved to the final home-menu position — 12 December 2026
 
 - Moved the complete Roll Engine menu card and its attached quick D20 roll control to the end of the main-menu grid, immediately below Denizens.

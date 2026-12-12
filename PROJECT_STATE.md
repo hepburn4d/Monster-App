@@ -1,3 +1,9 @@
+## Campaign journal entry artwork and hover layout stability — 12 December 2026
+
+- Replaced the missing image-sprite crops for Loot, Notes, Adventurers, Denizens and Weather with self-contained inline vector illustrations. These no longer depend on sprite-sheet cell positioning or external image decoding; the other entry categories continue using the existing sprite asset.
+- Fixed journal entry button geometry across hover, focus, active and expanded states, including fixed row heights, consistent padding and disabled transform/transition effects. This prevents hover styling from changing layout and shifting subsequent entries. Narrow-screen sizing is retained.
+- No campaign event data, IDs, saved sessions, storage keys or entry handlers changed. Updated Campaign JavaScript, scoped stylesheet and cache tokens. Live desktop/mobile Safari verification remains required; this change is not considered tested until confirmed.
+
 ## Campaign Quest Board overall status indicator removed — 12 December 2026
 
 - Hid the overall “X active” count beside the Quest Board heading to reduce duplicate status information.

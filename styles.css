@@ -5895,6 +5895,9 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   border-color:rgba(54,31,17,.9);
   box-shadow:inset 0 1px 0 rgba(255,224,177,.18),0 2px 4px rgba(20,10,5,.3);
 }
+
+/* Hide the redundant overall active-quest count; individual quest statuses remain visible. */
+#campaignScreen #campaignQuestCount{display:none!important}
 #campaignScreen .campaign-quest-board>.campaign-collapsible-summary strong{color:#fff0cf;text-shadow:0 1px 3px rgba(0,0,0,.72)}
 #campaignScreen .campaign-quest-body{padding-top:0}
 #campaignScreen .campaign-quest-toolbar{margin:0 0 10px}

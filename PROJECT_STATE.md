@@ -1,3 +1,12 @@
+## Wild Magic Surge panel refinement — 12 December 2026
+
+- Converted the Wild Magic Surge d100 roller into the same native collapsible panel pattern used elsewhere in the Roll Engine. It is collapsed by default on launch and uses the existing plus-to-cross expansion indicator.
+- Removed the dice emoji and standardised the action label to “Roll D100”.
+- Removed the “Result number” label and placed the number-entry field immediately to the right of the “Look up” button.
+- Removed the duplicate number badge above the effect description; the selected/rolled number remains visible in the lookup field.
+- Preserved all 100 effect entries, random rolling, physical-die lookup, validation and the existing result live region. No saved data, storage keys or other Roll Engine controls changed.
+- Updated index.html, loot.js, scoped styles.css and the stylesheet cache token. Static syntax, markup and project regression checks plus live desktop/mobile Safari verification remain required. This change is not considered tested until confirmed by the app owner.
+
 
 
 ## Wild Magic Surge d100 roller — 12 December 2026

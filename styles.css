@@ -6155,20 +6155,14 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  }
 }
 @media(max-width:520px){
- .campaign-session .campaign-journal-stop{
-  display:grid!important;
-  grid-template-columns:38px minmax(0,1fr) 18px!important;
-  align-items:center!important;
-  column-gap:7px!important;
+ .campaign-session .campaign-journal-stop,
+ .campaign-session .campaign-journal-stop:hover,
+ .campaign-session .campaign-journal-stop:focus,
+ .campaign-session .campaign-journal-stop:focus-visible,
+ .campaign-session .campaign-journal-stop:active,
+ .campaign-session .campaign-journal-stop[aria-expanded="true"]{
+  min-height:44px!important;height:44px!important;
  }
- .campaign-session .campaign-journal-symbol{
-  width:38px!important;height:38px!important;margin:0!important;
-  justify-self:start!important;
- }
- .campaign-session .campaign-journal-stop .campaign-event-summary{
-  min-width:0!important;margin:0!important;padding:0!important;
- }
- .campaign-session .campaign-journal-chevron{justify-self:end!important;margin:0!important}
  .campaign-session .campaign-journal-image--note svg,
  .campaign-session .campaign-journal-image--denizen svg,
  .campaign-session .campaign-journal-image--adventurer svg,

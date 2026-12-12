@@ -6286,3 +6286,18 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 #npcScreen .npc-library-card[role="button"]:hover,
 #npcScreen .npc-library-card[role="button"]:focus-visible{border-color:#9a805d;background:linear-gradient(145deg,#293541,#202b36);box-shadow:0 0 0 2px rgba(190,153,103,.16);outline:none}
 #npcScreen .npc-library-card[role="button"]:active{background:#202a34}
+
+/* Denizen dossier editing: keep navigation fixed above the scrollable form. */
+#npcProfileModal .npc-profile-dialog{min-height:0}
+#npcProfileModal .npc-profile-header,
+#npcProfileModal .npc-profile-tabs,
+#npcProfileModal .npc-profile-actions{position:relative;z-index:2;flex:0 0 auto}
+#npcProfileModal .npc-profile-tabs{background:#1b232d}
+#npcProfileModal .npc-profile-body{position:relative;z-index:1;flex:1 1 auto;min-height:0;max-height:none;overscroll-behavior:contain}
+#npcProfileModal .npc-profile-edit{position:static;display:block;width:100%;min-width:0;margin:0;padding:0;overflow:visible}
+#npcProfileModal .npc-profile-form-grid{position:static;display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#npcProfileModal .npc-profile-form-grid>*{position:relative;min-width:0;max-width:100%}
+#npcProfileModal .npc-profile-edit-actions{display:none!important}
+@media(max-width:520px){
+ #npcProfileModal .npc-profile-form-grid{grid-template-columns:minmax(0,1fr)}
+}

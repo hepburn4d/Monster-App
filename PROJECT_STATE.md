@@ -1,3 +1,11 @@
+## Campaign journal structured entries converted to parchment notes — 12 December 2026
+
+- Replaced the remaining dark expandable Campaign event cards with a shared handwritten parchment-journal entry pattern. This includes notes, treasure/loot, weather, Denizens (formerly NPCs), Adventurers (formerly characters), and the other generic event types such as quests, magical items and shop visits. Existing location, encounter, rest and time-passage entries keep their established bespoke journal treatments.
+- Added matching line-art icons for treasure chest, pen, person and dynamic weather conditions; other event types retain category-appropriate symbols. Entry titles, previews and in-world timestamps use the same Caveat handwritten font family as the surrounding journal annotations.
+- Each entry now opens a parchment information slip from its marker, with its existing title/details editing, quest status, linked-record action and delete behaviour retained. Existing campaign event objects, IDs, storage keys and saved records are unchanged.
+- Renamed Campaign entry labels from NPC/Character to Denizen/Adventurer, including the Add entry menu, composer fields and linked-record actions. The saved event kinds and linked record types remain the original values for backward compatibility.
+- Added one shared, scoped CSS pattern with narrow-screen/mobile Safari adjustments. Updated Campaign and stylesheet cache tokens. Static syntax and interaction-contract checks are required; live desktop/mobile Safari verification remains with the app owner. This change is not considered tested until confirmed in the live app.
+
 ## Campaign time-passage destination controls — 12 December 2026
 
 - Reworked the Campaign “Time passed” composer to show the current in-world date/time and a separate destination date/time.

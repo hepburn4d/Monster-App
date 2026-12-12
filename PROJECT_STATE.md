@@ -1,3 +1,9 @@
+## Roll Engine moved to the final home-menu position — 12 December 2026
+
+- Moved the complete Roll Engine menu card and its attached quick D20 roll control to the end of the main-menu grid, immediately below Denizens.
+- All other menu cards retain their existing order. The quick-roll button, feedback/effect elements, card IDs, navigation attributes and handlers are unchanged; this is an HTML ordering change only.
+- No feature logic, storage keys, campaign records or user data changed. Static source/order checks completed; live desktop and mobile Safari verification remains with the app owner.
+
 ## Campaign journal consistent handwriting and mobile map proportions — 12 December 2026
 
 - Standardised the free-standing handwritten session-journal annotations (time, long rest, encounter, location and day transition) on the Caveat web font. The font is loaded from Google Fonts so desktop and mobile use the same typeface rather than OS-specific cursive fallbacks.

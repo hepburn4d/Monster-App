@@ -6467,3 +6467,10 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 .monster-tab{background-color:#33252a;border-color:var(--tab-group-color,#99505a)}
 .monster-tab:before{background:var(--tab-group-color,#99505a);opacity:.38}
 .monster-tab.active{background-color:#3b3020}
+
+
+/* The home menu should not retain the generic workspace bottom gutter.
+   Scroll locking itself is applied only when measured content fits the viewport. */
+html.home-screen-fits,html.home-screen-fits body{overflow:hidden}
+main:has(>#homeScreen:not([hidden])){padding-bottom:0}
+#homeScreen{padding-bottom:0}

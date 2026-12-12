@@ -1,3 +1,9 @@
+## Item attunement tag simplification — 12 December 2026
+
+- Removed the “No attunement” tag from magical-item cards. Items that require attunement now show the concise label “Attunement” instead of “Requires attunement”.
+- Items with no attunement requirement display no attunement tag. Rarity and item-type tags, search matching, item data, favourites, saved preferences and storage formats remain unchanged.
+- Updated the Items script cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed in the live app.
+
 ## Adventurer coin fields on one row — 12 December 2026
 
 - Kept CP, SP, GP and PP in a single four-column row at all viewport widths, including mobile. Tightened the inter-field gap and input padding/font sizing so the four fields fit within narrow screens while remaining touch-friendly.

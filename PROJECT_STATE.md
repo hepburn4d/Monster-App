@@ -494,3 +494,11 @@
 - Kept the horizontal ink rules alongside the destination date. Updated the accessible label to announce the new date and elapsed day count.
 - Updated Campaign renderer, scoped CSS and stylesheet cache token. Existing event timestamps, time advancement, session records, storage keys and saved user data are unchanged.
 - Requires static regression checks and owner verification in the live app, especially mobile Safari. Not considered tested until confirmed by the app owner.
+
+
+## Campaign journal location type labels — 12 December 2026
+
+- Fixed the expanded location slip incorrectly labelling every non-POI/non-tavern saved location as “Shop”.
+- The journal now resolves the saved location type, including reference records, to readable labels such as City, Settlement, Region, Landmark, Building, Temple, Shop and Tavern. Unknown types fall back to a capitalised type label or generic Location rather than Shop.
+- Existing location title, area, summary, notes, linked-record IDs, campaign/session records and storage data are unchanged. Updated only the Campaign location renderer and its script cache token.
+- Static regression checks and owner verification in the live app, including mobile Safari, remain required.

@@ -6095,3 +6095,51 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
  background-size:cover!important;
  background-repeat:no-repeat!important;
 }
+
+
+/* Campaign journal: reliable vector artwork for the five affected entry types. */
+.campaign-session .campaign-journal-image--note svg,
+.campaign-session .campaign-journal-image--denizen svg,
+.campaign-session .campaign-journal-image--adventurer svg,
+.campaign-session .campaign-journal-image--weather svg,
+.campaign-session .campaign-journal-image--treasure svg{
+ display:block;width:34px;height:34px;overflow:visible;
+ fill:rgba(111,79,43,.12);stroke:currentColor;stroke-width:1.65;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.campaign-session .campaign-journal-image--note{color:#80613f}
+.campaign-session .campaign-journal-image--denizen{color:#52744c}
+.campaign-session .campaign-journal-image--adventurer{color:#76543a}
+.campaign-session .campaign-journal-image--weather{color:#496b86}
+.campaign-session .campaign-journal-image--treasure{color:#96702f}
+
+/* Keep journal entry rows geometrically identical in every pointer state. */
+.campaign-session .campaign-journal-stop,
+.campaign-session .campaign-journal-stop:hover,
+.campaign-session .campaign-journal-stop:focus,
+.campaign-session .campaign-journal-stop:focus-visible,
+.campaign-session .campaign-journal-stop:active,
+.campaign-session .campaign-journal-stop[aria-expanded="true"]{
+ box-sizing:border-box!important;min-height:48px!important;height:48px!important;
+ margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important;
+ outline:0!important;box-shadow:none!important;transform:none!important;
+ transition:none!important;filter:none!important;
+}
+.campaign-session .campaign-journal-stop:hover *,
+.campaign-session .campaign-journal-stop:focus *,
+.campaign-session .campaign-journal-stop:active *{transform:none!important}
+@media(max-width:520px){
+ .campaign-session .campaign-journal-stop,
+ .campaign-session .campaign-journal-stop:hover,
+ .campaign-session .campaign-journal-stop:focus,
+ .campaign-session .campaign-journal-stop:focus-visible,
+ .campaign-session .campaign-journal-stop:active,
+ .campaign-session .campaign-journal-stop[aria-expanded="true"]{
+  min-height:44px!important;height:44px!important;
+ }
+ .campaign-session .campaign-journal-image--note svg,
+ .campaign-session .campaign-journal-image--denizen svg,
+ .campaign-session .campaign-journal-image--adventurer svg,
+ .campaign-session .campaign-journal-image--weather svg,
+ .campaign-session .campaign-journal-image--treasure svg{width:31px;height:31px}
+}

@@ -1,3 +1,11 @@
+## Campaign journal entry icons, title-only previews and consistent parchment popups — 12 December 2026
+
+- Replaced the CSS/SVG glyphs used by structured session entries (notes, Denizens, Adventurers, treasure, weather, magical items, quests and shops) with a shared transparent fantasy illustration sprite, displayed as individual image icons.
+- Removed the generic entry's left-side vertical rule and any outer/active/focus highlight treatment. Clicking still opens the entry, but does not change its visual emphasis or position.
+- Simplified collapsed entries to show only the title beside the icon; preview text, quest status and timestamps are no longer shown in the collapsed row. Full details and editing remain available in the expanded panel.
+- Restyled the expanded information panel to match the existing Time passed parchment slip, retaining title/details editing, quest status, linked-record actions and deletion.
+- No campaign event objects, IDs, storage keys, saved sessions or user data changed. Added one compact image asset and updated Campaign JavaScript, scoped CSS and cache tokens. Static checks and live desktop/mobile Safari verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Campaign journal structured entries converted to parchment notes — 12 December 2026
 
 - Replaced the remaining dark expandable Campaign event cards with a shared handwritten parchment-journal entry pattern. This includes notes, treasure/loot, weather, Denizens (formerly NPCs), Adventurers (formerly characters), and the other generic event types such as quests, magical items and shop visits. Existing location, encounter, rest and time-passage entries keep their established bespoke journal treatments.

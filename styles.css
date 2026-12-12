@@ -6525,3 +6525,22 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
  min-width:0;
  box-sizing:border-box;
 }
+
+
+/* Character faction reputation: compact, touch-friendly controls with clear score limits. */
+#playersScreen .player-reputation-help{margin:-3px 0 12px;color:#aebbc7;font-size:12px;line-height:1.5}
+#playersScreen .player-reputation-add{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:9px}
+#playersScreen .player-reputation-add label{display:grid;gap:5px;min-width:0;color:#b7c8b9;font-size:11px;font-weight:700}
+#playersScreen .player-reputation-add select{width:100%;min-width:0;min-height:43px;padding:8px 10px;border:1px solid #465363;border-radius:8px;background:#121922;color:#e5ece6;font:inherit;font-size:13px}
+#playersScreen .player-reputation-add button{min-height:43px;padding:8px 16px;white-space:nowrap}
+#playersScreen .player-reputation-list{display:grid;gap:8px;margin-top:12px}
+#playersScreen .player-reputation-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:10px 11px;border:1px solid #394553;border-radius:9px;background:#202936}
+#playersScreen .player-reputation-name{display:grid;gap:3px;min-width:0}
+#playersScreen .player-reputation-name strong{overflow-wrap:anywhere;color:#e5e9e4;font-size:13px}
+#playersScreen .player-reputation-name span{color:#94a5b5;font-size:10px}
+#playersScreen .player-reputation-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#playersScreen .player-reputation-controls button{width:42px;height:42px;min-width:42px;border:1px solid #657d6b;border-radius:9px;background:#293a30;color:#edf5ee;font-size:23px;font-weight:700;line-height:1;touch-action:manipulation}
+#playersScreen .player-reputation-controls button:disabled{opacity:.35}
+#playersScreen .player-reputation-controls strong{min-width:2ch;text-align:center;color:#f2e4c3;font-size:20px;font-variant-numeric:tabular-nums}
+#playersScreen .player-reputation-empty{margin:0;padding:12px;border:1px dashed #465363;border-radius:9px;color:#aebbc7;font-size:12px;line-height:1.5}
+@media(max-width:420px){#playersScreen .player-reputation-add{grid-template-columns:minmax(0,1fr) auto;gap:7px}#playersScreen .player-reputation-add button{padding:8px 11px}#playersScreen .player-reputation-row{gap:7px;padding:9px}#playersScreen .player-reputation-controls{gap:5px}#playersScreen .player-reputation-controls button{width:40px;height:42px;min-width:40px}}

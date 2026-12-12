@@ -1,3 +1,10 @@
+## Quick Reference single-column full-width layout — 12 December 2026
+
+- Changed the Quick Reference rule-group grid from two columns to one column at all viewport widths, so each expandable section spans the available content width on larger screens as well as mobile.
+- Removed the wide-screen centred 1080px-style horizontal inset from this screen and retained consistent 14px side gutters, allowing the panels to use the full available width.
+- Scoped changes to `#quickReferenceScreen`; no rule content, search behaviour, expand/collapse interactions, other screens or saved data changed.
+- Refreshed the stylesheet cache token. Static CSS/markup and GitHub Actions checks should be checked after commit. Live desktop and mobile Safari verification remain with the owner; this change is not considered tested until confirmed in the live app.
+
 ## Roll Engine antique-gold panel unification — 12 December 2026
 
 - Applied the Wild Magic Surge panel's dark parchment, warm antique-gold border, gold heading and chevron treatment consistently to every collapsible Roll Engine panel: Dice values, Encounter loot, Random loot, Random encounters, Rumours and secrets, Traps and dungeon features, and Puzzles and complications. Wild Magic Surge retains its existing appearance.

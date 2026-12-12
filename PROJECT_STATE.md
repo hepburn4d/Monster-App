@@ -1,3 +1,11 @@
+## Combat encounter CR indicator widened and centred — 12 December 2026
+
+- Removed the previous 104px width cap on the encounter CR/difficulty button. On desktop and wider screens it now sits in a dedicated centre column, with the Home control anchored left and monster-tab controls anchored right.
+- Increased the indicator's height, padding and text size, and widened it up to 240px so longer difficulty labels have more room.
+- On narrow mobile screens, the Home and tab controls remain on the first row while the wider CR indicator sits centred beneath them (up to 260px). This avoids crowding or pushing the existing controls off-screen and keeps the rating easy to tap.
+- Presentation-only CSS and stylesheet cache-token change. No encounter calculations, button IDs/handlers, monster tabs, saved encounters, storage keys or user data changed.
+- Static source checks completed; live GitHub Pages and mobile Safari visual/tap verification remain with the app owner. The change is not considered tested until confirmed in the live app.
+
 ## Fix visible escaped newlines at page top — 12 December 2026
 
 - Replaced the three literal backslash-n sequences between the document head's font/resource link elements with real HTML line breaks. These escaped characters were being interpreted as stray text by the browser and could appear at the top of the page.

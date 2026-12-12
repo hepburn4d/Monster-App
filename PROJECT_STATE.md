@@ -1,3 +1,9 @@
+## Live monster condition header refresh — 12 December 2026
+
+- Fixed the condition-toggle click path: after updating the active encounter instance and refreshing its tab badge, the monster stat block is now rerendered so the active condition names appear immediately in the hero header.
+- Removed the “Conditions:” generated CSS prefix; the header displays only the selected condition names, separated by centred dots, and remains hidden when none are active.
+- Existing condition state, encounter tabs, saved encounter data, storage keys and user data are preserved. Updated the encounters script and stylesheet cache tokens. Static JavaScript syntax and regression checks plus live desktop/mobile Safari verification remain required; this change is not considered tested until confirmed in the live app.
+
 ## Corrected condition summary placement — 12 December 2026
 
 - Corrected the previous implementation after clarification: active condition names now appear in small text beneath the monster name inside the monster stat-block hero/header banner, not on the encounter tab.

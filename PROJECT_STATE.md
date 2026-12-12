@@ -1,3 +1,9 @@
+## Encounter tab condition names — 12 December 2026
+
+- Kept the existing numeric active-condition badge and added the actual condition names in a compact second line beneath each monster name in the combat encounter tabs. Multiple conditions are separated by a centred dot; the line is omitted when no conditions are active.
+- The condition summary updates immediately when conditions are toggled and is also available in the tab's accessible label and title. Existing condition state, saved encounter format, IDs, storage keys and user data are unchanged.
+- Added responsive, narrowly scoped styling for desktop and mobile widths and refreshed the stylesheet cache token. Static JavaScript syntax and project regression checks are required; live desktop and mobile Safari verification remains with the owner. This change is not considered tested until confirmed in the live app.
+
 ## Denizen character template removal — 12 December 2026
 
 - Removed the non-functional character-template selector and Apply template button from the Denizen creator, along with their unused template data and click handler.

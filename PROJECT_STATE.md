@@ -1,3 +1,10 @@
+## Character faction reputation controls — 12 December 2026
+
+- Added the eight factions listed in *Forgotten Realms: Heroes of Faerûn* to a faction selector in the character Edit section. Factions can be added to an individual character's reputation tracker.
+- Added compact, touch-friendly plus/minus controls for each tracked faction. Values are clamped between −5 and +5, and the relevant button disables at either limit.
+- Reputation values are stored with the character record and normalised when loading existing character data. Existing characters and other saved fields are preserved.
+- Added scoped responsive styling and refreshed the player-script and stylesheet cache tokens. Static syntax and GitHub Actions checks should be run after commit; live mobile Safari verification remains with the app owner.
+
 ## Quick Reference single-column full-width layout — 12 December 2026
 
 - Changed the Quick Reference rule-group grid from two columns to one column at all viewport widths, so each expandable section spans the available content width on larger screens as well as mobile.

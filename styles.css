@@ -5769,27 +5769,27 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 #campaignScreen .campaign-location-ink:focus-visible,
 #campaignScreen .campaign-location-ink:active,
 #campaignScreen .campaign-location-ink[aria-expanded="true"]{
-  color:#111!important;
+  color:#000!important;
   font-size:24px!important;
   font-weight:800!important;
   line-height:1.3!important;
   text-shadow:none!important;
 }
 #campaignScreen .campaign-rest-ink small{
-  color:#111!important;
+  color:#000!important;
   font-size:16px!important;
   font-weight:750!important;
   text-shadow:none!important;
 }
 #campaignScreen .campaign-day-transition{
-  color:#111!important;
+  color:#000!important;
   font-size:18px!important;
   font-weight:850!important;
   text-shadow:none!important;
 }
 #campaignScreen .campaign-day-transition:before,
 #campaignScreen .campaign-day-transition:after{
-  border-color:#111!important;
+  border-color:#000!important;
 }
 @media(max-width:520px){
   #campaignScreen .campaign-time-ink,

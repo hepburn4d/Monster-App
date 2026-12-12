@@ -459,3 +459,12 @@
 - Increased handwritten journal labels for locations, encounters, long rests and time passage from 18px to 20px on desktop, and from 16px to 18px on narrow screens. Increased weight to 800 and line height slightly; strengthened the small rest sublabel and date-transition weight.
 - CSS and stylesheet cache token only. No JavaScript, event handlers, campaign/session records, storage keys or saved user data changed.
 - Static regression checks and GitHub Pages deployment must be checked. Owner visual verification remains required on desktop and mobile Safari; do not treat visual changes as tested until confirmed in the live app.
+
+
+## Campaign journal quest board and new-session styling — 12 December 2026
+
+- Restyled the existing Campaign Quest Board as a carved walnut noticeboard, retaining its collapsible summary, live quest count, add-quest control and existing quest list.
+- Restyled each quest as an individual warm parchment notice with a brass pin, subtle paper depth and dark brown high-contrast title text. Status seals use distinct muted green (active), gold (completed), red (failed) and slate (on hold) text treatments; expanded details, status selector and remove control remain readable on the parchment.
+- Restyled the Add quest action to match the board's timber surface. Restyled New session as a dark leather-and-antique-brass action and renamed its visible label to “Begin New Session”, retaining the existing button ID, type, accessible label and event handling.
+- Added narrow-screen adjustments for the noticeboard, quest notices and session action. No Campaign JavaScript, event handlers, saved campaign/session/quest records, storage keys or data formats changed.
+- Updated the stylesheet cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; the change is not considered live-tested until confirmed by the app owner.

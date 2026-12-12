@@ -125,7 +125,9 @@ function campaignMonsterSnapshot(){
 }
 function openCampaignScreen(){showAppScreen('campaignScreen');try{renderCampaign();}catch(error){console.error('Campaign screen failed to render:',error);throw error;}}
 window.openCampaignScreen=openCampaignScreen;
+function syncCampaignAdventurerNames(){let changed=false;(campaignState.sessions||[]).forEach(session=>(session.events||[]).forEach(event=>{if(event.kind!=='character'||event.linkedType!=='character'||!event.linkedId)return;const currentName=window.getCampaignCharacterName?.(event.linkedId);if(currentName&&event.title!==currentName){event.title=currentName;changed=true;}}));if(changed)saveCampaign();}
 function renderCampaign(){
+ syncCampaignAdventurerNames();
  renderCampaignTabs();
  const deleteButton=document.getElementById('deleteCampaign');if(deleteButton)deleteButton.disabled=campaignLibrary.campaigns.length===1;
  const nameInput=document.getElementById('campaignName');if(document.activeElement!==nameInput)nameInput.value=campaignState.name||'My Campaign';

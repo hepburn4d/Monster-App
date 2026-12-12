@@ -6457,3 +6457,13 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   max-height:40px!important;
  }
 }
+
+
+/* Legacy Safari fallbacks (including iPadOS 15): keep essential menu and encounter
+   indicators visible when color-mix() is unsupported. Modern browsers retain the
+   richer declarations above; these rules only provide safe base colours. */
+.home-card{border-color:var(--card-accent,#8292a6)}
+.home-card-badge{background:rgba(18,25,35,.96);border:1px solid var(--card-accent,#8292a6);color:#f5f7fb}
+.monster-tab{background-color:#33252a;border-color:var(--tab-group-color,#99505a)}
+.monster-tab:before{background:var(--tab-group-color,#99505a);opacity:.38}
+.monster-tab.active{background-color:#3b3020}

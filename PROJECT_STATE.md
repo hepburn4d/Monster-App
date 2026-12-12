@@ -1,3 +1,10 @@
+## Denizen editor tab layout and footer save workflow — 12 December 2026
+
+- Kept the dossier header and tab navigation in fixed flex rows above the scrollable edit form, with explicit stacking, sizing and overflow rules so form fields cannot cover or push over the tab labels.
+- Removed the duplicate Save/Cancel controls from inside the edit form. The footer's “Edit character” action now changes to “Save changes” while editing; saving persists the current fields and returns the dossier to its read-only profile view with the updated values. The footer Close action remains available.
+- Tab switching is disabled while editing so unsaved form values are not discarded accidentally. Existing relationship form submission and other profile actions remain unchanged.
+- No saved Denizen records, storage keys or data formats changed. Updated Denizens JavaScript, scoped CSS and cache tokens. Static source checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed.
+
 ## Denizen library card click target and single close action — 12 December 2026
 
 - Removed the trailing chevron button from saved Denizen cards. The complete card is now the open target, with pointer and keyboard (Enter/Space) activation and a visible focus treatment.

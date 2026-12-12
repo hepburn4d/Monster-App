@@ -1,3 +1,9 @@
+## Legacy iPad home-screen icon support — 12 December 2026
+
+- Added dedicated PNG Apple touch icons at 180×180, 152×152 and 76×76, matching the existing dark navy, antique-gold and “DM 5.5e” identity. These sizes cover modern iPad/iPhone and older non-Retina iPad home-screen icon selection.
+- Replaced the Apple touch icon's SVG reference with explicit PNG links. Kept the existing SVG favicon and SVG web-app manifest icon for browsers/platforms that support them; added the PNG variants to the manifest as well.
+- No application JavaScript, screen behaviour, storage keys, saved records or user data changed. This is an icon metadata/asset change. Existing home-screen shortcuts may need to be removed and re-added after deployment to refresh the saved icon; owner verification on the target iPad is required.
+
 ## Expanded item cards use full catalogue width — 12 December 2026
 
 - Corrected the Items catalogue grid so an expanded equipment or magical-item card explicitly spans the full row, matching the expanded Spell card layout on desktop and mobile.

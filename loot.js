@@ -347,7 +347,7 @@ const wildMagicSurgeEffects = [null,"Roll on this table at the start of each of 
  function showEffect(value){
   const number=Number(value);
   if(!Number.isInteger(number)||number<1||number>100){output.innerHTML='<p class="wild-magic-error" role="alert">Choose a number from 1 to 100.</p>';return;}
-  output.innerHTML='<div class="wild-magic-result-number">'+number+'</div><p class="wild-magic-result-text">'+esc(wildMagicSurgeEffects[number])+'</p>';
+  output.innerHTML='<p class="wild-magic-result-text">'+esc(wildMagicSurgeEffects[number])+'</p>';
  }
  rollButton.addEventListener('click',()=>{const value=1+Math.floor(Math.random()*100);numberInput.value=String(value);showEffect(value);});
  lookupButton.addEventListener('click',()=>showEffect(numberInput.value));

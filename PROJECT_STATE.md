@@ -1,3 +1,9 @@
+## Campaign session landscape artwork softened to 50% — 12 December 2026
+
+- Reduced the opacity of the repeating trees-and-mountains fantasy-cartography artwork on session journal cards to 50% on both desktop and mobile. This replaces the previous desktop 78% and mobile 58% treatments, making the illustration less prominent while preserving its position, scale, repeat behaviour and underlying parchment.
+- Presentation-only CSS and stylesheet cache-token change. No session content, campaign records, JavaScript, storage keys or user data changed.
+- Static source checks completed; live desktop and mobile Safari visual verification remains required. Do not consider the visual change tested until confirmed in the live app.
+
 ## Campaign Quest Board timber texture and tighter spacing — 12 December 2026
 
 - Tightened the vertical gap between the Quest Board heading and Add quest control. Reduced the heading's bottom margin, removed the body's extra top padding, and removed the toolbar's top margin while retaining a small consistent breathing space beneath the action.

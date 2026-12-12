@@ -5468,6 +5468,12 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
 }
 
 
+/* Campaign session landscape artwork: soften trees and mountains to 50% opacity. */
+#campaignScreen .campaign-session:after{opacity:.5!important}
+@media(max-width:520px){
+  #campaignScreen .campaign-session:after{opacity:.5!important}
+}
+
 /* Campaign journal parchment refinements: repeat the map art with breathing
    room, align the hourglass with the other hand-drawn symbols, and improve
    readability of all free-standing ink annotations. */

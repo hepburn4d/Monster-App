@@ -1,3 +1,10 @@
+## Campaign Quest Board title editing — 12 December 2026
+
+- Replaced the rounded quest-status badge in each collapsed Quest Board notice with a compact Edit button.
+- The Edit action opens that quest's notice and reveals an inline title editor with Save and Cancel. Blank titles are rejected; saving updates the quest record and the corresponding original session journal entry title.
+- Kept the existing status selector inside the expanded quest notice, alongside its details and remove action. Existing quest IDs, status values, details, source links, campaign storage keys and other saved data remain unchanged.
+- Added responsive, parchment-themed styling and refreshed the Campaign script cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; the change is not considered tested until confirmed by the owner.
+
 ## Campaign quick custom location types — 12 December 2026
 
 - Added a Location type selector to the Campaign session “Location visited” composer when the user enters a quick custom location title. Options use the existing location taxonomy: Point of interest, Building, Landmark, Settlement, City, Area / district, Region, Realm, Shop, Tavern, Inn, Temple and Setting.

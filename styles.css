@@ -5847,3 +5847,30 @@ body:has(#playersScreen:not([hidden])){--page-glow:rgba(70,127,83,.2);--page-glo
   #campaignScreen .campaign-day-transition-date{font-size:16px!important}
   #campaignScreen .campaign-day-transition-count{font-size:11px!important}
 }
+
+
+/* Campaign journal typography and responsive cartography refinement.
+   Caveat is loaded as a web font so the handwritten annotations match across
+   desktop and mobile operating systems instead of relying on local fonts. */
+#campaignScreen .campaign-time-ink,
+#campaignScreen .campaign-rest-ink,
+#campaignScreen .campaign-rest-ink small,
+#campaignScreen .campaign-encounter-ink,
+#campaignScreen .campaign-location-ink,
+#campaignScreen .campaign-location-ink:hover,
+#campaignScreen .campaign-location-ink:focus,
+#campaignScreen .campaign-location-ink:focus-visible,
+#campaignScreen .campaign-location-ink:active,
+#campaignScreen .campaign-location-ink[aria-expanded="true"],
+#campaignScreen .campaign-day-transition{
+  font-family:"Caveat",cursive!important;
+}
+@media(max-width:520px){
+  /* Keep the map illustration at the same proportion as desktop rather than
+     letting it occupy a larger share of the narrower mobile parchment. */
+  #campaignScreen .campaign-session:after{
+    width:48.6%!important;
+    right:0!important;
+    background-position:right top!important;
+  }
+}

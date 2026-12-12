@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="152x152" href="assets/apple-touch-icon-152.png">
 <link rel="apple-touch-icon" sizes="76x76" href="assets/apple-touch-icon-76.png">
 <meta name="apple-mobile-web-app-title" content="DM Toolkit">
-<link rel="stylesheet" href="styles.css?v=monster-condition-summary-live-refresh-20261212">
+<link rel="stylesheet" href="styles.css?v=adventurer-rest-controls-20261212">
 </head>
 <body>
 <main>
@@ -244,6 +244,7 @@
   <nav class="player-jumpbar" aria-label="Character sheet sections"><button type="button" class="active" data-player-jump="overview">Overview</button><button type="button" data-player-jump="actions">Actions</button><button type="button" data-player-jump="abilities">Abilities</button><button type="button" data-player-jump="inventory">Inventory</button><button type="button" data-player-jump="spells">Spells</button><button type="button" data-player-jump="edit">Edit</button></nav>
   <section class="player-section" id="playerOverview">
    <div class="player-stat-grid" id="playerCombatStats"></div>
+   <div class="player-rest-actions"><div id="playerRestSummary" class="player-rest-summary" aria-live="polite"></div><button type="button" class="player-primary player-rest-button" data-player-short-rest>Short Rest</button><button type="button" class="player-primary player-rest-button player-long-rest-button" data-player-long-rest>Long Rest</button></div><div id="playerRestPanel" class="player-rest-panel" hidden></div>
    
   </section>
   <section class="player-section" id="playerAbilities" hidden>
@@ -411,7 +412,7 @@
 <script src="app.js?v=items-badge-total-20261211"></script>
 <script src="quick-reference.js"></script>
 <script src="encounters.js?v=condition-header-live-refresh-20261212"></script>
-<script src="players.js?v=remove-faction-reputation-20261212"></script>
+<script src="players.js?v=adventurer-rest-controls-20261212"></script>
 <script src="shops.js?v=section-entrypoints-refresh-20261211"></script>
 <script src="locations.js?v=location-screen-cache-refresh-20261211"></script>
 <script src="loot.js?v=wild-magic-surge-20261212"></script>

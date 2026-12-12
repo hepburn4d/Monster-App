@@ -468,3 +468,12 @@
 - Restyled the Add quest action to match the board's timber surface. Restyled New session as a dark leather-and-antique-brass action and renamed its visible label to “Begin New Session”, retaining the existing button ID, type, accessible label and event handling.
 - Added narrow-screen adjustments for the noticeboard, quest notices and session action. No Campaign JavaScript, event handlers, saved campaign/session/quest records, storage keys or data formats changed.
 - Updated the stylesheet cache token. Static regression checks and owner verification in the live app, including mobile Safari, remain required; the change is not considered live-tested until confirmed by the app owner.
+
+
+## Campaign Quest Board finishing adjustments — 12 December 2026
+
+- Changed the New session button label to plain “New session” text and removed the quill icon, retaining its existing ID, accessible label, styling, and click handler.
+- Removed the later-added second quest pin pseudo-element. The original smaller brass pin remains, so each quest notice displays a single circular pin.
+- Tightened the collapsed Quest Board outer top/bottom padding and removed the summary's inherited bottom margin only while collapsed. The expanded board layout is unaffected; mobile Safari receives the same compact treatment.
+- Updated the stylesheet cache token. No Campaign JavaScript, saved quest/session records, storage keys or data formats changed.
+- Automated static regression checks and owner verification in the live app, including mobile Safari, remain required. The change is not considered live-tested until confirmed by the app owner.

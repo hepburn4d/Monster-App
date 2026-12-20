@@ -1,3 +1,9 @@
+## Campaign active banner tab widened — 20 December 2026
+
+- Increased the active campaign banner tab's minimum width by approximately 30%: from 148px to 193px on wider layouts, and from 126px to 164px on narrow/mobile layouts.
+- Inactive campaign tabs, horizontal swipe/scroll behaviour, paging controls, add-campaign action and campaign data remain unchanged.
+- CSS-only change with stylesheet cache-token refresh. No JavaScript, campaign records, storage keys or saved user data changed. Static regression checks and owner verification in the live app, especially mobile Safari and long campaign names, remain required.
+
 ## Adventurer tab area compacted — 20 December 2026
 
 - Removed the empty toolbar header row above the swipeable character tabs. The row previously contained only the legacy per-section Home control, which is hidden in favour of the persistent floating Home button.

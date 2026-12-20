@@ -1,3 +1,9 @@
+## Campaign tab width and encounter CR control sizing — 20 December 2026
+
+- Expanded the Campaign journal's campaign-tab horizontal scroll area to occupy the full available workspace width.
+- Allowed the Combat Encounters challenge-rating calculator button to take the available space before the monster navigation controls and stretch to the same row height as those buttons.
+- CSS-only layout changes; no JavaScript, campaign data, encounter data, storage keys or saved user records changed. Refreshed the stylesheet cache token. Static checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Floating Home layout refinements — 20 December 2026
 
 - Hid the floating Home button while the main dashboard is active, where it is redundant, and removed the legacy top-left Home control from Combat Encounters. The persistent floating control remains available throughout other workspaces.

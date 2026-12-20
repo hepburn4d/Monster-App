@@ -1,3 +1,9 @@
+## Home build label alignment restored — 20 December 2026
+
+- Restored the home-screen build identifier beside “A D&D 5.5e toolkit”, with the tagline left-aligned and build number right-aligned on the same horizontal row.
+- Removed the navigation startup code that deleted the home-footer build label. The global build footer remains available on other app screens and is hidden on the home screen to prevent a duplicate.
+- Refreshed stylesheet and navigation cache tokens. No feature behaviour, saved records, storage keys or user data changed. Static regression checks and owner verification in the live app, including mobile Safari, remain required.
+
 ## Combat encounter toolbar and spacing refinement — 20 December 2026
 
 - Removed the inherited 140px maximum width from the CR summary control so it fills the available toolbar space up to the fixed monster paging/add controls.

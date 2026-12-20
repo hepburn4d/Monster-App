@@ -1,3 +1,9 @@
+## Single build indicator — 20 December 2026
+
+- Removed the duplicate build label from the centred home-screen footer. The global bottom-right build indicator remains as the single build number across the app.
+- The home-footer label is removed at application startup; no navigation, application data, storage keys or user records are changed. Refreshed the navigation script cache token.
+- Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## My denizens delete control — 20 December 2026
 
 - Added a clearly visible Delete button to each saved card in My denizens. The control is separate from the card's Open action and remains touch-friendly on mobile.

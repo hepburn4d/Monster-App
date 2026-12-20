@@ -6576,3 +6576,10 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
 /* Keep the four coin denominations on a single row at every screen width. */
 #playersScreen .player-coins{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
 #playersScreen .player-coins input{box-sizing:border-box;min-width:0;padding-left:4px!important;padding-right:4px!important;text-align:center;font-size:12px!important}
+
+/* My denizens: separate open and delete controls, sized for touch. */
+.npc-library-card{align-items:stretch}
+.npc-library-open{flex:1;min-width:0;display:block;padding:0;border:0;background:transparent;text-align:left}
+.npc-library-open:hover{background:transparent}
+.npc-library-delete{align-self:center;width:auto;min-width:64px;min-height:38px;padding:7px 10px;border-color:#80504c;background:#382529;color:#efb2a9;font-size:12px}
+.npc-library-delete:hover{background:#513034}

@@ -1,3 +1,10 @@
+## Campaign journal winding dotted route — 20 December 2026
+
+- Added a decorative SVG trail behind the journal entries, connecting the centre of each entry icon in chronological display order with a gently alternating curved path.
+- The route uses small sepia dots with rounded ends and is non-interactive, so it does not interfere with entry taps, expansion, deletion or editing. It connects the existing journal event types (notes, time passage, rests, encounters and locations) without changing their saved records.
+- The route is recalculated after Campaign renders, when an entry is expanded/collapsed, and when the viewport changes orientation or size. It uses live element positions so it follows the existing responsive icon column and changing entry heights.
+- Updated Campaign JavaScript, CSS and cache tokens. No storage keys, event data, IDs or user data changed. Static regression checks and owner visual verification in the live app, especially iOS Safari and mixed entry types, remain required; the feature is not considered tested until confirmed by the owner.
+
 ## Campaign active banner tab widened — 20 December 2026
 
 - Increased the active campaign banner tab's minimum width by approximately 30%: from 148px to 193px on wider layouts, and from 126px to 164px on narrow/mobile layouts.

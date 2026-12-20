@@ -1,3 +1,10 @@
+## Adventurer character tabs switched to swipe navigation — 20 December 2026
+
+- Removed the separate previous/next player arrow controls from the Adventurer toolbar.
+- Moved the Add player (+) control into the horizontal character-tab strip, after the final character tab. The button now scrolls with the tabs, so the whole row can be swiped horizontally on touch devices and the add action remains at the far end.
+- Preserved character selection, close/delete confirmation, active-tab visibility, campaign filtering and existing player records. No storage keys or character data formats changed.
+- Updated Players script and stylesheet cache tokens. Static regression checks and owner verification in the live app, particularly iOS Safari swipe behaviour and adding a player at the end of the strip, remain required; this change is not considered tested until confirmed by the owner.
+
 ## Home build label alignment restored — 20 December 2026
 
 - Restored the home-screen build identifier beside “A D&D 5.5e toolkit”, with the tagline left-aligned and build number right-aligned on the same horizontal row.

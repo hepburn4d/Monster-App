@@ -1,3 +1,10 @@
+## Floating Home layout refinements — 20 December 2026
+
+- Hid the floating Home button while the main dashboard is active, where it is redundant, and removed the legacy top-left Home control from Combat Encounters. The persistent floating control remains available throughout other workspaces.
+- Expanded the Items and Spells search grid columns to use all available space up to the Filter button. Their search inputs retain a zero minimum width to prevent overflow on narrow mobile screens.
+- Removed the now-empty Locations topbar wrapper so the Locations tabs begin at the top of the section without a blank header gap.
+- Refreshed the stylesheet cache token. No JavaScript, navigation dispatch, saved records, storage keys or user data changed. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Floating global Home button — 20 December 2026
 
 - Added one persistent circular Home control fixed to the bottom-right of the viewport, using the existing delegated `data-back-home` navigation handler. It returns to the main menu from every section without adding new navigation logic.

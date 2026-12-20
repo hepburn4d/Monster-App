@@ -1,3 +1,9 @@
+## Adventurer tab area compacted — 20 December 2026
+
+- Removed the empty toolbar header row above the swipeable character tabs. The row previously contained only the legacy per-section Home control, which is hidden in favour of the persistent floating Home button.
+- Removed the inherited top margin above the Adventurer toolbar so the character tabs begin higher on the screen.
+- CSS-only layout adjustment plus stylesheet cache-token refresh. No Players JavaScript, character records, campaign assignments, storage keys or saved user data changed. Static regression checks and owner verification in the live app, including iOS Safari, remain required; do not treat this as tested until confirmed by the owner.
+
 ## Adventurer character tabs switched to swipe navigation — 20 December 2026
 
 - Removed the separate previous/next player arrow controls from the Adventurer toolbar.

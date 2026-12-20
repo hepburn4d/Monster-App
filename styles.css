@@ -6676,3 +6676,26 @@ body:has(#homeScreen:not([hidden])) .global-home-button{display:none}
  height:auto!important;
  box-sizing:border-box!important;
 }
+
+
+/* Combat encounter spacing: let the CR summary consume all free toolbar width
+   while keeping the paging/add buttons at their natural touch-target sizes. */
+#monsterScreen .workspace-controls>.encounter-cr{
+ flex:1 1 0!important;
+ width:auto!important;
+ max-width:none!important;
+ min-width:0!important;
+}
+
+/* Tighten the vertical rhythm between the encounter toolbar, monster tabs
+   and the creature identity panel without changing the stat-block content. */
+#monsterScreen > .workspace-bar{
+ row-gap:4px!important;
+}
+#monsterScreen .monster-tabs{
+ padding-top:4px!important;
+ padding-bottom:2px!important;
+}
+#monsterScreen #monster{
+ margin-top:8px!important;
+}

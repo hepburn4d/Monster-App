@@ -6775,3 +6775,12 @@ body:has(#homeScreen:not([hidden])) .global-build-number{display:none!important}
 #campaignScreen .campaign-session .campaign-event-list>*:not(.campaign-journal-route){
  position:relative;z-index:1;
 }
+
+
+/* Keep the build identifier exclusively on the home screen. The global footer
+   is redundant on workspaces and created a second visual footer/gap. */
+.global-build-number{display:none!important}
+
+/* Reserve only the space needed for the fixed 50px Home control plus its
+   16px bottom offset; the previous 76px gutter left excess blank space. */
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}

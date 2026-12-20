@@ -6583,3 +6583,43 @@ main:has(>#homeScreen:not([hidden])){padding-bottom:0}
 .npc-library-open:hover{background:transparent}
 .npc-library-delete{align-self:center;width:auto;min-width:64px;min-height:38px;padding:7px 10px;border-color:#80504c;background:#382529;color:#efb2a9;font-size:12px}
 .npc-library-delete:hover{background:#513034}
+
+
+/* Global floating Home control: one consistent destination across every workspace. */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
+.back-home[data-back-home]{display:none!important}
+.global-home-button{
+ position:fixed;
+ right:16px;
+ bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+ z-index:1000;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:50px;
+ height:50px;
+ min-width:50px;
+ min-height:50px;
+ padding:0;
+ border:1px solid rgba(241,217,168,.82);
+ border-radius:50%;
+ background:linear-gradient(145deg,#35475c,#202c3b);
+ color:#f1d9a8;
+ box-shadow:0 4px 16px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.06);
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+.global-home-button::before{
+ content:"";
+ display:block;
+ width:23px;
+ height:23px;
+ background-repeat:no-repeat;
+ background-position:center;
+ background-size:contain;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1d9a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 9-7 9 7'/%3E%3Cpath d='M5 9v11h14V9'/%3E%3Cpath d='M9 20v-6h6v6'/%3E%3C/svg%3E");
+}
+.global-home-button:active{transform:scale(.94);background:#40546b}
+.global-home-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(hover:hover){.global-home-button:hover{background:linear-gradient(145deg,#455b73,#2b3b4e);border-color:#f1d9a8}}
+@media(max-width:420px){.global-home-button{right:12px;width:48px;height:48px;min-width:48px;min-height:48px}}

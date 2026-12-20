@@ -6699,3 +6699,29 @@ body:has(#homeScreen:not([hidden])) .global-home-button{display:none}
 #monsterScreen #monster{
  margin-top:8px!important;
 }
+
+
+/* Keep the build label beside the home tagline, right-aligned on the same row.
+   The global footer remains available on the other app screens only. */
+body:has(#homeScreen:not([hidden])) .home-footer{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ width:100%;
+ gap:12px;
+}
+body:has(#homeScreen:not([hidden])) .home-footer .home-tagline{
+ flex:1 1 auto;
+ min-width:0;
+ text-align:left!important;
+}
+body:has(#homeScreen:not([hidden])) .home-footer .app-version{
+ display:block!important;
+ flex:0 0 auto;
+ width:auto!important;
+ margin:0 0 0 auto!important;
+ text-align:right!important;
+ white-space:nowrap;
+}
+body:has(#homeScreen:not([hidden])) .global-build-number{display:none!important}

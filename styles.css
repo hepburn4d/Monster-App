@@ -6758,3 +6758,9 @@ body:has(#homeScreen:not([hidden])) .global-build-number{display:none!important}
  padding:4px;
  font-size:22px;
 }
+
+
+/* Adventurer has no remaining toolbar content above its character tabs:
+   remove the empty header row and its inherited top offset. */
+#playersScreen .player-toolbar-top{display:none!important}
+#playersScreen > .player-toolbar{margin-top:0!important}

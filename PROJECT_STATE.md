@@ -1,3 +1,9 @@
+## Workspace build footer removed and bottom spacing compacted — 20 December 2026
+
+- Hid the global bottom-centred build identifier on workspace screens. The home-screen build/version label beside “A D&D 5.5e toolkit” remains the only visible build identifier.
+- Reduced the shared body bottom reservation from 76px to 66px (plus the iOS safe-area inset), matching the 50px fixed Home control and its 16px bottom offset. This removes the extra 10px of unused scroll space while retaining clearance for the floating Home button.
+- No section content, feature behaviour, navigation, saved records, storage keys or user data changed. Updated the stylesheet cache token. Static regression checks and owner verification in the live app, especially iOS Safari scrolling and the final controls in each section, remain required; do not treat the layout as tested until confirmed by the owner.
+
 ## Campaign journal winding dotted route — 20 December 2026
 
 - Added a decorative SVG trail behind the journal entries, connecting the centre of each entry icon in chronological display order with a gently alternating curved path.

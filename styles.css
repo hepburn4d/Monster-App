@@ -6725,3 +6725,36 @@ body:has(#homeScreen:not([hidden])) .home-footer .app-version{
  white-space:nowrap;
 }
 body:has(#homeScreen:not([hidden])) .global-build-number{display:none!important}
+
+
+/* Adventurer character tabs: swipe one continuous strip, with Add as its final item. */
+#playersScreen .player-tabbar{
+ display:block!important;
+ width:100%;
+ min-width:0;
+ overflow:visible;
+}
+#playersScreen .player-tabs{
+ display:flex;
+ align-items:stretch;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ overflow-x:auto;
+ overflow-y:hidden;
+ -webkit-overflow-scrolling:touch;
+ overscroll-behavior-x:contain;
+ touch-action:pan-x pan-y;
+ scrollbar-width:none;
+}
+#playersScreen .player-tabs::-webkit-scrollbar{display:none}
+#playersScreen .player-tabs>.player-add{
+ flex:0 0 40px;
+ width:40px;
+ min-width:40px;
+ min-height:40px;
+ align-self:stretch;
+ margin-left:2px;
+ padding:4px;
+ font-size:22px;
+}

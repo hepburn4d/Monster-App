@@ -1,3 +1,10 @@
+## Floating global Home button — 20 December 2026
+
+- Added one persistent circular Home control fixed to the bottom-right of the viewport, using the existing delegated `data-back-home` navigation handler. It returns to the main menu from every section without adding new navigation logic.
+- Hid the former per-section header Home buttons so the control has one consistent location. Styled the new control to match the dark navy and antique-gold palette, with hover, pressed and keyboard-focus states.
+- Added bottom safe-area-aware spacing for iPhone/iPad layouts so page content can scroll clear of the floating control; positioned the control above the iOS safe area. No application data, storage keys, record formats or feature behaviour changed.
+- Refreshed stylesheet and navigation script cache tokens. Static regression checks and owner verification in the live app, including mobile Safari, remain required; this change is not considered tested until confirmed by the app owner.
+
 ## Single build indicator — 20 December 2026
 
 - Removed the duplicate build label from the centred home-screen footer. The global bottom-right build indicator remains as the single build number across the app.

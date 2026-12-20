@@ -6764,3 +6764,14 @@ body:has(#homeScreen:not([hidden])) .global-build-number{display:none!important}
    remove the empty header row and its inherited top offset. */
 #playersScreen .player-toolbar-top{display:none!important}
 #playersScreen > .player-toolbar{margin-top:0!important}
+
+
+/* Campaign journal: a hand-drawn dotted trail connecting the event illustrations. */
+#campaignScreen .campaign-session .campaign-event-list{position:relative!important;isolation:isolate}
+#campaignScreen .campaign-session .campaign-journal-route{
+ position:absolute;inset:0;display:block;width:100%;height:100%;
+ overflow:visible;pointer-events:none;z-index:0;
+}
+#campaignScreen .campaign-session .campaign-event-list>*:not(.campaign-journal-route){
+ position:relative;z-index:1;
+}

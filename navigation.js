@@ -50,6 +50,9 @@
     }
   }, true);
 
+  // Keep the build identifier in the global bottom-right footer only.
+  document.querySelector('.home-footer .app-version')?.remove();
+
   // Expose consistent navigation helpers for feature modules and other controls.
   window.showHome = goHome;
   window.showAppScreen = window.showAppScreen || showAppScreen;

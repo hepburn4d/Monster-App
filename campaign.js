@@ -213,6 +213,7 @@ function drawCampaignJournalRoutes(){
  });
 }
 function scheduleCampaignJournalRoutes(){requestAnimationFrame(()=>requestAnimationFrame(drawCampaignJournalRoutes));}
+window.addEventListener('resize',scheduleCampaignJournalRoutes,{passive:true});
 
 function campaignComposerMarkup(kind,sessionId,preset={}){
  const session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return '';

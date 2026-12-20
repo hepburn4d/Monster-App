@@ -1,3 +1,9 @@
+## Combat encounter toolbar and spacing refinement — 20 December 2026
+
+- Removed the inherited 140px maximum width from the CR summary control so it fills the available toolbar space up to the fixed monster paging/add controls.
+- Reduced the vertical gap between the toolbar, monster tabs and creature title panel by tightening workspace row spacing, tab-strip padding and the monster panel top margin.
+- CSS-only changes. No JavaScript, encounter/monster data, saved records or storage keys changed. Stylesheet cache token refreshed. Static regression checks and owner verification in the live app, especially iOS Safari, remain outstanding; do not treat the layout as verified until tested by the owner.
+
 ## Campaign tab width and encounter CR control sizing — 20 December 2026
 
 - Expanded the Campaign journal's campaign-tab horizontal scroll area to occupy the full available workspace width.

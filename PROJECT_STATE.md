@@ -1,3 +1,10 @@
+## My denizens delete control — 20 December 2026
+
+- Added a clearly visible Delete button to each saved card in My denizens. The control is separate from the card's Open action and remains touch-friendly on mobile.
+- Deletion asks for confirmation before removing the selected saved Denizen. It removes only that Denizen record and cleans up relationship references to its ID in other saved Denizens; unrelated records and campaign data remain unchanged.
+- Refactored the card's open control into its own button to avoid nesting interactive buttons and preserve keyboard accessibility. Updated the Denizens script and stylesheet cache tokens.
+- Static JavaScript syntax and regression checks plus owner verification in the live app, including mobile Safari, remain required. This change is not considered tested until confirmed by the app owner.
+
 ## Equipment favourite star colour correction — 12 December 2026
 
 - Corrected the equipment favourite-star colour targeting. The star button is a sibling of the equipment details element, so selectors nested under the details element did not reach it.

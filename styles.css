@@ -6643,3 +6643,36 @@ body:has(#homeScreen:not([hidden])) .global-home-button{display:none}
 
 /* Locations has no remaining heading content above its tabs. */
 #shopsScreen .location-topbar{display:none!important}
+
+
+/* Campaign tabs: let the horizontal campaign scroll area use the full workspace width. */
+#campaignScreen .campaign-heading{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#campaignScreen .campaign-tabs{
+ display:flex!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+
+/* Encounter challenge-rating control: fill the space beside the monster tabs
+   and stretch to the same height as the navigation buttons. */
+#monsterScreen .workspace-controls{
+ display:flex!important;
+ align-items:stretch!important;
+ width:100%!important;
+ min-width:0!important;
+}
+#monsterScreen .workspace-controls .encounter-cr{
+ flex:1 1 auto!important;
+ width:auto!important;
+ min-width:0!important;
+ align-self:stretch!important;
+ height:auto!important;
+ box-sizing:border-box!important;
+}

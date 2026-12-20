@@ -172,7 +172,48 @@ function renderCampaign(){
   const atmosphereMarkup=latestWeather?'<div class="campaign-session-atmosphere"><div class="campaign-session-atmosphere-weather"><span class="campaign-session-atmosphere-icon" aria-hidden="true">'+atmosphereIcon+'</span><span class="campaign-session-atmosphere-copy"><strong>'+esc(latestWeather.title)+'</strong></span></div><div class="campaign-session-atmosphere-datetime"><div class="campaign-session-atmosphere-time-row"><span class="campaign-session-atmosphere-period">'+periodLabel+'</span><strong>'+atmosphereTime+'</strong></div><div class="campaign-session-atmosphere-date-row"><span class="campaign-session-atmosphere-weekday">'+atmosphereWeekday+'</span><small>'+esc(atmosphereDate)+'</small></div></div></div>':'';
   return '<article class="campaign-session" data-weather="'+weatherKey+'" data-campaign-session="'+esc(session.id)+'"><div class="campaign-session-head"><div class="campaign-session-main"><h3>'+esc(session.title||'Session')+'</h3><small class="campaign-session-created">Created '+esc(session.createdLabel||new Date(session.createdAt||Date.now()).toLocaleDateString())+'</small></div><div class="campaign-session-head-side"><button type="button" class="campaign-session-delete" data-campaign-delete-session="'+esc(session.id)+'">Delete session</button></div></div>'+atmosphereMarkup+'<div class="campaign-session-composer-slot" id="campaignComposerSlot-'+esc(session.id)+'"></div><div class="campaign-session-tools"><div class="campaign-add-entry-wrap"><button type="button" class="campaign-add-entry-trigger" data-campaign-add-toggle aria-expanded="false">＋ Add entry</button><div class="campaign-add-entry-menu" hidden><button type="button" data-campaign-add="note" data-session-id="'+esc(session.id)+'">✎ Note</button><button type="button" data-campaign-session-time="advance" data-session-id="'+esc(session.id)+'">◷ Time passed</button><button type="button" data-campaign-session-time="rest" data-session-id="'+esc(session.id)+'">☾ Rest</button><button type="button" data-campaign-add="encounter" data-session-id="'+esc(session.id)+'">⚔ Encounter</button><button type="button" data-campaign-add="weather" data-session-id="'+esc(session.id)+'">☁ Weather</button><button type="button" data-campaign-add="quest" data-session-id="'+esc(session.id)+'">⚑ Quest</button><button type="button" data-campaign-add="location" data-session-id="'+esc(session.id)+'">⌖ Location</button><button type="button" data-campaign-add="npc" data-session-id="'+esc(session.id)+'">♙ Denizen</button><button type="button" data-campaign-add="character" data-session-id="'+esc(session.id)+'">♙ Adventurer</button><button type="button" data-campaign-add="loot" data-session-id="'+esc(session.id)+'">◈ Loot</button></div></div></div><div class="campaign-event-list">'+(events||'<div class="campaign-empty">No entries yet. Add an encounter, shop, NPC interaction or note as the session unfolds.</div>')+'</div></article>';
  }).join(''):'<div class="campaign-empty">No sessions yet. Create your first session to start the campaign journal. Choose your campaign start date above to set the in-game calendar.</div>';
+ drawCampaignJournalRoutes();
 }
+
+function drawCampaignJournalRoutes(){
+ document.querySelectorAll('#campaignScreen .campaign-event-list').forEach(list=>{
+  list.querySelector('.campaign-journal-route')?.remove();
+  const stops=Array.from(list.querySelectorAll('.campaign-journal-stop,.campaign-time-stop,.campaign-rest-stop,.campaign-encounter-stop,.campaign-location-stop'));
+  if(stops.length<2)return;
+  const bounds=list.getBoundingClientRect();
+  if(!bounds.width||!bounds.height)return;
+  const points=stops.map(stop=>{
+   const icon=stop.querySelector('.campaign-journal-symbol,.campaign-time-symbol,.campaign-rest-symbol,.campaign-encounter-symbol,.campaign-location-dot')||stop;
+   const rect=icon.getBoundingClientRect();
+   return {x:rect.left-bounds.left+rect.width/2,y:rect.top-bounds.top+rect.height/2};
+  });
+  let d='M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1);
+  for(let i=1;i<points.length;i++){
+   const a=points[i-1],b=points[i],mid=(a.y+b.y)/2;
+   const bend=Math.min(17,Math.max(8,Math.abs(b.y-a.y)*.16))*(i%2===0?-1:1);
+   d+=' C '+(a.x+bend).toFixed(1)+' '+mid.toFixed(1)+', '+(b.x+bend).toFixed(1)+' '+mid.toFixed(1)+', '+b.x.toFixed(1)+' '+b.y.toFixed(1);
+  }
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','campaign-journal-route');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('focusable','false');
+  svg.setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);
+  svg.setAttribute('preserveAspectRatio','none');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',d);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke','#76532d');
+  path.setAttribute('stroke-width','2.4');
+  path.setAttribute('stroke-dasharray','1 8');
+  path.setAttribute('stroke-linecap','round');
+  path.setAttribute('stroke-linejoin','round');
+  path.setAttribute('opacity','.78');
+  svg.appendChild(path);
+  list.insertBefore(svg,list.firstChild);
+ });
+}
+function scheduleCampaignJournalRoutes(){requestAnimationFrame(()=>requestAnimationFrame(drawCampaignJournalRoutes));}
+
 function campaignComposerMarkup(kind,sessionId,preset={}){
  const session=campaignState.sessions.find(x=>x.id===sessionId);if(!session)return '';
  const monstersHere=campaignMonsterSnapshot(),savedNpcOptions=npcState.saved.filter(isVisibleInActiveCampaign).map(npc=>'<option value="'+esc(npc.id)+'">'+esc(npc.name)+'</option>').join(''),savedCharacterOptions=(window.getCampaignCharacters?.()||[]).map(character=>'<option value="'+esc(character.id)+'">'+esc(character.name)+'</option>').join('');
@@ -298,7 +339,7 @@ document.getElementById('campaignSessions').addEventListener('click',event=>{
  const addToggle=event.target.closest('[data-campaign-add-toggle]');if(addToggle){const menu=addToggle.nextElementSibling,opening=menu.hidden;document.querySelectorAll('.campaign-add-entry-menu').forEach(item=>item.hidden=true);document.querySelectorAll('[data-campaign-add-toggle]').forEach(item=>item.setAttribute('aria-expanded','false'));menu.hidden=!opening;addToggle.setAttribute('aria-expanded',String(opening));return;}
  const timeButton=event.target.closest('[data-campaign-session-time]');if(timeButton){const menu=timeButton.closest('.campaign-add-entry-menu'),trigger=menu?.previousElementSibling;if(menu)menu.hidden=true;if(trigger)trigger.setAttribute('aria-expanded','false');const sessionId=timeButton.dataset.sessionId,kind=timeButton.dataset.campaignSessionTime,composer=placeCampaignComposer(sessionId);composer.dataset.timeSessionId=sessionId;if(kind==='rest'){composer.innerHTML='<h3>☾ Rest</h3><p>Choose how the party rests.</p><div class="campaign-composer-actions campaign-rest-choices"><button type="button" class="campaign-primary" id="campaignChooseLongRest">☾ Long rest</button><button type="button" class="campaign-primary" id="campaignChooseShortRest">◷ Short rest · 10 minutes</button><button type="button" data-campaign-cancel-composer>Cancel</button></div>';}else{const currentMinute=Number(campaignState.clockMinute)||0,currentLabel=campaignTime(currentMinute).label;composer.dataset.targetMinute=String(currentMinute);composer.innerHTML='<h3>＋ Time passed</h3><div class="campaign-time-adjuster"><div class="campaign-time-readout"><span>Current time</span><strong>'+esc(currentLabel)+'</strong></div><div class="campaign-time-readout campaign-time-target"><span>Advance to</span><strong id="campaignTimeTarget">'+esc(currentLabel)+'</strong></div><div class="campaign-time-adjust-controls" aria-label="Adjust destination time"><button type="button" data-campaign-time-adjust="-60" aria-label="Go back one hour">−1 hr</button><button type="button" data-campaign-time-adjust="-10" aria-label="Go back ten minutes">−10 min</button><button type="button" data-campaign-time-adjust="10" aria-label="Advance ten minutes">＋10 min</button><button type="button" data-campaign-time-adjust="60" aria-label="Advance one hour">＋1 hr</button></div></div><div class="campaign-field"><label for="campaignTimeNote">Details (optional)</label><input id="campaignTimeNote" placeholder="Travel, research, waiting, crafting…"></div><div class="campaign-composer-actions"><button type="button" class="campaign-primary" id="campaignSaveTime" disabled>Advance clock</button><button type="button" data-campaign-cancel-composer>Cancel</button></div>';}composer.hidden=false;composer.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
  const journalToggle=event.target.closest('[data-campaign-journal-toggle]');
- if(journalToggle){const entry=journalToggle.closest('.campaign-journal-entry'),panel=entry?.querySelector('.campaign-journal-info');if(panel){panel.hidden=!panel.hidden;journalToggle.setAttribute('aria-expanded',String(!panel.hidden));}return;}
+ if(journalToggle){const entry=journalToggle.closest('.campaign-journal-entry'),panel=entry?.querySelector('.campaign-journal-info');if(panel){panel.hidden=!panel.hidden;journalToggle.setAttribute('aria-expanded',String(!panel.hidden));scheduleCampaignJournalRoutes();}return;}
  const locationToggle=event.target.closest('[data-campaign-location-toggle]');if(locationToggle){const route=locationToggle.closest('.campaign-location-route'),panel=route?.querySelector('.campaign-location-info');if(panel){panel.hidden=!panel.hidden;route.querySelectorAll('[data-campaign-location-toggle]').forEach(toggle=>toggle.setAttribute('aria-expanded',String(!panel.hidden)));}return;}
  const encounterStop=event.target.closest('.campaign-encounter-stop[data-campaign-encounter-toggle]');if(encounterStop&&!event.target.closest('[data-campaign-delete-event]')){const panel=encounterStop.closest('.campaign-encounter-route')?.querySelector('.campaign-encounter-info');if(panel){panel.hidden=!panel.hidden;encounterStop.setAttribute('aria-expanded',String(!panel.hidden));}return;}
  const restToggle=event.target.closest('.campaign-rest-stop[data-campaign-rest-toggle]');if(restToggle&&!event.target.closest('[data-campaign-delete-event]')){const panel=restToggle.closest('.campaign-rest-route')?.querySelector('.campaign-rest-info');if(panel){panel.hidden=!panel.hidden;restToggle.setAttribute('aria-expanded',String(!panel.hidden));}return;} 

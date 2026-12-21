@@ -1,3 +1,11 @@
+## Campaign selector cleanup — 21 December 2026
+
+- Removed the redundant “CURRENT CAMPAIGN” label and separate “CURRENT” indicator; the selected campaign name in the selector now identifies the active campaign without repeated wording.
+- Removed the standalone plus button from the campaign header. “＋ Create new campaign…” is now the final option in the native campaign dropdown.
+- Selecting the create option invokes the existing createCampaign flow; the selector is re-rendered afterward so cancelling the prompt returns it to the currently active campaign. Existing campaign switching, campaign creation, data structures and persistence are preserved.
+- Removed the detached button click listener and updated asset cache tokens. CSS hides any redundant selector labels and keeps the selector sized for mobile Safari.
+- Automated regression checks and owner verification in the live app are still required. In particular, verify choosing an existing campaign, creating a campaign, and cancelling campaign creation on iOS Safari.
+
 ## Campaign journal header visual refresh — 21 December 2026
 
 - Replaced the horizontally competing campaign banner tabs with a compact, labelled campaign selector. Switching campaigns remains available through a native select control, and the create-campaign action remains alongside it.

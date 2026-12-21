@@ -1,3 +1,11 @@
+## Campaign journal header visual refresh — 21 December 2026
+
+- Replaced the horizontally competing campaign banner tabs with a compact, labelled campaign selector. Switching campaigns remains available through a native select control, and the create-campaign action remains alongside it.
+- Standardised the top-level hierarchy: compact dark-navy selector with antique-gold accent, reduced Quest Board noticeboard height, a muted gold New session primary action, and a quieter navy Edit secondary action.
+- Tightened the vertical spacing between the campaign selector, Quest Board and session controls, with dedicated narrow-screen sizing for mobile Safari. The existing parchment session timeline and campaign content remain unchanged.
+- Preserved campaign IDs, active-campaign state, campaign visibility selectors, quest/session records, storage keys and all existing action handlers. No saved user data migration or rewrite was introduced.
+- Updated Campaign JavaScript, shared stylesheet and asset cache tokens. Static JavaScript syntax and regression checks plus owner visual verification in the live app, especially campaign switching and mobile Safari, remain required. Do not treat the change as tested until confirmed by the owner.
+
 ## Campaign journal popup consistency — 21 December 2026
 
 - Standardised the four route-style journal entry types (locations, encounters, rests and time passage) to open the same editable parchment popup used by the other journal entries. Each popup now has editable Title and Details fields plus a Delete entry button.

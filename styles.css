@@ -6807,3 +6807,74 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
 #campaignScreen .campaign-route-edit .campaign-event-delete{justify-self:end}
 #campaignScreen .campaign-route-linked-details{margin:0 0 8px;padding:7px 9px;border-left:2px solid rgba(112,79,43,.35);background:rgba(255,255,255,.2)}
 #campaignScreen .campaign-route-linked-details p{margin:3px 0;color:#725a3a;white-space:pre-line}
+
+
+/* Campaign journal header refresh — compact, consistent controls. */
+#campaignScreen .campaign-heading{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:7px!important;margin:0 0 13px!important;padding:0!important;
+}
+#campaignScreen .campaign-tabs{
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-rows:auto auto!important;align-items:center!important;
+ gap:4px 10px!important;padding:0!important;overflow:visible!important;
+}
+#campaignScreen .campaign-selector-label{
+ grid-column:1/-1!important;margin:0!important;color:#aeb9c7!important;
+ font-size:10px!important;font-weight:750!important;letter-spacing:.12em!important;
+}
+#campaignScreen .campaign-selector{
+ grid-column:1!important;grid-row:2!important;width:100%!important;min-width:0!important;
+ min-height:46px!important;padding:9px 38px 9px 13px!important;
+ border:1px solid rgba(214,173,98,.55)!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#263648,#1b2633)!important;color:#f1d9a8!important;
+ font:700 17px/1.2 Georgia,serif!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 3px 10px #0003!important;
+}
+#campaignScreen .campaign-selector-current{
+ grid-column:2!important;grid-row:2!important;align-self:center!important;
+ color:#d6b976!important;font-size:9px!important;font-weight:800!important;
+ letter-spacing:.12em!important;white-space:nowrap!important;
+}
+#campaignScreen #createCampaign{
+ grid-column:2!important;grid-row:1!important;justify-self:end!important;
+ width:auto!important;min-width:38px!important;min-height:34px!important;
+ padding:4px 10px!important;border:1px solid #526276!important;border-radius:8px!important;
+ background:#263648!important;color:#e4c783!important;font-size:19px!important;
+}
+#campaignScreen #createCampaign.is-compact{min-width:38px!important;width:38px!important}
+#campaignScreen .campaign-session-stack{margin-top:0!important}
+#campaignScreen .campaign-sessions-toolbar{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:10px!important;margin:0 0 12px!important;padding:0!important;
+}
+#campaignScreen .campaign-new-session-button{
+ flex:0 1 auto!important;width:auto!important;min-width:0!important;min-height:44px!important;
+ padding:9px 17px!important;border:1px solid #b99a5c!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#715a35,#493a29)!important;color:#fff0ce!important;
+ font-size:14px!important;font-weight:750!important;box-shadow:0 2px 7px #0003!important;
+}
+#campaignScreen .campaign-edit-details{
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:40px!important;
+ padding:7px 11px!important;border:1px solid #46566b!important;border-radius:9px!important;
+ background:#202b39!important;color:#c5cbd3!important;font-size:12px!important;font-weight:650!important;
+}
+#campaignScreen .campaign-quest-board{
+ margin:0 0 13px!important;border:1px solid rgba(184,145,82,.55)!important;
+ border-radius:10px!important;box-shadow:0 4px 12px #0003!important;
+}
+#campaignScreen .campaign-quest-board>.campaign-collapsible-summary{
+ min-height:48px!important;padding:9px 13px!important;
+}
+#campaignScreen .campaign-quest-board .campaign-collapsible-summary strong{
+ font-size:18px!important;letter-spacing:.01em!important;
+}
+#campaignScreen .campaign-quest-board .campaign-collapsible-summary #campaignQuestCount{
+ font-size:11px!important;opacity:.82!important;
+}
+@media(max-width:520px){
+ #campaignScreen .campaign-heading{gap:6px!important;margin-bottom:11px!important}
+ #campaignScreen .campaign-selector{min-height:44px!important;font-size:16px!important}
+ #campaignScreen .campaign-sessions-toolbar{margin-bottom:10px!important}
+ #campaignScreen .campaign-new-session-button{min-height:43px!important;padding:8px 14px!important}
+ #campaignScreen .campaign-quest-board>.campaign-collapsible-summary{min-height:45px!important;padding:8px 11px!important}
+}

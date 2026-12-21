@@ -6878,3 +6878,27 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  #campaignScreen .campaign-new-session-button{min-height:43px!important;padding:8px 14px!important}
  #campaignScreen .campaign-quest-board>.campaign-collapsible-summary{min-height:45px!important;padding:8px 11px!important}
 }
+
+
+/* Campaign selector refinement: remove redundant status labels and inline add button. */
+#campaignScreen .campaign-heading{display:flex!important;align-items:center!important;gap:10px!important}
+#campaignScreen .campaign-tabs{
+ display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ mask-image:none!important;-webkit-mask-image:none!important;
+}
+#campaignScreen .campaign-selector-label,
+#campaignScreen .campaign-selector-current{display:none!important}
+#campaignScreen .campaign-selector{
+ display:block!important;flex:1 1 auto!important;grid-column:auto!important;grid-row:auto!important;
+ width:100%!important;min-width:0!important;min-height:48px!important;
+ padding:9px 42px 9px 14px!important;border:1px solid rgba(214,173,98,.55)!important;
+ border-radius:10px!important;background:linear-gradient(145deg,#263648,#1b2633)!important;
+ color:#f1d9a8!important;font:700 17px/1.2 Georgia,serif!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.06),0 3px 10px #0003!important;
+}
+#campaignScreen #createCampaign{display:none!important}
+@media(max-width:520px){
+ #campaignScreen .campaign-heading{gap:8px!important}
+ #campaignScreen .campaign-selector{min-height:44px!important;font-size:16px!important;padding-left:12px!important}
+}

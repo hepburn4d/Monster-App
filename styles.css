@@ -6902,3 +6902,30 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  #campaignScreen .campaign-heading{gap:8px!important}
  #campaignScreen .campaign-selector{min-height:44px!important;font-size:16px!important;padding-left:12px!important}
 }
+
+
+/* Campaign selector: occupy the complete available campaign header width. */
+#campaignScreen .campaign-heading{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#campaignScreen .campaign-heading>.campaign-tabs{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ flex:none!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ padding:0!important;
+}
+#campaignScreen .campaign-heading>.campaign-tabs>.campaign-selector{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}

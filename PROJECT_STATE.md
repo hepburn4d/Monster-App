@@ -1,3 +1,10 @@
+## Campaign journal popup consistency — 21 December 2026
+
+- Standardised the four route-style journal entry types (locations, encounters, rests and time passage) to open the same editable parchment popup used by the other journal entries. Each popup now has editable Title and Details fields plus a Delete entry button.
+- Removed the standalone × controls from the journal route rows. Entries are deleted only from within their popup, keeping the paper trail visually clean and the deletion action in one consistent place.
+- Preserved linked-location navigation and its reference information, the existing event IDs and payload fields, campaign storage key, clock advancement/rest calculations, quest linkage and saved campaign data. No migration or record rewrite was introduced.
+- Updated Campaign JavaScript and shared popup styling, then refreshed both asset cache tokens. Static regression checks and owner verification in the live app, especially all four entry types and mobile Safari, remain required; do not treat the change as tested until confirmed by the owner.
+
 ## Workspace build footer removed and bottom spacing compacted — 20 December 2026
 
 - Hid the global bottom-centred build identifier on workspace screens. The home-screen build/version label beside “A D&D 5.5e toolkit” remains the only visible build identifier.

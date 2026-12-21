@@ -1,3 +1,10 @@
+## Campaign selector full-width adjustment — 21 December 2026
+
+- Changed the campaign heading and selector host to full-width block layout, removing flex sizing constraints that could leave the dropdown narrower than the available page content.
+- Forced the native campaign select to 100% width with border-box sizing and no maximum-width restriction, including on mobile.
+- No campaign switching, creation, persistence or saved data behaviour changed. Updated stylesheet cache token.
+- Awaiting automated regression workflow and owner visual confirmation in the live app.
+
 ## Campaign selector cleanup — 21 December 2026
 
 - Removed the redundant “CURRENT CAMPAIGN” label and separate “CURRENT” indicator; the selected campaign name in the selector now identifies the active campaign without repeated wording.

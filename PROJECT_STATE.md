@@ -1000,3 +1000,9 @@
 - Set each character tab to a fixed 14ch footprint, with a flexible name area that truncates longer names with an ellipsis and a close control that remains visible. Existing health indicator, class accent, active state and horizontal scrolling are preserved.
 - CSS-only, scoped to #playersScreen .player-tabs. No JavaScript, character data, storage keys or saved user data changed. Refreshed the stylesheet cache token in index.html.
 - Static source review confirms the rules are appended after existing character-tab styling. Live desktop and mobile Safari verification remain required; this change is not considered tested until confirmed by the app owner.
+
+## Campaign badge startup reference guard — 23 December 2026
+
+- Fixed `refreshHomeBadges()` reading the top-level `campaignState` binding before `campaign.js` has loaded. `encounters.js` can call the badge refresh during its own initialisation, earlier in the script order, so the previous direct reference threw a `ReferenceError` and interrupted subsequent startup/actions.
+- The badge refresh now checks whether `campaignState` is available before reading it and uses the stored campaign data as the fallback. Once the campaign module has loaded, the in-memory state remains preferred as before.
+- No script order, campaign data, storage keys, records or saved user data changed. Static JavaScript syntax check passed for `app.js`. Live runtime, GitHub Pages deployment and mobile Safari verification remain outstanding; the owner must test before this is considered resolved.

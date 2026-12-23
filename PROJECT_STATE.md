@@ -1,3 +1,10 @@
+## Reference label and square floating Home control — 23 December 2026
+
+- Renamed the Quick reference home-menu card to “Reference”; its existing destination, content and navigation are unchanged.
+- Changed the persistent floating Home control from a circular shape to a softly rounded square on workspace screens. Preserved its dimensions, placement, icon, colour treatment, hover/active/focus states and safe-area positioning, with a matching corner radius on narrow screens.
+- Updated stylesheet and application asset cache tokens. No saved data, storage keys or feature behaviour changed.
+- Static source checks and owner verification in the live app, including mobile Safari touch targets and safe-area spacing, remain required. Do not consider the visual change tested until confirmed by the app owner.
+
 ## Home menu naming and Stories placement — 23 December 2026
 
 - Renamed the main-menu entries: Combat encounters to Monsters, Campaign journal to Journal, Campaign Planner to Stories, and Roll engine to Fate. The Stories workspace heading and accessible tab label now use the new name as well.

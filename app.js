@@ -46,7 +46,7 @@ function refreshHomeBadges(){
  if(campaignTitle){campaignTitle.hidden=!hasNamedCampaign;campaignTitle.textContent=hasNamedCampaign?campaignName:'';campaignTitle.title=hasNamedCampaign?campaignName:'';}
  const latestSession=homeCampaign?.sessions?.[0];
  set('campaign',latestSession?'Session '+(latestSession.number||(homeCampaign?.sessions?.length||0)):'Session —','Latest session');
- set('encounters',typeof getEncounterMonsterCount==='function'?getEncounterMonsterCount():0,'Monsters in combat encounter');
+ set('encounters',typeof getEncounterMonsterCount==='function'?getEncounterMonsterCount():0,'Monsters available in the encounter repository');
  set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
  const itemNames=new Set();if(typeof PLAYER_MUNDANE_ITEMS!=='undefined')PLAYER_MUNDANE_ITEMS.forEach(item=>itemNames.add(String(item.name||'').trim().toLowerCase()));if(typeof MAGIC_ITEMS!=='undefined')MAGIC_ITEMS.forEach(item=>itemNames.add(String(item.name||'').trim().toLowerCase()));itemNames.delete('');set('items',itemNames.size,'Items in the compendium');
  const playerRecords=DMStorage.read('dm-companion-player-library-v1',{players:[]})?.players||[];set('players',playerRecords.filter(isVisibleInActiveCampaign).length,'Player characters in this campaign');

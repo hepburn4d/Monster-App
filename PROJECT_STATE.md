@@ -1,3 +1,9 @@
+## Adventurers home-menu position — 23 December 2026
+
+- Moved the Adventurers card to immediately after Spells on the main menu, retaining its existing card content, badge, navigation and character-management behaviour.
+- The Stories card remains immediately after Journal. No saved data, storage keys or feature behaviour changed.
+- Updated the application script cache token. Static JavaScript syntax checks and owner verification in the live app, including mobile Safari, remain required; do not consider the ordering change tested until confirmed by the app owner.
+
 ## Reference label and square floating Home control — 23 December 2026
 
 - Renamed the Quick reference home-menu card to “Reference”; its existing destination, content and navigation are unchanged.

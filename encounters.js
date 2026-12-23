@@ -401,6 +401,7 @@ document.getElementById('partyList').addEventListener('input',e=>{const i=Number
 document.getElementById('partyList').addEventListener('change',e=>{const i=Number(e.target.dataset.partyLevel);if(!Number.isInteger(i)||!partyMembers[i])return;partyMembers[i].level=Number(e.target.value);savePartyConfig();updateEncounterCr();});
 document.getElementById('partyList').addEventListener('click',e=>{const b=e.target.closest('[data-party-remove]');if(!b)return;partyMembers.splice(Number(b.dataset.partyRemove),1);savePartyConfig();renderPartyMembers();});
 
+function getEncounterMonsterCount(){return tabs.filter(tab=>tab.monsterIndex!=null&&monsters[Number(tab.monsterIndex)]).length;}
 function renderTabs(){
  const nav=document.getElementById('monsterTabs');
  const totals={};
@@ -421,6 +422,7 @@ function renderTabs(){
  document.getElementById('tabsNext').disabled=activeIndex<0||activeIndex>=tabs.length-1;
  nav.scrollLeft=previousScroll;
  updateEncounterCr();
+ if(typeof refreshHomeBadges==='function')refreshHomeBadges();
  requestAnimationFrame(()=>{
   const active=nav.querySelector('.monster-tab.active');
   if(!active)return;

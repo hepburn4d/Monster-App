@@ -31,8 +31,8 @@ function populateCampaignVisibilitySelects(){
 }
 function activeCampaignIdForLibrary(){const x=DMStorage.read('dm-companion-campaign-journal-v1',null);return x?.activeCampaignId||x?.id||null;}
 function isVisibleInActiveCampaign(item){const active=activeCampaignIdForLibrary(),scope=item?.campaignIds??item?.campaignId??'all';if(scope==='all'||!scope)return true;if(Array.isArray(scope))return !scope.length||scope.includes(active);return scope===active;}
-function showAppScreen(id){['homeScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen','playersScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
-function refreshHomeBadges(){
+function showAppScreen(id){['homeScreen','plannerScreen','monsterScreen','placeholderScreen','spellScreen','itemsScreen','shopsScreen','npcScreen','lootScreen','quickReferenceScreen','campaignScreen','playersScreen'].forEach(screenId=>document.getElementById(screenId).hidden=true);document.getElementById(id).hidden=false;window.scrollTo({top:0,behavior:'instant'});}
+/* Merge the former Locations and Denizens home cards into Campaign Planner. */\n(function(){const locationCard=document.querySelector('.home-card[data-screen="shops"]');const denizenCard=document.querySelector('.home-card[data-screen="npcs"]');if(locationCard){locationCard.dataset.screen='planner';const title=locationCard.querySelector('.home-card-title');if(title)title.textContent='Campaign Planner';const description=locationCard.querySelector('small');if(description)description.textContent='Build your story, places, characters and encounters.';}if(denizenCard)denizenCard.hidden=true;})();\nfunction refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
  /* Read the active campaign directly from storage as well as the in-memory state.
     This keeps the home card correct after mobile Safari/PWA page restores. */
@@ -47,7 +47,7 @@ function refreshHomeBadges(){
  const latestSession=homeCampaign?.sessions?.[0];
  set('campaign',latestSession?'Session '+(latestSession.number||(homeCampaign?.sessions?.length||0)):'Session —','Latest session');
  set('encounters',typeof getEncounterMonsterCount==='function'?getEncounterMonsterCount():0,'Monsters available in the encounter repository');
- set('locations',typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0,'Saved locations');
+ set('locations',(typeof savedShops!=='undefined'?savedShops.filter(isVisibleInActiveCampaign).length:0)+(typeof npcState!=='undefined'?npcState.saved.filter(isVisibleInActiveCampaign).length:0),'Campaign planner assets');
  const itemNames=new Set();if(typeof PLAYER_MUNDANE_ITEMS!=='undefined')PLAYER_MUNDANE_ITEMS.forEach(item=>itemNames.add(String(item.name||'').trim().toLowerCase()));if(typeof MAGIC_ITEMS!=='undefined')MAGIC_ITEMS.forEach(item=>itemNames.add(String(item.name||'').trim().toLowerCase()));itemNames.delete('');set('items',itemNames.size,'Items in the compendium');
  const playerRecords=DMStorage.read('dm-companion-player-library-v1',{players:[]})?.players||[];set('players',playerRecords.filter(isVisibleInActiveCampaign).length,'Player characters in this campaign');
  set('spells',typeof SPELLS!=='undefined'?SPELLS.length:0,'Spells');
@@ -61,7 +61,7 @@ window.addEventListener('storage',event=>{if(event.key==='dm-companion-campaign-
 /* Home-screen mode preference: hide DM-only entry points in Player mode without touching saved data. */
 (function(){
  const modeKey='dm-toolkit-interface-mode-v1';
- const dmOnlyScreens=['monsters','shops','npcs'];
+ const dmOnlyScreens=['monsters','planner'];
  const modeButtons=Array.from(document.querySelectorAll('[data-app-mode]'));
  function applyHomeMode(mode,save){
   const selected=mode==='player'?'player':'dm';

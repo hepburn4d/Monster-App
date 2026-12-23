@@ -502,6 +502,7 @@ function loadSavedEncounter(id){
  document.getElementById('savedEncounterLibrary').hidden=true;
  window.scrollTo({top:0,behavior:'smooth'});
 }
+window.loadSavedEncounterCopy=function(id){loadSavedEncounter(id);window.showAppScreen('monsterScreen');};
 document.getElementById('saveEncounter').addEventListener('click',saveCurrentEncounter);
 document.getElementById('toggleSavedEncounters').addEventListener('click',()=>{
  const panel=document.getElementById('savedEncounterLibrary');panel.hidden=!panel.hidden;if(!panel.hidden)renderSavedEncounters();

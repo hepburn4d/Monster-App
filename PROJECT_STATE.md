@@ -1,3 +1,14 @@
+## Campaign Planner unifies Locations and Denizens — 23 December 2026
+
+- Replaced the separate Locations and Denizens home-menu entry points with one Campaign Planner card. The card retains the existing Locations icon/artwork and opens a five-tab workspace: Story, Locations, Denizens, Encounters and Events.
+- Reused the existing Locations and Denizens screens inside the new tabs rather than rewriting their feature modules or moving their saved records. Existing location and denizen storage keys, records, generators, reference discovery, profile editing, campaign visibility and relationship links are retained. Legacy navigation to either screen is routed into the relevant Campaign Planner tab.
+- Added campaign-scoped Story chapters with create, edit and delete actions. Added a reviewed story-import flow for plain-text (.txt) and Markdown (.md) files; imported text is previewed and editable and is only saved after explicit approval. PDF and DOCX extraction are not yet included.
+- Added campaign-scoped Story events with chapter assignment, delete and copy-to-clipboard actions. Journal transfer is deliberately manual: copying an event provides its title and details for the DM to add to a Campaign Journal entry.
+- Reused the existing Combat Encounters saved-encounter library as the prepared encounter repository. Campaign Planner lists those saved templates and can load a copy into the live Combat Encounters workspace without changing the saved template.
+- Added a new planner storage key, `dm-companion-campaign-planner-v1`, for chapters and story events. Existing Location, Denizen, Combat Encounter and Campaign Journal storage keys and record formats are not migrated or rewritten.
+- Updated script/style cache tokens and added mobile-friendly horizontally scrollable planner tabs. Static JavaScript checks and owner verification in the live app remain outstanding, especially navigation between all five tabs, saved Location/Denizen workflows, story import review, encounter copy loading, campaign switching and mobile Safari.
+- Next roadmap: (1) owner verification and bug fixes; (2) richer chapter-to-asset linking and story navigation; (3) PDF/DOCX import with structured extraction and review; (4) richer encounter metadata and direct journal-entry creation if desired. Do not treat the feature as tested until the app owner confirms it in the live app.
+
 ## Combat encounters home badge shows repository monster total — 23 December 2026
 
 - Corrected the Combat Encounters home-menu badge to show the total number of monster records available in the encounter repository (`monsters.length`), not the number of monsters currently added to the active encounter. Duplicate repository records, if present, remain counted as separate available entries.

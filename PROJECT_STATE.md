@@ -1,3 +1,9 @@
+## Combat encounters home badge shows monster count — 23 December 2026
+
+- Replaced the Combat encounters home-menu badge's current challenge-rating display with the number of monster instances currently present in the active Combat Encounters workspace. Empty “Choose monster” tabs are excluded; repeated copies of the same monster count separately.
+- The count refreshes whenever encounter tabs are rendered, including adding/removing monster tabs and loading a saved encounter. It is derived from the existing in-memory encounter tabs; no saved encounter records, storage keys, data formats or user data are changed.
+- Updated the app and encounters script cache tokens. Static syntax/regression checks and owner verification in the live app, especially mobile Safari and saved-encounter load/remove flows, remain required. This change is not considered tested until confirmed by the app owner.
+
 ## Campaign selector full-width adjustment — 21 December 2026
 
 - Changed the campaign heading and selector host to full-width block layout, removing flex sizing constraints that could leave the dropdown narrower than the available page content.

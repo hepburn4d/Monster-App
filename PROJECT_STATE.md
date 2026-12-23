@@ -1,3 +1,12 @@
+## Stories private sourcebook library — 23 December 2026
+
+- Added a Sources tab to Stories. DMs can import their own Markdown (.md) or plain-text (.txt) sourcebook files directly in the browser, with each imported book kept as a separate library record.
+- The browser lists sourcebooks independently and parses their top-level Markdown headings as adventure/chapter choices, with second-level headings presented as selectable sections. A DM can copy a complete selected adventure/chapter or an individual section into the active campaign's Story chapters.
+- Imported campaign content is a separate, campaign-scoped copy with sourcebook/adventure/section provenance. Editing or deleting a campaign copy does not change the sourcebook; removing a sourcebook does not delete copies already imported into campaigns.
+- Sourcebook content is stored in the browser under `dm-companion-story-sourcebooks-v1`; no sourcebook text or extracted book content has been added to the public repository. Included the private source library in backup export, validation, restore and Clear All handling.
+- Updated sourcebook UI styling and JavaScript/backup cache tokens. JavaScript syntax checks passed for `campaign-planner.js` and `backup.js`. Live sourcebook import, heading parsing, campaign-copy isolation, backup/restore and mobile Safari behaviour remain to be verified by the app owner.
+- Current scope imports whole adventures or selected Markdown sections as Story chapters. It does not yet automatically turn book content into native Location, Denizen or prepared Encounter records; that is the next structured-element import phase and should use a review step before creating campaign records.
+
 ## Adventurers home-menu position — 23 December 2026
 
 - Moved the Adventurers card to immediately after Spells on the main menu, retaining its existing card content, badge, navigation and character-management behaviour.

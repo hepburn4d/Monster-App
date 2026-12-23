@@ -40,7 +40,7 @@ function exportAppData(){
 }
 
 function clearAppData(){
- const warning='WARNING: This will permanently delete all Dungeon Master’s Toolkit data saved in this browser, including campaigns and session notes, Campaign Planner chapters and events, player characters, encounters and party settings, NPCs, locations, spell collections, magical item favourites and recent monsters. This cannot be undone. Export a backup first if you may want any of this data later.\n\nAre you sure you want to clear all app data?';
+ const warning='WARNING: This will permanently delete all Dungeon Master’s Toolkit data saved in this browser, including campaigns and session notes, Campaign Planner chapters and events, imported private sourcebooks, player characters, encounters and party settings, NPCs, locations, spell collections, magical item favourites and recent monsters. This cannot be undone. Export a backup first if you may want any of this data later.\n\nAre you sure you want to clear all app data?';
  if(!confirm(warning))return;
  const failed=Object.values(APP_STORAGE_KEYS).filter(key=>!DMStorage.remove(key));
  if(failed.length){
@@ -72,7 +72,7 @@ function restoreAppData(file){
  reader.onload=()=>{
   try{
    const backup=JSON.parse(String(reader.result)),data=validateAppBackup(backup);
-   if(!confirm('Import this backup and replace the saved campaigns, Campaign Planner content, party settings (when included), NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
+   if(!confirm('Import this backup and replace the saved campaigns, Campaign Planner content and imported sourcebooks, party settings (when included), NPCs, shops, spell collections, magical item favourites and recent monsters on this device? Export your current data first if you want to keep it.'))return;
    const values={
     [APP_STORAGE_KEYS.campaign]:JSON.stringify(data.campaign||{campaigns:[],activeCampaignId:null}),
     [APP_STORAGE_KEYS.shops]:JSON.stringify(data.shops),

@@ -1,3 +1,10 @@
+## Home menu naming and Stories placement — 23 December 2026
+
+- Renamed the main-menu entries: Combat encounters to Monsters, Campaign journal to Journal, Campaign Planner to Stories, and Roll engine to Fate. The Stories workspace heading and accessible tab label now use the new name as well.
+- Moved the Stories card to immediately follow Journal on the home menu. It retains the former Locations card's artwork, styling and navigation; the underlying screen IDs, routes, storage keys, saved records and feature behaviour are unchanged.
+- Updated JavaScript and Stories asset cache tokens. No saved user data or storage formats changed.
+- Static JavaScript checks and owner verification in the live app, including menu order and mobile Safari, remain required. Do not consider the change tested until confirmed by the app owner.
+
 ## Campaign Planner unifies Locations and Denizens — 23 December 2026
 
 - Replaced the separate Locations and Denizens home-menu entry points with one Campaign Planner card. The card retains the existing Locations icon/artwork and opens a five-tab workspace: Story, Locations, Denizens, Encounters and Events.

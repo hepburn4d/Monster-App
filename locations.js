@@ -404,4 +404,5 @@ $('locationCampaignScope').innerHTML=campaignOptions(activeId()||'all');
 refreshLocationParentOptions();
 mountSpecialistTools();
 renderDiscover();renderLibrary();
+window.refreshPlannerLocations=function(){renderDiscover();renderLibrary();};
 })();

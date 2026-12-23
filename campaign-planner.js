@@ -23,7 +23,7 @@ function setTab(tab){
  planner.querySelectorAll('[data-planner-tab]').forEach(button=>{const active=button.dataset.plannerTab===valid;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
  planner.querySelectorAll('.planner-pane').forEach(pane=>pane.hidden=pane.id!=='planner'+valid[0].toUpperCase()+valid.slice(1)+'Pane');
  if(valid==='locations'&&typeof renderSavedShops==='function')renderSavedShops();
- if(valid==='denizens'&&typeof window.openNpcScreen==='function')window.openNpcScreen();
+ 
  if(valid==='encounters')renderEncounters();
  if(valid==='story')renderChapters();
  if(valid==='events')renderEvents();

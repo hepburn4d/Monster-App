@@ -6602,7 +6602,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
  min-height:50px;
  padding:0;
  border:1px solid rgba(241,217,168,.82);
- border-radius:50%;
+ border-radius:12px;
  background:linear-gradient(145deg,#35475c,#202c3b);
  color:#f1d9a8;
  box-shadow:0 4px 16px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.06);
@@ -6622,7 +6622,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px))}
 .global-home-button:active{transform:scale(.94);background:#40546b}
 .global-home-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(hover:hover){.global-home-button:hover{background:linear-gradient(145deg,#455b73,#2b3b4e);border-color:#f1d9a8}}
-@media(max-width:420px){.global-home-button{right:12px;width:48px;height:48px;min-width:48px;min-height:48px}}
+@media(max-width:420px){.global-home-button{right:12px;width:48px;height:48px;min-width:48px;min-height:48px;border-radius:11px}}
 
 
 /* Floating Home refinements: no Home control on the dashboard or duplicate encounter header. */

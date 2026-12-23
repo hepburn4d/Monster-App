@@ -107,6 +107,7 @@ $('plannerSourceAdventure').addEventListener('change',event=>{selectedAdventureI
 $('plannerImportWholeAdventure').addEventListener('click',()=>{const book=readSourcebooks().find(x=>x.id===selectedSourcebookId),adventure=book&&sourceSections(book)[selectedAdventureIndex];if(book&&adventure)addSourceContent(adventure.title,adventure.content,book,adventure.title,'');});
 $('plannerSourceSections').addEventListener('click',event=>{const button=event.target.closest('[data-import-source-section]');if(!button)return;const book=readSourcebooks().find(x=>x.id===selectedSourcebookId),adventure=book&&sourceSections(book)[selectedAdventureIndex],section=adventure?.sections[Number(button.dataset.importSourceSection)];if(book&&adventure&&section)addSourceContent(section.title,section.content,book,adventure.title,section.title);});
 $('plannerRemoveSourcebook').addEventListener('click',()=>{const books=readSourcebooks(),book=books.find(x=>x.id===selectedSourcebookId);if(!book||!confirm('Remove “'+book.title+'” from the source library? Existing campaign copies will remain.'))return;if(!DMStorage.write(SOURCEBOOKS_KEY,books.filter(x=>x.id!==book.id))){alert('Unable to update the source library.');return;}selectedSourcebookId='';renderSourcebooks();});
-\nsetTab('story');
+
+setTab('story');
 if(typeof window.refreshHomeBadges==='function')window.refreshHomeBadges();
 })();

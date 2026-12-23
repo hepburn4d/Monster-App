@@ -10,7 +10,7 @@ const APP_STORAGE_KEYS={
  items:'dm-companion-magic-item-library-v1',
  recent:'monster-manual-recent-v1',
  encounters:SAVED_ENCOUNTERS_KEY,
- planner:'dm-companion-campaign-planner-v1',
+ planner:'dm-companion-campaign-planner-v1',\n sourcebooks:'dm-companion-story-sourcebooks-v1',
  party:'dm-companion-party-config-v1'
 };
 function readBackupData(){
@@ -24,7 +24,7 @@ function readBackupData(){
   items:read(APP_STORAGE_KEYS.items,{favourites:[]}),
   recent:read(APP_STORAGE_KEYS.recent,[]),
   encounters:read(APP_STORAGE_KEYS.encounters,[]),
-  planner:read(APP_STORAGE_KEYS.planner,{chapters:[],events:[]}),
+  planner:read(APP_STORAGE_KEYS.planner,{chapters:[],events:[]}),\n  sourcebooks:read(APP_STORAGE_KEYS.sourcebooks,[]),
   party:read(APP_STORAGE_KEYS.party,{members:Array.from({length:4},(_,i)=>({name:'Character '+(i+1),level:5}))})
  };
 }
@@ -57,7 +57,7 @@ function validateAppBackup(backup){
  if(d.shops.length>5000||d.npcs.saved.length>5000||d.spells.favourites.length>5000||d.spells.groups.length>5000||d.items.favourites.length>5000||d.recent.length>100)throw new Error('The backup contains an unexpectedly large amount of data.');
  if(!d.shops.every(x=>x&&typeof x==='object')||!d.npcs.saved.every(x=>x&&typeof x==='object'&&typeof x.id==='string')||!d.spells.groups.every(x=>x&&typeof x==='object'))throw new Error('Some saved records in this backup are invalid.');
  if(d.encounters!==undefined&&(!Array.isArray(d.encounters)||d.encounters.length>2000||!d.encounters.every(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&Array.isArray(x.monsters))))throw new Error('The saved encounters in this backup are invalid.');
- if(d.planner!==undefined&&(!d.planner||typeof d.planner!=='object'||!Array.isArray(d.planner.chapters)||!Array.isArray(d.planner.events)||d.planner.chapters.length>5000||d.planner.events.length>10000||!d.planner.chapters.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string')||!d.planner.events.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string')))throw new Error('The Campaign Planner data in this backup is invalid.');
+ if(d.sourcebooks!==undefined&&(!Array.isArray(d.sourcebooks)||d.sourcebooks.length>100||!d.sourcebooks.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&typeof x.content==='string')||d.sourcebooks.some(x=>x.content.length>8*1024*1024)))throw new Error('The sourcebook library in this backup is invalid.');\n if(d.planner!==undefined&&(!d.planner||typeof d.planner!=='object'||!Array.isArray(d.planner.chapters)||!Array.isArray(d.planner.events)||d.planner.chapters.length>5000||d.planner.events.length>10000||!d.planner.chapters.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string')||!d.planner.events.every(x=>x&&typeof x.id==='string'&&typeof x.title==='string')))throw new Error('The Campaign Planner data in this backup is invalid.');
  if(d.party!==undefined&&(!d.party||typeof d.party!=='object'||Array.isArray(d.party)||!Array.isArray(d.party.members)||d.party.members.length>12||!d.party.members.every(m=>m&&typeof m==='object'&&!Array.isArray(m)&&Number.isInteger(Number(m.level))&&Number(m.level)>=1&&Number(m.level)<=20&&(m.name===undefined||typeof m.name==='string'))))throw new Error('The party configuration in this backup is invalid.');
  if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
  return d;
@@ -79,7 +79,7 @@ function restoreAppData(file){
     [APP_STORAGE_KEYS.items]:JSON.stringify({favourites:data.items.favourites}),
     [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
     [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[]),
-    [APP_STORAGE_KEYS.planner]:JSON.stringify(data.planner||{chapters:[],events:[]})
+    [APP_STORAGE_KEYS.planner]:JSON.stringify(data.planner||{chapters:[],events:[]}),\n    [APP_STORAGE_KEYS.sourcebooks]:JSON.stringify(data.sourcebooks||[])
    };
    // Version-1 backups created before party support have no party field; preserve the current party in that case.
    if(data.party!==undefined)values[APP_STORAGE_KEYS.party]=JSON.stringify(data.party);

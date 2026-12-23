@@ -21,7 +21,8 @@ if(denizenScreen)denizenPane.append(denizenScreen);
 function setTab(tab){
  const valid=['story','locations','denizens','encounters','events'].includes(tab)?tab:'story';
  planner.querySelectorAll('[data-planner-tab]').forEach(button=>{const active=button.dataset.plannerTab===valid;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));});
- planner.querySelectorAll('.planner-pane').forEach(pane=>pane.hidden=pane.id!=='planner'+valid[0].toUpperCase()+valid.slice(1)+'Pane');\n if(locationScreen)locationScreen.hidden=valid!=='locations';if(denizenScreen)denizenScreen.hidden=valid!=='denizens';
+ planner.querySelectorAll('.planner-pane').forEach(pane=>pane.hidden=pane.id!=='planner'+valid[0].toUpperCase()+valid.slice(1)+'Pane');
+ if(locationScreen)locationScreen.hidden=valid!=='locations';if(denizenScreen)denizenScreen.hidden=valid!=='denizens';
  if(valid==='locations'&&typeof renderSavedShops==='function')renderSavedShops();
  
  if(valid==='encounters')renderEncounters();
@@ -35,7 +36,9 @@ function openPlanner(tab='story'){
  if(locationScreen)locationScreen.hidden=true;if(denizenScreen)denizenScreen.hidden=true;
  setTab(tab);
 }
-const baseShowAppScreen=window.showAppScreen;\nwindow.showAppScreen=function(screenId){if(screenId==='shopsScreen'){openPlanner('locations');return;}if(screenId==='npcScreen'){openPlanner('denizens');return;}return baseShowAppScreen(screenId);};\nwindow.openCampaignPlanner=openPlanner;
+const baseShowAppScreen=window.showAppScreen;
+window.showAppScreen=function(screenId){if(screenId==='shopsScreen'){openPlanner('locations');return;}if(screenId==='npcScreen'){openPlanner('denizens');return;}return baseShowAppScreen(screenId);};
+window.openCampaignPlanner=openPlanner;
 window.openShopScreen=()=>openPlanner('locations');
 window.openNpcScreen=()=>openPlanner('denizens');
 planner.addEventListener('click',event=>{const button=event.target.closest('[data-planner-tab]');if(button)setTab(button.dataset.plannerTab);});
@@ -59,7 +62,8 @@ $('plannerOpenCombat').addEventListener('click',()=>{if(typeof window.showAppScr
 $('plannerEncounterList').addEventListener('click',event=>{const button=event.target.closest('[data-planner-load-encounter]');if(!button)return;if(typeof window.loadSavedEncounterCopy==='function')window.loadSavedEncounterCopy(button.dataset.plannerLoadEncounter);else alert('The combat encounter loader is not available.');});
 function renderEvents(){const data=read(),items=currentItems(data.events),chapters=new Map(data.chapters.map(chapter=>[chapter.id,chapter.title]));$('plannerEventList').innerHTML=items.length?items.map(item=>'<article class="planner-record"><div class="planner-record-top"><strong>'+esc(item.title)+'</strong><span class="planner-record-meta">'+esc(chapters.get(item.chapterId)||'Unassigned')+'</span></div><p>'+esc(item.details||'')+'</p><div class="planner-record-actions"><button type="button" data-copy-event="'+esc(item.id)+'">Copy for journal</button><button type="button" class="planner-danger" data-delete-event="'+esc(item.id)+'">Delete</button></div></article>').join(''):'<div class="planner-empty">No story events yet. Add discoveries, clues, turning points or planned encounters.</div>';}
 $('plannerAddEvent').addEventListener('click',()=>{const title=$('plannerEventTitle').value.trim();if(!title){alert('Please give the event a title.');return;}const data=read();data.events.unshift({id:id('event'),title,details:$('plannerEventDetails').value,chapterId:$('plannerEventChapter').value,campaignId:campaignId(),createdAt:new Date().toISOString()});if(write(data)){$('plannerEventTitle').value='';$('plannerEventDetails').value='';renderEvents();}});
-$('plannerEventList').addEventListener('click',event=>{const copy=event.target.closest('[data-copy-event]'),del=event.target.closest('[data-delete-event]'),data=read();if(copy){const item=data.events.find(record=>record.id===copy.dataset.copyEvent);if(item){const text=item.title+'\n'+(item.details||'');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>alert('Event copied. Paste it into the relevant Campaign Journal entry.')).catch(()=>alert(text));else alert(text);}}if(del){const item=data.events.find(record=>record.id===del.dataset.deleteEvent);if(!item||!confirm('Delete story event “'+item.title+'”?'))return;data.events=data.events.filter(record=>record.id!==item.id);if(write(data))renderEvents();}});
+$('plannerEventList').addEventListener('click',event=>{const copy=event.target.closest('[data-copy-event]'),del=event.target.closest('[data-delete-event]'),data=read();if(copy){const item=data.events.find(record=>record.id===copy.dataset.copyEvent);if(item){const text=item.title+'
+'+(item.details||'');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>alert('Event copied. Paste it into the relevant Campaign Journal entry.')).catch(()=>alert(text));else alert(text);}}if(del){const item=data.events.find(record=>record.id===del.dataset.deleteEvent);if(!item||!confirm('Delete story event “'+item.title+'”?'))return;data.events=data.events.filter(record=>record.id!==item.id);if(write(data))renderEvents();}});
 setTab('story');
 if(typeof window.refreshHomeBadges==='function')window.refreshHomeBadges();
 })();

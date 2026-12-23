@@ -27,7 +27,8 @@ function setTab(tab){
  if(valid==='denizens'&&typeof window.refreshPlannerDenizens==='function')window.refreshPlannerDenizens();
  
  if(valid==='encounters')renderEncounters();
- if(valid==='story')renderChapters();\n if(valid==='sources')renderSourcebooks();
+ if(valid==='story')renderChapters();
+ if(valid==='sources')renderSourcebooks();
  if(valid==='events')renderEvents();
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -69,10 +70,10 @@ const SOURCEBOOKS_KEY='dm-companion-story-sourcebooks-v1';
 const readSourcebooks=()=>{const value=DMStorage.read(SOURCEBOOKS_KEY,[]);return Array.isArray(value)?value:[];};
 let selectedSourcebookId='',selectedAdventureIndex=0;
 function sourceSections(book){
- const lines=String(book.content||'').split(/\\r?\\n/),starts=[];
+ const lines=String(book.content||'').split(/\r?\n/),starts=[];
  lines.forEach((line,index)=>{const match=/^(#{1,2})\\s+(.+?)\\s*$/.exec(line);if(match)starts.push({line:index,level:match[1].length,title:match[2].replace(/\\*|_/g,'').trim()});});
  const top=[];lines.forEach((line,index)=>{const m=/^#\\s+(.+?)\\s*$/.exec(line);if(m)top.push({line:index,title:m[1].replace(/\\*|_/g,'').trim()});});
- return top.map((entry,i)=>{const end=top[i+1]?.line??lines.length,body=lines.slice(entry.line,end).join('\\n').trim(),nested=starts.filter(x=>x.level===2&&x.line>entry.line&&x.line<end);return {title:entry.title,content:body,sections:nested.map((s,j)=>{const stop=nested[j+1]?.line??end;return {title:s.title,content:lines.slice(s.line,stop).join('\\n').trim()};})};});
+ return top.map((entry,i)=>{const end=top[i+1]?.line??lines.length,body=lines.slice(entry.line,end).join('\n').trim(),nested=starts.filter(x=>x.level===2&&x.line>entry.line&&x.line<end);return {title:entry.title,content:body,sections:nested.map((s,j)=>{const stop=nested[j+1]?.line??end;return {title:s.title,content:lines.slice(s.line,stop).join('\n').trim()};})};});
 }
 function renderSourcebooks(){
  const books=readSourcebooks(),root=$('plannerSourceLibrary');

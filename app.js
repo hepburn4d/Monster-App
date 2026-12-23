@@ -38,8 +38,8 @@ function refreshHomeBadges(){
  const set=(key,value,label)=>{const el=document.querySelector('[data-home-badge="'+key+'"]');if(el){el.textContent=String(value);el.setAttribute('aria-label',label+' '+value);}};
  /* Read the active campaign directly from storage as well as the in-memory state.
     This keeps the home card correct after mobile Safari/PWA page restores. */
- let homeCampaign=campaignState;
- const stored=DMStorage.read('dm-companion-campaign-journal-v1',null);if(stored&&Array.isArray(stored.campaigns)){const activeId=stored.activeCampaignId||campaignState?.id;homeCampaign=stored.campaigns.find(c=>c.id===activeId)||homeCampaign;}else if(stored&&stored.id){homeCampaign=stored;}
+ let homeCampaign=typeof campaignState!=='undefined'?campaignState:null;
+ const stored=DMStorage.read('dm-companion-campaign-journal-v1',null);if(stored&&Array.isArray(stored.campaigns)){const activeId=stored.activeCampaignId||(typeof campaignState!=='undefined'?campaignState?.id:null);homeCampaign=stored.campaigns.find(c=>c.id===activeId)||homeCampaign;}else if(stored&&stored.id){homeCampaign=stored;}
  const campaignDescription=document.getElementById('campaignHomeDescription');
  const campaignTitle=document.getElementById('campaignHomeTitle');
  const campaignName=(homeCampaign?.name||'').trim();

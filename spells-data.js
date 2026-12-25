@@ -14,7 +14,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Aid",
@@ -36,7 +37,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Alarm",
@@ -54,7 +56,8 @@ window.SPELLS = [
       "Mage",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Alter Self",
@@ -71,7 +74,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Animal Friendship",
@@ -88,7 +92,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Animal Messenger",
@@ -105,7 +110,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Animal Shapes",
@@ -118,7 +124,8 @@ window.SPELLS = [
     "description": "Choose any number of willing creatures that you can see within range. Each target shape-shifts into a Large or smaller Beast of your choice that has a Challenge Rating of 4 or lower. You can choose a different form for each target. On later turns, you can take a Magic action to transform the targets again.\n\nA target's game statistics are replaced by the chosen Beast's statistics, but the target retains its creature type; Hit Points; Hit Point Dice; alignment; ability to communicate; and Intelligence, Wisdom, and Charisma scores. The target's actions are limited by the Beast form's anatomy, and it can't cast spells. The target's equipment melds into the new form, and the target can't use any of that equipment while in that form.\n\nThe target gains a number of Temporary Hit Points equal to the Hit Points of the first form into which it shape-shifts. These Temporary Hit Points vanish if any remain when the spell ends. The transformation lasts for the duration or until the target ends it as a Bonus Action.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Animate Dead",
@@ -134,7 +141,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Animate Objects",
@@ -152,7 +160,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Antilife Shell",
@@ -165,7 +174,8 @@ window.SPELLS = [
     "description": "An aura extends from you in a 10-foot Emanation for the duration. The aura prevents creatures other than Constructs and Undead from passing or reaching through it. An affected creature can cast spells or make attacks with Ranged or Reach weapons through the barrier.\n\nIf you move so that an affected creature is forced to pass through the barrier, the spell ends.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Antimagic Field",
@@ -181,7 +191,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Antipathy/Sympathy",
@@ -197,7 +208,8 @@ window.SPELLS = [
       "Druid",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Arcane Eye",
@@ -212,7 +224,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Arcane Gate",
@@ -229,7 +242,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Arcane Lock",
@@ -244,7 +258,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Arcane Vigor",
@@ -261,7 +276,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Armor of Agathys",
@@ -274,7 +290,8 @@ window.SPELLS = [
     "description": "Protective magical frost surrounds you. You gain 5 Temporary Hit Points. If a creature hits you with a melee attack roll before the spell ends, the creature takes 5 Cold damage. The spell ends early if you have no Temporary Hit Points.\n***Using a Higher-Level Spell Slot.*** The Temporary Hit Points and the Cold damage both increase by 5 for each spell slot level above 1.",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Arms of Hadar",
@@ -287,7 +304,8 @@ window.SPELLS = [
     "description": "Invoking Hadar, you cause tendrils to erupt from yourself. Each creature in a 10-foot Emanation originating from you makes a Strength saving throw. On a failed save, a target takes 2d6 Necrotic damage and can't take Reactions until the start of its next turn. On a successful save, a target takes half as much damage only.\n***Using a Higher-Level Spell Slot.*** The damage increases by 1d6 for each spell slot level above 1.",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Astral Projection",
@@ -304,7 +322,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Augury",
@@ -321,7 +340,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Aura of Evasion",
@@ -338,7 +358,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Aura of Life",
@@ -354,7 +375,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Aura of Purity",
@@ -370,7 +392,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Aura of Vitality",
@@ -387,7 +410,8 @@ window.SPELLS = [
       "Druid",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Awaken",
@@ -401,7 +425,8 @@ window.SPELLS = [
     "classes": [
       "Bard",
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Bane",
@@ -417,7 +442,8 @@ window.SPELLS = [
       "Cleric",
       "Priest",
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Banishing Smite",
@@ -431,7 +457,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Banishment",
@@ -452,7 +479,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Barkskin",
@@ -468,7 +496,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Battle Familiar",
@@ -484,7 +513,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Beacon of Hope",
@@ -498,7 +528,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Beast Sense",
@@ -514,7 +545,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Befuddlement",
@@ -531,7 +563,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Bestow Curse",
@@ -548,7 +581,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Bigby's Hand",
@@ -565,7 +599,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blade Barrier",
@@ -579,7 +614,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blade Ward",
@@ -597,7 +633,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Bless",
@@ -613,7 +650,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blight",
@@ -631,7 +669,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blinding Smite",
@@ -645,7 +684,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blindness/Deafness",
@@ -664,7 +704,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blink",
@@ -681,7 +722,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Blur",
@@ -699,7 +741,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Burning Hands",
@@ -715,7 +758,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Call Lightning",
@@ -728,7 +772,8 @@ window.SPELLS = [
     "description": "A storm cloud appears at a point within range that you can see above yourself. It takes the shape of a Cylinder that is 10 feet tall with a 60-foot radius.\n\nWhen you cast the spell, choose a point you can see under the cloud. A lightning bolt shoots from the cloud to that point. Each creature within 5 feet of that point makes a Dexterity saving throw, taking 3d10 Lightning damage on a failed save or half as much damage on a successful one.\n\nUntil the spell ends, you can take a Magic action to call down lightning in that way again, targeting the same point or a different one.\n\nIf you're outdoors in a storm when you cast this spell, the spell gives you control over that storm instead of creating a new one. Under such conditions, the spell's damage increases by 1d10.\n***Using a Higher-Level Spell Slot.*** The damage increases by 1d10 for each spell slot level above 3.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Calm Emotions",
@@ -743,7 +788,8 @@ window.SPELLS = [
       "Bard",
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Catnap",
@@ -761,7 +807,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Chain Lightning",
@@ -777,7 +824,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Charm Monster",
@@ -796,7 +844,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Charm Person",
@@ -815,7 +864,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Chill Touch",
@@ -832,7 +882,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Chromatic Orb",
@@ -848,7 +899,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Circle of Death",
@@ -865,7 +917,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Circle of Power",
@@ -884,7 +937,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Clairvoyance",
@@ -903,7 +957,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Clone",
@@ -917,7 +972,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Cloud of Daggers",
@@ -935,7 +991,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Cloudkill",
@@ -951,7 +1008,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Color Spray",
@@ -968,7 +1026,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Command",
@@ -985,7 +1044,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Commune",
@@ -999,7 +1059,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Commune with Nature",
@@ -1015,7 +1076,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Compelled Duel",
@@ -1029,7 +1091,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Comprehend Languages",
@@ -1047,7 +1110,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Compulsion",
@@ -1060,7 +1124,8 @@ window.SPELLS = [
     "description": "Each creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the Charmed condition until the spell ends.\n\nFor the duration, you can take a Bonus Action to designate a direction that is horizontal to you. Each Charmed target must use as much of its movement as possible to move in that direction on its next turn, taking the safest route. After moving in this way, a target repeats the save, ending the spell on itself on a success.",
     "classes": [
       "Bard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Cone of Cold",
@@ -1077,7 +1142,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Confusion",
@@ -1095,7 +1161,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Animals",
@@ -1111,7 +1178,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Barrage",
@@ -1126,7 +1194,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Celestial",
@@ -1140,7 +1209,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Elemental",
@@ -1155,7 +1225,8 @@ window.SPELLS = [
       "Druid",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Fey",
@@ -1168,7 +1239,8 @@ window.SPELLS = [
     "description": "You conjure a Medium spirit from the Feywild in an unoccupied space you can see within range. The spirit lasts for the duration, and it looks like a Fey creature of your choice. When the spirit appears, you can make one melee spell attack against a creature within 5 feet of it. On a hit, the target takes Psychic damage equal to 3d12 plus your spellcasting ability modifier, and the target has the Frightened condition until the start of your next turn, with both you and the spirit as the source of the fear.\n\nAs a Bonus Action on your later turns, you can teleport the spirit to an unoccupied space you can see within 30 feet of the space it left and make the attack against a creature within 5 feet of it.\n***Using a Higher-Level Spell Slot.*** The damage increases by 1d12 for each spell slot level above 6.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Minor Elementals",
@@ -1183,7 +1255,8 @@ window.SPELLS = [
       "Druid",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Volley",
@@ -1198,7 +1271,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Conjure Woodland Beings",
@@ -1214,7 +1288,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Contact Other Plane",
@@ -1229,7 +1304,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Contagion",
@@ -1244,7 +1320,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Contingency",
@@ -1258,7 +1335,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Continual Flame",
@@ -1276,7 +1354,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Control Water",
@@ -1293,7 +1372,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Control Weather",
@@ -1310,7 +1390,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Cordon of Arrows",
@@ -1325,7 +1406,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Counterspell",
@@ -1342,7 +1424,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Create Food and Water",
@@ -1360,7 +1443,8 @@ window.SPELLS = [
       "Mage",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Create or Destroy Water",
@@ -1375,7 +1459,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Create Undead",
@@ -1392,7 +1477,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Creation",
@@ -1409,7 +1495,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Crown of Madness",
@@ -1427,7 +1514,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Crusader's Mantle",
@@ -1441,7 +1529,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Cure Wounds",
@@ -1463,7 +1552,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dancing Lights",
@@ -1481,7 +1571,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Darkness",
@@ -1498,7 +1589,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Darkvision",
@@ -1519,7 +1611,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Daylight",
@@ -1541,7 +1634,8 @@ window.SPELLS = [
       "Priest",
       "Ranger",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Death Ward",
@@ -1557,7 +1651,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Delayed Blast Fireball",
@@ -1573,7 +1668,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Demiplane",
@@ -1590,7 +1686,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Destructive Wave",
@@ -1604,7 +1701,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Detect Evil and Good",
@@ -1620,7 +1718,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Detect Magic",
@@ -1647,7 +1746,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Detect Poison and Disease",
@@ -1667,7 +1767,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Detect Thoughts",
@@ -1684,7 +1785,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Detonate",
@@ -1701,7 +1803,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Dimension Door",
@@ -1719,7 +1822,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Disguise Self",
@@ -1737,7 +1841,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Disintegrate",
@@ -1753,7 +1858,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dispel Evil and Good",
@@ -1769,7 +1875,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dispel Magic",
@@ -1796,7 +1903,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Disruptive Tune",
@@ -1813,7 +1921,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Dissonant Whispers",
@@ -1826,7 +1935,8 @@ window.SPELLS = [
     "description": "One creature of your choice that you can see within range hears a discordant melody in its mind. The target makes a Wisdom saving throw. On a failed save, it takes 3d6 Psychic damage and must immediately use its Reaction, if available, to move as far away from you as it can, using the safest route. On a successful save, the target takes half as much damage only.\n***Using a Higher-Level Spell Slot.*** The damage increases by 1d6 for each spell slot level above 1.",
     "classes": [
       "Bard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Distorted Distance",
@@ -1843,7 +1953,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Divination",
@@ -1860,7 +1971,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Divine Favor",
@@ -1874,7 +1986,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Divine Smite",
@@ -1888,7 +2001,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Divine Word",
@@ -1902,7 +2016,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dominate Beast",
@@ -1920,7 +2035,8 @@ window.SPELLS = [
       "Hunter",
       "Ranger",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dominate Monster",
@@ -1939,7 +2055,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dominate Person",
@@ -1957,7 +2074,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dragon's Breath",
@@ -1974,7 +2092,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Drawmij's Instant Summons",
@@ -1988,7 +2107,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dream",
@@ -2004,7 +2124,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Druidcraft",
@@ -2017,7 +2138,8 @@ window.SPELLS = [
     "description": "Whispering to the spirits of nature, you create one of the following effects within range.\n\n***Weather Sensor.*** You create a Tiny, harmless sensory effect that predicts what the weather will be at your location for the next 24 hours. The effect might manifest as a golden orb for clear skies, a cloud for rain, falling snowflakes for snow, and so on. This effect persists for 1 round.\n\n***Bloom.*** You instantly make a flower blossom, a seed pod open, or a leaf bud bloom.\n\n***Sensory Effect.*** You create a harmless sensory effect, such as falling leaves, spectral dancing fairies, a gentle breeze, the sound of an animal, or the faint odor of skunk. The effect must fit in a 5-foot Cube.\n\n***Fire Play.*** You light or snuff out a candle, a torch, or a campfire.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Dueling Ground",
@@ -2044,7 +2166,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Earthquake",
@@ -2061,7 +2184,8 @@ window.SPELLS = [
       "Evoker",
       "Priest",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Eldritch Blast",
@@ -2074,7 +2198,8 @@ window.SPELLS = [
     "description": "You hurl a beam of crackling energy. Make a ranged spell attack against one creature or object in range. On a hit, the target takes 1d10 Force damage.\n***Cantrip Upgrade.*** The spell creates two beams at level 5, three beams at level 11, and four beams at level 17. You can direct the beams at the same target or at different ones. Make a separate attack roll for each beam.",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Elemental Weapon",
@@ -2093,7 +2218,8 @@ window.SPELLS = [
       "Hunter",
       "Paladin",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Elementalism",
@@ -2111,7 +2237,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Enervation",
@@ -2128,7 +2255,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Enhance Ability",
@@ -2152,7 +2280,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Enlarge/Reduce",
@@ -2171,7 +2300,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Ensnaring Strike",
@@ -2186,7 +2316,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Entangle",
@@ -2202,7 +2333,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Enthrall",
@@ -2216,7 +2348,8 @@ window.SPELLS = [
     "classes": [
       "Bard",
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Entrancing Mirrors",
@@ -2234,7 +2367,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Etherealness",
@@ -2254,7 +2388,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Evard's Black Tentacles",
@@ -2268,7 +2403,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Expeditious Retreat",
@@ -2286,7 +2422,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Eyebite",
@@ -2304,7 +2441,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fabricate",
@@ -2319,7 +2457,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Faerie Fire",
@@ -2334,7 +2473,8 @@ window.SPELLS = [
       "Artificer",
       "Bard",
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "False Life",
@@ -2351,7 +2491,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fear",
@@ -2369,7 +2510,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Feather Fall",
@@ -2387,7 +2529,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Feign Death",
@@ -2405,7 +2548,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Festering Blast",
@@ -2423,7 +2567,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Find Familiar",
@@ -2437,7 +2582,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Find Steed",
@@ -2451,7 +2597,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Find the Path",
@@ -2467,7 +2614,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Find Traps",
@@ -2485,7 +2633,8 @@ window.SPELLS = [
       "Hunter",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Finger of Death",
@@ -2502,7 +2651,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fire Bolt",
@@ -2519,7 +2669,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fire Shield",
@@ -2536,7 +2687,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fire Storm",
@@ -2553,7 +2705,8 @@ window.SPELLS = [
       "Evoker",
       "Priest",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fireball",
@@ -2569,7 +2722,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Flame Blade",
@@ -2584,7 +2738,8 @@ window.SPELLS = [
       "Druid",
       "Evoker",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Flame Strike",
@@ -2599,7 +2754,8 @@ window.SPELLS = [
       "Cleric",
       "Mage",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Flaming Sphere",
@@ -2616,7 +2772,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Flesh to Stone",
@@ -2633,7 +2790,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fly",
@@ -2651,7 +2809,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fog Cloud",
@@ -2671,7 +2830,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Forbiddance",
@@ -2685,7 +2845,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Forcecage",
@@ -2701,7 +2862,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Foresight",
@@ -2718,7 +2880,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fount of Moonlight",
@@ -2732,7 +2895,8 @@ window.SPELLS = [
     "classes": [
       "Bard",
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Fractured Awareness",
@@ -2750,7 +2914,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Freedom of Movement",
@@ -2770,7 +2935,8 @@ window.SPELLS = [
       "Hunter",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Friends",
@@ -2788,7 +2954,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Gaseous Form",
@@ -2805,7 +2972,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Gate",
@@ -2824,7 +2992,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Geas",
@@ -2844,7 +3013,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Gentle Repose",
@@ -2862,7 +3032,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Giant Insect",
@@ -2875,7 +3046,8 @@ window.SPELLS = [
     "description": "You summon a giant centipede, spider, or wasp (chosen when you cast the spell). It manifests in an unoccupied space you can see within range and uses the **Giant Insect** stat block. The form you choose determines certain details in its stat block. The creature disappears when it drops to 0 Hit Points or when the spell ends.\n\nThe creature is an ally to you and your allies. In combat, the creature shares your Initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the Dodge action and uses its movement to avoid danger.\n***Using a Higher-Level Spell Slot.*** Use the spell slot's level for the spell's level in the stat block.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Glibness",
@@ -2889,7 +3061,8 @@ window.SPELLS = [
     "classes": [
       "Bard",
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Globe of Invulnerability",
@@ -2905,7 +3078,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Glyph of Warding",
@@ -2923,7 +3097,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Goodberry",
@@ -2939,7 +3114,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Grasping Vine",
@@ -2955,7 +3131,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Grave Ground",
@@ -2972,7 +3149,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Grease",
@@ -2989,7 +3167,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Greater Invisibility",
@@ -3006,7 +3185,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Greater Restoration",
@@ -3028,7 +3208,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Guardian of Faith",
@@ -3042,7 +3223,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Guards and Wards",
@@ -3057,7 +3239,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Guidance",
@@ -3073,7 +3256,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Guiding Bolt",
@@ -3087,7 +3271,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Gust of Wind",
@@ -3107,7 +3292,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hail of Thorns",
@@ -3122,7 +3308,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hallow",
@@ -3136,7 +3323,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hallucinatory Terrain",
@@ -3153,7 +3341,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Harm",
@@ -3167,7 +3356,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Haste",
@@ -3185,7 +3375,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Heal",
@@ -3200,7 +3391,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Healing Word",
@@ -3216,7 +3408,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Heat Metal",
@@ -3231,7 +3424,8 @@ window.SPELLS = [
       "Artificer",
       "Bard",
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hellish Rebuke",
@@ -3244,7 +3438,8 @@ window.SPELLS = [
     "description": "The creature that damaged you is momentarily surrounded by green flames. It makes a Dexterity saving throw, taking 2d10 Fire damage on a failed save or half as much damage on a successful one.\n***Using a Higher-Level Spell Slot.*** The damage increases by 1d10 for each spell slot level above 1.",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Heroes' Feast",
@@ -3261,7 +3456,8 @@ window.SPELLS = [
       "Druid",
       "Mage",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Heroism",
@@ -3276,7 +3472,8 @@ window.SPELLS = [
       "Bard",
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hex",
@@ -3289,7 +3486,8 @@ window.SPELLS = [
     "description": "You place a curse on a creature that you can see within range. Until the spell ends, you deal an extra 1d6 Necrotic damage to the target whenever you hit it with an attack roll. Also, choose one ability when you cast the spell. The target has Disadvantage on ability checks made with the chosen ability.\n\nIf the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action on a later turn to curse a new creature.\n***Using a Higher-Level Spell Slot.*** Your Concentration can last longer with a spell slot of level 2 (up to 4 hours), 3-4 (up to 8 hours), or 5+ (24 hours).",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hindsight",
@@ -3303,7 +3501,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Hold Monster",
@@ -3321,7 +3520,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hold Person",
@@ -3342,7 +3542,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Holy Aura",
@@ -3356,7 +3557,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hunger of Hadar",
@@ -3369,7 +3571,8 @@ window.SPELLS = [
     "description": "You open a gateway to the Far Realm, a region infested with unspeakable horrors. A 20-foot-radius Sphere of Darkness appears, centered on a point within range and lasting for the duration. The Sphere is Difficult Terrain, and it is filled with strange whispers and slurping noises, which can be heard up to 30 feet away. No light, magical or otherwise, can illuminate the area, and creatures fully within it have the Blinded condition.\n\nAny creature that starts its turn in the area takes 2d6 Cold damage. Any creature that ends its turn there must succeed on a Dexterity saving throw or take 2d6 Acid damage from otherworldly tentacles.\n***Using a Higher-Level Spell Slot.*** The Cold or Acid damage (your choice) increases by 1d6 for each spell slot level above 3.",
     "classes": [
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hunter's Mark",
@@ -3384,7 +3587,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Hypnotic Pattern",
@@ -3402,7 +3606,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Ice Knife",
@@ -3419,7 +3624,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Ice Storm",
@@ -3436,7 +3642,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Identify",
@@ -3452,7 +3659,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Illusory Dragon",
@@ -3466,7 +3674,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Illusory Script",
@@ -3482,7 +3691,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Imprisonment",
@@ -3497,7 +3707,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Incendiary Cloud",
@@ -3514,7 +3725,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Inflict Doubt",
@@ -3532,7 +3744,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Inflict Wounds",
@@ -3546,7 +3759,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Insect Plague",
@@ -3563,7 +3777,8 @@ window.SPELLS = [
       "Evoker",
       "Priest",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Invisibility",
@@ -3582,7 +3797,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Invulnerability",
@@ -3596,7 +3812,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Iron Body",
@@ -3613,7 +3830,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Jallarzi's Storm of Radiance",
@@ -3628,7 +3846,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Jump",
@@ -3649,7 +3868,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Knock",
@@ -3666,7 +3886,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Legend Lore",
@@ -3683,7 +3904,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Leomund's Secret Chest",
@@ -3698,7 +3920,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Leomund's Tiny Hut",
@@ -3713,7 +3936,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Lesser Restoration",
@@ -3735,7 +3959,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Levitate",
@@ -3753,7 +3978,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Light",
@@ -3773,7 +3999,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Lightning Arrow",
@@ -3788,7 +4015,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Lightning Bolt",
@@ -3804,7 +4032,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Lightning Ring",
@@ -3822,7 +4051,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Locate Animals or Plants",
@@ -3839,7 +4069,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Locate Creature",
@@ -3862,7 +4093,8 @@ window.SPELLS = [
       "Priest",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Locate Object",
@@ -3885,7 +4117,8 @@ window.SPELLS = [
       "Priest",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Longstrider",
@@ -3905,7 +4138,8 @@ window.SPELLS = [
       "Mage",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mage Armor",
@@ -3921,7 +4155,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mage Hand",
@@ -3940,7 +4175,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Magic Circle",
@@ -3959,7 +4195,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Magic Jar",
@@ -3973,7 +4210,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Magic Missile",
@@ -3989,7 +4227,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Magic Mouth",
@@ -4005,7 +4244,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Magic Weapon",
@@ -4027,7 +4267,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Major Image",
@@ -4045,7 +4286,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mass Cure Wounds",
@@ -4061,7 +4303,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mass Heal",
@@ -4075,7 +4318,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mass Healing Word",
@@ -4090,7 +4334,8 @@ window.SPELLS = [
       "Bard",
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mass Suggestion",
@@ -4107,7 +4352,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Maze",
@@ -4121,7 +4367,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Meld into Stone",
@@ -4139,7 +4386,8 @@ window.SPELLS = [
       "Hunter",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Melf's Acid Arrow",
@@ -4153,7 +4401,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mending",
@@ -4173,7 +4422,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Message",
@@ -4192,7 +4442,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Meteor Swarm",
@@ -4208,7 +4459,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mind Blank",
@@ -4223,7 +4475,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mind Sliver",
@@ -4241,7 +4494,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mind Spike",
@@ -4258,7 +4512,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Minor Illusion",
@@ -4276,7 +4531,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mirage Arcane",
@@ -4292,7 +4548,8 @@ window.SPELLS = [
       "Druid",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mirror Image",
@@ -4310,7 +4567,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mislead",
@@ -4326,7 +4584,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Misty Step",
@@ -4343,7 +4602,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Modify Memory",
@@ -4358,7 +4618,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Moment of Prescience",
@@ -4372,7 +4633,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Moonbeam",
@@ -4385,7 +4647,8 @@ window.SPELLS = [
     "description": "A silvery beam of pale light shines down in a 5-foot-radius, 40-foot-high Cylinder centered on a point within range. Until the spell ends, Dim Light fills the Cylinder, and you can take a Magic action on later turns to move the Cylinder up to 60 feet.\n\nWhen the Cylinder appears, each creature in it makes a Constitution saving throw. On a failed save, a creature takes 2d10 Radiant damage, and if the creature is shape-shifted (as a result of the *Polymorph* spell, for example), it reverts to its true form and can't shape-shift until it leaves the Cylinder. On a successful save, a creature takes half as much damage only. A creature also makes this save when the spell's area moves into its space and when it enters the spell's area or ends its turn there. A creature makes this save only once per turn.\n***Using a Higher-Level Spell Slot.*** The damage increases by 1d10 for each spell slot level above 2.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mordenkainen's Faithful Hound",
@@ -4400,7 +4663,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mordenkainen's Lucubration",
@@ -4414,7 +4678,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Mordenkainen's Magnificent Mansion",
@@ -4429,7 +4694,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mordenkainen's Private Sanctum",
@@ -4444,7 +4710,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Mordenkainen's Sword",
@@ -4459,7 +4726,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Move Earth",
@@ -4476,7 +4744,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Negative Energy Flood",
@@ -4491,7 +4760,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Nondetection",
@@ -4509,7 +4779,8 @@ window.SPELLS = [
       "Mage",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Nystul's Magic Aura",
@@ -4523,7 +4794,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Otiluke's Freezing Sphere",
@@ -4539,7 +4811,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Otiluke's Resilient Sphere",
@@ -4554,7 +4827,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Otto's Irresistible Dance",
@@ -4569,7 +4843,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Pass without Trace",
@@ -4585,7 +4860,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Passwall",
@@ -4599,7 +4875,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Phantasmal Force",
@@ -4616,7 +4893,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Phantasmal Killer",
@@ -4631,7 +4909,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Phantom Steed",
@@ -4645,7 +4924,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Planar Ally",
@@ -4659,7 +4939,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Planar Binding",
@@ -4678,7 +4959,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Plane Shift",
@@ -4698,7 +4980,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Plant Growth",
@@ -4715,7 +4998,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Poison Spray",
@@ -4734,7 +5018,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Polymorph",
@@ -4752,7 +5037,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Power Word Fortify",
@@ -4767,7 +5053,8 @@ window.SPELLS = [
       "Bard",
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Power Word Heal",
@@ -4782,7 +5069,8 @@ window.SPELLS = [
       "Bard",
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Power Word Kill",
@@ -4800,7 +5088,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Power Word Pain",
@@ -4818,7 +5107,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Power Word Stun",
@@ -4836,7 +5126,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Prayer of Healing",
@@ -4852,7 +5143,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Prestidigitation",
@@ -4871,7 +5163,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Prismatic Spray",
@@ -4888,7 +5181,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Prismatic Wall",
@@ -4903,7 +5197,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Produce Flame",
@@ -4916,7 +5211,8 @@ window.SPELLS = [
     "description": "A flickering flame appears in your hand and remains there for the duration. While there, the flame emits no heat and ignites nothing, and it sheds Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. The spell ends if you cast it again.\n\nUntil the spell ends, you can take a Magic action to hurl fire at a creature or an object within 60 feet of you. Make a ranged spell attack. On a hit, the target takes 1d8 Fire damage.\n***Cantrip Upgrade.*** The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8).",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Programmed Illusion",
@@ -4931,7 +5227,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Project Image",
@@ -4946,7 +5243,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Protection from Energy",
@@ -4969,7 +5267,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Protection from Evil and Good",
@@ -4989,7 +5288,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Protection from Poison",
@@ -5010,7 +5310,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Purify Food and Drink",
@@ -5028,7 +5329,8 @@ window.SPELLS = [
       "Druid",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Raise Dead",
@@ -5045,7 +5347,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Rary's Telepathic Bond",
@@ -5060,7 +5363,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Ray of Enfeeblement",
@@ -5075,7 +5379,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Ray of Frost",
@@ -5092,7 +5397,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Ray of Sickness",
@@ -5108,7 +5414,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Regenerate",
@@ -5124,7 +5431,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Reincarnate",
@@ -5137,7 +5445,8 @@ window.SPELLS = [
     "description": "You touch a dead Humanoid or a piece of one. If the creature has been dead no longer than 10 days, the spell forms a new body for it and calls the soul to enter that body. Roll 1d10 and consult the table below to determine the body's species, or the DM chooses another playable species.\n\n| 1d10 | Species    |\n|:----:|------------|\n|   1  | Aasimar    |\n|   2  | Dragonborn |\n|   3  | Dwarf      |\n|   4  | Elf        |\n|   5  | Gnome      |\n|   6  | Goliath    |\n|   7  | Halfling   |\n|   8  | Human      |\n|   9  | Orc        |\n|  10  | Tiefling   |\n\nThe reincarnated creature makes any choices that a species' description offers, and the creature recalls its former life. It retains the capabilities it had in its original form, except it loses the traits of its previous species and gains the traits of its new one.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Remove Curse",
@@ -5156,7 +5465,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Resistance",
@@ -5172,7 +5482,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Resurrection",
@@ -5187,7 +5498,8 @@ window.SPELLS = [
       "Bard",
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Reverse Gravity",
@@ -5204,7 +5516,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Revivify",
@@ -5225,7 +5538,8 @@ window.SPELLS = [
       "Paladin",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Reweave Fate",
@@ -5243,7 +5557,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Rope Trick",
@@ -5258,7 +5573,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sacred Flame",
@@ -5272,7 +5588,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sanctuary",
@@ -5287,7 +5604,8 @@ window.SPELLS = [
       "Artificer",
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Scorching Ray",
@@ -5303,7 +5621,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Scrying",
@@ -5322,7 +5641,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Searing Smite",
@@ -5336,7 +5656,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "See Invisibility",
@@ -5354,7 +5675,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Seeming",
@@ -5371,7 +5693,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sending",
@@ -5388,7 +5711,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sequester",
@@ -5402,7 +5726,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shapechange",
@@ -5417,7 +5742,8 @@ window.SPELLS = [
       "Druid",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shatter",
@@ -5434,7 +5760,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shield",
@@ -5450,7 +5777,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shield of Faith",
@@ -5466,7 +5794,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shillelagh",
@@ -5479,7 +5808,8 @@ window.SPELLS = [
     "description": "A Club or Quarterstaff you are holding is imbued with nature's power. For the duration, you can use your spellcasting ability instead of Strength for the attack and damage rolls of melee attacks using that weapon, and the weapon's damage die becomes a d8. If the attack deals damage, it can be Force damage or the weapon's normal damage type (your choice).\n\nThe spell ends early if you cast it again or if you let go of the weapon.\n***Cantrip Upgrade.*** The damage die changes when you reach levels 5 (d10), 11 (d12), and 17 (2d6).",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shining Smite",
@@ -5493,7 +5823,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Shocking Grasp",
@@ -5510,7 +5841,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Silence",
@@ -5528,7 +5860,8 @@ window.SPELLS = [
       "Hunter",
       "Priest",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Silent Image",
@@ -5545,7 +5878,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Simulacrum",
@@ -5559,7 +5893,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sleep",
@@ -5576,7 +5911,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sleet Storm",
@@ -5593,7 +5929,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Slow",
@@ -5610,7 +5947,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sorcerous Burst",
@@ -5624,7 +5962,8 @@ window.SPELLS = [
     "classes": [
       "Evoker",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Spare the Dying",
@@ -5640,7 +5979,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Speak with Animals",
@@ -5658,7 +5998,8 @@ window.SPELLS = [
       "Hunter",
       "Ranger",
       "Warlock"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Speak with Dead",
@@ -5675,7 +6016,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Speak with Plants",
@@ -5692,7 +6034,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Spider Climb",
@@ -5710,7 +6053,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Spike Growth",
@@ -5726,7 +6070,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Spirit Guardians",
@@ -5740,7 +6085,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Spirit Lantern",
@@ -5758,7 +6104,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Spiritual Weapon",
@@ -5772,7 +6119,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Staggering Smite",
@@ -5786,7 +6134,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Starry Wisp",
@@ -5800,7 +6149,8 @@ window.SPELLS = [
     "classes": [
       "Bard",
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Steel Wind Strike",
@@ -5817,7 +6167,8 @@ window.SPELLS = [
       "Mage",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Stinking Cloud",
@@ -5834,7 +6185,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Stone Shape",
@@ -5852,7 +6204,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Stoneskin",
@@ -5873,7 +6226,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Storm of Vengeance",
@@ -5886,7 +6240,8 @@ window.SPELLS = [
     "description": "A churning storm cloud forms for the duration, centered on a point within range and spreading to a radius of 300 feet. Each creature under the cloud when it appears must succeed on a Constitution saving throw or take 2d6 Thunder damage and have the Deafened condition for the duration.\n\nAt the start of each of your later turns, the storm produces different effects, as detailed below.\n\n***Turn 2.*** Acidic rain falls. Each creature and object under the cloud takes 4d6 Acid damage.\n\n***Turn 3.*** You call six bolts of lightning from the cloud to strike six different creatures or objects beneath it. Each target makes a Dexterity saving throw, taking 10d6 Lightning damage on a failed save or half as much damage on a successful one.\n\n***Turn 4.*** Hailstones rain down. Each creature under the cloud takes 2d6 Bludgeoning damage.\n\n***Turns 5-10.*** Gusts and freezing rain assail the area under the cloud. Each creature there takes 1d6 Cold damage. Until the spell ends, the area is Difficult Terrain and Heavily Obscured, ranged attacks with weapons are impossible there, and strong wind blows through the area.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Suggestion",
@@ -5904,7 +6259,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Aberration",
@@ -5919,7 +6275,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Beast",
@@ -5935,7 +6292,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Celestial",
@@ -5951,7 +6309,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Construct",
@@ -5966,7 +6325,8 @@ window.SPELLS = [
       "Artificer",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Dinosaur",
@@ -5979,7 +6339,8 @@ window.SPELLS = [
     "description": "You call forth the spirit of a primeval dinosaur. It manifests in an unoccupied space that you can see within range and uses the **Dinosaur Spirit** stat block. When you cast the spell, choose Ankylosaur, Triceratops, or Tyrannosaur. The creature resembles a dinosaur of the chosen type, which determines certain details in its stat block. The creature disappears when it drops to 0 Hit Points or when the spell ends.\n\nThe creature is an ally to you and your allies. In combat, the creature shares your Initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, the creature takes the Dodge action and uses its movement to avoid danger.\n***Using a Higher-Level Spell Slot.*** Use the spell slot's level for the spell's level in the stat block.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Summon Dragon",
@@ -5993,7 +6354,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Elemental",
@@ -6011,7 +6373,8 @@ window.SPELLS = [
       "Mage",
       "Ranger",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Fey",
@@ -6030,7 +6393,8 @@ window.SPELLS = [
       "Ranger",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Fiend",
@@ -6045,7 +6409,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Summon Plant",
@@ -6061,7 +6426,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Summon Undead",
@@ -6077,7 +6443,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sunbeam",
@@ -6096,7 +6463,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Sunburst",
@@ -6115,7 +6483,8 @@ window.SPELLS = [
       "Priest",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Swift Quiver",
@@ -6130,7 +6499,8 @@ window.SPELLS = [
       "Demon Hunter",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Symbol",
@@ -6148,7 +6518,8 @@ window.SPELLS = [
       "Mage",
       "Priest",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Synaptic Static",
@@ -6166,7 +6537,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Tasha's Bubbling Cauldron",
@@ -6181,7 +6553,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Tasha's Hideous Laughter",
@@ -6197,7 +6570,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Telekinesis",
@@ -6213,7 +6587,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Telepathy",
@@ -6227,7 +6602,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Teleport",
@@ -6244,7 +6620,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Teleportation Circle",
@@ -6262,7 +6639,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Tenser's Floating Disk",
@@ -6276,7 +6654,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Thaumaturgy",
@@ -6290,7 +6669,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Thorn Whip",
@@ -6304,7 +6684,8 @@ window.SPELLS = [
     "classes": [
       "Artificer",
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Thunderclap",
@@ -6324,7 +6705,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Thunderous Smite",
@@ -6338,7 +6720,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Thunderwave",
@@ -6356,7 +6739,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Time Stop",
@@ -6372,7 +6756,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Toll the Dead",
@@ -6389,7 +6774,8 @@ window.SPELLS = [
       "Priest",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Tongues",
@@ -6409,7 +6795,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Transfix",
@@ -6425,7 +6812,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Transport via Plants",
@@ -6438,7 +6826,8 @@ window.SPELLS = [
     "description": "This spell creates a magical link between a Large or larger inanimate plant within range and another plant, at any distance, on the same plane of existence. You must have seen or touched the destination plant at least once before. For the duration, any creature can step into the target plant and exit from the destination plant by using 5 feet of movement.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Tree Stride",
@@ -6454,7 +6843,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "True Polymorph",
@@ -6470,7 +6860,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "True Resurrection",
@@ -6485,7 +6876,8 @@ window.SPELLS = [
       "Cleric",
       "Druid",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "True Seeing",
@@ -6505,7 +6897,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "True Strike",
@@ -6524,7 +6917,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Tsunami",
@@ -6537,7 +6931,8 @@ window.SPELLS = [
     "description": "A wall of water springs into existence at a point you choose within range. You can make the wall up to 300 feet long, 300 feet high, and 50 feet thick. The wall lasts for the duration.\n\nWhen the wall appears, each creature in its area makes a Strength saving throw, taking 6d10 Bludgeoning damage on a failed save or half as much damage on a successful one.\n\nAt the start of each of your turns after the wall appears, the wall, along with any creatures in it, moves 50 feet away from you. Any Huge or smaller creature inside the wall or whose space the wall enters when it moves must succeed on a Strength saving throw or take 5d10 Bludgeoning damage. A creature can take this damage only once per round. At the end of the turn, the wall's height is reduced by 50 feet, and the damage the wall deals on later rounds is reduced by 1d10. When the wall reaches 0 feet in height, the spell ends.\n\nA creature caught in the wall can move by swimming. Because of the wave's force, though, the creature must succeed on a Strength (Athletics) check against your spell save DC to move at all. If it fails the check, it can't move. A creature that moves out of the wall falls to the ground.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Uncertain Footing",
@@ -6554,7 +6949,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Unseen Servant",
@@ -6570,7 +6966,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Vampiric Touch",
@@ -6587,7 +6984,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Vicious Mockery",
@@ -6600,7 +6998,8 @@ window.SPELLS = [
     "description": "You unleash a string of insults laced with subtle enchantments at one creature you can see or hear within range. The target must succeed on a Wisdom saving throw or take 1d6 Psychic damage and have Disadvantage on the next attack roll it makes before the end of its next turn.\n***Cantrip Upgrade.*** The damage increases by 1d6 when you reach levels 5 (2d6), 11 (3d6), and 17 (4d6).",
     "classes": [
       "Bard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Vision of Elapsing Eons",
@@ -6618,7 +7017,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Vitriolic Sphere",
@@ -6634,7 +7034,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wail of the Banshee",
@@ -6651,7 +7052,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Wall of Fire",
@@ -6668,7 +7070,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wall of Force",
@@ -6682,7 +7085,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wall of Ice",
@@ -6696,7 +7100,8 @@ window.SPELLS = [
     "classes": [
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wall of Stone",
@@ -6714,7 +7119,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wall of Thorns",
@@ -6727,7 +7133,8 @@ window.SPELLS = [
     "description": "You create a wall of tangled brush bristling with needle-sharp thorns. The wall appears within range on a solid surface and lasts for the duration. You choose to make the wall up to 60 feet long, 10 feet high, and 5 feet thick or a circle that has a 20-foot diameter and is up to 20 feet high and 5 feet thick. The wall blocks line of sight.\n\nWhen the wall appears, each creature in its area makes a Dexterity saving throw, taking 7d8 Piercing damage on a failed save or half as much damage on a successful one.\n\nA creature can move through the wall, albeit slowly and painfully. For every 1 foot a creature moves through the wall, it must spend 4 feet of movement. Furthermore, the first time a creature enters a space in the wall on a turn or ends its turn there, the creature makes a Dexterity saving throw, taking 7d8 Slashing damage on a failed save or half as much damage on a successful one. A creature makes this save only once per turn.\n***Using a Higher-Level Spell Slot.*** Both types of damage increase by 1d8 for each spell slot level above 6.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Warding Bond",
@@ -6743,7 +7150,8 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Water Breathing",
@@ -6764,7 +7172,8 @@ window.SPELLS = [
       "Ranger",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Water Walk",
@@ -6785,7 +7194,8 @@ window.SPELLS = [
       "Priest",
       "Ranger",
       "Sorcerer"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Waves of Exhaustion",
@@ -6802,7 +7212,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Web",
@@ -6819,7 +7230,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Weird",
@@ -6834,7 +7246,8 @@ window.SPELLS = [
       "Mage",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wind Walk",
@@ -6847,7 +7260,8 @@ window.SPELLS = [
     "description": "You and up to ten willing creatures of your choice within range assume gaseous forms for the duration, appearing as wisps of cloud. While in this cloud form, a target has a Fly Speed of 300 feet and can hover; it has Immunity to the Prone condition; and it has Resistance to Bludgeoning, Piercing, and Slashing damage. The only actions a target can take in this form are the Dash action or a Magic action to begin reverting to its normal form. Reverting takes 1 minute, during which the target has the Stunned condition. Until the spell ends, the target can revert to cloud form, which also requires a Magic action followed by a 1-minute transformation.\n\nIf a target is in cloud form and flying when the effect ends, the target descends 60 feet per round for 1 minute until it lands, which it does safely. If it can't land after 1 minute, it falls the remaining distance.",
     "classes": [
       "Druid"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wind Wall",
@@ -6863,7 +7277,8 @@ window.SPELLS = [
       "Druid",
       "Hunter",
       "Ranger"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wish",
@@ -6879,7 +7294,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Witch Bolt",
@@ -6896,7 +7312,8 @@ window.SPELLS = [
       "Sorcerer",
       "Warlock",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wither and Bloom",
@@ -6913,7 +7330,8 @@ window.SPELLS = [
       "Mage",
       "Sorcerer",
       "Wizard"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Word of Radiance",
@@ -6927,7 +7345,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Word of Recall",
@@ -6941,7 +7360,8 @@ window.SPELLS = [
     "classes": [
       "Cleric",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Wrathful Smite",
@@ -6955,7 +7375,8 @@ window.SPELLS = [
     "classes": [
       "Death Knight",
       "Paladin"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Yolande's Regal Presence",
@@ -6970,7 +7391,8 @@ window.SPELLS = [
       "Bard",
       "Mage",
       "Wizard"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   },
   {
     "name": "Zone of Amicability",
@@ -6984,7 +7406,8 @@ window.SPELLS = [
     "classes": [
       "Bard",
       "Warlock"
-    ]
+    ],
+    "source": "Arcana Unleashed"
   },
   {
     "name": "Zone of Truth",
@@ -7001,6 +7424,7 @@ window.SPELLS = [
       "Death Knight",
       "Paladin",
       "Priest"
-    ]
+    ],
+    "source": "Player's Handbook (2024)"
   }
 ];

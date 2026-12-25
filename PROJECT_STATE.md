@@ -1,3 +1,11 @@
+## Source footnote layout refinement — 25 December 2026
+
+- Removed the redundant "Source:" prefix from monster, spell, magic-item and equipment source labels.
+- Moved the monster source onto the top line of the title panel, aligned to the right opposite the creature type. Reduced title-panel vertical padding to make the header more compact.
+- Kept spell and item source names at the bottom of their expanded details.
+- No source metadata, browser storage keys, saved campaign data, encounter state, spell favourites/collections or item favourites were changed. Updated asset cache tokens.
+- Live layout and mobile Safari rendering remain unverified until owner testing.
+
 ## Source footnotes for monsters, spells and items — 25 December 2026
 
 - Added small source footnotes to monster title panels (bottom-right), expanded spell details (at the bottom), and expanded magic-item details (at the bottom). Equipment already displayed its source at the end of its expanded details and retains that behaviour.

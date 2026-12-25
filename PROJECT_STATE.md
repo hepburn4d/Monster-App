@@ -1,3 +1,10 @@
+## Monster source moved into Challenge rating card — 25 December 2026
+
+- Removed the monster source label from the title hero and placed it as a small footer at the bottom of the Challenge rating metric card, beneath the CR value.
+- The source footer uses the existing muted source typography and the Challenge card's existing visual treatment. Its top margin is automatic so it remains bottom-aligned within the metric card; the monster title now has the full header width.
+- Kept each monster's existing source value and the Monster Manual (2024) fallback. No monster records, encounter state, browser storage keys or saved user data changed.
+- Updated encounters/style cache tokens. Static JavaScript syntax and rendered-markup checks passed; live layout and mobile Safari verification remain for owner testing.
+
 ## Scroll of Titan Summoning table layout — 25 December 2026
 
 - Corrected the magic-item description table layout: explicitly render the table as a table, use a fixed two-column layout with a reserved width for the d100 range, and allow long titan names/notes to wrap within the second column. The table remains horizontally scrollable as a fallback on narrow screens.

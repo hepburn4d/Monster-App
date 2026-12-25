@@ -1,3 +1,9 @@
+## Scroll of Titan Summoning table layout — 25 December 2026
+
+- Corrected the magic-item description table layout: explicitly render the table as a table, use a fixed two-column layout with a reserved width for the d100 range, and allow long titan names/notes to wrap within the second column. The table remains horizontally scrollable as a fallback on narrow screens.
+- This is a presentation-only change to item descriptions; no item records, source attribution, browser storage keys, favourites or saved user data are changed.
+- Updated the stylesheet and item-script cache tokens. Static checks and live-app/mobile Safari verification remain outstanding until owner testing.
+
 ## Source footnote layout refinement — 25 December 2026
 
 - Removed the redundant "Source:" prefix from monster, spell, magic-item and equipment source labels.

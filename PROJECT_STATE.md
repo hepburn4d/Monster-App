@@ -1,3 +1,10 @@
+## Quest Board parchment finish — 25 December 2026
+
+- Removed the timber image and wood-grain styling from the Campaign Quest Board, its heading plaque and Add quest control.
+- Replaced the board with a warm parchment-paper colour and a very subtle paper grain. Updated heading and button colours for readable contrast while retaining the existing layout, quest cards and interactions.
+- Presentation-only change: quest records, statuses, campaign data and browser storage are unchanged. Updated stylesheet cache token.
+- Static stylesheet and cache-token checks passed; live rendering and mobile Safari verification remain for owner testing.
+
 ## Monster source moved into Challenge rating card — 25 December 2026
 
 - Removed the monster source label from the title hero and placed it as a small footer at the bottom of the Challenge rating metric card, beneath the CR value.

@@ -1,3 +1,10 @@
+## Arcana Unleashed monsters added — 25 December 2026
+
+- Imported all 19 creature stat blocks from the user's Arcana Unleashed source library into the existing embedded `monster-data` JSON in `index.html`: eight specialised archmages, Baelnorn, Darkenbeast, three Groundlings, three Living Spells, Spellguard, Taisus and Venger.
+- Preserved each creature's challenge rating, AC, hit points, speed, initiative, ability scores, saving throws, skills, resistances/immunities, senses, languages, proficiency bonus, traits, actions, bonus actions, reactions, legendary actions and regional effects where present. Included available habitat, treasure and lore introductions, and tagged each record with source attribution `Arcana Unleashed`.
+- Appended records without modifying existing monsters or encounter/campaign storage. Monster repository count increases from 503 to 522. No changes to spells or magic items.
+- Validated all 19 records for unique names, required stat fields, six ability scores and an Actions section; checked that following-section headings were not accidentally captured. Live-app rendering, search/filtering, encounter loading and mobile Safari remain unverified until owner testing.
+
 ## Stories private sourcebook library — 23 December 2026
 
 - Added a Sources tab to Stories. DMs can import their own Markdown (.md) or plain-text (.txt) sourcebook files directly in the browser, with each imported book kept as a separate library record.

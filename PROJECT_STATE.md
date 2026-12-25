@@ -4,7 +4,7 @@
 - Monster source labels use each record's `source` field; entries without one display `Monster Manual (2024)`. The 19 Arcana Unleashed monsters retain their explicit attribution.
 - Added source metadata to all 424 spell records: the 33 previously imported Arcana Unleashed spells are explicitly tagged `Arcana Unleashed`; the existing 391-spell base collection is tagged `Player's Handbook (2024)`.
 - No browser storage keys, saved campaign data, encounter state, spell favourites/collections or item favourites were changed. Updated asset cache tokens.
-- Static source/template checks are required; live rendering, attribution accuracy, expansion layout and mobile Safari remain unverified until owner testing.
+- JavaScript syntax checks passed for `encounters.js`, `spells.js`, `magic-items.js` and `spells-data.js`; source-template and 424-record attribution checks passed. Live rendering, expansion layout and mobile Safari remain unverified until owner testing.
 
 ## Arcana Unleashed monsters added — 25 December 2026
 

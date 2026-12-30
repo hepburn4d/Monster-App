@@ -1049,3 +1049,11 @@
 - Fixed `refreshHomeBadges()` reading the top-level `campaignState` binding before `campaign.js` has loaded. `encounters.js` can call the badge refresh during its own initialisation, earlier in the script order, so the previous direct reference threw a `ReferenceError` and interrupted subsequent startup/actions.
 - The badge refresh now checks whether `campaignState` is available before reading it and uses the stored campaign data as the fallback. Once the campaign module has loaded, the in-memory state remains preferred as before.
 - No script order, campaign data, storage keys, records or saved user data changed. Static JavaScript syntax check passed for `app.js`. Refreshed the `app.js` cache token in `index.html` so browsers request the fix. Live runtime, GitHub Pages deployment and mobile Safari verification remain outstanding; the owner must test before this is considered resolved.
+
+
+## Monster saving throw DC visibility — 30 December 2026
+
+- Added a derived Spell Save DC entry to monster Combat details. The renderer first uses explicit spell save DC values in the monster's Spellcasting text; where absent, it calculates the standard DC from the stated spellcasting ability modifier and proficiency bonus. Multiple distinct explicit spell DCs are shown as “Varies” rather than incorrectly choosing one.
+- Added compact “Save DC N” labels beside listed spells whose spell descriptions require a saving throw, including limited-use spells such as Command. Also labels feature descriptions that explicitly require a saving throw and inherit a Spellcasting DC from the same monster section, or use a DC stated directly in that feature.
+- Existing monster source data, spell descriptions, encounter tracking, campaign records, storage keys and saved user data are unchanged. The implementation derives values at render time.
+- Refreshed the stylesheet and encounters script cache token. JavaScript syntax and representative DC extraction checks are required before considering the commit complete. Live display and mobile Safari behaviour remain for owner verification; do not claim the feature is tested until confirmed in the live app.

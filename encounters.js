@@ -98,7 +98,8 @@ function dailyUseLine(line,tab,monsterIndex,sectionTitle,saveDc=null){
  const entries=tokens.map(entry=>{
   const spell=monsterSpellLookup.get(entry.name.toLowerCase()),label=spell?spell.name:entry.name;
   const key=each?monsterIndex+':'+sectionTitle+':daily:'+entry.name.replace(/[^a-z0-9]+/gi,' ').trim().toLowerCase():groupKey;
-  const spellNeedsSave=!!(spell&&/saving throw/i.test(String(spell.description||'')));\n  return '<div class="monster-spellcast-entry"><span class="limited-use-entry-name">'+(spell?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(spell.name)+'">'+esc(label)+'</button>':esc(label))+'</span>'+(spellNeedsSave&&saveDc?'<span class="monster-save-dc-chip">Save DC '+saveDc+'</span>':'')+(entry.note?'<span class="monster-spellcast-note">'+esc(entry.note)+'</span>':'')+(each?limitedUseTracker(key,maxUses,tab,label):'')+'</div>';
+  const spellNeedsSave=!!(spell&&/saving throw/i.test(String(spell.description||'')));
+  return '<div class="monster-spellcast-entry"><span class="limited-use-entry-name">'+(spell?'<button type="button" class="monster-spell-link" data-monster-spell="'+esc(spell.name)+'">'+esc(label)+'</button>':esc(label))+'</span>'+(spellNeedsSave&&saveDc?'<span class="monster-save-dc-chip">Save DC '+saveDc+'</span>':'')+(entry.note?'<span class="monster-spellcast-note">'+esc(entry.note)+'</span>':'')+(each?limitedUseTracker(key,maxUses,tab,label):'')+'</div>';
  });
  return '<div class="monster-spellcast-group daily-use-group"><div class="monster-spellcast-frequency">'+esc(match[1]+'/day'+(each?' each':''))+'</div><div class="monster-spellcast-list">'+entries.join('')+'</div>'+(each?'':limitedUseTracker(groupKey,maxUses,tab,'Shared daily uses'))+'</div>';
 }
@@ -106,13 +107,13 @@ function spellcastingContent(lines,tab,monsterIndex,sectionTitle,saveDc=null){
  const intro=[];
  const groups=[];
  lines.forEach(line=>{
-  const match=line.match(/^([^:]+):\\s*(.*)$/);
+  const match=line.match(/^([^:]+):\s*(.*)$/);
   if(!match){if(line.trim())intro.push(line);return;}
   const frequency=match[1].trim(),body=match[2];
   const dailyMarkup=dailyUseLine(frequency+': '+body,tab,monsterIndex,sectionTitle,saveDc);
   if(dailyMarkup){groups.push(dailyMarkup);return;}
   const spells=[];
-  const re=/\\*([^*]+)\\*(?:\\s*\\(([^)]*)\\))?/g;
+  const re=/\*([^*]+)\*(?:\s*\(([^)]*)\))?/g;
   let token;
   while((token=re.exec(body))!==null){
    const name=token[1].trim(),note=(token[2]||'').trim();
@@ -128,6 +129,7 @@ function spellcastingContent(lines,tab,monsterIndex,sectionTitle,saveDc=null){
 function features(items,tab,monsterIndex){
  return items.map(item=>{
    const raw=item.content.split(/\n/).map(x=>x.trim()).filter(Boolean);
+    const sectionSaveDc=String(item.content||'').match(/spell save DC\s*(\d+)/i)?.[1]||null;
    const legendaryLine=raw.find(line=>/legendary action uses\s*:/i.test(line));
    const legendaryMatch=legendaryLine?.match(/legendary action uses\s*:\s*(\d+)(?:\s*\(\s*(\d+)\s+in\s+lair\s*\))?/i);
    const legendaryDescription=legendaryLine?.replace(/^\*{0,3}\s*legendary action uses\s*:\s*\d+(?:\s*\(\s*\d+\s+in\s+lair\s*\))?\.?\s*/i,'').trim()||'';
@@ -161,7 +163,8 @@ function features(items,tab,monsterIndex){
      const dailyKey=monsterIndex+":"+item.title+":"+title.replace(/[^a-z0-9]+/gi," ").trim().toLowerCase();
      const used=!!tab?.rechargeUsed?.[rechargeKey];
      const dailyTracker=daily?limitedUseTracker(dailyKey,Number(daily[1]),tab,title,daily[2]?Number(daily[2]):null):'';
-     const localSaveDc=heading[2].match(/\\bDC\\s*(\\d+)/i)?.[1]||(sectionSaveDc&&/saving throw/i.test(heading[2])?sectionSaveDc:null);\n     rendered.push('<div class="feature"><div class="feature-title-row"><strong>'+inline(title)+'</strong><span class="feature-title-controls">'+(localSaveDc&&/saving throw/i.test(heading[2])?'<span class="monster-save-dc-chip">Save DC '+localSaveDc+'</span>':'')+dailyTracker+(recharge?'<button type="button" class="recharge-toggle '+(used?'used':'')+'" data-recharge-key="'+esc(rechargeKey)+'" aria-pressed="'+used+'" aria-label="'+esc(title)+': '+(used?'used':'ready')+'">'+(used?'Used':'Ready')+'</button>':'')+'</span></div><p>'+inline(heading[2])+'</p></div>');
+     const localSaveDc=heading[2].match(/\bDC\s*(\d+)/i)?.[1]||(sectionSaveDc&&/saving throw/i.test(heading[2])?sectionSaveDc:null);
+     rendered.push('<div class="feature"><div class="feature-title-row"><strong>'+inline(title)+'</strong><span class="feature-title-controls">'+(localSaveDc&&/saving throw/i.test(heading[2])?'<span class="monster-save-dc-chip">Save DC '+localSaveDc+'</span>':'')+dailyTracker+(recharge?'<button type="button" class="recharge-toggle '+(used?'used':'')+'" data-recharge-key="'+esc(rechargeKey)+'" aria-pressed="'+used+'" aria-label="'+esc(title)+': '+(used?'used':'ready')+'">'+(used?'Used':'Ready')+'</button>':'')+'</span></div><p>'+inline(heading[2])+'</p></div>');
      continue;
     }
     const dailyMarkup=dailyUseLine(line,tab,monsterIndex,item.title,sectionSaveDc);
@@ -249,23 +252,23 @@ function monsterSpellSaveDc(monster){
  let spellcastingText='';
  sections.forEach(section=>{
   const content=String(section.content||'');
-  const spellLines=content.split(/\\n/);
+  const spellLines=content.split(/\n/);
   spellLines.forEach(line=>{
-   const match=line.match(/spell save DC\\s*(\\d+)/i);
+   const match=line.match(/spell save DC\s*(\d+)/i);
    if(match)explicit.push(Number(match[1]));
   });
-  const match=content.match(/\\*{0,3}Spellcasting\\*{0,3}\\.?[\\s\\S]{0,500}/i);
+  const match=content.match(/\*{0,3}Spellcasting\*{0,3}\.?[\s\S]{0,500}/i);
   if(match&&!spellcastingText)spellcastingText=match[0];
  });
  const unique=[...new Set(explicit)];
  if(unique.length===1)return String(unique[0]);
  if(unique.length>1)return 'Varies';
  if(!spellcastingText)return '';
- const abilityName=spellcastingText.match(/using\\s+(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\\s+as the spellcasting ability/i)?.[1];
+ const abilityName=spellcastingText.match(/using\s+(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s+as the spellcasting ability/i)?.[1];
  if(!abilityName)return '';
  const key={Strength:'STR',Dexterity:'DEX',Constitution:'CON',Intelligence:'INT',Wisdom:'WIS',Charisma:'CHA'}[abilityName];
- const score=String(monster.abilities?.[key]||'').match(/\\(([+-]\\d+)\\)/);
- const proficiency=String(monster.stats?.['Proficiency Bonus']||monster.stats?.Challenge||'').match(/PB\\s*([+-]\\d+)/i);
+ const score=String(monster.abilities?.[key]||'').match(/\(([+-]\d+)\)/);
+ const proficiency=String(monster.stats?.['Proficiency Bonus']||monster.stats?.Challenge||'').match(/PB\s*([+-]\d+)/i);
  if(!score||!proficiency)return '';
  return String(8+Number(proficiency[1])+Number(score[1]));
 }
@@ -290,7 +293,8 @@ function showMonster(index){
  const cr=(s.Challenge||'—').trim().match(/^(\d+\s*\/\s*\d+|\d+(?:\.\d+)?)/)?.[0]||'—';
  const abilityHtml=['STR','DEX','CON','INT','WIS','CHA'].map(k=>`<div class="ability"><b>${k}</b><span>${esc(a[k]||'—')}</span></div>`).join('');
  const statFields=['Saving Throws','Skills','Damage Resistances','Damage Vulnerabilities','Immunities','Gear','Senses','Languages'];
- const saveDc=monsterSpellSaveDc(m);\n const other=statFields.map(k=>detail(k,s[k])).join('')+(saveDc?detail('Spell Save DC',saveDc+(saveDc==='Varies'?' (see abilities)':'')):'');
+ const saveDc=monsterSpellSaveDc(m);
+ const other=statFields.map(k=>detail(k,s[k])).join('')+(saveDc?detail('Spell Save DC',saveDc+(saveDc==='Varies'?' (see abilities)':'')):'');
  const sectionPriority=title=>{
    const t=title.toLowerCase();
    if(t==='actions')return 0;

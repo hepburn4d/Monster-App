@@ -1057,3 +1057,11 @@
 - Added compact “Save DC N” labels beside listed spells whose spell descriptions require a saving throw, including limited-use spells such as Command. Also labels feature descriptions that explicitly require a saving throw and inherit a Spellcasting DC from the same monster section, or use a DC stated directly in that feature.
 - Existing monster source data, spell descriptions, encounter tracking, campaign records, storage keys and saved user data are unchanged. The implementation derives values at render time.
 - Refreshed the stylesheet and encounters script cache token. JavaScript syntax and representative DC extraction checks are required before considering the commit complete. Live display and mobile Safari behaviour remain for owner verification; do not claim the feature is tested until confirmed in the live app.
+
+
+## Monster saving throw DC script repair — 30 December 2026
+
+- Fixed malformed literal newline escape sequences in `encounters.js` that prevented the browser from parsing the module. Corrected over-escaped regular expressions in the new spellcasting DC parsing and added the missing per-section save DC extraction used by feature rendering.
+- The `SAVED_ENCOUNTERS_KEY` declaration is in `encounters.js`, which loads before `backup.js`; the backup ReferenceError was therefore a downstream consequence of the encounter module failing to parse. No backup storage keys or saved encounter data were changed.
+- Validated the complete updated `encounters.js` with the JavaScript parser in V8. Live deployment and browser/mobile Safari behaviour remain for owner testing.
+- The existing player binding warnings for `pEp` and `pWeight` are unrelated to this change: the current player markup has no elements with those IDs, and the binding helper explicitly skips missing optional fields.

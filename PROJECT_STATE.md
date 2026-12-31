@@ -1,3 +1,15 @@
+## Solo story reset, progress and weather guide — 31 December 2026
+
+- Added a red **RESET STORY** action to the bottom footer of every Solo story scene, including ending scenes. It uses the existing restart confirmation and resets the current run to its opening step. The former ending-only "Play again" action was removed to keep reset placement consistent.
+- Removed the visible step/chapter progress marker from the runner header. The player is no longer shown a fraction such as "1 / 8" or chapter-step count while playing.
+- Added a **STORY PROGRESS** control inside the Guide. It reveals the percentage of unique story steps visited (using the saved history plus current step) only when requested. It is not displayed by default.
+- Removed Time and Light from the Guide. Weather is now a button which rolls from the same condition names used by the Campaign weather composer: Clear, Partly cloudy, Overcast, Showers, Foggy, Rain, Windy, Storm, plus Dust storm, Blizzard, Tornado, Flood, Hurricane, Heat wave, Blinding fog, Wildfire, Earthquake, Hailstorm, Thunder storm and Eruption.
+- Weather uses a weighted distribution: standard conditions account for 97% of rolls, with a 3% chance of an extreme condition. Standard weather weights favour Clear / Partly cloudy / Overcast and make Storm uncommon. Each scene's rolled weather is saved in that Solo run under its step ID; players can tap the weather again to reroll. After a roll, the Guide stays open to show the result.
+- Removed the plus/minus decoration from the Guide button. The Guide remains an explicit accessible button with its existing `aria-expanded` state.
+- Updated Play style summary to a flex row with vertically centred contents, including the global plus/minus disclosure indicator, so the plus is no longer bottom-aligned.
+- Added mobile-first styling for the reset action, progress reveal, weather roll button and Guide layout. Existing saved progress fields are retained; the new per-scene weather object is additive and cleared naturally when a story is reset.
+- Refreshed Stories asset cache tokens. Static regression and Pages deployment results for this revision are pending. Owner testing is still required, particularly weather reroll persistence, progress display, reset confirmation and mobile Safari layout.
+
 ## Solo exit navigation and Guide interaction fix — 31 December 2026
 
 - Centralised Solo runner visibility into `setSoloRunnerVisible(active)`. Entering a story hides the mode tabs and Solo library while showing the runner; exiting clears the active story and restores the library and mode tabs together. The runner render also reasserts the active state, avoiding split visibility flags across render and exit paths.

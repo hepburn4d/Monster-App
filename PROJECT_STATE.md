@@ -1,3 +1,16 @@
+## Stories redesign — Adventure Library and Solo Adventures — 31 December 2026
+
+- Replaced the Stories screen experience with two primary modes: **Adventure Library** for DM-led campaign material and **Solo Adventures** for guided, decision-based play. The legacy Campaign Planner module remains loaded for compatibility; the new experience takes over its existing screen and preserves the existing Stories menu entry point.
+- Added two temporary DM-led starter adventures: *The Lanterns of Brackenford* and *The Bell Beneath the Barrow*. Each provides an opening, scene progression, read-aloud text, DM notes, checks, clues, encounter guidance, characters, locations, secrets, rewards and tabletop setup notes.
+- Added two temporary solo adventures: *Ashes at the Wayside Shrine* and *The Clockwork Orchard*. Their scenes support decisions, D20 skill checks with success/failure branches, encounter objectives and outcomes, endings, previous-step navigation and local saved progress.
+- Included real-table guidance for each adventure: suggested real-world map layouts, encounter-map footprints, terrain, model/miniature counts, props and practical grid scale. The details are optional guidance, not required equipment.
+- Existing planner storage keys remain unchanged. Existing chapters, events, imported private sourcebooks, Locations, Denizens and saved encounter links remain available in the DM area's supporting panels. Legacy chapter and event fields are retained; seed content is added only once and is not reseeded over user edits/deletions.
+- Extended backup defaults, validation and restore messaging to include Adventure Library stories, Solo Adventure definitions and player progress. Older backups that contain only legacy chapters/events remain valid. The existing sourcebook library remains separately backed up.
+- Story records use a versioned structured shape (formatVersion: 1) so a later AI-assisted story-template export/import can be added without reworking the saved campaign format. This first pass imports ordinary .txt and .md stories with a review step; AI prompt-template export and structured template import are future work.
+- Updated CSS/script cache tokens and added stories-experience.js plus stories-redesign.css. Static JavaScript syntax checks, fake-DOM initialisation, seed/branch-target checks, legacy-data migration checks and old/new backup validation passed locally.
+- The supplied story attachment was not available as readable story content in this turn (the text upload contained only a file reference); the four starter adventures are original temporary examples, not claimed adaptations of that attachment.
+- Live rendering, real campaign backup/restore and mobile Safari behaviour still require owner verification. Do not consider the change tested until it has been exercised in the live app.
+
 ## Quest Board parchment finish — 25 December 2026
 
 - Removed the timber image and wood-grain styling from the Campaign Quest Board, its heading plaque and Add quest control.

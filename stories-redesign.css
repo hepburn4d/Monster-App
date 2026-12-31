@@ -85,3 +85,32 @@
  .planner-solo-guide>summary{min-height:38px;padding:7px 8px}
  .planner-solo-guide-popout{width:min(315px,calc(100vw - 24px))}
 }
+
+
+/* Story runner polish: a quiet Stories masthead and compact, thumb-friendly D20 controls */
+.planner-heading{gap:0;margin:0 0 14px}
+.planner-heading h2{font-size:clamp(24px,6vw,30px);line-height:1.15}
+.planner-tabs[hidden]{display:none!important}
+.planner-check-controls{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:end;gap:10px}
+.planner-check-controls select,
+.planner-check-controls input{min-height:44px;font-size:16px;line-height:1.25}
+.planner-check-controls .planner-solo-natural-toggle{display:flex;align-items:center;justify-content:flex-start;gap:9px;box-sizing:border-box;min-height:44px;width:100%;margin-top:5px;padding:8px 11px;border:1px solid #8d7247;border-radius:8px;background:rgba(111,86,47,.13)}
+.planner-check-controls .planner-solo-natural-toggle input{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:0;accent-color:#d9b978}
+.planner-check-controls .planner-solo-natural-toggle span{display:block;min-width:0;color:#e8cf9c;font-size:12px;font-weight:850;line-height:1.2;letter-spacing:.07em;white-space:nowrap}
+.planner-runner-top{min-height:42px}
+.planner-runner-top>.planner-back-button{min-height:42px;white-space:nowrap}
+.planner-runner-tools{flex:1 1 auto}
+.planner-runner-progress{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:650px){
+ .planner-heading{margin-bottom:12px}
+ .planner-check-controls,
+ .planner-solo-check .planner-check-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+ .planner-check-controls label{min-width:0}
+ .planner-check-controls select,
+ .planner-check-controls input{min-width:0;min-height:44px;padding:8px 9px;font-size:16px}
+ .planner-check-controls .planner-solo-natural-toggle{min-height:44px;padding:8px 9px;gap:7px}
+ .planner-check-controls .planner-solo-natural-toggle span{font-size:11px}
+ .planner-runner-top{gap:7px}
+ .planner-runner-top>.planner-back-button{font-size:11px}
+ .planner-runner-progress{max-width:88px;font-size:9px}
+}

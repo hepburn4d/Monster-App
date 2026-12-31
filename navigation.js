@@ -34,9 +34,9 @@
           break;
         case 'spells': window.openSpellScreen(); break;
         case 'items': window.openItemScreen(); break;
-        case 'shops': window.openCampaignPlanner('locations'); break;
+        case 'shops': window.openShopScreen(); break;
         case 'planner': window.openCampaignPlanner('story'); break;
-        case 'npcs': window.openCampaignPlanner('denizens'); break;
+        case 'npcs': window.openNpcScreen(); break;
         case 'loot': window.openLootScreen(); break;
         case 'quickref': window.openQuickReference(); break;
         case 'campaign': window.openCampaignScreen(); break;

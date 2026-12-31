@@ -1,3 +1,14 @@
+## Stories masthead and mobile Solo runner polish — 31 December 2026
+
+- Simplified the shared Stories header to a single **Stories** title. Removed the star icon and descriptive subtitle while preserving the existing typography and spacing. This applies to the Story Library and Solo Adventures entry point.
+- Added a stable ID to the Adventure Library / Solo Adventures mode tabs. The tabs are hidden whenever a Solo story is active and restored by the Solo runner's exit action, so players return to the Solo library with the mode switch available. The tabs remain available while browsing either library.
+- Simplified the manual-dice critical checkbox to **NAT 20**, with no explanatory paragraph. The checkbox remains connected to the existing Natural 20 handling and the existing manual roll validation.
+- Rebalanced the check form into consistent two-column fields. The NAT 20 tile now has the same compact 44px minimum control height as the D20 input instead of expanding to fit explanatory copy. Labels, controls and gaps have explicit sizing; mobile uses equal-width columns and prevents field overflow.
+- Added explicit 16px input/select text sizing and touch-friendly 44px control heights for the manual skill check fields to avoid iOS Safari auto-zoom on focus and improve tap targets.
+- Tightened the runner header alignment for the back button, chapter/step progress and Guide control. The Guide remains a single compact pop-out.
+- CSS changes are scoped to the Stories experience and existing runner selectors. DM reader tools, adventure data, character dice settings, progress and backup formats are unchanged.
+- Refreshed the Stories CSS/JavaScript cache tokens. Static regression and Pages deployment results for this UI refinement are pending; live visual testing on iOS Safari remains for owner confirmation.
+
 ## Solo story presentation — theatre of the mind and scene guide — 31 December 2026
 
 - Changed the Solo Adventures presentation so **theatre of the mind is the default** for exploration, travel, roleplay, investigation, checks and ordinary encounters. Removed the general map/miniature setup prompt from Solo adventure cards and the runner. Per-scene setup notes are no longer printed into every scene.

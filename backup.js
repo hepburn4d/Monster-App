@@ -25,7 +25,7 @@ function readBackupData(){
   items:read(APP_STORAGE_KEYS.items,{favourites:[]}),
   recent:read(APP_STORAGE_KEYS.recent,[]),
   encounters:read(APP_STORAGE_KEYS.encounters,[]),
-  planner:read(APP_STORAGE_KEYS.planner,{chapters:[],events:[],stories:[],soloAdventures:[],soloProgress:{}}),
+  planner:read(APP_STORAGE_KEYS.planner,{chapters:[],events:[],stories:[],soloAdventures:[],soloProgress:{},soloSettings:{diceMode:'automatic',concealedOutcomes:false}}),
   sourcebooks:read(APP_STORAGE_KEYS.sourcebooks,[]),
   party:read(APP_STORAGE_KEYS.party,{members:Array.from({length:4},(_,i)=>({name:'Character '+(i+1),level:5}))})
  };
@@ -66,6 +66,7 @@ function validateAppBackup(backup){
   if(p.stories!==undefined&&(!Array.isArray(p.stories)||p.stories.length>5000||!p.stories.every(x=>record(x)&&typeof x.id==='string'&&typeof x.title==='string'&&(x.sections===undefined||Array.isArray(x.sections)))))throw new Error('The Adventure Library stories in this backup are invalid.');
   if(p.soloAdventures!==undefined&&(!Array.isArray(p.soloAdventures)||p.soloAdventures.length>500||!p.soloAdventures.every(x=>record(x)&&typeof x.id==='string'&&typeof x.title==='string'&&(x.steps===undefined||Array.isArray(x.steps))&&(x.steps||[]).length<=1000)))throw new Error('The Solo Adventures in this backup are invalid.');
   if(p.soloProgress!==undefined&&(!record(p.soloProgress)||Object.keys(p.soloProgress).length>500||!Object.values(p.soloProgress).every(x=>record(x)&&(x.stepId===undefined||typeof x.stepId==='string')&&(x.status===undefined||['in-progress','completed'].includes(x.status))&&(x.history===undefined||Array.isArray(x.history)))))throw new Error('The Solo Adventure progress in this backup is invalid.');
+   if(p.soloSettings!==undefined&&(!record(p.soloSettings)||!['automatic','manual'].includes(p.soloSettings.diceMode)||typeof p.soloSettings.concealedOutcomes!=='boolean'))throw new Error('The Solo Adventure play preferences in this backup are invalid.');
  }
  if(d.party!==undefined&&(!d.party||typeof d.party!=='object'||Array.isArray(d.party)||!Array.isArray(d.party.members)||d.party.members.length>12||!d.party.members.every(m=>m&&typeof m==='object'&&!Array.isArray(m)&&Number.isInteger(Number(m.level))&&Number(m.level)>=1&&Number(m.level)<=20&&(m.name===undefined||typeof m.name==='string'))))throw new Error('The party configuration in this backup is invalid.');
  if(!d.spells.favourites.every(x=>typeof x==='string')||!d.items.favourites.every(x=>typeof x==='string')||!d.recent.every(x=>Number.isInteger(x)&&x>=0&&x<monsters.length))throw new Error('The backup contains invalid favourites or recent monster entries.');
@@ -88,7 +89,7 @@ function restoreAppData(file){
     [APP_STORAGE_KEYS.items]:JSON.stringify({favourites:data.items.favourites}),
     [APP_STORAGE_KEYS.recent]:JSON.stringify(data.recent),
     [APP_STORAGE_KEYS.encounters]:JSON.stringify(data.encounters||[]),
-    [APP_STORAGE_KEYS.planner]:JSON.stringify(data.planner||{chapters:[],events:[],stories:[],soloAdventures:[],soloProgress:{}}),
+    [APP_STORAGE_KEYS.planner]:JSON.stringify(data.planner||{chapters:[],events:[],stories:[],soloAdventures:[],soloProgress:{},soloSettings:{diceMode:'automatic',concealedOutcomes:false}}),
     [APP_STORAGE_KEYS.sourcebooks]:JSON.stringify(data.sourcebooks||[])
    };
    // Version-1 backups created before party support have no party field; preserve the current party in that case.

@@ -134,3 +134,27 @@
  .planner-solo-guide-panel{margin:0 0 10px;padding:8px}
  .planner-solo-guide-panel .planner-solo-guide-grid{gap:6px}
 }
+
+
+/* Solo story footer, Guide controls and Play style disclosure alignment */
+.planner-solo-reset{min-height:42px;padding:9px 14px;border:1px solid #b85b5b;border-radius:8px;background:#7f292d;color:#fff0ee;font-size:11px;font-weight:900;letter-spacing:.1em}
+.planner-solo-reset:hover,.planner-solo-reset:focus-visible{background:#9b3439;border-color:#dc8585}
+.planner-solo-runner-footer{align-items:center}
+.planner-solo-runner-footer .planner-solo-reset{margin-left:auto}
+.planner-solo-guide-toggle{gap:7px}
+.planner-solo-guide-progress{display:flex;align-items:center;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid #415269}
+.planner-solo-guide-progress>button{min-height:34px;padding:6px 9px;border:1px solid #53677f;border-radius:7px;background:#202d3c;color:#e8cf9c;font-size:10px;font-weight:850;letter-spacing:.07em}
+.planner-solo-guide-progress>strong{color:#edf1f5;font-size:12px;font-weight:750}
+.planner-solo-weather-roll{display:block;width:100%;min-height:38px;padding:6px 8px;border:1px solid #53677f;border-radius:7px;background:#17212d;color:#edf1f5;text-align:left;font-size:12px;font-weight:750}
+.planner-solo-weather-roll:active{border-color:#d9b978;background:#263345}
+.planner-solo-settings>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.planner-solo-settings>summary span{margin:0;text-align:right}
+@media(max-width:650px){
+ .planner-solo-runner-footer{align-items:stretch;flex-wrap:wrap}
+ .planner-solo-runner-footer>span{display:none}
+ .planner-solo-runner-footer button{flex:1 1 100%;width:100%;margin-left:0}
+ .planner-solo-reset{min-height:44px}
+ .planner-solo-guide-progress{align-items:stretch;flex-wrap:wrap}
+ .planner-solo-guide-progress>button{min-height:40px}
+ .planner-solo-settings>summary{min-height:50px}
+}

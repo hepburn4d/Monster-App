@@ -1100,3 +1100,12 @@
 - Added a separate `soloCampaignSeedVersion` so the campaign appears once for existing users without reseeding or overwriting their previous solo stories, deleted defaults, saved progress or the existing Forbidden Vale record.
 - Updated the solo runner to show chapter, level and per-chapter step progress; added a compact mobile-friendly route-choice layout and visible level milestone notes. Updated the Stories CSS and cache tokens.
 - Graph validation checked all 136 campaign steps, route targets, check branches and encounter outcomes. Static regression checks and GitHub Pages deployment must still pass; live rendering and mobile Safari behaviour remain for owner verification.
+
+## Solo play-style preferences, manual dice and concealed outcomes — 31 December 2026
+
+- Added persistent, device-level Solo Adventures play preferences to the existing Campaign Planner data object: **Automatic dice** (the app rolls the D20) or **Manual dice** (the player enters their physical D20 result), plus an independent **Conceal outcomes** option.
+- Concealed mode hides the explicit Success/Failure label and the roll total. The player sees only the narrative result, preserving the sense of uncertainty while still receiving the scene outcome. The preference can be changed during a run and applies across Solo Adventures.
+- Manual mode includes a D20 result field and an explicit Natural 20 toggle. A Natural 20 is always treated as a success regardless of the total, and receives an exceptional-success narrative with an additional scene-appropriate benefit (a story may override this with `criticalSuccessText`). Automatic mode also detects a rolled 20.
+- Existing behaviour remains the default for existing users: automatic dice and visible outcomes. Previous solo progress and saved checks remain compatible; a stored roll of 20 is now displayed/resolved as an exceptional success.
+- Added validation and backup/restore handling for the new preferences while preserving compatibility with older backups that do not contain them. Updated Stories and backup script cache tokens and mobile-first settings/manual input styling.
+- Static regression checks and live iOS Safari interaction (automatic/manual dice, Natural 20, concealed outcomes, preference persistence and backup/restore) remain to be verified. Do not consider the UI tested until checked in the live app.

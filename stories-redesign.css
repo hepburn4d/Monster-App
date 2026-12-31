@@ -114,3 +114,23 @@
  .planner-runner-top>.planner-back-button{font-size:11px}
  .planner-runner-progress{max-width:88px;font-size:9px}
 }
+
+
+/* Reliable Solo runner state and an in-flow Guide panel for mobile Safari */
+#storyModeTabs[hidden],
+.campaign-planner-screen.solo-story-active #storyModeTabs,
+#soloLibrary[hidden],
+#soloRunner[hidden],
+.planner-solo-guide-panel[hidden]{display:none!important}
+.planner-solo-guide{display:flex;align-items:center;flex:0 0 auto}
+.planner-solo-guide-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:104px;min-height:42px;padding:8px 11px;border:1px solid #53677f;border-radius:8px;background:#202d3c;color:#f1d9a8;font-size:11px;font-weight:850;letter-spacing:.08em;cursor:pointer;touch-action:manipulation}
+.planner-solo-guide-toggle:focus-visible{outline:2px solid #e3c98e;outline-offset:2px}
+.planner-solo-guide-toggle>span:first-child{font-size:15px;line-height:1}
+.planner-solo-guide-toggle .planner-solo-guide-indicator{display:inline-block;min-width:10px;color:#e3c98e;font-size:16px;line-height:1;text-align:center}
+.planner-solo-guide-panel{position:relative;z-index:2;margin:0 0 12px;padding:10px;border:1px solid #65758a;border-radius:11px;background:#17212d;box-shadow:0 8px 22px #0004}
+.planner-solo-guide-panel .planner-solo-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){
+ .planner-solo-guide-toggle{min-width:96px;min-height:42px;padding:8px 9px}
+ .planner-solo-guide-panel{margin:0 0 10px;padding:8px}
+ .planner-solo-guide-panel .planner-solo-guide-grid{gap:6px}
+}

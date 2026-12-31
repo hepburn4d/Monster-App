@@ -10,7 +10,7 @@
 - Added distinct speech patterns and motives: Catacus is careful and reflective; Ginder is polished and transactional; Javek is blunt while Vara is measured; Kh’krai is bitter and sardonic; Suthket is exacting; the three disguised figures speak in contrasting voices; Eblus is curious and brisk; Serev is raw and angry; Gree is dry and direct; Zumzn is slow and rooted in the garden; Duban is theatrical; and Xabazhut is proud but uncertain beneath the threats.
 - Added responsive, mobile-first styling for observation actions, the roll form, results and cancel action. The discovery UI reuses the app's existing dice settings, character bonus entry and persistence model.
 - The Forbidden Vale keeps its existing story step IDs and adds two no-clue search scenes. Story-graph validation is being rerun after the full authoring pass. The template seed version is advanced to 3 so the updated default story refreshes without overwriting the separate Solo progress object or unrelated app data.
-- Static JavaScript regression and GitHub Pages deployment are being checked. The live iOS Safari presentation and a full playthrough remain for owner testing.
+- Static JavaScript regression passed, and GitHub Pages build and deployment both succeeded for revision d1a80ef. The live iOS Safari presentation and a full playthrough remain for owner testing; the owner must confirm the discovery panel, saved once-per-scene results, optional checks, concealed outcomes, manual dice, NPC dialogue and hidden-information handling in the live app.
 
 ## Solo story reset, progress and weather guide — 31 December 2026
 

@@ -1,3 +1,11 @@
+## Solo exit navigation and Guide interaction fix — 31 December 2026
+
+- Centralised Solo runner visibility into `setSoloRunnerVisible(active)`. Entering a story hides the mode tabs and Solo library while showing the runner; exiting clears the active story and restores the library and mode tabs together. The runner render also reasserts the active state, avoiding split visibility flags across render and exit paths.
+- Added explicit CSS handling for hidden mode tabs/library/runner and a root `solo-story-active` state, so the two mode tabs are restored when returning to the Solo library even where the tabs' grid display rule would otherwise override the browser's default `hidden` styling.
+- Replaced the Guide's native `<details>` disclosure and absolutely positioned pop-out with an accessible button (`aria-expanded` / `aria-controls`) and an in-flow panel. Its delegated click handler explicitly toggles the panel's `hidden` state and plus/minus indicator. This avoids relying on native disclosure behaviour and prevents the Guide content being clipped or hidden by the runner header on mobile Safari.
+- Guide panel contents remain the same time, weather, light and rest-status tiles; opening it does not change story progress or step state.
+- Refreshed Stories CSS and JavaScript cache tokens. Automated static regression and Pages deployment for this fix are pending; live testing on iOS Safari remains required.
+
 ## Stories masthead and mobile Solo runner polish — 31 December 2026
 
 - Simplified the shared Stories header to a single **Stories** title. Removed the star icon and descriptive subtitle while preserving the existing typography and spacing. This applies to the Story Library and Solo Adventures entry point.

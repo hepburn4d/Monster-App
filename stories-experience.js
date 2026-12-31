@@ -71,6 +71,25 @@ function startSolo(id,restart){const d=read(),a=d.soloAdventures.find(x=>x.id===
 function soloGuidanceMarkup(g){if(!g)return '';const rows=[['Before you begin',g.preparation],['Solo support',g.blessing],['Encounter adjustments',g.encounters],['Supporting ally',g.companion],['Source and adaptation',g.source]];return '<details class="planner-reader-setup planner-solo-guidance"><summary>Solo character guidance and source notes</summary><div class="planner-solo-guidance-grid">'+rows.filter(x=>x[1]).map(x=>'<section><strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></section>').join('')+'</div></details>';}
 function soloSceneGuideMarkup(){return '<div class="planner-solo-guide"><button type="button" class="planner-solo-guide-toggle" data-solo-guide-toggle aria-expanded="false" aria-controls="soloSceneGuidePanel"><span aria-hidden="true">☷</span> GUIDE</button></div>';}
 function soloSceneGuidePanelMarkup(s,p,a){const r=s.rest||{},weather=p.weatherByStep?.[s.id]||'Tap to roll';const label=v=>v==='available'?'Available':v==='conditional'?'Conditional':'Unavailable';const note=(x)=>{if(!x?.note)return '';const t=String(x.note).replace(/\s+/g,' ').trim();return '<small>'+esc(t.length>72?t.slice(0,69).trimEnd()+'…':t)+'</small>';};const item=(symbol,name,value,extra='')=>'<div class="planner-solo-guide-item"><span><i aria-hidden="true">'+symbol+'</i> '+name+'</span><b>'+esc(value||'Not set')+'</b>'+extra+'</div>';const seen=new Set([...(Array.isArray(p.history)?p.history:[]),p.stepId].filter(Boolean));const percent=Math.max(0,Math.min(100,Math.round(seen.size/Math.max(1,a.steps.length)*100)));return '<section class="planner-solo-guide-panel" id="soloSceneGuidePanel" hidden><div class="planner-solo-guide-grid"><div class="planner-solo-guide-item planner-solo-weather-item"><span><i aria-hidden="true">☁</i> WEATHER</span><button type="button" class="planner-solo-weather-roll" data-solo-weather-roll>'+esc(weather)+'</button></div>'+item('☕','SHORT REST',label(r.short?.status),note(r.short))+item('☾','LONG REST',label(r.long?.status),note(r.long))+'</div><div class="planner-solo-guide-progress"><button type="button" data-solo-progress-toggle aria-expanded="false">STORY PROGRESS</button><strong data-solo-progress-value hidden>'+percent+'% complete</strong></div></section>';}
+function soloProbesMarkup(s,p,manual,concealed){
+ const probes=Array.isArray(s.probes)?s.probes:[];
+ if(!probes.length)return '';
+ const all=p.probeResults&&typeof p.probeResults==='object'?p.probeResults:{};
+ const results=all[s.id]&&typeof all[s.id]==='object'?all[s.id]:{};
+ const active=p.activeProbe?.stepId===s.id?p.activeProbe.probeId:'';
+ const fields=manual?'<label>D20 result<input id="soloProbeDieRoll" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="1–20" required></label><label class="planner-solo-natural-toggle"><input id="soloProbeNatural20" type="checkbox" aria-label="Natural 20"><span>NAT 20</span></label>':'<p class="planner-solo-roll-hint">The app will roll the D20 for you.</p>';
+ const rows=probes.map(probe=>{
+  const result=results[probe.id];
+  if(result){
+   const label=concealed?'':('<b>'+(result.natural20?'Exceptional success':(result.success?'Success':'No clear result'))+'</b>');
+   return '<article class="planner-solo-probe-result"><div><strong>'+esc(probe.label)+'</strong><span class="planner-probe-attempted">ATTEMPTED</span></div>'+label+'<p>'+esc(result.text||'You find no further information.')+'</p></article>';
+  }
+  const button='<button type="button" class="planner-solo-probe-option" data-solo-probe="'+esc(probe.id)+'"><span>'+esc(probe.label)+'</span><small>'+(probe.description?esc(probe.description):'Try a closer look')+'</small></button>';
+  if(active!==probe.id)return button;
+  return '<div class="planner-solo-probe-open"><strong>'+esc(probe.label)+'</strong><p>Choose the skill that best matches your approach and use its bonus from your character sheet.</p><div class="planner-check-controls"><label>Skill<select id="soloProbeSkill">'+(probe.skills||['Perception']).map(skill=>'<option>'+esc(skill)+'</option>').join('')+'</select></label><label>Bonus<input id="soloProbeBonus" type="number" inputmode="numeric" value="0"></label>'+fields+'</div><div class="planner-solo-probe-actions"><button type="button" class="planner-primary" data-solo-probe-roll>Roll check</button><button type="button" class="planner-solo-probe-cancel" data-solo-probe-cancel>Cancel</button></div></div>';
+ }).join('');
+ return '<section class="planner-solo-probes"><span class="planner-reader-kicker">LOOK CLOSER</span><p class="planner-solo-probe-intro">You can try these additional observations or searches. They are optional and do not move the story forward.</p><div class="planner-solo-probe-list">'+rows+'</div></section>';
+}
 function renderSolo(){
  const d=read(),a=d.soloAdventures.find(x=>x.id===soloId);
  if(!a)return closeSolo();
@@ -104,9 +123,10 @@ function renderSolo(){
   }else if(s.choices?.length){
   control='<section class="planner-solo-choices"><span class="planner-reader-kicker">WHAT DO YOU DO?</span>'+s.choices.map((x,i)=>'<button data-solo-choice="'+i+'"><span>'+esc(x.label)+'</span><small>'+esc(x.description||'Choose this approach')+'</small></button>').join('')+'</section>';
  }
+ control+=soloProbesMarkup(s,p,manual,concealed);
  $('soloRunner').innerHTML='<div class="planner-runner-top"><button class="planner-back-button" data-solo-close>← Solo Adventures</button><div class="planner-runner-tools">'+soloSceneGuideMarkup()+'</div></div>'+soloSceneGuidePanelMarkup(s,p,a)+'<div class="planner-reader-heading"><span class="planner-reader-kicker">'+esc(a.title)+'</span><h3>'+(chapter?esc(chapter.title)+' · ':'')+esc(s.title)+'</h3></div><article class="planner-solo-scene">'+md(s.text||'')+'</article>' +(s.milestone?'<div class="planner-solo-milestone"><strong>CAMPAIGN MILESTONE</strong><p>'+esc(s.milestone)+'</p></div>':'')+control+'<div class="planner-solo-runner-footer">'+(p.history.length?'<button data-solo-back>← Previous step</button>':'<span></span>')+'<button type="button" class="planner-solo-reset" data-solo-restart>RESET STORY</button></div>'+soloGuidanceMarkup(a.soloGuidance);
 }
-function move(next){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=a&&progress(d,a);if(!a||!p||!a.steps.some(x=>x.id===next))return;p.history.push(p.stepId);p.stepId=next;p.lastCheck=null;saveProgress(d,a,p);renderSolo();}function closeSolo(){soloId='';setSoloRunnerVisible(false);renderSoloCards();}
+function move(next){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=a&&progress(d,a);if(!a||!p||!a.steps.some(x=>x.id===next))return;p.history.push(p.stepId);p.stepId=next;p.lastCheck=null;p.activeProbe=null;saveProgress(d,a,p);renderSolo();}function closeSolo(){soloId='';setSoloRunnerVisible(false);renderSoloCards();}
 $('soloPlaySettings').addEventListener('change',e=>{
  if(e.target.id!=='soloDiceMode'&&e.target.id!=='soloConcealedOutcomes')return;
  const d=read();
@@ -117,6 +137,10 @@ $('soloPlaySettings').addEventListener('change',e=>{
 $('soloRunner').addEventListener('change',e=>{
  if(e.target.id==='soloNatural20'){
   const input=$('soloDieRoll');
+  if(input){input.disabled=e.target.checked;if(e.target.checked)input.value='20';else input.value='';}
+ }
+ if(e.target.id==='soloProbeNatural20'){
+  const input=$('soloProbeDieRoll');
   if(input){input.disabled=e.target.checked;if(e.target.checked)input.value='20';else input.value='';}
  }
 });
@@ -139,6 +163,34 @@ $('soloRunner').addEventListener('click',e=>{
   const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a);
   if(p.history.length){p.stepId=p.history.pop();p.lastCheck=null;p.status='in-progress';saveProgress(d,a,p);renderSolo();}
   return;
+ }
+ const probeCancel=e.target.closest('[data-solo-probe-cancel]');
+ if(probeCancel){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a);p.activeProbe=null;saveProgress(d,a,p);renderSolo();return;}
+ const probeButton=e.target.closest('[data-solo-probe]');
+ if(probeButton){
+  const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a),s=getStep(a,p.stepId),probe=(s.probes||[]).find(x=>x.id===probeButton.dataset.soloProbe);
+  if(probe&&!((p.probeResults||{})[s.id]||{})[probe.id]){p.activeProbe={stepId:s.id,probeId:probe.id};saveProgress(d,a,p);renderSolo();}
+  return;
+ }
+ const probeRoll=e.target.closest('[data-solo-probe-roll]');
+ if(probeRoll){
+  const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a),s=getStep(a,p.stepId),probe=(s.probes||[]).find(x=>x.id===p.activeProbe?.probeId);
+  if(!probe)return;
+  const bonus=parseInt($('soloProbeBonus')?.value,10)||0,manual=d.soloSettings?.diceMode==='manual';
+  let roll;
+  if(manual){
+   const marked=$('soloProbeNatural20')?.checked===true;
+   roll=marked?20:Number($('soloProbeDieRoll')?.value);
+   if(!Number.isInteger(roll)||roll<1||roll>20){alert('Enter the D20 result from 1 to 20, or tick Natural 20.');return;}
+  }else roll=1+Math.floor(Math.random()*20);
+  const natural20=roll===20,total=roll+bonus,success=natural20||total>=probe.dc;
+  let resultText=success?(probe.successText||'You notice something useful.'):(probe.failureText||'You cannot find anything useful.');
+  if(natural20)resultText=probe.criticalSuccessText||resultText+'\n\nWith exceptional clarity, you notice one additional detail: '+(probe.exceptionalText||'a subtle detail that strengthens your understanding of the scene.');
+  if(!p.probeResults||typeof p.probeResults!=='object')p.probeResults={};
+  if(!p.probeResults[s.id]||typeof p.probeResults[s.id]!=='object')p.probeResults[s.id]={};
+  p.probeResults[s.id][probe.id]={skill:$('soloProbeSkill')?.value||probe.skills?.[0]||'Perception',bonus,roll,total,success,natural20,text:resultText,mode:manual?'manual':'automatic'};
+  p.activeProbe=null;
+  saveProgress(d,a,p);renderSolo();return;
  }
  const choice=e.target.closest('[data-solo-choice]');
  if(choice){

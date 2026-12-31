@@ -8,7 +8,7 @@
 - Mobile CSS positions the Guide as a compact pop-out attached to the runner header and keeps the pop-out inside the available viewport width. The map prompt is visually distinct and is only rendered from encounter data carrying an explicit `mapGuide` flag.
 - Wyrmward Road remains **185 steps / 16 hubs**, with all steps reachable and existing step IDs preserved. Standalone Forbidden Vale remains **43 steps**. Static graph validation confirms no broken targets, no unreferenced steps, no missing rest metadata and no map metadata outside encounter nodes.
 - Both seeded Solo templates are now at **seed version 6**. The migration refreshes the built-in template data without changing the separate saved-progress object or reseeding deleted templates.
-- Static checks and the live GitHub Pages deployment must still be checked for this revision; mobile Safari behaviour remains for owner testing.
+- Static regression checks passed, and the GitHub Pages deployment succeeded for code revision 002a894. Live interaction and mobile Safari behaviour remain for owner testing.
 
 ## Solo story flow, optional exploration and rest guidance — 31 December 2026
 

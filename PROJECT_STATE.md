@@ -7,7 +7,7 @@
 - Added explicit 16px input/select text sizing and touch-friendly 44px control heights for the manual skill check fields to avoid iOS Safari auto-zoom on focus and improve tap targets.
 - Tightened the runner header alignment for the back button, chapter/step progress and Guide control. The Guide remains a single compact pop-out.
 - CSS changes are scoped to the Stories experience and existing runner selectors. DM reader tools, adventure data, character dice settings, progress and backup formats are unchanged.
-- Refreshed the Stories CSS/JavaScript cache tokens. Static regression and Pages deployment results for this UI refinement are pending; live visual testing on iOS Safari remains for owner confirmation.
+- Refreshed the Stories CSS/JavaScript cache tokens. Static regression checks passed and GitHub Pages deployment succeeded for application revision 68c532e. Live visual testing and iOS Safari interactions remain for owner confirmation.
 
 ## Solo story presentation — theatre of the mind and scene guide — 31 December 2026
 

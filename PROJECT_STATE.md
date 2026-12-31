@@ -4,7 +4,7 @@
 - Added explicit CSS handling for hidden mode tabs/library/runner and a root `solo-story-active` state, so the two mode tabs are restored when returning to the Solo library even where the tabs' grid display rule would otherwise override the browser's default `hidden` styling.
 - Replaced the Guide's native `<details>` disclosure and absolutely positioned pop-out with an accessible button (`aria-expanded` / `aria-controls`) and an in-flow panel. Its delegated click handler explicitly toggles the panel's `hidden` state and plus/minus indicator. This avoids relying on native disclosure behaviour and prevents the Guide content being clipped or hidden by the runner header on mobile Safari.
 - Guide panel contents remain the same time, weather, light and rest-status tiles; opening it does not change story progress or step state.
-- Refreshed Stories CSS and JavaScript cache tokens. Automated static regression and Pages deployment for this fix are pending; live testing on iOS Safari remains required.
+- Refreshed Stories CSS and JavaScript cache tokens. Static regression checks passed and GitHub Pages deployment succeeded for application revision 2f8443f. Live testing on iOS Safari remains required.
 
 ## Stories masthead and mobile Solo runner polish — 31 December 2026
 

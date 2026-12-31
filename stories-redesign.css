@@ -158,3 +158,35 @@
  .planner-solo-guide-progress>button{min-height:40px}
  .planner-solo-settings>summary{min-height:50px}
 }
+
+
+/* Optional Solo observation, investigation and social-read checks */
+.planner-solo-probes{margin:12px 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+.planner-solo-probe-intro{margin:6px 0 11px;color:#d5dce5;font-size:12px;line-height:1.5}
+.planner-solo-probe-list{display:grid;gap:8px;min-width:0}
+.planner-solo-probe-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;min-height:48px;padding:10px 12px;text-align:left;border:1px solid #53677f;border-radius:9px;background:#202d3c;color:var(--text);cursor:pointer}
+.planner-solo-probe-option>span{font-weight:700;font-size:13px;line-height:1.35}
+.planner-solo-probe-option>small{flex:0 0 auto;color:#cbd5e1;font-size:10px}
+.planner-solo-probe-option:focus-visible,.planner-solo-probe-cancel:focus-visible{outline:2px solid #e6c98e;outline-offset:2px}
+.planner-solo-probe-open{min-width:0;padding:12px;border:1px solid #596b80;border-radius:9px;background:#111b26}
+.planner-solo-probe-open>strong{display:block;color:#f1d9a8;font-size:13px}
+.planner-solo-probe-open>p{margin:5px 0 9px;color:#d5dce5;font-size:12px;line-height:1.45}
+.planner-solo-probe-open .planner-check-controls{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.planner-solo-probe-open .planner-check-controls label{min-width:0}
+.planner-solo-probe-open .planner-check-controls select,.planner-solo-probe-open .planner-check-controls input{font-size:16px}
+.planner-solo-probe-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.planner-solo-probe-actions button{min-height:44px}
+.planner-solo-probe-cancel{padding:8px 12px;border:1px solid #596b80;border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+.planner-solo-probe-result{padding:11px 12px;border:1px solid #46566b;border-radius:9px;background:#111b26}
+.planner-solo-probe-result>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.planner-solo-probe-result>div strong{font-size:13px}
+.planner-solo-probe-result> b{display:block;margin-top:7px;color:#e8cf9c;font-size:11px}
+.planner-solo-probe-result>p{margin:7px 0 0;color:#d5dce5;font-size:13px;line-height:1.5;white-space:pre-line}
+.planner-probe-attempted{flex:0 0 auto;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.06em}
+@media(max-width:650px){
+ .planner-solo-probes{padding:12px}
+ .planner-solo-probe-option{align-items:flex-start;flex-direction:column;gap:4px}
+ .planner-solo-probe-open .planner-check-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .planner-solo-probe-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .planner-solo-probe-actions button{width:100%;min-width:0}
+}

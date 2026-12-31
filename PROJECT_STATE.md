@@ -1091,6 +1091,7 @@
 - The existing player binding warnings for `pEp` and `pWeight` are unrelated to this change: the current player markup has no elements with those IDs, and the binding helper explicitly skips missing optional fields.
 
 ## The Wyrmward Road solo campaign and text-led navigation — 31 December 2026
+- Final runner polish avoids repeating the journey prompt in the route-choice panel and uses a standard Survival check for the ship's reef approach. Updated the JavaScript cache token accordingly.
 
 - Added **The Wyrmward Road**, a single persistent solo-campaign entry containing ten linked Dragon Delves-inspired chapters, ordered from level 1 through level 12. The chapter display names use distinctive adventure subheadings: Redwood Watch, The Candy Cottage, Temple Invasion, Starglass Waypoint, Serpent in the Monastery, The Forbidden Vale, Cobblehook Cove, Into the Ice Caves, Braving the Rattle and Infiltrating Haskasori.
 - Connected the chapters with an original recurring mysterious benefactor, the Wayfarer, and milestone level-up prompts matching the sourcebook adventure levels. The existing standalone Forbidden Vale adventure remains available; its scene graph is reused inside the campaign without altering its saved standalone record.

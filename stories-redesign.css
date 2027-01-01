@@ -190,3 +190,20 @@
  .planner-solo-probe-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .planner-solo-probe-actions button{width:100%;min-width:0}
 }
+
+
+/* Guided movement between Solo story sections */
+.planner-reader-heading,
+.planner-solo-scene,
+.planner-solo-check,
+.planner-solo-probes,
+.planner-solo-probe-open,
+.planner-solo-probe-result{scroll-margin-top:16px}
+.planner-solo-arrival{animation:planner-solo-arrival 950ms ease-out both}
+@keyframes planner-solo-arrival{
+ 0%{outline:2px solid rgba(217,185,120,.42);outline-offset:2px}
+ 100%{outline:2px solid rgba(217,185,120,0);outline-offset:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .planner-solo-arrival{animation:none!important}
+}

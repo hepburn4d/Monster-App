@@ -7014,3 +7014,6 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
 #monstersScreen .monster-save-dc-chip{display:inline-flex;align-items:center;white-space:nowrap;margin-left:7px;padding:2px 7px;border:1px solid rgba(151,112,54,.38);border-radius:5px;background:rgba(193,151,77,.13);color:#785323;font-size:.72rem;font-weight:750;line-height:1.35;}
 #monstersScreen .monster-spellcast-entry{flex-wrap:wrap;}
 @media(max-width:600px){#monstersScreen .monster-save-dc-chip{font-size:.7rem;margin-left:5px;}}
+
+/* Skills quick-reference identity */
+.quickref-skills{--qr-accent:#8db9ce;--qr-wash:rgba(94,153,184,.15);border-color:rgba(141,185,206,.42)}

@@ -29,25 +29,24 @@ const quickReferenceData=[
   ['Utilize','Take the Utilize action when using a nonmagical object requires an action.']
  ]},
  {title:'Skills',items:[
-  ['Using Skills','The ability shown is the skill’s usual pairing. The DM can call for a different ability with the same skill when your approach makes that a better fit.'],
-  ['Acrobatics — Dexterity','Keep your balance on a slippery deck, squeeze through a narrow gap, or perform a risky stunt.'],
-  ['Animal Handling — Wisdom','Calm a panicked horse, judge a beast’s behaviour, or guide an animal through danger.'],
-  ['Arcana — Intelligence','Recall lore about a spell or magic item, or recognise a symbol connected to another plane.'],
-  ['Athletics — Strength','Climb a wall, leap a gap, swim against a strong current, or force something open.'],
-  ['Deception — Charisma','Convince a guard of a false story, maintain a disguise, or conceal your real motives.'],
-  ['History — Intelligence','Recall who once ruled a region, what happened at a ruined fortress, or the customs of a culture.'],
-  ['Insight — Wisdom','Read a speaker’s mood, notice uncertainty, or judge whether their behaviour seems suspicious.'],
-  ['Intimidation — Charisma','Make a bandit back down, threaten a hostile guard, or pressure someone into cooperating.'],
-  ['Investigation — Intelligence','Search a desk for a hidden mechanism, connect clues at a crime scene, or work out how a device operates.'],
-  ['Medicine — Wisdom','Diagnose a sickness, assess an injury, or determine the likely cause of someone’s death.'],
-  ['Nature — Intelligence','Recall facts about local wildlife, identify an unusual plant, or understand signs of changing weather.'],
-  ['Perception — Wisdom','Hear footsteps behind a door, spot movement in the trees, or notice a detail that is easy to miss.'],
-  ['Performance — Charisma','Entertain a crowd, perform a song, act a role, or tell a compelling story.'],
-  ['Persuasion — Charisma','Negotiate a fair price, convince a guard to hear you out, or honestly settle a disagreement.'],
-  ['Religion — Intelligence','Recall a deity’s teachings, recognise a holy symbol, or understand a religious rite.'],
-  ['Sleight of Hand — Dexterity','Lift a purse unnoticed, conceal a small object, or palm a key.'],
-  ['Stealth — Dexterity','Move quietly past a sentry, hide from a patrol, or approach without giving away your position.'],
-  ['Survival — Wisdom','Follow tracks, forage for food, navigate the wilderness, or find a safe route through natural hazards.']
+  ['Acrobatics','Keep your balance on a slippery deck, squeeze through a narrow gap, or perform a risky stunt.'],
+  ['Animal Handling','Calm a panicked horse, judge a beast’s behaviour, or guide an animal through danger.'],
+  ['Arcana','Recall lore about a spell or magic item, or recognise a symbol connected to another plane.'],
+  ['Athletics','Climb a wall, leap a gap, swim against a strong current, or force something open.'],
+  ['Deception','Convince a guard of a false story, maintain a disguise, or conceal your real motives.'],
+  ['History','Recall who once ruled a region, what happened at a ruined fortress, or the customs of a culture.'],
+  ['Insight','Read a speaker’s mood, notice uncertainty, or judge whether their behaviour seems suspicious.'],
+  ['Intimidation','Make a bandit back down, threaten a hostile guard, or pressure someone into cooperating.'],
+  ['Investigation','Search a desk for a hidden mechanism, connect clues at a crime scene, or work out how a device operates.'],
+  ['Medicine','Diagnose a sickness, assess an injury, or determine the likely cause of someone’s death.'],
+  ['Nature','Recall facts about local wildlife, identify an unusual plant, or understand signs of changing weather.'],
+  ['Perception','Hear footsteps behind a door, spot movement in the trees, or notice a detail that is easy to miss.'],
+  ['Performance','Entertain a crowd, perform a song, act a role, or tell a compelling story.'],
+  ['Persuasion','Negotiate a fair price, convince a guard to hear you out, or honestly settle a disagreement.'],
+  ['Religion','Recall a deity’s teachings, recognise a holy symbol, or understand a religious rite.'],
+  ['Sleight of Hand','Lift a purse unnoticed, conceal a small object, or palm a key.'],
+  ['Stealth','Move quietly past a sentry, hide from a patrol, or approach without giving away your position.'],
+  ['Survival','Follow tracks, forage for food, navigate the wilderness, or find a safe route through natural hazards.']
  ]},
  {title:'Bonus Actions',items:[
   ['Bonus Action','You can take a Bonus Action only when a feature, spell or other rule allows it. You can take only one on your turn.'],
@@ -105,11 +104,23 @@ const quickReferenceData=[
 function renderQuickReference(){
  const query=document.getElementById('quickRefSearch').value.trim().toLowerCase();
  let count=0;
- const html=quickReferenceData.map(group=>{
+ const orderedGroups=[...quickReferenceData].sort((a,b)=>a.title.localeCompare(b.title));
+ const categoryClassNames={
+  'Actions':'quickref-actions',
+  'Bonus Actions':'quickref-bonus-actions',
+  'Circle Magic':'quickref-circle-magic',
+  'Conditions':'quickref-conditions',
+  'Hazards':'quickref-hazards',
+  'Movement':'quickref-movement',
+  'Reactions':'quickref-reactions',
+  'Skills':'quickref-skills'
+ };
+ const html=orderedGroups.map(group=>{
   const items=group.items.filter(([title,description])=>!query||(group.title+' '+title+' '+description).toLowerCase().includes(query));
   if(!items.length)return '';
   count+=items.length;
-  return '<details class="quickref-group'+(group.title==='Circle Magic'?' quickref-circle-magic':'')+(group.title==='Skills'?' quickref-skills':'')+'"'+(query?' open':'')+'><summary class="dm-expand-trigger">'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
+  const categoryClass=categoryClassNames[group.title]||'';
+  return '<details class="quickref-group '+categoryClass+'"'+(query?' open':'')+'><summary class="dm-expand-trigger">'+esc(group.title)+'</summary><div class="quickref-group-content">'+items.map(([title,description])=>'<article class="quickref-entry"><h4>'+esc(title)+'</h4><p>'+esc(description)+'</p></article>').join('')+'</div></details>';
  }).join('');
  document.getElementById('quickRefGroups').innerHTML=html||'<div class="quickref-empty">No quick-reference entries match that search.</div>';
 

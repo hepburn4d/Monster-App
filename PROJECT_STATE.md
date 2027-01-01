@@ -1,3 +1,11 @@
+## Campaign location grouping quill-ink refinement — 1 January 2027
+
+- Removed the redundant LOCATION caption above the existing location name; the engraved icon, name and in-world date/time remain in the group header.
+- Replaced the neat CSS rounded double-border with two hand-drawn SVG ink strokes. The primary line now has an uneven, subtly wavering path with varied bends and spacing; a lighter, slightly offset echo gives the impression of quill marks and small re-traces on parchment rather than a perfect UI outline.
+- The outline remains a decorative, pointer-transparent layer behind the grouped entries and scales with the container. Its stroke width is kept consistent when scaled. The SVG is inline, so no external image, network dependency or additional asset is required.
+- No grouping logic, session/event records, IDs, event ordering, location links, storage keys or backup formats changed. Updated Campaign CSS/JavaScript cache tokens.
+- Static regression checks and GitHub Pages deployment must pass. Owner visual verification in the live app, especially iOS Safari, remains required; do not consider the new outline tested until confirmed.
+
 ## Campaign session location groups — 1 January 2027
 
 - Changed session-journal rendering so each location begins a visual group. Entries added after that location are placed inside its group until the next location is added; entries before the first location remain standalone. Because session events are stored newest-first, grouping is reconstructed from a reversed display copy and then rendered with the journal's existing newest-first presentation.

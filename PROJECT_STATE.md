@@ -1,3 +1,11 @@
+## Solo story guided scroll navigation — 1 January 2027
+
+- Changed Solo story transitions so choosing a route, hub lead, story option or encounter outcome scrolls smoothly to the next scene heading after the runner has rendered it. The Previous step action uses the same navigation behaviour.
+- Added guided scrolling when an optional LOOK CLOSER action opens its check form, when its result is revealed, when a player cancels back to the observation list, and when a main skill-check result appears.
+- Added a restrained, brief warm-gold arrival outline to the section being brought into view. The scroll uses the nearest scrollable ancestor, includes a small top margin and respects the device's `prefers-reduced-motion` setting; a fallback is retained for browsers without `scrollIntoView`.
+- No story text, story-step IDs, branching, progress records, character data, storage keys or backup formats changed. Updated the Stories asset cache tokens in `index.html`.
+- Static syntax and regression checks, GitHub Pages deployment, and owner verification on the live app (especially iOS Safari) remain required. The experience is not considered tested until the owner checks route choices, hubs, check outcomes, optional discovery and backward navigation in the live app.
+
 ## Quick Reference skills and category ordering — 1 January 2027
 
 - Removed the introductory **Using Skills** entry from the Skills category; the list now begins directly with Acrobatics.

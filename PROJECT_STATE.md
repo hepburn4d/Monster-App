@@ -2,6 +2,7 @@
 
 - Refined the horizontal spacing so only the left and right vertical ink strokes move outward by approximately 20px. The top and bottom strokes retain their previous positions; the small offset echo marks on the side strokes move with them.
 - Kept the SVG canvas at its original width to avoid shifting or stretching the horizontal strokes. The side translations use inline SVG transforms and remain responsive with the group width.
+- Corrected SVG string concatenation in the split echo marks after the regression check identified a JavaScript parse error; the script cache token was advanced again for the correction.
 - No location grouping, dashed route connectors, session event rendering, saved data, event IDs, storage keys or backup formats changed. Updated Campaign asset cache tokens. Regression checks, Pages deployment and owner verification on desktop/iOS Safari remain required.
 
 ## Campaign location outlines and map-style route connectors — 1 January 2027

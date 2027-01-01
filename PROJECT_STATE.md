@@ -1,3 +1,10 @@
+## Quick Reference expansion stays below sticky search — 1 January 2027
+
+- Corrected category auto-scroll so an expanded reference group is positioned immediately below the sticky search/header rather than scrolling underneath it.
+- The scroll offset is measured from the visible bottom edge of the sticky header at the moment the group expands, with a small 12px breathing gap. This adapts to the header's actual rendered height on desktop and mobile.
+- Keeps the existing delegated click handling, smooth motion and no-scroll-on-collapse behaviour. No reference content, saved data, storage keys or backup formats changed. Updated the Quick Reference script cache token.
+- Static JavaScript syntax check, GitHub Pages deployment and owner verification on mobile Safari remain required.
+
 ## Quick Reference category auto-scroll — 1 January 2027
 
 - When a user opens a collapsed Quick Reference category, the category smoothly scrolls to the top of the viewport after the native details element expands. This gives the expanded content a consistent reading position instead of leaving the heading wherever it happened to be in the page.

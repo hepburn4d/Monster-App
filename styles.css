@@ -7271,7 +7271,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
 }
 
 
-/* Landing-page refinement: tighter section cards and a larger bottom-right Fate die. */
+/* Landing-page refinement: tighter section cards and a compact top-right Fate die. */
 @media(max-width:520px){
  .home-card{
   min-height:94px;
@@ -7291,9 +7291,9 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
   justify-content:flex-start;
  }
  .quick-d20-button.dice-result{
-  top:auto;
+  top:0;
   right:0;
-  bottom:-2px;
+  bottom:auto;
   width:70px;
   min-width:70px;
   max-width:70px;
@@ -7314,7 +7314,8 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  .roll-engine-card-wrap>.loot-card{padding:9px 56px 9px 9px}
  .quick-d20-button.dice-result{
   right:0;
-  bottom:-1px;
+  top:0;
+  bottom:auto;
   width:65px;
   min-width:65px;
   max-width:65px;

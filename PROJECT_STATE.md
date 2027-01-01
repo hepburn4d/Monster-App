@@ -1,3 +1,10 @@
+## Campaign location sketch: three connected corners and one open corner — 1 January 2027
+
+- Corrected the hand-drawn location-group SVG so its top-left, bottom-left and bottom-right corners meet continuously. The top-right corner is the only intentionally open corner.
+- Removed the remaining straight separator beneath location headers. The earlier cleanup rule had been overridden by a later location-cluster rule that reintroduced the 1px bottom border; the final scoped override now comes after that styling.
+- Kept the pressure-varied ink gradients, retrace marks, responsive SVG sizing, dashed route between adjacent location groups and session outer frame.
+- No campaign event rendering, grouping, saved data, IDs, storage keys or backup formats changed. Updated Campaign CSS/JavaScript cache tokens. GitHub Actions and Pages deployment checks must pass; owner visual verification on desktop and iOS Safari remains required.
+
 ## Campaign map legacy entry-border cleanup — 1 January 2027
 
 - Removed the legacy thin bottom separator from each location route and any remaining left/right border, outline, pseudo-element or box-shadow edge from journal entries inside the session map, including quest entries.

@@ -7193,3 +7193,27 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  #campaignScreen .campaign-location-meta{font-size:12px}
  #campaignScreen .campaign-location-group-events{margin-left:1px;margin-right:0;padding-left:4px}
 }
+
+
+/* Campaign location sketch: suppress the late legacy separator and entry edges.
+   This final rule follows the location-cluster styling so straight borders cannot
+   sit underneath the hand-drawn frame. */
+#campaignScreen .campaign-session .campaign-location-group .campaign-location-route{
+ border:0!important;
+ border-bottom:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+#campaignScreen .campaign-session .campaign-location-group .campaign-journal-entry{
+ border:0!important;
+ border-left:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+#campaignScreen .campaign-session .campaign-location-group .campaign-journal-entry::before,
+#campaignScreen .campaign-session .campaign-location-group .campaign-journal-entry::after,
+#campaignScreen .campaign-session .campaign-location-group .campaign-location-route::before,
+#campaignScreen .campaign-session .campaign-location-group .campaign-location-route::after{
+ content:none!important;
+ display:none!important;
+}

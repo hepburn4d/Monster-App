@@ -1,3 +1,9 @@
+## Campaign location sketch: sharpened right-angle joins — 1 January 2027
+
+- Refined the three joined corners of each location-group ink outline into crisp near-90-degree turns using short axis-aligned segments instead of diagonal corner cuts.
+- Kept the top-right corner as the one intentional opening. The uneven line rhythm, pressure gradients, echo marks, outward side-stroke spacing, route connector and responsive SVG sizing remain unchanged.
+- No campaign grouping/rendering behaviour, event data, saved records, IDs, storage keys or backup formats changed. Updated the Campaign JavaScript cache token. Static checks and Pages deployment must pass; owner visual verification on desktop and iOS Safari remains required.
+
 ## Campaign location sketch: three connected corners and one open corner — 1 January 2027
 
 - Corrected the hand-drawn location-group SVG so its top-left, bottom-left and bottom-right corners meet continuously. The top-right corner is the only intentionally open corner.

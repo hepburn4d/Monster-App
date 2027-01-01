@@ -1,3 +1,9 @@
+## Campaign map legacy entry-border cleanup — 1 January 2027
+
+- Removed the legacy thin bottom separator from each location route and any remaining left/right border, outline, pseudo-element or box-shadow edge from journal entries inside the session map, including quest entries.
+- Kept the intentional hand-drawn location-group SVG outlines and the dashed map route between adjacent location groups. The parchment session's outer frame and expanded detail-panel styling are unchanged.
+- CSS-only presentation change; no campaign event data, location grouping, IDs, storage keys or backup formats changed. Updated stylesheet cache token. Static regression and Pages deployment checks are required; owner still needs to verify live appearance on desktop and iOS Safari.
+
 ## Campaign location side-stroke alignment refinement — 1 January 2027
 
 - Refined the horizontal spacing so only the left and right vertical ink strokes move outward by approximately 20px. The top and bottom strokes retain their previous positions; the small offset echo marks on the side strokes move with them.

@@ -1,3 +1,9 @@
+## Campaign location side-stroke alignment refinement — 1 January 2027
+
+- Refined the horizontal spacing so only the left and right vertical ink strokes move outward by approximately 20px. The top and bottom strokes retain their previous positions; the small offset echo marks on the side strokes move with them.
+- Kept the SVG canvas at its original width to avoid shifting or stretching the horizontal strokes. The side translations use inline SVG transforms and remain responsive with the group width.
+- No location grouping, dashed route connectors, session event rendering, saved data, event IDs, storage keys or backup formats changed. Updated Campaign asset cache tokens. Regression checks, Pages deployment and owner verification on desktop/iOS Safari remain required.
+
 ## Campaign location outlines and map-style route connectors — 1 January 2027
 
 - Moved the left and right hand-ink outline strokes outward by approximately 20px each. The top and bottom strokes, pressure variation, open corners and no-fill parchment treatment are unchanged.

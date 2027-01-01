@@ -7037,9 +7037,9 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
 #campaignScreen .campaign-location-group-ink{
  position:absolute;
  z-index:0;
- inset:-2px -22px;
+ inset:-2px;
  display:block;
- width:calc(100% + 44px);
+ width:calc(100% + 4px);
  height:calc(100% + 4px);
  overflow:visible;
  pointer-events:none;

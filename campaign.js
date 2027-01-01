@@ -190,10 +190,12 @@ function renderCampaign(){
     '<linearGradient id="'+inkId+'-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#694626" stop-opacity=".56"/><stop offset=".16" stop-color="#694626" stop-opacity=".86"/><stop offset=".32" stop-color="#694626" stop-opacity=".59"/><stop offset=".49" stop-color="#694626" stop-opacity=".80"/><stop offset=".66" stop-color="#694626" stop-opacity=".53"/><stop offset=".83" stop-color="#694626" stop-opacity=".87"/><stop offset="1" stop-color="#694626" stop-opacity=".60"/></linearGradient>'+
     '</defs>'+
     '<path class="campaign-location-group-ink-main campaign-location-group-ink-top" stroke="url(#'+inkId+'-h)" d="M 12.5 5.3 L 28 4.8 L 43.5 5.2 L 59 4.6 L 74.5 5.1 L 88 4.7"/>'+
-    '<path class="campaign-location-group-ink-main campaign-location-group-ink-right" stroke="url(#'+inkId+'-v)" d="M 95.1 12.5 L 94.6 28 L 95.2 43.5 L 94.7 59 L 95.3 74 L 94.8 88"/>'+
+    '<path class="campaign-location-group-ink-main campaign-location-group-ink-right" transform="translate(5.7 0)" stroke="url(#'+inkId+'-v)" d="M 95.1 12.5 L 94.6 28 L 95.2 43.5 L 94.7 59 L 95.3 74 L 94.8 88"/>'+
     '<path class="campaign-location-group-ink-main campaign-location-group-ink-bottom" stroke="url(#'+inkId+'-h)" d="M 87.5 95.1 L 72 94.6 L 56 95.2 L 40 94.7 L 24 95.3 L 10.5 94.8"/>'+
-    '<path class="campaign-location-group-ink-main campaign-location-group-ink-left" stroke="url(#'+inkId+'-v)" d="M 4.8 87 L 5.3 71 L 4.6 55 L 5.2 39 L 4.7 23 L 5.1 12.5"/>'+
-    '<path class="campaign-location-group-ink-echo" d="M 20 7.4 L 37 6.9 L 48 7.2 M 69 6.8 L 82 6.5 M 93 30 L 92.7 45 M 76 92.5 L 59 93 M 28 92.8 L 17 92.5 M 7.2 66 L 7.4 51"/>'+
+    '<path class="campaign-location-group-ink-main campaign-location-group-ink-left" transform="translate(-5.7 0)" stroke="url(#'+inkId+'-v)" d="M 4.8 87 L 5.3 71 L 4.6 55 L 5.2 39 L 4.7 23 L 5.1 12.5"/>'+
+    '<path class="campaign-location-group-ink-echo" d="M 20 7.4 L 37 6.9 L 48 7.2 M 69 6.8 L 82 6.5 M 76 92.5 L 59 93 M 28 92.8 L 17 92.5"/>
+    <path class="campaign-location-group-ink-echo" transform="translate(5.7 0)" d="M 93 30 L 92.7 45"/>
+    <path class="campaign-location-group-ink-echo" transform="translate(-5.7 0)" d="M 7.2 66 L 7.4 51"/>'+
     '</svg>';
    return '<section class="campaign-location-group" data-campaign-location-group="'+esc(storedEvents[group.locationIndex].id)+'">'+inkSvg+''+eventMarkup[group.locationIndex]+'<div class="campaign-location-group-events">'+(groupEntries||emptyState)+'</div></section>';
   }).join('');

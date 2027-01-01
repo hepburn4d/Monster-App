@@ -1198,3 +1198,10 @@
 - Existing behaviour remains the default for existing users: automatic dice and visible outcomes. Previous solo progress and saved checks remain compatible; a stored roll of 20 is now displayed/resolved as an exceptional success.
 - Added validation and backup/restore handling for the new preferences while preserving compatibility with older backups that do not contain them. The play-style menu appears before adventure selection and remains accessible during play. Updated Stories and backup script cache tokens and mobile-first settings/manual input styling.
 - Static regression checks and live iOS Safari interaction (automatic/manual dice, Natural 20, concealed outcomes, preference persistence and backup/restore) remain to be verified. Do not consider the UI tested until checked in the live app.
+
+## Quick Reference hazard colour — 1 January 2027
+
+- Changed the **Hazards** category accent from green to the existing red/coral family, making hazards the clear warning category.
+- Shifted **Actions** to a warm amber-orange accent so it remains visually distinct while preserving the overall category colour palette. Other category accents are unchanged.
+- Updated only the Quick Reference category CSS and stylesheet cache token. No reference content, JavaScript behaviour, saved records, storage keys or backup formats changed.
+- Live visual appearance and mobile Safari rendering still require owner verification.

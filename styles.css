@@ -7269,3 +7269,57 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  .roll-engine-card-wrap>.loot-card{padding:12px 59px 12px 9px}
  .quick-d20-button.dice-result{right:3px;width:54px;min-width:54px;max-width:54px;height:54px;min-height:54px}
 }
+
+
+/* Landing-page refinement: tighter section cards and a larger bottom-right Fate die. */
+@media(max-width:520px){
+ .home-card{
+  min-height:94px;
+  padding:10px 12px;
+  justify-content:center;
+  gap:5px;
+ }
+ .home-card strong{line-height:1.12}
+ .home-card small{-webkit-line-clamp:2}
+ .home-card-icon{bottom:2px}
+ .roll-engine-card-wrap,
+ .roll-engine-card-wrap>.loot-card{
+  min-height:126px;
+ }
+ .roll-engine-card-wrap>.loot-card{
+  padding:11px 88px 11px 12px;
+  justify-content:flex-start;
+ }
+ .quick-d20-button.dice-result{
+  top:auto;
+  right:0;
+  bottom:-2px;
+  width:116px;
+  min-width:116px;
+  max-width:116px;
+  height:116px;
+  min-height:116px;
+  transform:none;
+ }
+ .quick-d20-button.dice-result:hover{transform:scale(1.025)}
+ .quick-d20-button.dice-result:active{transform:scale(.98)}
+ .quick-d20-button.dice-result strong{font-size:35px}
+}
+@media(max-width:360px){
+ .home-card{min-height:88px;padding:9px}
+ .home-card strong{font-size:15px}
+ .home-card small{font-size:10px}
+ .roll-engine-card-wrap,
+ .roll-engine-card-wrap>.loot-card{min-height:116px}
+ .roll-engine-card-wrap>.loot-card{padding:9px 78px 9px 9px}
+ .quick-d20-button.dice-result{
+  right:0;
+  bottom:-1px;
+  width:108px;
+  min-width:108px;
+  max-width:108px;
+  height:108px;
+  min-height:108px;
+ }
+ .quick-d20-button.dice-result strong{font-size:32px}
+}

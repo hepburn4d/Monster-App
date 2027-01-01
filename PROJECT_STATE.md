@@ -1,3 +1,10 @@
+## Fate quick D20 size correction — 1 January 2027
+
+- Reduced the mobile Fate quick D20 by 40% from the previous oversized treatment: 116px to 70px on screens up to 520px, and 108px to 65px on screens up to 360px.
+- Reduced the displayed die number proportionally and tightened the reserved right-side card padding so the Fate title retains usable space. The die remains anchored at the bottom-right.
+- CSS-only presentation change. No JavaScript, navigation, saved data, storage keys or backup formats changed. Updated the stylesheet cache token in `index.html`.
+- Static source review completed; GitHub Pages deployment and owner verification on mobile Safari remain required. Do not consider the visual adjustment tested until confirmed in the live app.
+
 ## Compact landing cards and larger Fate die — 1 January 2027
 
 - Reduced the vertical padding and minimum height of the mobile section cards to make the two-column landing grid feel flatter and more deliberate.

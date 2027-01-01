@@ -1,3 +1,10 @@
+## Quick Reference category auto-scroll — 1 January 2027
+
+- When a user opens a collapsed Quick Reference category, the category smoothly scrolls to the top of the viewport after the native details element expands. This gives the expanded content a consistent reading position instead of leaving the heading wherever it happened to be in the page.
+- The scroll is delegated from the existing Quick Reference groups container, so it continues to work after search results re-render the category markup. Collapsing a category does not trigger a scroll.
+- Uses native `requestAnimationFrame` and `scrollIntoView`; no dependencies or timers added. Updated the Quick Reference script cache token. No reference content, saved data, storage keys or backup formats changed.
+- Static JavaScript syntax check and GitHub Pages deployment are required; owner verification on mobile Safari remains outstanding.
+
 ## Landing card height and Fate alignment — 1 January 2027
 
 - Matched the mobile Adventurers card height to the standard compact landing cards (94px, or 88px on very narrow screens).

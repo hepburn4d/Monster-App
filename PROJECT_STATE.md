@@ -1,3 +1,10 @@
+## Compact landing cards and larger Fate die — 1 January 2027
+
+- Reduced the vertical padding and minimum height of the mobile section cards to make the two-column landing grid feel flatter and more deliberate.
+- Enlarged the Fate quick D20 to approximately twice its previous mobile size and anchored it to the bottom-right of its card. The Fate title area reserves space so the die does not obscure the label.
+- Kept the two-column layout, card artwork, badges, section navigation and full-width Settings panel. The adjustment is CSS-only; no JavaScript, saved data, storage keys or backup formats changed.
+- Updated the stylesheet cache token in `index.html`. Static CSS inspection completed; live deployment and owner testing on mobile Safari remain outstanding.
+ 
 ## Mobile landing page: two-column navigation — 1 January 2027
 
 - Changed the mobile home-screen section navigation from a single column of wide rows to a two-column grid, retaining all existing section buttons, artwork, colour accents, badges and click targets.

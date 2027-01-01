@@ -236,22 +236,19 @@ function drawCampaignJournalRoutes(){
    if(endY-startY<12)continue;
    const centreX=bounds.width/2;
    const side=i%2===0?-1:1;
-   const swing=Math.min(18,Math.max(10,bounds.width*.045));
-   const fine=Math.min(9,Math.max(5,bounds.width*.022));
-   const startX=centreX+side*swing;
-   const endX=centreX-side*swing;
-   const midY=(startY+endY)/2;
+   const bend=Math.min(14,Math.max(7,bounds.width*.025));
+   const gap=endY-startY;
    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
    path.setAttribute('class','campaign-location-map-route-path');
    path.setAttribute('d',
-    'M '+startX.toFixed(1)+' '+startY.toFixed(1)+
-    ' L '+(startX-side*fine).toFixed(1)+' '+(midY-4).toFixed(1)+
-    ' L '+(endX-side*fine).toFixed(1)+' '+(midY+4).toFixed(1)+
-    ' L '+endX.toFixed(1)+' '+endY.toFixed(1));
+    'M '+centreX.toFixed(1)+' '+startY.toFixed(1)+
+    ' C '+(centreX+side*bend).toFixed(1)+' '+(startY+gap*.34).toFixed(1)+
+    ' '+(centreX+side*bend).toFixed(1)+' '+(endY-gap*.34).toFixed(1)+
+    ' '+centreX.toFixed(1)+' '+endY.toFixed(1));
    path.setAttribute('fill','none');
    path.setAttribute('stroke','#76532d');
-   path.setAttribute('stroke-width','2.1');
-   path.setAttribute('stroke-dasharray','5 7 2 8');
+   path.setAttribute('stroke-width','1.8');
+   path.setAttribute('stroke-dasharray','5 7');
    path.setAttribute('stroke-linecap','round');
    path.setAttribute('stroke-linejoin','round');
    path.setAttribute('opacity','.76');

@@ -1,3 +1,10 @@
+## Campaign location connectors: soften route bends — 1 January 2027
+
+- Replaced the sharp multi-segment zig-zag between consecutive location groups with a single cubic Bézier curve and a restrained alternating sideways bow (7–14px based on available width).
+- Simplified the dash pattern to evenly spaced dashes and reduced stroke width slightly, so the connector reads as one quiet, gently curving route rather than a series of hard direction changes.
+- Preserved the rule that connectors appear only between immediately adjacent location groups; no route crosses standalone entries. Location-group outlines, the one open corner, event ordering and responsive positioning are unchanged.
+- No saved campaign data, event IDs, storage keys or backup formats changed. Updated Campaign JavaScript cache token. Static checks and Pages deployment must pass; owner visual verification on desktop and iOS Safari remains required.
+
 ## Campaign location sketch: sharpened right-angle joins — 1 January 2027
 
 - Refined the three joined corners of each location-group ink outline into crisp near-90-degree turns using short axis-aligned segments instead of diagonal corner cuts.

@@ -126,7 +126,7 @@ function renderSolo(){
  control+=soloProbesMarkup(s,p,manual,concealed);
  $('soloRunner').innerHTML='<div class="planner-runner-top"><button class="planner-back-button" data-solo-close>← Solo Adventures</button><div class="planner-runner-tools">'+soloSceneGuideMarkup()+'</div></div>'+soloSceneGuidePanelMarkup(s,p,a)+'<div class="planner-reader-heading"><span class="planner-reader-kicker">'+esc(a.title)+'</span><h3>'+(chapter?esc(chapter.title)+' · ':'')+esc(s.title)+'</h3></div><article class="planner-solo-scene">'+md(s.text||'')+'</article>' +(s.milestone?'<div class="planner-solo-milestone"><strong>CAMPAIGN MILESTONE</strong><p>'+esc(s.milestone)+'</p></div>':'')+control+'<div class="planner-solo-runner-footer">'+(p.history.length?'<button data-solo-back>← Previous step</button>':'<span></span>')+'<button type="button" class="planner-solo-reset" data-solo-restart>RESET STORY</button></div>'+soloGuidanceMarkup(a.soloGuidance);
 }
-function move(next){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=a&&progress(d,a);if(!a||!p||!a.steps.some(x=>x.id===next))return;p.history.push(p.stepId);p.stepId=next;p.lastCheck=null;p.activeProbe=null;saveProgress(d,a,p);renderSolo();}function closeSolo(){soloId='';setSoloRunnerVisible(false);renderSoloCards();}
+function scrollSoloTo(selector){const runner=$('soloRunner'),target=runner&&runner.querySelector(selector);if(!target)return;const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches===true;target.classList.remove('planner-solo-arrival');void target.offsetWidth;target.classList.add('planner-solo-arrival');if(typeof target.scrollIntoView==='function'){target.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start',inline:'nearest'});}else{const top=target.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-16;window.scrollTo(0,Math.max(0,top));}}\nfunction move(next){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=a&&progress(d,a);if(!a||!p||!a.steps.some(x=>x.id===next))return;p.history.push(p.stepId);p.stepId=next;p.lastCheck=null;p.activeProbe=null;saveProgress(d,a,p);renderSolo();scrollSoloTo('.planner-reader-heading');}function closeSolo(){soloId='';setSoloRunnerVisible(false);renderSoloCards();}
 $('soloPlaySettings').addEventListener('change',e=>{
  if(e.target.id!=='soloDiceMode'&&e.target.id!=='soloConcealedOutcomes')return;
  const d=read();
@@ -161,15 +161,15 @@ $('soloRunner').addEventListener('click',e=>{
  
  if(e.target.closest('[data-solo-back]')){
   const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a);
-  if(p.history.length){p.stepId=p.history.pop();p.lastCheck=null;p.status='in-progress';saveProgress(d,a,p);renderSolo();}
+  if(p.history.length){p.stepId=p.history.pop();p.lastCheck=null;p.status='in-progress';saveProgress(d,a,p);renderSolo();scrollSoloTo('.planner-reader-heading');}
   return;
  }
  const probeCancel=e.target.closest('[data-solo-probe-cancel]');
- if(probeCancel){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a);p.activeProbe=null;saveProgress(d,a,p);renderSolo();return;}
+ if(probeCancel){const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a);p.activeProbe=null;saveProgress(d,a,p);renderSolo();scrollSoloTo('.planner-solo-probes');return;}
  const probeButton=e.target.closest('[data-solo-probe]');
  if(probeButton){
   const d=read(),a=d.soloAdventures.find(x=>x.id===soloId),p=progress(d,a),s=getStep(a,p.stepId),probe=(s.probes||[]).find(x=>x.id===probeButton.dataset.soloProbe);
-  if(probe&&!((p.probeResults||{})[s.id]||{})[probe.id]){p.activeProbe={stepId:s.id,probeId:probe.id};saveProgress(d,a,p);renderSolo();}
+  if(probe&&!((p.probeResults||{})[s.id]||{})[probe.id]){p.activeProbe={stepId:s.id,probeId:probe.id};saveProgress(d,a,p);renderSolo();scrollSoloTo('.planner-solo-probe-open');}
   return;
  }
  const probeRoll=e.target.closest('[data-solo-probe-roll]');
@@ -190,7 +190,7 @@ $('soloRunner').addEventListener('click',e=>{
   if(!p.probeResults[s.id]||typeof p.probeResults[s.id]!=='object')p.probeResults[s.id]={};
   p.probeResults[s.id][probe.id]={skill:$('soloProbeSkill')?.value||probe.skills?.[0]||'Perception',bonus,roll,total,success,natural20,text:resultText,mode:manual?'manual':'automatic'};
   p.activeProbe=null;
-  saveProgress(d,a,p);renderSolo();return;
+  saveProgress(d,a,p);renderSolo();scrollSoloTo('.planner-solo-probe-result');return;
  }
  const choice=e.target.closest('[data-solo-choice]');
  if(choice){
@@ -211,7 +211,7 @@ $('soloRunner').addEventListener('click',e=>{
   }else roll=1+Math.floor(Math.random()*20);
   const natural20=roll===20,total=roll+bonus,success=natural20||total>=s.check.dc;
   p.lastCheck={stepId:s.id,skill:$('soloSkill').value,bonus,roll,total,success,natural20,criticalSuccess:natural20,mode:manual?'manual':'automatic'};
-  saveProgress(d,a,p);renderSolo();
+  saveProgress(d,a,p);renderSolo();scrollSoloTo('.planner-check-result');
  }
 });
 read();renderSoloSettings();setMode('dm');if(typeof window.refreshHomeBadges==='function')window.refreshHomeBadges();

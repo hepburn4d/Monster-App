@@ -1,3 +1,11 @@
+## Landing card height and Fate alignment — 1 January 2027
+
+- Matched the mobile Adventurers card height to the standard compact landing cards (94px, or 88px on very narrow screens).
+- Reduced the Fate card wrapper and inner card to the same heights, removing the extra vertical space that made the Fate tile taller than its neighbours.
+- Vertically centred the Fate title and description to match the other landing cards, while keeping the quick D20 top-right at its existing reduced size.
+- CSS-only presentation change; no JavaScript, navigation, saved data, storage keys or backup formats changed. Updated the stylesheet cache token.
+- Static source review completed; GitHub Pages deployment and owner verification on mobile Safari remain required.
+
 ## Fate quick D20 top alignment — 1 January 2027
 
 - Moved the compact Fate quick D20 from the bottom-right to the top-right of its card on mobile. The 70px / 65px sizes and proportional number sizing are retained.

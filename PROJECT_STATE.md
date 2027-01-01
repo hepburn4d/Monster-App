@@ -1,3 +1,11 @@
+## Quick Reference skills checks — 1 January 2027
+
+- Added a searchable, collapsible **Skills** category to the Quick Reference section, covering all 18 skills in the 2024 *Player’s Handbook*.
+- Each skill is labelled with its usual associated ability and includes a short example of when the DM might call for that check. A note explains that the DM can pair a skill with a different ability when the character’s approach makes that appropriate.
+- The new category reuses the existing Quick Reference renderer, search filtering, disclosure behaviour and responsive layout. Added a dedicated muted-blue category accent and refreshed the JavaScript and stylesheet cache tokens.
+- No character records, campaign data, storage keys, backup formats or other saved user data were changed.
+- GitHub Actions **Static regression checks** passed for code revision 25a7470 (run #606). Live appearance, search behaviour and mobile Safari interaction remain for owner verification; do not treat the change as live-tested until confirmed in the app.
+
 ## Solo scene discovery and NPC roleplay — 31 December 2026
 
 - Added optional LOOK CLOSER checks to the Solo runner. Story scenes can offer Perception, Investigation, Insight, Nature, History, Arcana and other appropriate approaches without sending the player to a separate mandatory check scene.

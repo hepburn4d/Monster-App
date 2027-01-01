@@ -7282,13 +7282,17 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  .home-card strong{line-height:1.12}
  .home-card small{-webkit-line-clamp:2}
  .home-card-icon{bottom:2px}
+ .players-card{
+  min-height:94px;
+ }
  .roll-engine-card-wrap,
  .roll-engine-card-wrap>.loot-card{
-  min-height:126px;
+  height:94px;
+  min-height:94px;
  }
  .roll-engine-card-wrap>.loot-card{
-  padding:11px 60px 11px 12px;
-  justify-content:flex-start;
+  padding:10px 60px 10px 12px;
+  justify-content:center;
  }
  .quick-d20-button.dice-result{
   top:0;
@@ -7309,9 +7313,10 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  .home-card{min-height:88px;padding:9px}
  .home-card strong{font-size:15px}
  .home-card small{font-size:10px}
+ .players-card{min-height:88px}
  .roll-engine-card-wrap,
- .roll-engine-card-wrap>.loot-card{min-height:116px}
- .roll-engine-card-wrap>.loot-card{padding:9px 56px 9px 9px}
+ .roll-engine-card-wrap>.loot-card{height:88px;min-height:88px}
+ .roll-engine-card-wrap>.loot-card{padding:9px 56px 9px 9px;justify-content:center}
  .quick-d20-button.dice-result{
   right:0;
   top:0;

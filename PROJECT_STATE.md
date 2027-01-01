@@ -1,3 +1,11 @@
+## Campaign location outline — open, pressure-varied pen strokes — 1 January 2027
+
+- Removed the faint parchment background fill from each location group; the existing paper surface now shows through unchanged.
+- Replaced the closed, wavy rectangular outline with four independent, mostly straight strokes. Each side has small hand-drawn deviations, sharper directional changes and visible gaps at the corners so the ends do not quite meet.
+- Added subtle, irregular opacity variation along each stroke using inline SVG gradients, suggesting changing pen pressure. A few short, faint retraced marks add natural ink variation without making the long edges overly wavy.
+- The SVG remains decorative and pointer-transparent. Its gradient IDs are unique per group. No timers, animation loops, external assets or dependencies were added.
+- No session grouping, event rendering, saved records, IDs, storage keys or backup formats changed. Updated Campaign CSS/JavaScript cache tokens. Static regression checks and Pages deployment are required; live appearance and iOS Safari verification remain with the app owner.
+
 ## Campaign location grouping quill-ink refinement — 1 January 2027
 
 - Removed the redundant LOCATION caption above the existing location name; the engraved icon, name and in-world date/time remain in the group header.

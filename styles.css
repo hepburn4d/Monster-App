@@ -7027,7 +7027,7 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  margin:15px 3px 18px;
  padding:12px 10px 11px;
  color:#493820;
- background:rgba(255,245,220,.10);
+ background:transparent;
  border:0;
  border-radius:0;
 }
@@ -7046,16 +7046,16 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
  fill:none;
  stroke:#694626;
  stroke-linecap:round;
- stroke-linejoin:round;
+ stroke-linejoin:miter;
  vector-effect:non-scaling-stroke;
 }
 #campaignScreen .campaign-location-group-ink-main{
- stroke-width:1.65;
- opacity:.82;
+ stroke-width:1.55;
+ opacity:.98;
 }
 #campaignScreen .campaign-location-group-ink-echo{
- stroke-width:.95;
- opacity:.30;
+ stroke-width:.85;
+ opacity:.34;
 }
 #campaignScreen .campaign-location-route,
 #campaignScreen .campaign-location-group-events{

@@ -60,7 +60,8 @@ function campaignLocationRouteMarkup(event,sessionId,eventDate,eventClock){
  const placeInfo=placeDetails.length?'<div class="campaign-route-linked-details">'+placeDetails.map(value=>'<p>'+esc(value)+'</p>').join('')+'</div>':'';
  const title=event.title||place?.title||'Unnamed location';
  const extra=placeInfo+(place?'<button type="button" class="campaign-location-open" data-campaign-open-linked="location" data-linked-id="'+esc(place.id)+'">View in Locations</button>':'');
- return '<div class="campaign-location-route" data-session-id="'+esc(sessionId)+'"><svg class="campaign-location-trail" viewBox="0 0 64 78" aria-hidden="true"><path d="M32 0 C8 12 56 20 31 32 S8 55 32 78" /></svg><div class="campaign-location-stop"><button type="button" class="campaign-location-dot" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+campaignLocationIcon(place||{locationType:rawType})+'</button><button type="button" class="campaign-location-ink" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+esc(title)+'</button></div>'+campaignRouteEditorMarkup(event,sessionId,eventDate,eventClock,extra)+'</div>';
+ const locationMeta=eventClock+' · '+eventDate;
+ return '<div class="campaign-location-route" data-session-id="'+esc(sessionId)+'"><div class="campaign-location-stop"><button type="button" class="campaign-location-dot" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+campaignLocationIcon(place||{locationType:rawType})+'</button><div class="campaign-location-heading"><span class="campaign-location-caption">LOCATION</span><button type="button" class="campaign-location-ink" data-campaign-location-toggle aria-label="Show details for '+esc(title)+'" aria-expanded="false">'+esc(title)+'</button><small class="campaign-location-meta">'+esc(locationMeta)+'</small></div></div>'+campaignRouteEditorMarkup(event,sessionId,eventDate,eventClock,extra)+'</div>';
 }
 function campaignEncounterRouteMarkup(event,sessionId,eventDate,eventClock){
  const title=event.title||'Encounter';
@@ -145,7 +146,7 @@ function renderCampaign(){
   const weatherName=String(latestWeather?.title||'').toLowerCase();
   const weatherKey=/blizzard|snow/.test(weatherName)?'snow':/fog|mist/.test(weatherName)?'fog':/rain|shower|drizzle|flood/.test(weatherName)?'rain':/storm|thunder|tornado|hurricane|hail/.test(weatherName)?'storm':/wind/.test(weatherName)?'wind':/dust/.test(weatherName)?'dust':/heat wave|heatwave/.test(weatherName)?'heat':/earthquake/.test(weatherName)?'earthquake':/wildfire/.test(weatherName)?'wildfire':/cloud|overcast/.test(weatherName)?'cloudy':/clear|sunny/.test(weatherName)?'clear':'none';
   const sessionPeriod=endTime.hour>=5&&endTime.hour<7?'dawn':endTime.hour>=7&&endTime.hour<17?'day':endTime.hour>=17&&endTime.hour<20?'dusk':'night';
-  const events=(session.events||[]).map((event,eventIndex,eventList)=>{
+  const eventMarkup=(session.events||[]).map((event,eventIndex,eventList)=>{
    const previousTimedEvent=eventList.slice(0,eventIndex).reverse().find(previous=>previous.kind!=='location');
    const showEventTime=event.kind!=='location'&&(!previousTimedEvent||Number(previousTimedEvent.atMinute||0)!==Number(event.atMinute||0));
    const at=campaignTime(event.atMinute||0),eventDate=campaignCalendarLabel(at.day-1).replace(/,\s*\d+\s*DR$/,''),eventClock=String(at.hour).padStart(2,'0')+':'+String(at.minute).padStart(2,'0'),preview=campaignEventPreview(event),questStatus=event.kind==='quest'?campaignQuestStatusLabel(event.status||'active') : '';
@@ -163,6 +164,27 @@ function renderCampaign(){
    const journalIcon=campaignEventIconMarkup(event.kind,event.title);
    const journalMeta=(showEventTime?eventClock+' · ':'')+eventDate;
    return dayTransition+'<div class="campaign-journal-entry" data-kind="'+esc(event.kind)+'" data-session-id="'+esc(session.id)+'"><button type="button" class="campaign-journal-stop" data-campaign-journal-toggle aria-expanded="false" aria-label="Show '+esc(campaignKindLabel(event.kind).toLowerCase())+' details for '+esc(eventHeading)+'"><span class="campaign-journal-symbol">'+journalIcon+'</span><span class="campaign-event-summary"><strong>'+esc(eventHeading)+'</strong></span><span class="campaign-journal-chevron" aria-hidden="true">⌄</span></button><div class="campaign-journal-info" hidden><strong class="campaign-journal-info-title">'+esc(eventHeading)+'</strong><small>'+esc(journalMeta)+'</small><div class="campaign-journal-edit">'+(canEditEventTitle?titleEditor:'')+(event.kind==='quest'?'<label>Status<select data-campaign-event-field="status" data-session-id="'+esc(session.id)+'" data-event-id="'+esc(event.id)+'"><option value="active" '+((event.status||'active')==='active'?'selected':'')+'>Active</option><option value="paused" '+(event.status==='paused'?'selected':'')+'>On hold</option><option value="completed" '+(event.status==='completed'?'selected':'')+'>Completed</option><option value="failed" '+(event.status==='failed'?'selected':'')+'>Failed</option></select></label>':'')+detailsEditor+campaignLinkedRecordAction(event)+'<button type="button" class="campaign-event-delete" data-campaign-delete-event="'+esc(event.id)+'" data-session-id="'+esc(session.id)+'">Delete entry</button></div></div></div>';
+  });
+  // Events are stored newest-first. Rebuild location groups oldest-first so every
+  // entry added after a location belongs to that location until the next location.
+  const eventGroups=[];
+  let activeLocationGroup=null;
+  const storedEvents=session.events||[];
+  for(let eventIndex=storedEvents.length-1;eventIndex>=0;eventIndex--){
+   if(storedEvents[eventIndex].kind==='location'){
+    activeLocationGroup={locationIndex:eventIndex,eventIndexes:[]};
+    eventGroups.push(activeLocationGroup);
+   }else if(activeLocationGroup){
+    activeLocationGroup.eventIndexes.push(eventIndex);
+   }else{
+    eventGroups.push({eventIndexes:[eventIndex]});
+   }
+  }
+  const events=eventGroups.reverse().map(group=>{
+   if(group.locationIndex===undefined)return group.eventIndexes.map(index=>eventMarkup[index]).join('');
+   const groupEntries=group.eventIndexes.slice().reverse().map(index=>eventMarkup[index]).join('');
+   const emptyState=groupEntries?'':'<p class="campaign-location-group-empty">No entries yet. Add encounters, notes, denizens or other events for this location.</p>';
+   return '<section class="campaign-location-group" data-campaign-location-group="'+esc(storedEvents[group.locationIndex].id)+'">'+eventMarkup[group.locationIndex]+'<div class="campaign-location-group-events">'+(groupEntries||emptyState)+'</div></section>';
   }).join('');
   const atmosphereIcon=weatherKey==='clear'||weatherKey==='heat'?'☀':weatherKey==='cloudy'?'☁':weatherKey==='rain'||weatherKey==='flood'?'🌧':weatherKey==='fog'?'〰':weatherKey==='snow'?'❄':weatherKey==='storm'?'⚡':weatherKey==='wind'?'🌬':weatherKey==='dust'?'🌫':weatherKey==='earthquake'?'⌁':weatherKey==='wildfire'?'♨':'◷';
   const periodLabel={dawn:'Dawn',day:'Daylight',dusk:'Dusk',night:'Night'}[sessionPeriod];
@@ -179,7 +201,7 @@ function renderCampaign(){
 function drawCampaignJournalRoutes(){
  document.querySelectorAll('#campaignScreen .campaign-event-list').forEach(list=>{
   list.querySelector('.campaign-journal-route')?.remove();
-  const stops=Array.from(list.querySelectorAll('.campaign-journal-stop,.campaign-time-stop,.campaign-rest-stop,.campaign-encounter-stop,.campaign-location-stop'));
+  const stops=Array.from(list.querySelectorAll('.campaign-journal-stop,.campaign-time-stop,.campaign-rest-stop,.campaign-encounter-stop,.campaign-location-stop')).filter(stop=>!stop.closest('.campaign-location-group'));
   if(stops.length<2)return;
   const bounds=list.getBoundingClientRect();
   if(!bounds.width||!bounds.height)return;

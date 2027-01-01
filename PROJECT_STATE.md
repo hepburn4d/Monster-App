@@ -1,3 +1,11 @@
+## Campaign session location groups — 1 January 2027
+
+- Changed session-journal rendering so each location begins a visual group. Entries added after that location are placed inside its group until the next location is added; entries before the first location remain standalone. Because session events are stored newest-first, grouping is reconstructed from a reversed display copy and then rendered with the journal's existing newest-first presentation.
+- The group header retains the existing engraved location illustration and name, adds a small LOCATION label and in-world date/time, and keeps the existing expandable location details and linked-location action.
+- Added a restrained, irregular double-stroke ink outline around the location and its associated entries. The box scales with its contents, including on narrow screens. The session-wide dotted route connector is kept for entries outside location groups and does not run through the grouped contents.
+- All grouping is derived at render time. No session/event records, event IDs, timestamps, ordering in storage, linked records, clock data, storage keys or backup formats were changed. Existing add, edit, delete and location-link handlers remain in place.
+- Updated Campaign JavaScript and stylesheet cache tokens. Automated static regression checks and GitHub Pages deployment must pass; the owner must verify the appearance, multiple-location grouping, add/edit/delete behaviour and iOS Safari layout in the live app before the change is considered tested.
+
 ## Solo story guided scroll navigation — 1 January 2027
 
 - Changed Solo story transitions so choosing a route, hub lead, story option or encounter outcome scrolls smoothly to the next scene heading after the runner has rendered it. The Previous step action uses the same navigation behaviour.

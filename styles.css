@@ -7016,3 +7016,154 @@ body{padding-bottom:calc(66px + env(safe-area-inset-bottom, 0px))}
 #monstersScreen .monster-spellcast-entry{flex-wrap:wrap;}
 @media(max-width:600px){#monstersScreen .monster-save-dc-chip{font-size:.7rem;margin-left:5px;}}
 
+
+
+/* Campaign session location clusters: subtle, hand-inked boundaries around each visit. */
+#campaignScreen .campaign-location-group{
+ position:relative;
+ isolation:isolate;
+ box-sizing:border-box;
+ min-width:0;
+ margin:15px 3px 18px;
+ padding:12px 10px 11px;
+ color:#493820;
+ background:rgba(255,245,220,.10);
+ border-radius:16px 11px 19px 13px / 12px 17px 11px 18px;
+}
+#campaignScreen .campaign-location-group::before,
+#campaignScreen .campaign-location-group::after{
+ content:"";
+ position:absolute;
+ z-index:0;
+ pointer-events:none;
+ border:2px solid rgba(112,76,42,.58);
+ border-radius:16px 11px 19px 13px / 12px 17px 11px 18px;
+}
+#campaignScreen .campaign-location-group::before{
+ inset:0 1px 1px 0;
+ transform:rotate(-.12deg);
+}
+#campaignScreen .campaign-location-group::after{
+ inset:2px -1px 0 2px;
+ border-width:1px;
+ border-color:rgba(112,76,42,.22);
+ border-radius:13px 18px 12px 17px / 17px 12px 18px 11px;
+ transform:rotate(.14deg);
+}
+#campaignScreen .campaign-location-route,
+#campaignScreen .campaign-location-group-events{
+ position:relative;
+ z-index:1;
+ min-width:0;
+}
+#campaignScreen .campaign-location-route{
+ display:block;
+ min-height:0;
+ margin:0;
+ padding:0 0 8px;
+ border-bottom:1px solid rgba(112,76,42,.18);
+}
+#campaignScreen .campaign-location-stop{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ width:100%;
+ min-width:0;
+ padding:0 2px 3px 0;
+}
+#campaignScreen .campaign-location-dot,
+#campaignScreen .campaign-location-dot:hover,
+#campaignScreen .campaign-location-dot:active,
+#campaignScreen .campaign-location-dot[aria-expanded="true"]{
+ flex:0 0 52px;
+ width:52px;
+ height:52px;
+ min-height:52px;
+ margin:0!important;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+#campaignScreen .campaign-location-heading{
+ display:flex;
+ flex:1 1 auto;
+ flex-direction:column;
+ justify-content:center;
+ gap:2px;
+ min-width:0;
+}
+#campaignScreen .campaign-location-caption{
+ color:rgba(91,65,37,.72);
+ font:800 9px/1.2 system-ui,sans-serif;
+ letter-spacing:.17em;
+}
+#campaignScreen .campaign-location-ink,
+#campaignScreen .campaign-location-ink:hover,
+#campaignScreen .campaign-location-ink:focus,
+#campaignScreen .campaign-location-ink:focus-visible,
+#campaignScreen .campaign-location-ink:active,
+#campaignScreen .campaign-location-ink[aria-expanded="true"]{
+ display:block;
+ width:100%;
+ min-width:0;
+ min-height:30px;
+ padding:0!important;
+ margin:0!important;
+ color:#54371f!important;
+ font:700 23px/1.05 Caveat,"Segoe Print","Bradley Hand",cursive!important;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+#campaignScreen .campaign-location-meta{
+ display:block;
+ color:#806b51;
+ font:600 13px/1.2 Caveat,"Segoe Print",cursive;
+}
+#campaignScreen .campaign-location-group-events{
+ display:grid;
+ gap:4px;
+ min-width:0;
+ margin:7px 3px 0 4px;
+ padding:3px 0 2px 7px;
+}
+#campaignScreen .campaign-location-group-empty{
+ margin:3px 0 1px 10px;
+ color:rgba(83,61,39,.68);
+ font:italic 14px/1.4 Georgia,serif;
+}
+#campaignScreen .campaign-location-group .campaign-journal-entry{
+ margin-left:5px;
+ padding-left:18px;
+}
+#campaignScreen .campaign-location-group .campaign-route-info{
+ margin-left:5px;
+ margin-right:2px;
+}
+@media(max-width:520px){
+ #campaignScreen .campaign-location-group{
+  margin:12px 1px 16px;
+  padding:10px 7px 9px;
+ }
+ #campaignScreen .campaign-location-dot,
+ #campaignScreen .campaign-location-dot:hover,
+ #campaignScreen .campaign-location-dot:active,
+ #campaignScreen .campaign-location-dot[aria-expanded="true"]{
+  flex-basis:46px;
+  width:46px;
+  height:46px;
+  min-height:46px;
+  margin:0!important;
+ }
+ #campaignScreen .campaign-location-ink,
+ #campaignScreen .campaign-location-ink:hover,
+ #campaignScreen .campaign-location-ink:focus,
+ #campaignScreen .campaign-location-ink:focus-visible,
+ #campaignScreen .campaign-location-ink:active,
+ #campaignScreen .campaign-location-ink[aria-expanded="true"]{
+  font-size:21px!important;
+ }
+ #campaignScreen .campaign-location-meta{font-size:12px}
+ #campaignScreen .campaign-location-group-events{margin-left:1px;margin-right:0;padding-left:4px}
+}

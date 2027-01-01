@@ -128,3 +128,16 @@ function renderQuickReference(){
 function openQuickReference(){document.getElementById('quickRefSearch').value='';renderQuickReference();showAppScreen('quickReferenceScreen');}
 document.getElementById('quickRefSearch').addEventListener('input',renderQuickReference);
 
+// Bring an expanding category to the top of the viewport so its contents
+// begin in a predictable reading position on desktop and mobile Safari.
+document.getElementById('quickRefGroups').addEventListener('click',event=>{
+ const summary=event.target.closest('summary');
+ if(!summary)return;
+ const group=summary.parentElement;
+ if(!(group instanceof HTMLDetailsElement)||group.open)return;
+ requestAnimationFrame(()=>{
+  if(!group.isConnected||!group.open)return;
+  group.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+});
+

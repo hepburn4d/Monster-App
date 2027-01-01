@@ -1,3 +1,10 @@
+## Fate quick D20 top alignment — 1 January 2027
+
+- Moved the compact Fate quick D20 from the bottom-right to the top-right of its card on mobile. The 70px / 65px sizes and proportional number sizing are retained.
+- Updated the small-screen positioning explicitly so the die aligns to the top edge at both supported mobile breakpoints. The Fate card's reserved right-side text space remains in place.
+- CSS-only presentation change; no JavaScript, navigation, saved data, storage keys or backup formats changed. Refreshed the stylesheet cache token.
+- Static source review completed; GitHub Pages deployment and owner verification, particularly on mobile Safari, remain required.
+
 ## Fate quick D20 size correction — 1 January 2027
 
 - Reduced the mobile Fate quick D20 by 40% from the previous oversized treatment: 116px to 70px on screens up to 520px, and 108px to 65px on screens up to 360px.

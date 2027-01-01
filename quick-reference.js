@@ -137,7 +137,12 @@ document.getElementById('quickRefGroups').addEventListener('click',event=>{
  if(!(group instanceof HTMLDetailsElement)||group.open)return;
  requestAnimationFrame(()=>{
   if(!group.isConnected||!group.open)return;
-  group.scrollIntoView({behavior:'smooth',block:'start'});
+  // Keep the expanded group visible beneath the sticky search/header.
+  const heading=document.querySelector('#quickReferenceScreen .quickref-heading');
+  const headerBottom=heading?heading.getBoundingClientRect().bottom:0;
+  const groupTop=group.getBoundingClientRect().top;
+  const offset=groupTop-headerBottom-12;
+  if(Math.abs(offset)>1)window.scrollBy({top:offset,behavior:'smooth'});
  });
 });
 

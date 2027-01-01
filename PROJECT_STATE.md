@@ -5,7 +5,7 @@
 - Quick Reference categories are now sorted alphabetically at render time: Actions, Bonus Actions, Circle Magic, Conditions, Hazards, Movement, Reactions and Skills. The source data order is left intact; sorting a display copy avoids mutating the data.
 - Replaced positional nth-child colour rules with category-specific classes, keeping each category’s established accent colour attached to its title after sorting.
 - Refreshed Quick Reference JavaScript and stylesheet cache tokens. No other reference content, campaign data, character records, storage keys or backup formats were changed.
-- GitHub Actions **Static regression checks** were queued for code revision 043e7d7 (run #610) at the time of this update. Live appearance, search behaviour, alphabetical presentation and mobile Safari interaction still require owner verification.
+- GitHub Actions **Static regression checks** passed for code revision 043e7d7 (run #610). Live appearance, search behaviour, alphabetical presentation and mobile Safari interaction still require owner verification.
 
 ## Quick Reference skills checks — 1 January 2027
 

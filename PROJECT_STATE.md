@@ -1,3 +1,11 @@
+## Campaign location outlines and map-style route connectors — 1 January 2027
+
+- Moved the left and right hand-ink outline strokes outward by approximately 20px each. The top and bottom strokes, pressure variation, open corners and no-fill parchment treatment are unchanged.
+- Replaced the old connector between standalone journal event icons with a subtle, dashed, angular route that runs only between consecutive location-group outlines. It alternates direction slightly to suggest a hand-drawn map route and does not cross intervening standalone entries.
+- Standalone notes, time passages, rests and encounters no longer generate route lines around the session area. A route is drawn only where two location groups are direct neighbours in the journal.
+- The connector is a pointer-transparent inline SVG layer behind the location groups. No map asset, timer, animation loop, external dependency or new storage field is used.
+- No campaign grouping, event data, event IDs, order, linked records, storage keys or backup formats changed. Updated Campaign JavaScript and stylesheet cache tokens. Static regression and Pages deployment checks are required; live desktop and iOS Safari presentation remains for owner verification.
+
 ## Campaign location outline — open, pressure-varied pen strokes — 1 January 2027
 
 - Removed the faint parchment background fill from each location group; the existing paper surface now shows through unchanged.

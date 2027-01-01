@@ -212,38 +212,51 @@ function renderCampaign(){
 function drawCampaignJournalRoutes(){
  document.querySelectorAll('#campaignScreen .campaign-event-list').forEach(list=>{
   list.querySelector('.campaign-journal-route')?.remove();
-  const stops=Array.from(list.querySelectorAll('.campaign-journal-stop,.campaign-time-stop,.campaign-rest-stop,.campaign-encounter-stop,.campaign-location-stop')).filter(stop=>!stop.closest('.campaign-location-group'));
-  if(stops.length<2)return;
+  list.querySelector('.campaign-location-map-route')?.remove();
+  const groups=Array.from(list.querySelectorAll('.campaign-location-group'));
+  if(groups.length<2)return;
   const bounds=list.getBoundingClientRect();
   if(!bounds.width||!bounds.height)return;
-  const points=stops.map(stop=>{
-   const icon=stop.querySelector('.campaign-journal-symbol,.campaign-time-symbol,.campaign-rest-symbol,.campaign-encounter-symbol,.campaign-location-dot')||stop;
-   const rect=icon.getBoundingClientRect();
-   return {x:rect.left-bounds.left+rect.width/2,y:rect.top-bounds.top+rect.height/2};
-  });
-  let d='M '+points[0].x.toFixed(1)+' '+points[0].y.toFixed(1);
-  for(let i=1;i<points.length;i++){
-   const a=points[i-1],b=points[i],mid=(a.y+b.y)/2;
-   const bend=Math.min(17,Math.max(8,Math.abs(b.y-a.y)*.16))*(i%2===0?-1:1);
-   d+=' C '+(a.x+bend).toFixed(1)+' '+mid.toFixed(1)+', '+(b.x+bend).toFixed(1)+' '+mid.toFixed(1)+', '+b.x.toFixed(1)+' '+b.y.toFixed(1);
-  }
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('class','campaign-journal-route');
+  svg.setAttribute('class','campaign-location-map-route');
   svg.setAttribute('aria-hidden','true');
   svg.setAttribute('focusable','false');
   svg.setAttribute('viewBox','0 0 '+bounds.width+' '+bounds.height);
   svg.setAttribute('preserveAspectRatio','none');
-  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-  path.setAttribute('d',d);
-  path.setAttribute('fill','none');
-  path.setAttribute('stroke','#76532d');
-  path.setAttribute('stroke-width','2.4');
-  path.setAttribute('stroke-dasharray','1 8');
-  path.setAttribute('stroke-linecap','round');
-  path.setAttribute('stroke-linejoin','round');
-  path.setAttribute('opacity','.78');
-  svg.appendChild(path);
-  list.insertBefore(svg,list.firstChild);
+  let hasRoute=false;
+  for(let i=0;i<groups.length-1;i++){
+   const current=groups[i],next=groups[i+1];
+   // Only connect consecutive location groups. Never draw a route across standalone entries.
+   if(current.nextElementSibling!==next)continue;
+   const currentRect=current.getBoundingClientRect(),nextRect=next.getBoundingClientRect();
+   const startY=currentRect.bottom-bounds.top+1;
+   const endY=nextRect.top-bounds.top-1;
+   if(endY-startY<12)continue;
+   const centreX=bounds.width/2;
+   const side=i%2===0?-1:1;
+   const swing=Math.min(18,Math.max(10,bounds.width*.045));
+   const fine=Math.min(9,Math.max(5,bounds.width*.022));
+   const startX=centreX+side*swing;
+   const endX=centreX-side*swing;
+   const midY=(startY+endY)/2;
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+   path.setAttribute('class','campaign-location-map-route-path');
+   path.setAttribute('d',
+    'M '+startX.toFixed(1)+' '+startY.toFixed(1)+
+    ' L '+(startX-side*fine).toFixed(1)+' '+(midY-4).toFixed(1)+
+    ' L '+(endX-side*fine).toFixed(1)+' '+(midY+4).toFixed(1)+
+    ' L '+endX.toFixed(1)+' '+endY.toFixed(1));
+   path.setAttribute('fill','none');
+   path.setAttribute('stroke','#76532d');
+   path.setAttribute('stroke-width','2.1');
+   path.setAttribute('stroke-dasharray','5 7 2 8');
+   path.setAttribute('stroke-linecap','round');
+   path.setAttribute('stroke-linejoin','round');
+   path.setAttribute('opacity','.76');
+   svg.appendChild(path);
+   hasRoute=true;
+  }
+  if(hasRoute)list.insertBefore(svg,list.firstChild);
  });
 }
 function scheduleCampaignJournalRoutes(){requestAnimationFrame(()=>requestAnimationFrame(drawCampaignJournalRoutes));}

@@ -1,3 +1,11 @@
+## Mobile landing page: two-column navigation — 1 January 2027
+
+- Changed the mobile home-screen section navigation from a single column of wide rows to a two-column grid, retaining all existing section buttons, artwork, colour accents, badges and click targets.
+- Compact card sizing and two-line description clamping keep the grid readable on narrow phones. The Fate card's quick D20 remains independently tappable and has been reduced to fit its narrower card.
+- Settings remains a separate full-width panel below the section grid; its expand/collapse behaviour, toolkit-mode controls, import/export and clear-data actions are unchanged.
+- CSS-only layout change. No navigation handlers, section visibility rules, campaign or character data, storage keys or backup formats changed. Updated the stylesheet cache token in `index.html`.
+- Static layout inspection completed; no JavaScript was changed. GitHub Pages deployment and owner verification on desktop and mobile Safari remain required. Do not consider the change tested until the owner checks the live landing page, all section buttons, quick D20 and Settings panel.
+
 ## Campaign location connectors: soften route bends — 1 January 2027
 
 - Replaced the sharp multi-segment zig-zag between consecutive location groups with a single cubic Bézier curve and a restrained alternating sideways bow (7–14px based on available width).
